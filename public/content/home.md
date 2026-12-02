@@ -12,6 +12,10 @@ I'm a Software Dev. currently in Miami, teach code for a living & in with scienc
 
 > Learning AI? [This](https://4geeks.com) is the best place to do it.
 
+## Writing
+
+- [Agent Guardrails Are Architecture, Not Prompts](/posts/agent-guardrails-are-architecture-not-prompts): the layered architecture we use so MCP agents can publish without inventing facts. [All posts](/posts).
+
 ## My Socials
 
 - Read me on X: [@aalejo](https://x.com/aalejo) (or [@alesanchezr](https://x.com/alesanchezr) because twitter wants me to pay $60/mo to keep aalejo).
