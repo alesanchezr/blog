@@ -1,0 +1,7 @@
+---
+year: 2021
+title: "Most Innovative Program"
+venue: "Excellence in Education Awards"
+url: "https://premiosexcelenciaeducativa.org/wp-content/uploads/2016/05/PALMARE%CC%81S-EXCELENCIA-2020-1.pdf"
+blurb: "Innovation as curriculum and delivery, not a slide deck."
+---

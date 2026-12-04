@@ -1,0 +1,66 @@
+import { getSection, site } from '../lib/content'
+import { SECTION_ICONS } from './SectionIcons'
+
+type AwardsPageProps = {
+  onNavigate: (path: string) => void
+}
+
+export function AwardsPage({ onNavigate }: AwardsPageProps) {
+  const section = getSection('awards')
+  const items = section?.items ?? []
+  const intro =
+    section?.intro ??
+    'Six times a jury agreed with me. I keep the list short so it stays believable.'
+
+  const handleBack = (e: Event) => {
+    e.preventDefault()
+    onNavigate('/')
+  }
+
+  return (
+    <article class="awards">
+      <div class="awards__top">
+        <a class="awards__back" href="/" onClick={handleBack}>
+          ← alejandro sánchez
+        </a>
+        <p class="awards__mark" aria-hidden="true">
+          {SECTION_ICONS.awards}
+          <span>awards</span>
+        </p>
+      </div>
+
+      <h1 class="awards__heading">Awards</h1>
+
+      <p class="awards__intro">{intro}</p>
+
+      <section class="awards__grid" aria-label="Awards">
+        {items.map((item, i) => (
+          <article
+            key={item.slug}
+            class="awards__card"
+            style={{ animationDelay: `${i * 70}ms` }}
+          >
+            <div class="awards__card-icon" aria-hidden="true">
+              {SECTION_ICONS.awards}
+            </div>
+            <p class="awards__year">{item.year}</p>
+            <h2 class="awards__title">{item.title}</h2>
+            <p class="awards__venue">{item.venue}</p>
+            {item.blurb ? <p class="awards__blurb">{item.blurb}</p> : null}
+            <a class="awards__link" href={item.url}>
+              announcement →
+            </a>
+          </article>
+        ))}
+      </section>
+
+      <footer class="awards__footer">
+        {site.footer.map((link) => (
+          <a key={link.label} href={link.url}>
+            {link.label}
+          </a>
+        ))}
+      </footer>
+    </article>
+  )
+}

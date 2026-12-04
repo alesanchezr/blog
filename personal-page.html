@@ -1,0 +1,634 @@
+<!doctype html>
+<!--
+PERSONAL PAGE · ALEJANDRO SÁNCHEZ · design reference for the build
+====================================================================
+This single file is the approved design, in plain HTML/CSS/JS with no
+dependencies besides two Google Fonts. Use it as the visual and
+behavioral spec. It is not the production architecture.
+
+WHAT IS FINAL
+- Layout order: name, headline, one-liner, icon row, hover line,
+  section list (when open), featured line, footer.
+- Copy: the name, the headline and the one-liner are approved as written.
+- Type: Newsreader (serif) for name, one-liner, titles.
+  IBM Plex Mono for headline, icon labels, years, venues, tags, footer.
+- Color tokens: see :root below. One accent, used only on hover, on the
+  active icon and on the featured tag. Dark mode follows the system.
+- Icons: thin outline, 1.5px stroke, round caps, 28px, one word under
+  each in lowercase mono. Nine sections, in this order: me, papers,
+  writing, tools, podcasts, talks, community, awards, bets, causes.
+- Behavior: hover tints icon + word with the accent and shows a line
+  under the row. Click opens that section's list below the row; click
+  again closes it; only one section open at a time. Rows fade in and
+  rise 8px, staggered 70ms. No animation with prefers-reduced-motion.
+- Phone: the icon row folds into a 4 by 2 grid automatically.
+
+WHAT IS PLACEHOLDER (replace before launch)
+- Every list entry in DATA is invented. Titles, years, venues, awards,
+  companies and organizations are fake. Do not ship any of them.
+- HOVER one-liners and counts are bracketed placeholders.
+- The featured item title and the footer links.
+
+BUILD NOTES
+- Keep content in data files (one JSON or markdown file per section);
+  adding an item should be adding one record, never editing markup.
+- For SEO and LLM crawlers, render every section's list into the HTML
+  at build time and collapse it visually. This reference renders rows
+  with JS only to stay short.
+- Each section needs its own URL fragment (/#talks). Implemented below.
+- Awards is a dedicated page (Awards.pdf): 3×2 card grid, not a home accordion list.
+  Production route: /awards. This reference uses #awards.
+- The featured line reads one optional record. If there is none, the
+  line does not render.
+- Long sections: show the first five rows plus a "show all" control
+  that expands in place. Not drawn in this reference.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alejandro Sánchez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --paper: #FAF7F0;
+  --ink: #1C1B19;
+  --muted: #6B675F;
+  --rule: #E4DFD3;
+  --accent: #C8321A;
+  --serif: 'Newsreader', Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #171614;
+    --ink: #EDE9E0;
+    --muted: #A39E94;
+    --rule: #34312C;
+    --accent: #F0553A;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 120px 24px 40px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+a { color: var(--ink); text-decoration: none; }
+a:hover { color: var(--accent); }
+
+/* Header */
+header {
+  max-width: 560px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+h1 {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.headline {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.oneliner {
+  margin: 14px 0 0;
+  font-size: 21px;
+  line-height: 1.5;
+}
+
+/* Icon row */
+nav {
+  margin-top: 72px;
+  width: 100%;
+  max-width: 800px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  gap: 8px;
+}
+.ico {
+  background: none;
+  border: 0;
+  padding: 12px 0;
+  min-height: 76px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  transition: color .15s;
+}
+.ico svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ico span { color: var(--muted); transition: color .15s; }
+.ico:hover, .ico[aria-expanded="true"],
+.ico:hover span, .ico[aria-expanded="true"] span { color: var(--accent); }
+.ico:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* Hover line */
+.hoverline {
+  margin: 20px 0 0;
+  min-height: 20px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Section list */
+#list {
+  margin-top: 32px;
+  width: 100%;
+  max-width: 640px;
+  border-top: 1px solid var(--rule);
+}
+#list[hidden] { display: none; }
+.row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  animation: rise .4s cubic-bezier(.2, .7, .2, 1) both;
+}
+.row .year { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.row .title { font-size: 19px; line-height: 1.35; }
+.row .venue { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .row, .awards-card { animation: none; } }
+
+/* Awards page (Awards.pdf) — 3×2 card grid; opened from awards icon, not home list */
+.home-shell { width: 100%; display: flex; flex-direction: column; align-items: center; flex: 1; }
+.awards-page {
+  display: none;
+  width: 100%;
+  max-width: 1040px;
+  flex: 1;
+  flex-direction: column;
+  align-self: stretch;
+  margin: 0 auto;
+  padding: 0;
+}
+.awards-page.is-open { display: flex; }
+body.is-awards .home-shell { display: none; }
+body.is-awards { align-items: stretch; padding-top: 96px; }
+.awards-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+.awards-back {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.awards-back:hover { color: var(--accent); }
+.awards-mark {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.awards-mark svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.awards-heading {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.awards-intro {
+  margin: 16px 0 0;
+  max-width: 36em;
+  font-size: 21px;
+  line-height: 1.45;
+}
+.awards-grid {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.awards-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 100%;
+  padding: 24px 22px 22px;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--ink) 3.5%, var(--paper));
+  animation: rise .4s cubic-bezier(.2, .7, .2, 1) both;
+}
+.awards-card-icon { color: var(--muted); margin-bottom: 4px; }
+.awards-card-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.awards-year { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.awards-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.awards-venue { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.awards-blurb { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--ink); flex: 1; }
+.awards-link {
+  margin-top: 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  width: fit-content;
+}
+.awards-link:hover { color: var(--accent); }
+.awards-footer {
+  margin-top: auto;
+  padding-top: 72px;
+  font-family: var(--mono);
+  font-size: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+.awards-footer a { color: var(--muted); padding: 14px 0; }
+.awards-footer a:hover { color: var(--accent); }
+@media (max-width: 860px) {
+  .awards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .awards-heading { font-size: 34px; }
+  .awards-intro { font-size: 19px; }
+  .awards-grid { grid-template-columns: 1fr; }
+}
+
+/* Featured line */
+.featured {
+  margin: 40px 0 0;
+  font-size: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+}
+.featured .tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+}
+.featured a { border-bottom: 1px solid var(--rule); }
+
+/* Footer */
+footer {
+  margin-top: auto;
+  padding-top: 96px;
+  font-family: var(--mono);
+  font-size: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+footer a { color: var(--muted); padding: 14px 0; }
+</style>
+</head>
+<body>
+
+<div class="home-shell">
+<header>
+  <h1>Alejandro Sánchez</h1>
+  <p class="headline">Rebuilding AI education through product and technology</p>
+  <p class="oneliner">Spoiler Alert! Strong opinions, several already expired.</p>
+</header>
+
+<nav aria-label="Sections">
+  <button type="button" class="ico" data-id="me" aria-expanded="false" aria-controls="list">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1"/></svg>
+    <span>me</span>
+  </button>
+  <button type="button" class="ico" data-id="papers" aria-expanded="false" aria-controls="list">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
+    <span>papers</span>
+  </button>
+  <button type="button" class="ico" data-id="writing" aria-expanded="false" aria-controls="list">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg>
+    <span>writing</span>
+  </button>
+  <button type="button" class="ico" data-id="tools" aria-expanded="false" aria-controls="list">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>
+    <span>tools</span>
+  </button>
+  <button type="button" class="ico" data-id="podcasts" aria-expanded="false" aria-controls="list">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+    <span>podcasts</span>
+  </button>
+  <button type="button" class="ico" data-id="talks" aria-expanded="false" aria-controls="list">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18M5 4v10h14V4M12 14v4M8 21l4-3 4 3"/></svg>
+    <span>talks</span>
+  </button>
+  <button type="button" class="ico" data-id="community" aria-expanded="false" aria-controls="list">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="9" r="2.5"/><circle cx="15" cy="9" r="2.5"/><circle cx="12" cy="14.5" r="2.5"/><path d="M6.5 16.5a4 4 0 0 1 5-1.5M17.5 16.5a4 4 0 0 0-5-1.5"/></svg>
+    <span>community</span>
+  </button>
+  <button type="button" class="ico" data-id="awards" aria-expanded="false" aria-controls="list">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg>
+    <span>awards</span>
+  </button>
+  <button type="button" class="ico" data-id="bets" aria-expanded="false" aria-controls="list">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+    <span>bets</span>
+  </button>
+  <button type="button" class="ico" data-id="causes" aria-expanded="false" aria-controls="list">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>
+    <span>causes</span>
+  </button>
+</nav>
+
+<p class="hoverline" aria-live="polite">&nbsp;</p>
+
+<section id="list" hidden></section>
+
+<p class="featured">
+  <span class="tag">new</span>
+  <a href="#">[Featured item title] →</a>
+</p>
+
+<footer>
+  <a href="mailto:[YOUR EMAIL]">email</a>
+  <a href="https://linkedin.com">linkedin</a>
+  <a href="https://github.com/alesanchezr">github</a>
+</footer>
+</div>
+
+<article class="awards-page" id="awards-page" hidden>
+  <div class="awards-top">
+    <a class="awards-back" href="#/" id="awards-back">← alejandro sánchez</a>
+    <p class="awards-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg>
+      <span>awards</span>
+    </p>
+  </div>
+  <h1 class="awards-heading">Awards</h1>
+  <p class="awards-intro">Six times a jury agreed with me. I keep the list short so it stays believable.</p>
+  <section class="awards-grid" id="awards-list" aria-label="Awards"></section>
+  <footer class="awards-footer">
+    <a href="mailto:[YOUR EMAIL]">email</a>
+    <a href="https://linkedin.com">linkedin</a>
+    <a href="https://github.com/alesanchezr">github</a>
+  </footer>
+</article>
+
+<script>
+// PLACEHOLDER DATA. Every entry below is invented. Replace all of it.
+// Row shape: [year, title, venue or role, url]
+// Awards: [year, title, venue, url, blurb]
+const DATA = {
+  me: [
+    ['2024', '[Current chapter placeholder]', 'AI education', '#'],
+    ['2014', '[Role / company placeholder]', '4Geeks', '#'],
+    ['2010', '[Identity / chapter placeholder]', 'Miami', '#']
+  ],
+  papers: [
+    ['2026', 'Do AI tutors help novices finish? Evidence from 4,000 coding exercises', 'L@S', '#'],
+    ['2025', 'Measuring cognitive engagement in auto-graded programming practice', 'SIGCSE', '#'],
+    ['2024', 'Feedback latency and dropout in self-paced bootcamps', 'ITiCSE', '#'],
+    ['2022', 'Open source curricula as a retention tool', 'arXiv', '#']
+  ],
+  writing: [
+    ['2026', 'Why agent guardrails belong in code, not in prompts', 'alesanchezr.com', '#'],
+    ['2026', 'Your syllabus has a six-month shelf life', 'alesanchezr.com', '#'],
+    ['2025', 'The junior developer is not dead, the job description is', 'linkedin', '#'],
+    ['2024', 'What 10,000 students taught me about feedback', '4geeks.com', '#'],
+    ['2023', 'Stop teaching frameworks first', 'linkedin', '#']
+  ],
+  tools: [
+    ['2026', 'agent-guard: a rules engine for LLM agents', 'github', '#'],
+    ['2025', 'rubric: auto-grading for open-ended exercises', 'github', '#'],
+    ['2024', 'syllabus-diff: track what changed in a curriculum', 'github', '#'],
+    ['2021', 'exercise-kit: interactive coding tutorials in the terminal', 'npm', '#']
+  ],
+  podcasts: [
+    ['2026', 'Teaching engineers who will never write a for loop', 'The Build Log', '/podcasts/teaching-engineers-no-for-loop'],
+    ['2026', 'Lo que la IA no puede enseñar', 'Código Abierto', '/podcasts/lo-que-la-ia-no-puede-ensenar'],
+    ['2025', 'Bootcamps after ChatGPT', 'EdTech Unfiltered', '/podcasts/bootcamps-after-chatgpt'],
+    ['2024', 'Building a school without investors', 'Founders en Español', '/podcasts/building-a-school-without-investors']
+  ],
+  talks: [
+    ['2025', 'AI Unleashed: Build, Design, and Ship in Half an Hour with Vibe Coding', 'SoFlo DevCon 2025 · NSU Davie · Room 3032', '/talks/soflo-devcon-2025-vibe-coding'],
+    ['2025', 'Vibe Coding with AI Warm-up Party', '4Geeks + Windsurf · 567 attendees', '/talks/vibe-coding-warm-up-party'],
+    ['2024', 'Co-founder Explains Philosophy & Approach', '4Geeks Academy', '/talks/4geeks-philosophy-interview'],
+    ['2024', 'Skills de un programador para los próximos 10 años', 'Blindma1den Hack & Code, Spain', '/talks/blindma1den-hack-and-code-2024'],
+    ['2022', 'From Junior to Senior', 'SoFloDevCon, Fort Lauderdale', '/talks/soflo-devcon-2022-junior-to-senior'],
+    ['2021', 'Data Science Salon panel', 'Miami ML/AI Meetup Week', '/talks/data-science-salon-panel-2021'],
+    ['2021', 'Las 10 cosas que quisiera que me hubieran dicho cuando estaba aprendiendo', 'GeekCon 2021', '/talks/geekcon-2021'],
+    ['2021', 'Tips para una buena entrevista', 'GeekCon 2021 · online', '/talks/geekcon-2021-entrevista'],
+    ['2021', 'De programador junior a senior', 'Nuwe', '/talks/nuwe-junior-to-senior'],
+    ['2021', 'Workshop | Intro to Python', 'South Florida Tech Hub Lunch & Learn', '/talks/tech-hub-intro-to-python'],
+    ['2018', 'React.js workshop', 'ShellHacks 2018 · FIU, Miami', '/talks/shellhacks-2018-react'],
+    ['2018', 'How To Make Your Site Fast For Your Users And SEO', 'WordCamp Miami 2018 · FIU', '/talks/wordcamp-miami-2018-site-fast'],
+    ['2013', 'Ser developer', 'JOINCIC 2013 · UCAB, Caracas', '/talks/joincic-2013-ser-developer']
+  ],
+  community: [
+    ['2026', 'eMerge Miami hackathon', 'Co-organizing next edition', '/community/emerge-miami-hackathon'],
+    ['', '4Geeks community events', '21,000+ RSVPs · 3,400 attendees', '/community/4geeks-community-events'],
+    ['', 'Caracas Tech Meetup', 'Founded & hosted · 12 sold-out editions · 526 seats', '/community/caracas-tech-meetup'],
+    ['', 'Windsurf Miami meetup', 'Windsurf community representative', '/community/windsurf-miami-meetup'],
+    ['', 'YouTube teaching', 'React tutorial ~55k views · ~25k subscribers', '/community/youtube-teaching']
+  ],
+  // Awards row shape: [year, title, venue, url, blurb]
+  awards: [
+    ['2025', 'EdTech Founder of the Year', 'Miami Tech Awards', '#', 'They asked for 30 seconds on stage. I used 90.'],
+    ['2024', 'Best AI Curriculum', 'Latam EdTech Summit', '#', 'The jury read all of it. I am still impressed.'],
+    ['2023', 'Open Source Educator Award', 'GitHub Education', '#', 'For giving the curriculum away. My accountant did not attend.'],
+    ['2022', 'Top 100 Hispanic Leaders in Tech', 'Hispanic Tech Review', '#', 'Number 87. I checked.'],
+    ['2021', '40 Under 40', 'South Florida Business Journal', '#', 'Made it with eight months to spare.'],
+    ['2019', 'Teacher of the Year', 'Voted by students', '#', 'The only one my mother asks about.']
+  ],
+  bets: [
+    ['2025', 'Tutorly: AI tutoring for nursing schools', 'angel', '#'],
+    ['2024', 'Kiln: evals for agent teams', 'angel', '#'],
+    ['2023', 'Ruta: logistics software for LatAm SMEs', 'advisor', '#']
+  ],
+  causes: [
+    ['2024', 'Puente Tech: scholarships for immigrant engineers', 'board', '#'],
+    ['2022', 'Kendall Robotics League', 'mentor', '#'],
+    ['2020', 'Libros Abiertos: open textbooks in Spanish', 'donor', '#']
+  ]
+};
+
+// One candid line per section, shown on hover. Placeholders for now.
+const HOVER = {};
+Object.keys(DATA).forEach((id) => {
+  HOVER[id] = id + ' · [n] · [one candid line about my ' + id + ']';
+});
+HOVER.awards = 'awards · 6 · Six times a jury agreed with me. I keep the list short so it stays believable.';
+HOVER.talks = 'talks · 13 · Stages, panels, and workshops — recorded when we can.';
+HOVER.community = 'community · 5 · Meetups, hackathons, and the rooms I filled.';
+
+const buttons = document.querySelectorAll('.ico');
+const list = document.getElementById('list');
+const hoverline = document.querySelector('.hoverline');
+const awardsPage = document.getElementById('awards-page');
+const awardsList = document.getElementById('awards-list');
+let open = null;
+
+function renderHover(id) {
+  const shown = id || open;
+  hoverline.textContent = shown ? HOVER[shown] : ' ';
+}
+
+const AWARD_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg>';
+
+function renderAwardsPage() {
+  awardsList.replaceChildren();
+  DATA.awards.forEach((r, i) => {
+    const card = document.createElement('article');
+    card.className = 'awards-card';
+    card.style.animationDelay = (i * 70) + 'ms';
+    const icon = document.createElement('div');
+    icon.className = 'awards-card-icon';
+    icon.innerHTML = AWARD_ICON;
+    const year = document.createElement('p');
+    year.className = 'awards-year';
+    year.textContent = r[0];
+    const title = document.createElement('h2');
+    title.className = 'awards-title';
+    title.textContent = r[1];
+    const venue = document.createElement('p');
+    venue.className = 'awards-venue';
+    venue.textContent = r[2];
+    card.append(icon, year, title, venue);
+    if (r[4]) {
+      const blurb = document.createElement('p');
+      blurb.className = 'awards-blurb';
+      blurb.textContent = r[4];
+      card.append(blurb);
+    }
+    const link = document.createElement('a');
+    link.className = 'awards-link';
+    link.href = r[3];
+    link.textContent = 'announcement →';
+    card.append(link);
+    awardsList.append(card);
+  });
+}
+
+function showAwardsPage() {
+  open = null;
+  buttons.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  list.hidden = true;
+  list.replaceChildren();
+  document.body.classList.add('is-awards');
+  awardsPage.hidden = false;
+  awardsPage.classList.add('is-open');
+  renderAwardsPage();
+  history.replaceState(null, '', '#awards');
+}
+
+function hideAwardsPage() {
+  document.body.classList.remove('is-awards');
+  awardsPage.hidden = true;
+  awardsPage.classList.remove('is-open');
+}
+
+function setOpen(id) {
+  if (id === 'awards') {
+    showAwardsPage();
+    return;
+  }
+  hideAwardsPage();
+  open = id;
+  buttons.forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.id === id)));
+  list.hidden = !id;
+  list.replaceChildren();
+  if (id) {
+    DATA[id].forEach((r, i) => {
+      const row = document.createElement('div');
+      row.className = 'row';
+      row.style.animationDelay = (i * 70) + 'ms';
+      const year = document.createElement('span');
+      year.className = 'year';
+      year.textContent = r[0];
+      const title = document.createElement('a');
+      title.className = 'title';
+      title.href = r[3];
+      title.textContent = r[1];
+      const venue = document.createElement('span');
+      venue.className = 'venue';
+      venue.textContent = r[2];
+      row.append(year, title, venue);
+      list.append(row);
+    });
+  }
+  history.replaceState(null, '', id ? '#' + id : location.pathname);
+  renderHover(null);
+}
+
+buttons.forEach((b) => {
+  b.addEventListener('click', () => setOpen(open === b.dataset.id ? null : b.dataset.id));
+  b.addEventListener('mouseenter', () => renderHover(b.dataset.id));
+  b.addEventListener('focus', () => renderHover(b.dataset.id));
+});
+document.querySelector('nav').addEventListener('mouseleave', () => renderHover(null));
+document.getElementById('awards-back').addEventListener('click', (e) => {
+  e.preventDefault();
+  hideAwardsPage();
+  history.replaceState(null, '', location.pathname);
+  renderHover(null);
+});
+
+// Deep links: /#talks opens the talks list; /#awards opens the awards page.
+const start = location.hash.slice(1);
+if (start === 'awards') showAwardsPage();
+else if (DATA[start]) setOpen(start);
+</script>
+</body>
+</html>

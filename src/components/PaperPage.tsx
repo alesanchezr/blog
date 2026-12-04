@@ -1,0 +1,234 @@
+import { useState } from 'preact/hooks'
+import { site } from '../lib/content'
+
+export type PaperAuthor = {
+  name: string
+  affiliations: number[]
+  corresponding?: boolean
+}
+
+export type PaperAffiliation = {
+  id: number
+  name: string
+}
+
+export type PaperResource = {
+  kind: string
+  label: string
+  meta?: string
+  url: string
+}
+
+export type PaperMeta = {
+  title: string
+  subtitle?: string
+  authors: PaperAuthor[]
+  affiliations: PaperAffiliation[]
+  status?: string
+  venue?: string
+  pages?: string
+  doi?: string
+  abstract?: string
+  keywords?: string[]
+  plainWords?: string
+  resources?: PaperResource[]
+  citation?: string
+  bibtex?: string
+  funding?: string
+  back?: {
+    label: string
+    url: string
+  }
+  next?: {
+    title: string
+    url: string
+  } | null
+}
+
+type PaperPageProps = {
+  meta: PaperMeta
+  onNavigate: (path: string) => void
+}
+
+function formatAuthor(author: PaperAuthor): string {
+  const marks = [
+    ...author.affiliations.map(String),
+    author.corresponding ? '*' : '',
+  ]
+    .filter(Boolean)
+    .join('')
+  return marks ? `${author.name}${marks}` : author.name
+}
+
+export function PaperPage({ meta, onNavigate }: PaperPageProps) {
+  const [copied, setCopied] = useState(false)
+
+  const back = meta.back ?? {
+    label: 'alejandro sánchez papers',
+    url: '/#papers',
+  }
+
+  const venueHead = [meta.status, meta.venue].filter(Boolean).join(' ')
+  const venueParts = [
+    venueHead,
+    meta.pages ? `pp. ${meta.pages}` : '',
+    meta.doi ? `doi:${meta.doi}` : '',
+  ].filter(Boolean)
+
+  const handleBack = (e: Event) => {
+    e.preventDefault()
+    onNavigate(back.url)
+  }
+
+  const handleInternal = (e: Event, url: string) => {
+    if (url.startsWith('http') || url === '#') return
+    e.preventDefault()
+    onNavigate(url)
+  }
+
+  const handleCopyBibtex = async () => {
+    if (!meta.bibtex) return
+    try {
+      await navigator.clipboard.writeText(meta.bibtex.trim())
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1600)
+    } catch {
+      setCopied(false)
+    }
+  }
+
+  return (
+    <article class="paper">
+      <a class="paper__back" href={back.url} onClick={handleBack}>
+        ← {back.label}
+      </a>
+
+      <h1 class="paper__title">
+        {meta.title}
+        {meta.subtitle ? (
+          <>
+            <br />
+            {meta.subtitle}
+          </>
+        ) : null}
+      </h1>
+
+      {meta.authors.length > 0 ? (
+        <p class="paper__authors">
+          {meta.authors.map((author, i) => (
+            <span key={`${author.name}-${i}`}>
+              {i > 0 ? ', ' : ''}
+              {formatAuthor(author)}
+            </span>
+          ))}
+        </p>
+      ) : null}
+
+      {meta.affiliations.length > 0 ? (
+        <ul class="paper__affiliations">
+          {meta.affiliations.map((aff) => (
+            <li key={aff.id}>
+              {aff.id} {aff.name}
+            </li>
+          ))}
+          {meta.authors.some((a) => a.corresponding) ? (
+            <li class="paper__corresponding">* corresponding author</li>
+          ) : null}
+        </ul>
+      ) : null}
+
+      {venueParts.length > 0 ? (
+        <p class="paper__venue">{venueParts.join(' · ')}</p>
+      ) : null}
+
+      {meta.abstract ? (
+        <section class="paper__abstract">
+          <h2 class="paper__label">abstract</h2>
+          <p>{meta.abstract}</p>
+        </section>
+      ) : null}
+
+      {meta.keywords && meta.keywords.length > 0 ? (
+        <p class="paper__keywords">
+          <span class="paper__label">keywords:</span>{' '}
+          {meta.keywords.join(', ')}
+        </p>
+      ) : null}
+
+      {meta.plainWords ? (
+        <p class="paper__plain">
+          <span class="paper__label">in plain words</span> {meta.plainWords}
+        </p>
+      ) : null}
+
+      {meta.resources && meta.resources.length > 0 ? (
+        <ul class="paper__resources">
+          {meta.resources.map((resource) => (
+            <li key={`${resource.kind}-${resource.label}`} class="paper__resource">
+              <span class="paper__resource-kind">{resource.kind}</span>
+              <a
+                href={resource.url}
+                onClick={(e) => handleInternal(e, resource.url)}
+                {...(resource.url.startsWith('http')
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
+              >
+                {resource.label}
+              </a>
+              {resource.meta ? (
+                <span class="paper__resource-meta">{resource.meta}</span>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      {meta.citation ? (
+        <section class="paper__cite">
+          <h2 class="paper__label">cite as</h2>
+          <p>{meta.citation}</p>
+        </section>
+      ) : null}
+
+      {meta.bibtex ? (
+        <section class="paper__bibtex">
+          <div class="paper__bibtex-head">
+            <h2 class="paper__label">bibtex</h2>
+            <button
+              type="button"
+              class="paper__copy"
+              onClick={handleCopyBibtex}
+            >
+              {copied ? 'copied' : 'copy'}
+            </button>
+          </div>
+          <pre class="paper__bibtex-block">
+            <code>{meta.bibtex.trim()}</code>
+          </pre>
+        </section>
+      ) : null}
+
+      {meta.funding ? <p class="paper__funding">{meta.funding}</p> : null}
+
+      {meta.next?.title ? (
+        <p class="paper__next">
+          <span class="paper__next-label">next</span>{' '}
+          <a
+            href={meta.next.url}
+            onClick={(e) => handleInternal(e, meta.next!.url)}
+          >
+            {meta.next.title} →
+          </a>
+        </p>
+      ) : null}
+
+      <footer class="paper__footer">
+        {site.footer.map((link) => (
+          <a key={link.label} href={link.url}>
+            {link.label}
+          </a>
+        ))}
+      </footer>
+    </article>
+  )
+}

@@ -3,12 +3,70 @@ import { marked } from 'marked'
 import { MarkdownViewer } from './components/MarkdownViewer'
 import { Breadcrumb } from './components/Breadcrumb'
 import { ThemeToggle } from './components/ThemeToggle'
+import { HomePage } from './components/HomePage'
+import { MePage } from './components/MePage'
+import { AwardsPage } from './components/AwardsPage'
+import { PostPage, type PostMeta } from './components/PostPage'
+import { TalkPage, type TalkMeta, type TalkResource } from './components/TalkPage'
+import {
+  PodcastPage,
+  type PodcastMeta,
+  type PodcastResource,
+} from './components/PodcastPage'
+import {
+  PaperPage,
+  type PaperMeta,
+  type PaperAuthor,
+  type PaperAffiliation,
+  type PaperResource,
+} from './components/PaperPage'
+import {
+  ToolPage,
+  type ToolMeta,
+  type ToolLink,
+} from './components/ToolPage'
+import { parseFrontmatter } from './lib/parseFrontmatter'
 import './app.css'
 
 function pathToContentUrl(pathname: string): string {
   const path = pathname.replace(/^\//, '').trim()
   if (!path || path === 'home') return '/content/home.md'
   return `/content/${path}.md`
+}
+
+function isHomePath(pathname: string): boolean {
+  const path = pathname.replace(/^\//, '').trim()
+  return !path || path === 'home'
+}
+
+function isPostPath(pathname: string): boolean {
+  return pathname.replace(/^\//, '').trim().startsWith('posts/')
+}
+
+function isTalkPath(pathname: string): boolean {
+  const path = pathname.replace(/^\//, '').trim()
+  // Community event pages reuse TalkPage chrome (optional video, resources, next).
+  return path.startsWith('talks/') || path.startsWith('community/')
+}
+
+function isPodcastPath(pathname: string): boolean {
+  return pathname.replace(/^\//, '').trim().startsWith('podcasts/')
+}
+
+function isPaperPath(pathname: string): boolean {
+  return pathname.replace(/^\//, '').trim().startsWith('papers/')
+}
+
+function isToolPath(pathname: string): boolean {
+  return pathname.replace(/^\//, '').trim().startsWith('tools/')
+}
+
+function isMePath(pathname: string): boolean {
+  return pathname.replace(/^\//, '').trim() === 'me'
+}
+
+function isAwardsPath(pathname: string): boolean {
+  return pathname.replace(/^\//, '').trim() === 'awards'
 }
 
 function isHtmlResponse(text: string): boolean {
@@ -23,12 +81,344 @@ function externalLinksNewTab(html: string): string {
   )
 }
 
+type PostFrontmatter = {
+  title?: string
+  date?: string
+  minutes?: number | string
+  deck?: string
+  canonical?: string
+  back?: { label?: string; url?: string }
+  next?: { title?: string; url?: string } | null
+}
+
+type TalkResourceFrontmatter = {
+  kind?: string
+  label?: string
+  meta?: string
+  url?: string
+}
+
+type TalkFrontmatter = {
+  title?: string
+  venue?: string
+  date?: string
+  minutes?: number | string
+  stage?: string
+  video?: string
+  videoCaption?: string
+  image?: string
+  imageCaption?: string
+  tldr?: string
+  resources?: TalkResourceFrontmatter[]
+  back?: { label?: string; url?: string }
+  next?: { title?: string; url?: string } | null
+}
+
+type PodcastResourceFrontmatter = {
+  kind?: string
+  label?: string
+  meta?: string
+  url?: string
+}
+
+type PodcastFrontmatter = {
+  title?: string
+  show?: string
+  episode?: string | number
+  date?: string
+  minutes?: number | string
+  role?: string
+  audio?: string
+  tldr?: string
+  resources?: PodcastResourceFrontmatter[]
+  back?: { label?: string; url?: string }
+  next?: { title?: string; url?: string } | null
+}
+
+type PaperAuthorFrontmatter = {
+  name?: string
+  affiliations?: Array<number | string>
+  corresponding?: boolean
+}
+
+type PaperAffiliationFrontmatter = {
+  id?: number | string
+  name?: string
+}
+
+type PaperResourceFrontmatter = {
+  kind?: string
+  label?: string
+  meta?: string
+  url?: string
+}
+
+type PaperFrontmatter = {
+  title?: string
+  subtitle?: string
+  authors?: PaperAuthorFrontmatter[]
+  affiliations?: PaperAffiliationFrontmatter[]
+  status?: string
+  venue?: string
+  pages?: string
+  doi?: string
+  abstract?: string
+  keywords?: string[]
+  plainWords?: string
+  resources?: PaperResourceFrontmatter[]
+  citation?: string
+  bibtex?: string
+  funding?: string
+  back?: { label?: string; url?: string }
+  next?: { title?: string; url?: string } | null
+}
+
+type ToolLinkFrontmatter = {
+  kind?: string
+  label?: string
+  meta?: string
+  url?: string
+}
+
+type ToolFrontmatter = {
+  title?: string
+  tagline?: string
+  since?: string | number
+  version?: string
+  license?: string
+  downloads?: string
+  why?: string
+  install?: string
+  links?: ToolLinkFrontmatter[]
+  back?: { label?: string; url?: string }
+  next?: { title?: string; url?: string } | null
+}
+
+function toPostMeta(data: PostFrontmatter, fallbackTitle: string): PostMeta {
+  const canonical = data.canonical?.trim()
+  return {
+    title: data.title ?? fallbackTitle,
+    date: data.date ?? '',
+    minutes: Number(data.minutes) || 0,
+    deck: data.deck,
+    canonical: canonical || undefined,
+    back: data.back?.label
+      ? {
+          label: data.back.label,
+          url: data.back.url ?? '/#writing',
+        }
+      : undefined,
+    next: data.next?.title
+      ? {
+          title: data.next.title,
+          url: data.next.url ?? '#',
+        }
+      : null,
+  }
+}
+
+function toTalkMeta(data: TalkFrontmatter, fallbackTitle: string): TalkMeta {
+  const resources: TalkResource[] = Array.isArray(data.resources)
+    ? data.resources
+        .filter((r): r is TalkResourceFrontmatter & { label: string } => Boolean(r?.label))
+        .map((r) => ({
+          kind: r.kind ?? 'link',
+          label: r.label,
+          meta: r.meta,
+          url: r.url ?? '#',
+        }))
+    : []
+
+  const venue = data.venue ?? ''
+  const stage = data.stage
+  const videoCaption =
+    data.videoCaption ??
+    ([venue.split(',')[0]?.trim(), stage].filter(Boolean).join(' · ') || undefined)
+
+  return {
+    title: data.title ?? fallbackTitle,
+    venue,
+    date: data.date ?? '',
+    minutes: Number(data.minutes) || 0,
+    stage,
+    video: data.video,
+    videoCaption,
+    image: data.image?.trim() || undefined,
+    imageCaption: data.imageCaption?.trim() || undefined,
+    tldr: data.tldr,
+    resources: resources.length > 0 ? resources : undefined,
+    back: data.back?.label
+      ? {
+          label: data.back.label,
+          url: data.back.url ?? '/#talks',
+        }
+      : undefined,
+    next: data.next?.title
+      ? {
+          title: data.next.title,
+          url: data.next.url ?? '#',
+        }
+      : null,
+  }
+}
+
+function toPodcastMeta(data: PodcastFrontmatter, fallbackTitle: string): PodcastMeta {
+  const resources: PodcastResource[] = Array.isArray(data.resources)
+    ? data.resources
+        .filter((r): r is PodcastResourceFrontmatter & { label: string } => Boolean(r?.label))
+        .map((r) => ({
+          kind: r.kind ?? 'link',
+          label: r.label,
+          meta: r.meta,
+          url: r.url ?? '#',
+        }))
+    : []
+
+  return {
+    title: data.title ?? fallbackTitle,
+    show: data.show ?? '',
+    episode: data.episode != null ? String(data.episode) : undefined,
+    date: data.date ?? '',
+    minutes: Number(data.minutes) || 0,
+    role: data.role,
+    audio: data.audio,
+    tldr: data.tldr,
+    resources: resources.length > 0 ? resources : undefined,
+    back: data.back?.label
+      ? {
+          label: data.back.label,
+          url: data.back.url ?? '/#podcasts',
+        }
+      : undefined,
+    next: data.next?.title
+      ? {
+          title: data.next.title,
+          url: data.next.url ?? '#',
+        }
+      : null,
+  }
+}
+
+function toPaperMeta(data: PaperFrontmatter, fallbackTitle: string): PaperMeta {
+  const authors: PaperAuthor[] = Array.isArray(data.authors)
+    ? data.authors
+        .filter((a): a is PaperAuthorFrontmatter & { name: string } => Boolean(a?.name))
+        .map((a) => ({
+          name: a.name,
+          affiliations: Array.isArray(a.affiliations)
+            ? a.affiliations.map((id) => Number(id)).filter((id) => !Number.isNaN(id))
+            : [],
+          corresponding: Boolean(a.corresponding),
+        }))
+    : []
+
+  const affiliations: PaperAffiliation[] = Array.isArray(data.affiliations)
+    ? data.affiliations
+        .filter(
+          (a): a is PaperAffiliationFrontmatter & { id: number | string; name: string } =>
+            a?.id != null && Boolean(a?.name)
+        )
+        .map((a) => ({
+          id: Number(a.id),
+          name: a.name,
+        }))
+        .filter((a) => !Number.isNaN(a.id))
+    : []
+
+  const resources: PaperResource[] = Array.isArray(data.resources)
+    ? data.resources
+        .filter((r): r is PaperResourceFrontmatter & { label: string } => Boolean(r?.label))
+        .map((r) => ({
+          kind: r.kind ?? 'link',
+          label: r.label,
+          meta: r.meta,
+          url: r.url ?? '#',
+        }))
+    : []
+
+  const keywords = Array.isArray(data.keywords)
+    ? data.keywords.filter((k): k is string => typeof k === 'string' && Boolean(k))
+    : []
+
+  return {
+    title: data.title ?? fallbackTitle,
+    subtitle: data.subtitle,
+    authors,
+    affiliations,
+    status: data.status,
+    venue: data.venue,
+    pages: data.pages,
+    doi: data.doi,
+    abstract: data.abstract,
+    keywords: keywords.length > 0 ? keywords : undefined,
+    plainWords: data.plainWords,
+    resources: resources.length > 0 ? resources : undefined,
+    citation: data.citation,
+    bibtex: data.bibtex,
+    funding: data.funding,
+    back: data.back?.label
+      ? {
+          label: data.back.label,
+          url: data.back.url ?? '/#papers',
+        }
+      : undefined,
+    next: data.next?.title
+      ? {
+          title: data.next.title,
+          url: data.next.url ?? '#',
+        }
+      : null,
+  }
+}
+
+function toToolMeta(data: ToolFrontmatter, fallbackTitle: string): ToolMeta {
+  const links: ToolLink[] = Array.isArray(data.links)
+    ? data.links
+        .filter((l): l is ToolLinkFrontmatter & { label: string } => Boolean(l?.label))
+        .map((l) => ({
+          kind: l.kind ?? 'link',
+          label: l.label,
+          meta: l.meta,
+          url: l.url ?? '#',
+        }))
+    : []
+
+  return {
+    title: data.title ?? fallbackTitle,
+    tagline: data.tagline,
+    since: data.since != null ? String(data.since) : undefined,
+    version: data.version,
+    license: data.license,
+    downloads: data.downloads,
+    why: data.why,
+    install: data.install,
+    links: links.length > 0 ? links : undefined,
+    back: data.back?.label
+      ? {
+          label: data.back.label,
+          url: data.back.url ?? '/#tools',
+        }
+      : undefined,
+    next: data.next?.title
+      ? {
+          title: data.next.title,
+          url: data.next.url ?? '#',
+        }
+      : null,
+  }
+}
+
 export function App() {
   const [pathname, setPathname] = useState(
     () => (typeof window !== 'undefined' ? window.location.pathname : '/')
   )
   const contentUrl = pathToContentUrl(pathname)
   const [html, setHtml] = useState<string>('')
+  const [postMeta, setPostMeta] = useState<PostMeta | null>(null)
+  const [talkMeta, setTalkMeta] = useState<TalkMeta | null>(null)
+  const [podcastMeta, setPodcastMeta] = useState<PodcastMeta | null>(null)
+  const [paperMeta, setPaperMeta] = useState<PaperMeta | null>(null)
+  const [toolMeta, setToolMeta] = useState<ToolMeta | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -40,13 +430,34 @@ export function App() {
 
   const handleNavigate = (path: string) => {
     window.history.pushState({}, '', path)
-    setPathname(path)
+    if (path.startsWith('/#') || path === '/' || path.startsWith('/home')) {
+      setPathname('/')
+      return
+    }
+    setPathname(path.split('#')[0] || path)
   }
 
   useEffect(() => {
+    if (isHomePath(pathname) || isMePath(pathname) || isAwardsPath(pathname)) {
+      setLoading(false)
+      setError(null)
+      setHtml('')
+      setPostMeta(null)
+      setTalkMeta(null)
+      setPodcastMeta(null)
+      setPaperMeta(null)
+      setToolMeta(null)
+      return
+    }
+
     let cancelled = false
     setLoading(true)
     setError(null)
+    setPostMeta(null)
+    setTalkMeta(null)
+    setPodcastMeta(null)
+    setPaperMeta(null)
+    setToolMeta(null)
 
     fetch(contentUrl)
       .then(async (res) => {
@@ -64,15 +475,71 @@ export function App() {
         }
         return text
       })
-      .then((text) => {
+      .then(async (text) => {
         if (cancelled) return
+
+        if (isPostPath(pathname)) {
+          const { data, body } = parseFrontmatter<PostFrontmatter>(text)
+          const slug = pathname.split('/').filter(Boolean).pop() ?? 'post'
+          const meta = toPostMeta(data, slug)
+          const result = marked(body)
+          const rendered = result instanceof Promise ? await result : result
+          if (cancelled) return
+          setPostMeta(meta)
+          setHtml(externalLinksNewTab(typeof rendered === 'string' ? rendered : ''))
+          return
+        }
+
+        if (isTalkPath(pathname)) {
+          const { data, body } = parseFrontmatter<TalkFrontmatter>(text)
+          const slug = pathname.split('/').filter(Boolean).pop() ?? 'talk'
+          const meta = toTalkMeta(data, slug)
+          const result = marked(body)
+          const rendered = result instanceof Promise ? await result : result
+          if (cancelled) return
+          setTalkMeta(meta)
+          setHtml(externalLinksNewTab(typeof rendered === 'string' ? rendered : ''))
+          return
+        }
+
+        if (isPodcastPath(pathname)) {
+          const { data, body } = parseFrontmatter<PodcastFrontmatter>(text)
+          const slug = pathname.split('/').filter(Boolean).pop() ?? 'podcast'
+          const meta = toPodcastMeta(data, slug)
+          const result = marked(body)
+          const rendered = result instanceof Promise ? await result : result
+          if (cancelled) return
+          setPodcastMeta(meta)
+          setHtml(externalLinksNewTab(typeof rendered === 'string' ? rendered : ''))
+          return
+        }
+
+        if (isPaperPath(pathname)) {
+          const { data } = parseFrontmatter<PaperFrontmatter>(text)
+          const slug = pathname.split('/').filter(Boolean).pop() ?? 'paper'
+          const meta = toPaperMeta(data, slug)
+          if (cancelled) return
+          setPaperMeta(meta)
+          setHtml('')
+          return
+        }
+
+        if (isToolPath(pathname)) {
+          const { data, body } = parseFrontmatter<ToolFrontmatter>(text)
+          const slug = pathname.split('/').filter(Boolean).pop() ?? 'tool'
+          const meta = toToolMeta(data, slug)
+          const result = marked(body)
+          const rendered = result instanceof Promise ? await result : result
+          if (cancelled) return
+          setToolMeta(meta)
+          setHtml(externalLinksNewTab(typeof rendered === 'string' ? rendered : ''))
+          return
+        }
+
         const result = marked(text)
-        return result instanceof Promise ? result : Promise.resolve(result)
-      })
-      .then((rendered) => {
+        const rendered = result instanceof Promise ? await result : result
         if (cancelled) return
-        const htmlStr = typeof rendered === 'string' ? rendered : ''
-        setHtml(externalLinksNewTab(htmlStr))
+        setHtml(externalLinksNewTab(typeof rendered === 'string' ? rendered : ''))
       })
       .catch((err) => {
         if (!cancelled) setError(err instanceof Error ? err.message : String(err))
@@ -84,14 +551,43 @@ export function App() {
     return () => {
       cancelled = true
     }
-  }, [contentUrl])
+  }, [contentUrl, pathname])
+
+  if (isHomePath(pathname)) {
+    return (
+      <>
+        <ThemeToggle />
+        <HomePage onNavigate={handleNavigate} />
+      </>
+    )
+  }
+
+  if (isMePath(pathname)) {
+    return (
+      <>
+        <ThemeToggle />
+        <MePage onNavigate={handleNavigate} />
+      </>
+    )
+  }
+
+  if (isAwardsPath(pathname)) {
+    return (
+      <>
+        <ThemeToggle />
+        <AwardsPage onNavigate={handleNavigate} />
+      </>
+    )
+  }
 
   if (loading) {
     return (
       <>
         <ThemeToggle />
-        <Breadcrumb pathname={pathname} onNavigate={handleNavigate} />
-        <div class="state state-loading">Loading…</div>
+        <div class="page">
+          <Breadcrumb pathname={pathname} onNavigate={handleNavigate} />
+          <div class="state state-loading">Loading…</div>
+        </div>
       </>
     )
   }
@@ -100,8 +596,55 @@ export function App() {
     return (
       <>
         <ThemeToggle />
-        <Breadcrumb pathname={pathname} onNavigate={handleNavigate} />
-        <div class="state state-error">{error}</div>
+        <div class="page">
+          <Breadcrumb pathname={pathname} onNavigate={handleNavigate} />
+          <div class="state state-error">{error}</div>
+        </div>
+      </>
+    )
+  }
+
+  if (isPostPath(pathname) && postMeta) {
+    return (
+      <>
+        <ThemeToggle />
+        <PostPage meta={postMeta} html={html} onNavigate={handleNavigate} />
+      </>
+    )
+  }
+
+  if (isTalkPath(pathname) && talkMeta) {
+    return (
+      <>
+        <ThemeToggle />
+        <TalkPage meta={talkMeta} html={html} onNavigate={handleNavigate} />
+      </>
+    )
+  }
+
+  if (isPodcastPath(pathname) && podcastMeta) {
+    return (
+      <>
+        <ThemeToggle />
+        <PodcastPage meta={podcastMeta} html={html} onNavigate={handleNavigate} />
+      </>
+    )
+  }
+
+  if (isPaperPath(pathname) && paperMeta) {
+    return (
+      <>
+        <ThemeToggle />
+        <PaperPage meta={paperMeta} onNavigate={handleNavigate} />
+      </>
+    )
+  }
+
+  if (isToolPath(pathname) && toolMeta) {
+    return (
+      <>
+        <ThemeToggle />
+        <ToolPage meta={toolMeta} html={html} onNavigate={handleNavigate} />
       </>
     )
   }
@@ -109,8 +652,10 @@ export function App() {
   return (
     <>
       <ThemeToggle />
-      <Breadcrumb pathname={pathname} onNavigate={handleNavigate} />
-      <MarkdownViewer html={html} />
+      <div class="page">
+        <Breadcrumb pathname={pathname} onNavigate={handleNavigate} />
+        <MarkdownViewer html={html} />
+      </div>
     </>
   )
 }
