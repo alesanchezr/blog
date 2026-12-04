@@ -6,4 +6,7 @@ const stored = localStorage.getItem('theme')
 const theme = stored === 'light' || stored === 'dark' ? stored : 'dark'
 document.documentElement.dataset.theme = theme
 
-render(<App />, document.getElementById('app')!)
+const root = document.getElementById('app')!
+// Prerender injects SEO HTML into #app; Preact render does not clear siblings.
+root.replaceChildren()
+render(<App />, root)
