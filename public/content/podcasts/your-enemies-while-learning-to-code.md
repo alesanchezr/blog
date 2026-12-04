@@ -8,7 +8,7 @@ role: host
 audio: "https://open.spotify.com/embed/episode/3zmcEOY5PyZCaA2iY3aQgc"
 tldr: Tomás’s path from learning to code to a job that supports his family — and the obstacles that tried to stop him.
 back:
-  label: alejandro sánchez podcasts
+  label: podcasts
   url: "/podcasts"
 resources:
   - kind: play

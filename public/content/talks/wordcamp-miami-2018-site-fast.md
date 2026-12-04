@@ -9,7 +9,7 @@ image: /talks/wordcamp-miami-2018.jpg
 imageCaption: WordCamp Miami 2018 · FIU
 tldr: WordPress performance talk — fonts, critical CSS, Webpack, SVGs, CDN, and hitting PageSpeed without gutting the theme.
 back:
-  label: alejandro sánchez talks
+  label: talks
   url: "/talks"
 resources:
   - kind: watch

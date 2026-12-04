@@ -6,7 +6,7 @@ minutes: 0
 stage: talk
 tldr: Sixth JOINCIC — what it means to be a developer today, four superpowers, and why you should go home and code until 4am.
 back:
-  label: alejandro sánchez talks
+  label: talks
   url: "/talks"
 resources:
   - kind: deck

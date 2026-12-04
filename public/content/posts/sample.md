@@ -4,7 +4,7 @@ date: December 1, 2026
 minutes: 2
 deck: "A short example post so the single-post layout can be checked quickly."
 back:
-  label: alejandro sánchez writing
+  label: writing
   url: "/writing"
 ---
 

@@ -6,7 +6,7 @@ minutes: 0
 stage: talk
 tldr: SoFloDevCon 2022 talk on the path from junior to senior — without the burn — with the original 42-slide deck.
 back:
-  label: alejandro sánchez talks
+  label: talks
   url: "/talks"
 resources:
   - kind: deck

@@ -1,8 +1,10 @@
+import { useEffect } from 'preact/hooks'
 import {
   getSection,
   site,
   type SectionId,
 } from '../lib/content'
+import { setPageMeta } from '../lib/pageMeta'
 import { formatPreviewMeta, isPreviewSection } from '../lib/previewMeta'
 import { SECTION_ICONS } from './SectionIcons'
 
@@ -35,6 +37,14 @@ export function SectionIndexPage({
   const hashBack = `/#${sectionId}`
   const heading = label.charAt(0).toUpperCase() + label.slice(1)
 
+  useEffect(() => {
+    setPageMeta({
+      title: heading,
+      description: intro || section?.hover || undefined,
+      canonical: `https://alesanchezr.com/${sectionId}`,
+    })
+  }, [heading, intro, section?.hover, sectionId])
+
   const handleBack = (e: Event) => {
     e.preventDefault()
     onNavigate(hashBack)
@@ -56,7 +66,7 @@ export function SectionIndexPage({
     <article class="section-index">
       <div class="section-index__top">
         <a class="section-index__back" href={hashBack} onClick={handleBack}>
-          ← alejandro sánchez
+          ← back to home
         </a>
         <p class="section-index__mark" aria-hidden="true">
           {SECTION_ICONS[sectionId]}

@@ -29,7 +29,7 @@ One place to meet Alejandro — name first, strong opinions second — then dril
 | **Company buyers** | Recruiters, partners, press evaluating credibility |
 | **Individual buyers/users** | Engineers, educators, founders following AI edtech |
 | **Beachhead (priority)** | People landing from talks, LinkedIn, GitHub, or 4Geeks |
-| **Long-tail / vision** | Archive of work that compounds SEO and LLM discoverability |
+| **Long-tail / vision** | Archive of work that compounds SEO and LLM discoverability (prerendered HTML, `/llms.txt`, `/content/*.md`, sitemap) |
 
 ---
 

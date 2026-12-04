@@ -6,7 +6,7 @@ license: free
 why: Students should get coding AI without hand-editing secrets or Copilot config files.
 install: Install "4Geeks Student" from the VS Code Marketplace
 back:
-  label: alejandro sánchez products
+  label: products
   url: "/products"
 links:
   - kind: web

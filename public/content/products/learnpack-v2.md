@@ -5,7 +5,7 @@ since: 2026
 license: in design
 why: Sell AI adoption with evidence — graded deliveries and where teams get stuck — not just course seats.
 back:
-  label: alejandro sánchez products
+  label: products
   url: "/products"
 links:
   - kind: web

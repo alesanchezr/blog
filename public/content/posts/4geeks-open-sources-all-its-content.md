@@ -5,7 +5,7 @@ minutes: 3
 deck: "We are a programming school founded by programmers, we have a lot of dedication and we know the importance of the role we play."
 canonical: "https://4geeks.com/en/blog/trends-and-tech/4geeks-academy-becomes-open-sourced"
 back:
-  label: alejandro sánchez writing
+  label: writing
   url: "/writing"
 ---
 We are a programming school founded by programmers, we have a lot of dedication and we know the importance of the role we play. That is why many governments, universities, and key ecosystem players [consider us an unconditional ally](https://4geeks.com/es/alianzas).

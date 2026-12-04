@@ -5,7 +5,7 @@ minutes: 10
 deck: "Today's traditional teaching methods for achieving mastery and technical proficiency focus mainly on fundamentals and theoretical aspects, neglecting the importance of hands-on, real-life experience a"
 canonical: "https://4geeks.com/en/blog/ai-powered-learning/mastering-technical-knowledge"
 back:
-  label: alejandro sánchez writing
+  label: writing
   url: "/writing"
 ---
 **Abstract**

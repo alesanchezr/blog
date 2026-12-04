@@ -1,0 +1,429 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { marked } from 'marked'
+import {
+  collectRoutes,
+  DEFAULT_IMAGE,
+  PREVIEW_SECTIONS,
+  ROOT,
+  SITE_ORIGIN,
+} from './lib/routes.mjs'
+import { escapeHtml, firstNonEmpty, parseFrontmatter } from './lib/frontmatter.mjs'
+
+const distDir = path.join(ROOT, 'dist')
+
+function ensureDir(dir) {
+  fs.mkdirSync(dir, { recursive: true })
+}
+
+function read(filePath) {
+  return fs.readFileSync(filePath, 'utf8')
+}
+
+function joinMeta(parts) {
+  return parts
+    .map((p) => (p == null ? '' : String(p).trim()))
+    .filter(Boolean)
+    .join(' · ')
+}
+
+function formatPreviewMeta(sectionId, item) {
+  const data = item.data ?? {}
+  switch (sectionId) {
+    case 'products':
+      return joinMeta([data.kind, data.metric])
+    case 'writing':
+      return joinMeta([
+        Array.isArray(data.topics) ? data.topics.join(', ') : undefined,
+        data.minutes != null && data.minutes !== '' ? `${data.minutes} min` : undefined,
+        data.date,
+      ])
+    case 'papers':
+      return joinMeta([data.kind, data.outlet, data.signal])
+    case 'talks':
+      return joinMeta([data.event, data.reach])
+    case 'podcasts':
+      return joinMeta([
+        data.role,
+        data.show,
+        data.episode != null && data.episode !== '' ? `Ep. ${data.episode}` : undefined,
+        data.minutes != null && data.minutes !== '' ? `${data.minutes} min` : undefined,
+      ])
+    case 'community':
+      return joinMeta([data.impact])
+    default:
+      return joinMeta([data.venue, data.year])
+  }
+}
+
+function mdToHtml(markdown) {
+  if (!markdown?.trim()) return ''
+  return marked.parse(markdown, { async: false })
+}
+
+function footerHtml(site) {
+  const links = (site.footer ?? [])
+    .map(
+      (link) =>
+        `<a href="${escapeHtml(link.url)}">${escapeHtml(link.label)}</a>`
+    )
+    .join('\n')
+  return `<footer class="prerender-footer">${links}</footer>`
+}
+
+function loadDetail(route) {
+  if (!route.markdownPath) return null
+  const abs = path.join(ROOT, 'public', route.markdownPath.replace(/^\//, ''))
+  if (!fs.existsSync(abs)) return null
+  return parseFrontmatter(read(abs))
+}
+
+function renderHome({ site, sections }) {
+  const preview = PREVIEW_SECTIONS.map((id) => {
+    const section = sections.find((s) => s.id === id)
+    if (!section) return ''
+    const items = section.items
+      .slice(0, 3)
+      .map((item) => {
+        const href = String(item.data.url ?? '#').trim() || '#'
+        const meta = formatPreviewMeta(id, item)
+        return `<li><a href="${escapeHtml(href)}">${escapeHtml(item.data.title ?? item.slug)}</a>${
+          meta ? ` <span>${escapeHtml(meta)}</span>` : ''
+        }</li>`
+      })
+      .join('')
+    return `<section>
+  <h2><a href="/${escapeHtml(id)}">${escapeHtml(section.label)}</a></h2>
+  <p>${escapeHtml(section.hover)}</p>
+  <ul>${items}</ul>
+</section>`
+  }).join('\n')
+
+  return `<main class="prerender home">
+  <h1>${escapeHtml(site.name)}</h1>
+  <p>${escapeHtml(site.headline)}</p>
+  <p>${escapeHtml(site.oneliner)}</p>
+  <p><a href="/me">me</a> · <a href="/awards">awards</a></p>
+  ${preview}
+  ${footerHtml(site)}
+</main>`
+}
+
+function renderMe({ site, me }) {
+  const facts = [
+    ['now', me.now],
+    ['based', me.based],
+    ['ask me', me.ask],
+    ['skip', me.skip],
+  ]
+    .filter(([, value]) => value)
+    .map(
+      ([label, value]) =>
+        `<p><strong>${escapeHtml(label)}</strong> ${escapeHtml(value)}</p>`
+    )
+    .join('\n')
+
+  return `<article class="prerender me">
+  <p><a href="/">← back to home</a></p>
+  <h1>${escapeHtml(me.name)}</h1>
+  <p>${escapeHtml(me.headline)}</p>
+  <div>${mdToHtml(me.bio)}</div>
+  ${facts}
+  ${footerHtml(site)}
+</article>`
+}
+
+function renderAwards({ site, sections }) {
+  const section = sections.find((s) => s.id === 'awards')
+  const rows = (section?.items ?? [])
+    .map((item) => {
+      const title = escapeHtml(item.data.title ?? item.slug)
+      const year = escapeHtml(String(item.data.year ?? ''))
+      const venue = escapeHtml(item.data.venue ?? '')
+      const blurb = item.data.blurb
+        ? `<p>${escapeHtml(item.data.blurb)}</p>`
+        : ''
+      const url = String(item.data.url ?? '').trim()
+      const link =
+        url && url !== '#'
+          ? `<p><a href="${escapeHtml(url)}">${title}</a></p>`
+          : `<p>${title}</p>`
+      return `<li>${link}<p>${year}${venue ? ` · ${venue}` : ''}</p>${blurb}</li>`
+    })
+    .join('\n')
+
+  return `<article class="prerender awards">
+  <p><a href="/">← back to home</a></p>
+  <h1>${escapeHtml(section?.label ?? 'awards')}</h1>
+  ${section?.intro ? `<p>${escapeHtml(section.intro)}</p>` : ''}
+  <ul>${rows}</ul>
+  ${footerHtml(site)}
+</article>`
+}
+
+function renderSection({ site, sections, route }) {
+  const section = sections.find((s) => s.id === route.sectionId)
+  const rows = (section?.items ?? [])
+    .map((item) => {
+      const href = String(item.data.url ?? '#').trim() || '#'
+      const meta = formatPreviewMeta(route.sectionId, item)
+      const year = item.data.year != null ? String(item.data.year) : ''
+      return `<li>
+  <a href="${escapeHtml(href)}">${escapeHtml(item.data.title ?? item.slug)}</a>
+  <span>${escapeHtml(joinMeta([year, meta]))}</span>
+</li>`
+    })
+    .join('\n')
+
+  return `<article class="prerender section">
+  <p><a href="/#${escapeHtml(route.sectionId)}">← back to home</a></p>
+  <h1>${escapeHtml(section?.label ?? route.sectionId)}</h1>
+  ${section?.intro ? `<p>${escapeHtml(section.intro)}</p>` : ''}
+  <ul>${rows}</ul>
+  ${footerHtml(site)}
+</article>`
+}
+
+function renderPost(route, detail, site) {
+  const data = detail?.data ?? {}
+  const metaLine = joinMeta([
+    data.date,
+    data.minutes != null && data.minutes !== '' ? `${data.minutes} min read` : '',
+  ])
+  return `<article class="prerender post">
+  <p><a href="/writing">← back to writing</a></p>
+  <h1>${escapeHtml(route.title)}</h1>
+  ${metaLine ? `<p>${escapeHtml(metaLine)}</p>` : ''}
+  ${data.deck ? `<p>${escapeHtml(data.deck)}</p>` : ''}
+  <div>${mdToHtml(detail?.body ?? '')}</div>
+  ${footerHtml(site)}
+</article>`
+}
+
+function renderTalk(route, detail, site) {
+  const data = detail?.data ?? {}
+  const back =
+    route.path.startsWith('/community/') ? '/community' : '/talks'
+  const metaLine = joinMeta([data.venue, data.date, data.stage, data.minutes])
+  return `<article class="prerender talk">
+  <p><a href="${back}">← back to ${back === '/community' ? 'community' : 'talks'}</a></p>
+  <h1>${escapeHtml(route.title)}</h1>
+  ${metaLine ? `<p>${escapeHtml(metaLine)}</p>` : ''}
+  ${data.tldr ? `<p><strong>tl;dr</strong> ${escapeHtml(data.tldr)}</p>` : ''}
+  <div>${mdToHtml(detail?.body ?? '')}</div>
+  ${footerHtml(site)}
+</article>`
+}
+
+function renderPodcast(route, detail, site) {
+  const data = detail?.data ?? {}
+  const metaLine = joinMeta([data.show, data.episode, data.date, data.role])
+  return `<article class="prerender podcast">
+  <p><a href="/podcasts">← back to podcasts</a></p>
+  <h1>${escapeHtml(route.title)}</h1>
+  ${metaLine ? `<p>${escapeHtml(metaLine)}</p>` : ''}
+  ${data.tldr ? `<p><strong>tl;dr</strong> ${escapeHtml(data.tldr)}</p>` : ''}
+  <div>${mdToHtml(detail?.body ?? '')}</div>
+  ${footerHtml(site)}
+</article>`
+}
+
+function renderPaper(route, detail, site) {
+  const data = detail?.data ?? {}
+  const abstract = firstNonEmpty(data.abstract, '')
+  return `<article class="prerender paper">
+  <p><a href="/papers">← back to papers</a></p>
+  <h1>${escapeHtml(route.title)}</h1>
+  ${data.subtitle ? `<p>${escapeHtml(data.subtitle)}</p>` : ''}
+  ${data.venue ? `<p>${escapeHtml(data.venue)}</p>` : ''}
+  ${abstract ? `<section><h2>Abstract</h2><p>${escapeHtml(abstract)}</p></section>` : ''}
+  ${data.plainWords ? `<p>${escapeHtml(data.plainWords)}</p>` : ''}
+  ${footerHtml(site)}
+</article>`
+}
+
+function renderProduct(route, detail, site) {
+  const data = detail?.data ?? {}
+  return `<article class="prerender product">
+  <p><a href="/products">← back to products</a></p>
+  <h1>${escapeHtml(route.title)}</h1>
+  ${data.tagline ? `<p>${escapeHtml(data.tagline)}</p>` : ''}
+  ${data.why ? `<p>${escapeHtml(data.why)}</p>` : ''}
+  <div>${mdToHtml(detail?.body ?? '')}</div>
+  ${footerHtml(site)}
+</article>`
+}
+
+function renderDetailFallback(route, detail, site) {
+  return `<article class="prerender detail">
+  <h1>${escapeHtml(route.title)}</h1>
+  <div>${mdToHtml(detail?.body ?? '')}</div>
+  ${footerHtml(site)}
+</article>`
+}
+
+function renderBody(ctx, route) {
+  switch (route.type) {
+    case 'home':
+      return renderHome(ctx)
+    case 'me':
+      return renderMe(ctx)
+    case 'awards':
+      return renderAwards(ctx)
+    case 'section':
+      return renderSection({ ...ctx, route })
+    case 'post':
+      return renderPost(route, loadDetail(route), ctx.site)
+    case 'talk':
+      return renderTalk(route, loadDetail(route), ctx.site)
+    case 'podcast':
+      return renderPodcast(route, loadDetail(route), ctx.site)
+    case 'paper':
+      return renderPaper(route, loadDetail(route), ctx.site)
+    case 'product':
+      return renderProduct(route, loadDetail(route), ctx.site)
+    default:
+      return renderDetailFallback(route, loadDetail(route), ctx.site)
+  }
+}
+
+function replaceOrInsertMeta(html, { attr, key, content, isProperty = false }) {
+  const matcher = isProperty
+    ? new RegExp(
+        `<meta\\s+[^>]*property=["']${key}["'][^>]*>`,
+        'i'
+      )
+    : new RegExp(`<meta\\s+[^>]*name=["']${key}["'][^>]*>`, 'i')
+  const tag = isProperty
+    ? `<meta property="${key}" content="${escapeHtml(content)}" />`
+    : `<meta name="${key}" content="${escapeHtml(content)}" />`
+  if (matcher.test(html)) {
+    return html.replace(matcher, tag)
+  }
+  return html.replace('</head>', `    ${tag}\n  </head>`)
+}
+
+function setCanonical(html, href) {
+  const tag = `<link rel="canonical" href="${escapeHtml(href)}" />`
+  if (/<link\s+[^>]*rel=["']canonical["'][^>]*>/i.test(html)) {
+    return html.replace(/<link\s+[^>]*rel=["']canonical["'][^>]*>/i, tag)
+  }
+  return html.replace('</head>', `    ${tag}\n  </head>`)
+}
+
+function setTitle(html, title) {
+  if (/<title>[\s\S]*?<\/title>/i.test(html)) {
+    return html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`)
+  }
+  return html.replace('</head>', `    <title>${escapeHtml(title)}</title>\n  </head>`)
+}
+
+function buildPageHtml(template, route, bodyHtml) {
+  const pageTitle =
+    route.path === '/'
+      ? route.title
+      : route.title.includes('Alejandro')
+        ? route.title
+        : `${route.title} · Alejandro Sánchez`
+
+  let html = template
+  html = setTitle(html, pageTitle)
+  html = setCanonical(html, route.canonical || `${SITE_ORIGIN}${route.path}`)
+  html = replaceOrInsertMeta(html, {
+    key: 'description',
+    content: route.description || '',
+  })
+  html = replaceOrInsertMeta(html, {
+    attr: 'property',
+    key: 'og:title',
+    content: pageTitle,
+    isProperty: true,
+  })
+  html = replaceOrInsertMeta(html, {
+    attr: 'property',
+    key: 'og:description',
+    content: route.description || '',
+    isProperty: true,
+  })
+  html = replaceOrInsertMeta(html, {
+    attr: 'property',
+    key: 'og:url',
+    content: route.canonical || `${SITE_ORIGIN}${route.path}`,
+    isProperty: true,
+  })
+  html = replaceOrInsertMeta(html, {
+    attr: 'property',
+    key: 'og:image',
+    content: DEFAULT_IMAGE,
+    isProperty: true,
+  })
+  html = replaceOrInsertMeta(html, {
+    key: 'twitter:title',
+    content: pageTitle,
+  })
+  html = replaceOrInsertMeta(html, {
+    key: 'twitter:description',
+    content: route.description || '',
+  })
+  html = replaceOrInsertMeta(html, {
+    key: 'twitter:image',
+    content: DEFAULT_IMAGE,
+  })
+
+  if (!/<div id="app">[\s\S]*?<\/div>/i.test(html)) {
+    throw new Error('dist/index.html missing #app container')
+  }
+
+  return html.replace(
+    /<div id="app">[\s\S]*?<\/div>/i,
+    `<div id="app">${bodyHtml}</div>`
+  )
+}
+
+function outputPathForRoute(routePath) {
+  if (routePath === '/') return path.join(distDir, 'index.html')
+  const clean = routePath.replace(/^\//, '').replace(/\/$/, '')
+  return path.join(distDir, clean, 'index.html')
+}
+
+function main() {
+  const templatePath = path.join(distDir, 'index.html')
+  if (!fs.existsSync(templatePath)) {
+    throw new Error('dist/index.html missing — run vite build first')
+  }
+
+  const template = read(templatePath)
+  const ctx = collectRoutes()
+  let count = 0
+
+  for (const route of ctx.routes) {
+    const body = renderBody(ctx, route)
+    const html = buildPageHtml(template, route, body)
+    const outPath = outputPathForRoute(route.path)
+    ensureDir(path.dirname(outPath))
+    fs.writeFileSync(outPath, html)
+    count += 1
+  }
+
+  // Dedicated 404 page for Vercel static 404 handling
+  const notFoundMd = path.join(ROOT, 'public/content/404.md')
+  const notFoundBody = fs.existsSync(notFoundMd)
+    ? mdToHtml(parseFrontmatter(read(notFoundMd)).body)
+    : '<h1>Page not found</h1><p><a href="/">Go home</a></p>'
+  const notFoundHtml = buildPageHtml(
+    template,
+    {
+      path: '/404',
+      title: 'Page not found · Alejandro Sánchez',
+      description: 'This page does not exist or has been moved.',
+      canonical: `${SITE_ORIGIN}/404`,
+      type: '404',
+    },
+    `<main class="prerender not-found">${notFoundBody}</main>`
+  )
+  fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml)
+
+  console.log(`Prerender: wrote ${count} routes + 404.html`)
+}
+
+main()

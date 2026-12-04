@@ -5,7 +5,7 @@ minutes: 12
 deck: "To use ChatGPT, go to chatgpt.com or download the app, sign up for a free account, type what you need in the message box, and refine the answer with follow-up instructions until it fits."
 canonical: "https://4geeks.com/en/blog/ai-tools/how-to-use-chatgpt"
 back:
-  label: alejandro sánchez writing
+  label: writing
   url: "/writing"
 ---
 To use ChatGPT, go to [chatgpt.com](https://chatgpt.com/) or download the app, sign up for a free account, type what you need in the message box, and refine the answer with follow-up instructions until it fits. You don't have to pay to start: the [official ChatGPT pricing page](https://chatgpt.com/pricing/) lists unlimited text chats with GPT-5.6 Luna on the Free plan (subject to abuse guardrails), plus limited file uploads, image creation, voice chats and deep research.

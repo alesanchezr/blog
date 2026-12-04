@@ -1,4 +1,6 @@
+import { useEffect } from 'preact/hooks'
 import { getSection, site } from '../lib/content'
+import { setPageMeta } from '../lib/pageMeta'
 import { SECTION_ICONS } from './SectionIcons'
 
 type AwardsPageProps = {
@@ -12,6 +14,14 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
     section?.intro ??
     'Six times a jury agreed with me. I keep the list short so it stays believable.'
 
+  useEffect(() => {
+    setPageMeta({
+      title: 'Awards',
+      description: intro,
+      canonical: 'https://alesanchezr.com/awards',
+    })
+  }, [intro])
+
   const handleBack = (e: Event) => {
     e.preventDefault()
     onNavigate('/')
@@ -21,7 +31,7 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
     <article class="awards">
       <div class="awards__top">
         <a class="awards__back" href="/" onClick={handleBack}>
-          ← alejandro sánchez
+          ← back to home
         </a>
         <p class="awards__mark" aria-hidden="true">
           {SECTION_ICONS.awards}

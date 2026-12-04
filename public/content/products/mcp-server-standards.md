@@ -4,7 +4,7 @@ tagline: Design MCP servers so the server — not AGENT.md — guides the agent
 since: 2026
 why: Put the rules in code. The model can be wrong; the server still validates.
 back:
-  label: alejandro sánchez products
+  label: products
   url: "/products"
 links:
   - kind: web

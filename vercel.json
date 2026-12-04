@@ -5,5 +5,12 @@
     { "source": "/tools", "destination": "/products", "permanent": true },
     { "source": "/tools/:path*", "destination": "/products/:path*", "permanent": true }
   ],
-  "rewrites": [{ "source": "/((?!content/).*)", "destination": "/index.html" }]
+  "headers": [
+    {
+      "source": "/content/(.*)\\.md",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" }
+      ]
+    }
+  ]
 }

@@ -8,7 +8,7 @@ image: /talks/soflo-devcon-2025.jpg
 imageCaption: SoFlo DevCon 2025 · May 17 · Davie, FL
 tldr: Official SoFlo DevCon 2025 Session 6 talk — build, design, and ship with vibe coding in about half an hour. No public recording found.
 back:
-  label: alejandro sánchez talks
+  label: talks
   url: "/talks"
 resources:
   - kind: link

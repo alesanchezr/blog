@@ -5,7 +5,7 @@ since: 2010
 license: discontinued
 why: Proof that building infrastructure for other developers started long before LearnPack.
 back:
-  label: alejandro sánchez products
+  label: products
   url: "/products"
 links:
   - kind: download

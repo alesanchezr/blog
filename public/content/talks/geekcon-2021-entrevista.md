@@ -8,7 +8,7 @@ video: https://www.youtube.com/live/dyn4-h1Dlx8?t=10372
 videoCaption: GeekCon 2021 · starts at 2:52:52
 tldr: Online GeekCon 2021 talk on landing interviews and surviving them — GeekForce career advice without the burn.
 back:
-  label: alejandro sánchez talks
+  label: talks
   url: "/talks"
 resources:
   - kind: watch

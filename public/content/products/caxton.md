@@ -4,7 +4,7 @@ tagline: A CMS designed to be operated by AI agents
 since: 2026
 why: A small team should run a large bilingual site around the clock without losing control.
 back:
-  label: alejandro sánchez products
+  label: products
   url: "/products"
 links:
   - kind: web

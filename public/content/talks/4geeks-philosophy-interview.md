@@ -7,7 +7,7 @@ stage: interview
 video: https://youtu.be/HUSi4cVX5vc
 tldr: A 4Geeks member interviews me on curriculum philosophy — useful archive, lighter weight for DevRel resumes than an external stage.
 back:
-  label: alejandro sánchez talks
+  label: talks
   url: "/talks"
 resources:
   - kind: watch

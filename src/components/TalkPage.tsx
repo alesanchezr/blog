@@ -1,5 +1,7 @@
+import { useEffect } from 'preact/hooks'
 import { MarkdownViewer } from './MarkdownViewer'
 import { site } from '../lib/content'
+import { setPageMeta } from '../lib/pageMeta'
 import { toEmbedSrc, youtubeThumbnailUrl } from '../lib/videoEmbed'
 
 export type TalkResource = {
@@ -47,8 +49,15 @@ type TalkPageProps = {
 }
 
 export function TalkPage({ meta, html, onNavigate }: TalkPageProps) {
+  useEffect(() => {
+    setPageMeta({
+      title: meta.title,
+      description: meta.tldr || meta.venue || undefined,
+    })
+  }, [meta.title, meta.tldr, meta.venue])
+
   const back = meta.back ?? {
-    label: 'alejandro sánchez talks',
+    label: 'talks',
     url: '/talks',
   }
 
@@ -73,7 +82,7 @@ export function TalkPage({ meta, html, onNavigate }: TalkPageProps) {
   return (
     <article class="talk">
       <a class="talk__back" href={back.url} onClick={handleBack}>
-        ← {back.label}
+        ← back to {back.label}
       </a>
 
       <h1 class="talk__title">{meta.title}</h1>

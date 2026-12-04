@@ -1,5 +1,6 @@
-import { useState } from 'preact/hooks'
+import { useEffect, useState } from 'preact/hooks'
 import { site } from '../lib/content'
+import { setPageMeta } from '../lib/pageMeta'
 
 export type PaperAuthor = {
   name: string
@@ -63,8 +64,15 @@ function formatAuthor(author: PaperAuthor): string {
 export function PaperPage({ meta, onNavigate }: PaperPageProps) {
   const [copied, setCopied] = useState(false)
 
+  useEffect(() => {
+    setPageMeta({
+      title: meta.title,
+      description: meta.plainWords || meta.abstract || meta.subtitle || undefined,
+    })
+  }, [meta.title, meta.plainWords, meta.abstract, meta.subtitle])
+
   const back = meta.back ?? {
-    label: 'alejandro sánchez papers',
+    label: 'papers',
     url: '/papers',
   }
 
@@ -100,7 +108,7 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
   return (
     <article class="paper">
       <a class="paper__back" href={back.url} onClick={handleBack}>
-        ← {back.label}
+        ← back to {back.label}
       </a>
 
       <h1 class="paper__title">

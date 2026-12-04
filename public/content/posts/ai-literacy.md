@@ -5,7 +5,7 @@ minutes: 11
 deck: "AI literacy is the ability to understand what AI tools can and cannot do, use them to get real work done, judge whether their output is correct, and apply them responsibly."
 canonical: "https://4geeks.com/en/blog/ai-tools/ai-literacy"
 back:
-  label: alejandro sánchez writing
+  label: writing
   url: "/writing"
 ---
 AI literacy is the ability to understand what AI tools can and cannot do, use them to get real work done, judge whether their output is correct, and apply them responsibly. It is not a technical specialty. It is the baseline set of skills in AI that any worker, student or manager now needs, much like everyone once had to learn search engines and spreadsheets.

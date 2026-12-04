@@ -1,8 +1,7 @@
 import { useEffect } from 'preact/hooks'
 import { MarkdownViewer } from './MarkdownViewer'
 import { site } from '../lib/content'
-
-const DEFAULT_TITLE = 'Alejandro Sánchez'
+import { setPageMeta } from '../lib/pageMeta'
 
 function hostLabel(url: string): string {
   try {
@@ -10,18 +9,6 @@ function hostLabel(url: string): string {
   } catch {
     return url
   }
-}
-
-function setCanonicalLink(href: string | null) {
-  const existing = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-  if (!href) {
-    existing?.remove()
-    return
-  }
-  const link = existing ?? document.createElement('link')
-  link.rel = 'canonical'
-  link.href = href
-  if (!existing) document.head.appendChild(link)
 }
 
 export type PostMeta = {
@@ -49,7 +36,7 @@ type PostPageProps = {
 
 export function PostPage({ meta, html, onNavigate }: PostPageProps) {
   const back = meta.back ?? {
-    label: 'alejandro sánchez writing',
+    label: 'writing',
     url: '/writing',
   }
   const canonical = meta.canonical?.trim() || undefined
@@ -58,14 +45,12 @@ export function PostPage({ meta, html, onNavigate }: PostPageProps) {
     !/^https?:\/\/(www\.)?alesanchezr\.com\b/i.test(canonical!)
 
   useEffect(() => {
-    const previousTitle = document.title
-    document.title = meta.title ? `${meta.title} · ${DEFAULT_TITLE}` : DEFAULT_TITLE
-    setCanonicalLink(canonical ?? null)
-    return () => {
-      document.title = previousTitle || DEFAULT_TITLE
-      setCanonicalLink(null)
-    }
-  }, [meta.title, canonical])
+    setPageMeta({
+      title: meta.title,
+      description: meta.deck,
+      canonical: canonical ?? undefined,
+    })
+  }, [meta.title, meta.deck, canonical])
 
   const handleBack = (e: Event) => {
     e.preventDefault()
@@ -81,7 +66,7 @@ export function PostPage({ meta, html, onNavigate }: PostPageProps) {
   return (
     <article class="post">
       <a class="post__back" href={back.url} onClick={handleBack}>
-        ← {back.label}
+        ← back to {back.label}
       </a>
 
       <h1 class="post__title">{meta.title}</h1>

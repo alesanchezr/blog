@@ -1,5 +1,7 @@
+import { useEffect } from 'preact/hooks'
 import { MarkdownViewer } from './MarkdownViewer'
 import { site } from '../lib/content'
+import { setPageMeta } from '../lib/pageMeta'
 import { toEmbedSrc } from '../lib/videoEmbed'
 
 export type PodcastResource = {
@@ -46,8 +48,15 @@ function formatDuration(minutes: number): string {
 }
 
 export function PodcastPage({ meta, html, onNavigate }: PodcastPageProps) {
+  useEffect(() => {
+    setPageMeta({
+      title: meta.title,
+      description: meta.tldr || [meta.show, meta.episode].filter(Boolean).join(' · ') || undefined,
+    })
+  }, [meta.title, meta.tldr, meta.show, meta.episode])
+
   const back = meta.back ?? {
-    label: 'alejandro sánchez podcasts',
+    label: 'podcasts',
     url: '/podcasts',
   }
 
@@ -76,7 +85,7 @@ export function PodcastPage({ meta, html, onNavigate }: PodcastPageProps) {
   return (
     <article class="podcast">
       <a class="podcast__back" href={back.url} onClick={handleBack}>
-        ← {back.label}
+        ← back to {back.label}
       </a>
 
       <h1 class="podcast__title">{meta.title}</h1>

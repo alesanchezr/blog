@@ -42,7 +42,7 @@ bibtex: |
   }
 funding: "Funded by [FUNDER AND GRANT NUMBER] · © 2025 the authors · CC BY 4.0"
 back:
-  label: alejandro sánchez papers
+  label: papers
   url: "/papers"
 next:
   title: Feedback latency and dropout in self-paced bootcamps

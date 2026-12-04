@@ -5,7 +5,7 @@ minutes: 18
 deck: "Give an agent write tools on anything other people will see and the failure mode is rarely \"it couldn't call the API.\" The failure mode is confident invention — and if a rule only lives in prose, it is a wish, not a guardrail."
 canonical: "https://alesanchezr.com/posts/agent-guardrails-are-architecture-not-prompts"
 back:
-  label: alejandro sánchez writing
+  label: writing
   url: "/writing"
 ---
 Give an agent write tools on anything other people will see and the failure mode is rarely "it couldn't call the API." The failure mode is confident invention: a hire rate that never lived in the catalog, a category nobody approved, a "confirm" flag the model set for itself, a publish that left the Spanish version stale while the English one went public.

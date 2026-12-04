@@ -41,8 +41,13 @@ The homepage is a client-composed index driven by structured markdown under `src
 | `public/favicon.svg` | Tab icon (accent A on dark paper) |
 | `public/content/` | Other routed prose (`ventures`, 404) |
 | `src/app.tsx` | Path router: `/` → HomePage; `/me` → MePage; `/awards` → AwardsPage; exact `/{previewSection}` → SectionIndexPage; `/posts/*` → PostPage; `/talks/*`|/community/*` → TalkPage; `/podcasts/*` → PodcastPage; `/papers/*` → PaperPage; `/products/*` → ProductPage; else markdown + breadcrumb |
+| `src/lib/pageMeta.ts` | Client `setPageMeta` — updates title/description/canonical/OG on SPA navigations |
+| `scripts/lib/routes.mjs` | Build-time public route inventory from `src/content` + `public/content` |
+| `scripts/generate-seo.mjs` | Writes `dist/robots.txt`, `dist/sitemap.xml`, `dist/content/index.md` |
+| `scripts/prerender.mjs` | Per-route `dist/**/index.html` + `dist/404.html` with real body HTML for crawlers |
+| `public/llms.txt` | Agent-oriented site map (copied into `dist/` by Vite) |
 
-**Tooling:** Preact 10, Vite 7, TypeScript 5.9, `marked`, `yaml`, Vercel static SPA rewrites (`vercel.json`).
+**Tooling:** Preact 10, Vite 7, TypeScript 5.9, `marked`, `yaml`, Vercel static hosting (`vercel.json` redirects + markdown `Content-Type` headers; no SPA catch-all — unknown paths use `404.html`).
 
 ---
 
@@ -59,7 +64,8 @@ The homepage is a client-composed index driven by structured markdown under `src
 - **Section previews + indexes:** accordion sections use quiet title + brag-meta preview (first 3 from `_meta` `order`) via `formatPreviewMeta`; “see the rest →” opens `/{section}` (`SectionIndexPage`). Detail backs default to the section index. Products detail still uses ProductPage chrome; legacy `/tools` redirects to `/products`.
 - **Writing / post SEO mirrors:** republished 4geeks (and similar) essays live under `/posts/{slug}` with `canonical` pointing at the original; PostPage injects `<link rel="canonical">` and shows an “Originally published on …” link for external hosts. Link-only writing rows (e.g. old DEV posts without body) point straight at the external URL from `src/content/writing/`.
 - **Design tokens:** `--paper`, `--ink`, `--muted`, `--rule`, `--accent` with dark default + light toggle.
-- **Social share (OG):** site-wide Open Graph + Twitter Card tags live in static `index.html` (absolute `https://alesanchezr.com/og.png`). Crawlers do not see client-side meta; per-route cards need prerender/SSR later. Validate after deploy with LinkedIn Post Inspector / X Card Validator.
+- **Bot / SEO pipeline:** `npm run build` runs `vite build` then `generate-seo.mjs` + `prerender.mjs`. Every public HTML route ships title, description, canonical, OG/Twitter, and semantic body text inside `#app` (Preact still mounts and replaces). Agents can also fetch `/llms.txt`, `/content/index.md`, and `/content/{path}.md`.
+- **Social share (OG):** defaults in `index.html`; prerender overwrites per route. Share image: `https://alesanchezr.com/og.png`. Validate after deploy with LinkedIn Post Inspector / X Card Validator.
 - **A11y / motion:** `aria-expanded`, `aria-live` hover line, `prefers-reduced-motion` disables row rise.
 
 ---
@@ -86,7 +92,7 @@ The homepage is a client-composed index driven by structured markdown under `src
 - Faithful port of a locked HTML design into a maintainable SPA.
 - Clear split between index records and long-form routes.
 - Themeable paper/ink system without a CSS framework.
-- Deploy-simple static hosting with SPA rewrites.
+- Deploy-simple static hosting with prerendered HTML and real 404s.
 
 ---
 

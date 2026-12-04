@@ -1,5 +1,7 @@
+import { useEffect } from 'preact/hooks'
 import { marked } from 'marked'
 import { me, site } from '../lib/content'
+import { setPageMeta } from '../lib/pageMeta'
 import { MarkdownViewer } from './MarkdownViewer'
 import { SECTION_ICONS } from './SectionIcons'
 
@@ -19,6 +21,14 @@ function writeLabel(write: string): string {
 }
 
 export function MePage({ onNavigate }: MePageProps) {
+  useEffect(() => {
+    setPageMeta({
+      title: `${me.name} · me`,
+      description: me.headline,
+      canonical: 'https://alesanchezr.com/me',
+    })
+  }, [])
+
   const bioHtml = me.bio ? String(marked(me.bio)) : ''
   const facts = [
     { label: 'now', value: me.now },
@@ -36,7 +46,7 @@ export function MePage({ onNavigate }: MePageProps) {
     <article class="me">
       <div class="me__top">
         <a class="me__back" href="/" onClick={handleBack}>
-          ← alejandro sánchez
+          ← back to home
         </a>
         <p class="me__mark" aria-hidden="true">
           {SECTION_ICONS.me}

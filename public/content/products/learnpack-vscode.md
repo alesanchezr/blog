@@ -6,7 +6,7 @@ downloads: 88,268 installs
 why: Learn in the same tool you will use at work — no context switching.
 install: Install "LearnPack" from the VS Code Marketplace, then run learnpack start
 back:
-  label: alejandro sánchez products
+  label: products
   url: "/products"
 links:
   - kind: web

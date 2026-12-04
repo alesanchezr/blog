@@ -1,5 +1,7 @@
+import { useEffect } from 'preact/hooks'
 import { MarkdownViewer } from './MarkdownViewer'
 import { site } from '../lib/content'
+import { setPageMeta } from '../lib/pageMeta'
 
 export type ProductLink = {
   kind: string
@@ -35,8 +37,15 @@ type ProductPageProps = {
 }
 
 export function ProductPage({ meta, html, onNavigate }: ProductPageProps) {
+  useEffect(() => {
+    setPageMeta({
+      title: meta.title,
+      description: meta.tagline || meta.why || undefined,
+    })
+  }, [meta.title, meta.tagline, meta.why])
+
   const back = meta.back ?? {
-    label: 'alejandro sánchez products',
+    label: 'products',
     url: '/products',
   }
 
@@ -61,7 +70,7 @@ export function ProductPage({ meta, html, onNavigate }: ProductPageProps) {
   return (
     <article class="product">
       <a class="product__back" href={back.url} onClick={handleBack}>
-        ← {back.label}
+        ← back to {back.label}
       </a>
 
       <h1 class="product__title">{meta.title}</h1>

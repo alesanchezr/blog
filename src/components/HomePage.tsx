@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'preact/hooks'
+import { useEffect, useRef, useState } from 'preact/hooks'
 import { me, sections, site, getSection, type SectionId } from '../lib/content'
 import {
   PREVIEW_LIMIT,
   formatPreviewMeta,
   isPreviewSection,
 } from '../lib/previewMeta'
+import { setPageMeta } from '../lib/pageMeta'
 import { SECTION_ICONS } from './SectionIcons'
 
 const PAGE_SECTIONS: Partial<Record<SectionId, string>> = {
@@ -42,6 +43,15 @@ type HomePageProps = {
 export function HomePage({ onNavigate }: HomePageProps) {
   const [open, setOpen] = useState<SectionId | null>(readHash)
   const [hoverId, setHoverId] = useState<SectionId | null>(null)
+  const listRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    setPageMeta({
+      title: site.name,
+      description: [site.headline, site.oneliner].filter(Boolean).join('. '),
+      canonical: 'https://alesanchezr.com/',
+    })
+  }, [])
 
   useEffect(() => {
     const hash = window.location.hash.slice(1)
@@ -54,6 +64,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [onNavigate])
+
+  useEffect(() => {
+    if (!open || !isPreviewSection(open)) return
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const frame = requestAnimationFrame(() => {
+      listRef.current?.scrollIntoView({
+        behavior: reduceMotion ? 'auto' : 'smooth',
+        block: 'nearest',
+      })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [open])
 
   const setOpenSection = (id: SectionId | null) => {
     setOpen(id)
@@ -119,6 +141,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </p>
 
       <section
+        ref={listRef}
         id="home-list"
         class="home__preview"
         hidden={!openSection || !isPreviewSection(openSection.id)}

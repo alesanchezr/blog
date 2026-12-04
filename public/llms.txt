@@ -1,0 +1,39 @@
+# Alejandro Sánchez
+
+> Personal site for Alejandro Sánchez: AI education, product, research, talks, and writing.
+
+Site: https://alesanchezr.com
+Preferred contact: mailto:aalejo@gmail.com
+
+## How to read this site
+
+- Human HTML pages use clean paths (`/posts/...`, `/papers/...`, `/products/...`).
+- Fetchable markdown sources live under `/content/{path}.md` when a detail page has a body.
+- Machine inventory of all public pages: https://alesanchezr.com/content/index.md
+- Sitemap: https://alesanchezr.com/sitemap.xml
+
+## Start here
+
+- [Home](https://alesanchezr.com/): name, headline, section index
+- [Me](https://alesanchezr.com/me): bio, current focus, what to ask / skip
+- [Writing](https://alesanchezr.com/writing): essays and long-form posts
+- [Papers](https://alesanchezr.com/papers): research
+- [Products](https://alesanchezr.com/products): tools and platforms
+- [Talks](https://alesanchezr.com/talks): conference and workshop talks
+- [Podcasts](https://alesanchezr.com/podcasts): Code sets you free and related episodes
+- [Community](https://alesanchezr.com/community): meetups, hackathons, organizing
+- [Awards](https://alesanchezr.com/awards): recognitions
+
+## Flagship
+
+- [Agent Guardrails Are Architecture, Not Prompts](https://alesanchezr.com/posts/agent-guardrails-are-architecture-not-prompts) — markdown: https://alesanchezr.com/content/posts/agent-guardrails-are-architecture-not-prompts.md
+- [How AI Agents Shipped 990 Edits Through One MCP Server](https://alesanchezr.com/posts/how-ai-agents-shipped-990-edits-through-one-mcp-server) — markdown: https://alesanchezr.com/content/posts/how-ai-agents-shipped-990-edits-through-one-mcp-server.md
+- [Do AI tutors help novices finish?](https://alesanchezr.com/papers/do-ai-tutors-help) — markdown: https://alesanchezr.com/content/papers/do-ai-tutors-help.md
+- [LearnPack](https://alesanchezr.com/products/learnpack) — markdown: https://alesanchezr.com/content/products/learnpack.md
+- [Caxton](https://alesanchezr.com/products/caxton) — markdown: https://alesanchezr.com/content/products/caxton.md
+
+## Optional
+
+- LinkedIn: https://linkedin.com/in/alesanchezr
+- GitHub: https://github.com/alesanchezr
+- X: https://x.com/aalejo

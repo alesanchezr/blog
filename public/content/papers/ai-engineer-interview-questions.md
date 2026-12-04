@@ -41,7 +41,7 @@ bibtex: |
   }
 funding: "Data and figures CC BY 4.0 · scripts MIT · © 2026 Alejandro Sánchez / 4Geeks Academy"
 back:
-  label: alejandro sánchez papers
+  label: papers
   url: "/papers"
 next:
   title: Do AI tutors help novices finish?

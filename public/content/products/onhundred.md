@@ -4,7 +4,7 @@ tagline: Protocol to automate your life with AI — map your 100 loops, then aut
 since: 2026
 why: “Automate my life” should be a measurable system, not a vibe.
 back:
-  label: alejandro sánchez products
+  label: products
   url: "/products"
 links:
   - kind: web

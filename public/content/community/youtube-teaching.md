@@ -48,7 +48,7 @@ resources:
     meta: Spanish
     url: https://www.youtube.com/c/4GeeksAcademy
 back:
-  label: alejandro sánchez community
+  label: community
   url: "/community"
 next: null
 ---

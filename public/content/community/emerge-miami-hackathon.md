@@ -6,7 +6,7 @@ minutes: 0
 stage: co-organizer
 tldr: Co-organizing the next eMerge Miami hackathon — builders in the room, not just on the stage.
 back:
-  label: alejandro sánchez community
+  label: community
   url: "/community"
 next:
   title: 4Geeks community events

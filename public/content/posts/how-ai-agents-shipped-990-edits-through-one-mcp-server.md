@@ -5,7 +5,7 @@ minutes: 9
 deck: "Every AGENT.md you have ever written is a bug report against the server it describes."
 canonical: "https://4geeks.com/en/blog/ai-tools/run-website-with-ai-agents-mcp-server"
 back:
-  label: alejandro sánchez writing
+  label: writing
   url: "/writing"
 ---
 Every AGENT.md you have ever written is a bug report against the server it describes.

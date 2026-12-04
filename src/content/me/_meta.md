@@ -1,10 +1,6 @@
 ---
 label: me
-<<<<<<< HEAD
-hover: "Who I am in a nutshell and my resumes"
-=======
-hover: "me · builder, teacher, community organizer"
->>>>>>> 04f2d26a355f2601c30d8b9f3c8e1a74fb709964
+hover: "me · product builder, teacher, community organizer"
 photo: "/me/alejandro.jpg"
 name: Alejandro Sánchez
 headline: I build the software, the curriculum and the teams that make people productive with AI.

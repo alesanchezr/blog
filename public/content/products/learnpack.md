@@ -6,7 +6,7 @@ downloads: 88,268 VS Code installs
 why: Training should ship from an idea or document in minutes, not months of authoring.
 install: npm install -g @learnpack/learnpack
 back:
-  label: alejandro sánchez products
+  label: products
   url: "/products"
 links:
   - kind: web

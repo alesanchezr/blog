@@ -6,7 +6,7 @@ minutes: 0
 stage: organizer
 tldr: Organized the Windsurf Miami meetup as Windsurf's community representative.
 back:
-  label: alejandro sánchez community
+  label: community
   url: "/community"
 next:
   title: YouTube teaching
