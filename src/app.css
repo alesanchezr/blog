@@ -1940,3 +1940,58 @@
     font-size: 19px;
   }
 }
+
+/* Mobile: sticky top bar — back + theme toggle */
+@media (max-width: 720px) {
+  .paper,
+  .post,
+  .talk,
+  .podcast,
+  .product,
+  .me,
+  .awards,
+  .section-index {
+    padding-top: 0;
+  }
+
+  .paper__back,
+  .post__back,
+  .talk__back,
+  .podcast__back,
+  .product__back {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    width: calc(100% + 48px);
+    max-width: none;
+    margin: 0 -24px 28px;
+    padding: 14px 56px 14px 24px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .me__top,
+  .awards__top,
+  .section-index__top {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    box-sizing: border-box;
+    width: calc(100% + 48px);
+    max-width: none;
+    margin: 0 -24px 28px;
+    padding: 14px 56px 14px 24px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .theme-toggle {
+    top: 8px;
+    right: 12px;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}

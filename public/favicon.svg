@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="A">
+  <rect width="32" height="32" rx="6" fill="#171614"/>
+  <!-- Geometric A — path for crisp 16px tabs -->
+  <path
+    fill="#f0553a"
+    d="M16 6.5L6.8 25.2h3.6l1.85-4.05h7.5l1.85 4.05h3.6L16 6.5zm0 5.2l2.55 5.55h-5.1L16 11.7z"
+  />
+</svg>

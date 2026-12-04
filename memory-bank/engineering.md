@@ -37,6 +37,8 @@ The homepage is a client-composed index driven by structured markdown under `src
 | `public/content/papers/` | Full papers (`title`, `subtitle`, `authors`, `affiliations`, `status`, `venue`, `pages`, `doi`, `abstract`, `keywords`, `plainWords`, `resources`, `citation`, `bibtex`, `funding`, `back`, `next`) |
 | `public/content/products/` | Full products (`title`, `tagline`, `since`, `version`, `license`, `downloads`, `why`, `install`, `links`, `back`, `next`) |
 | `public/products/` | Product static assets (e.g. Canis PDF guide linked from detail `links[]`) |
+| `public/og.png` | Site-wide Open Graph / Twitter share image (1200×630) |
+| `public/favicon.svg` | Tab icon (accent A on dark paper) |
 | `public/content/` | Other routed prose (`ventures`, 404) |
 | `src/app.tsx` | Path router: `/` → HomePage; `/me` → MePage; `/awards` → AwardsPage; exact `/{previewSection}` → SectionIndexPage; `/posts/*` → PostPage; `/talks/*`|/community/*` → TalkPage; `/podcasts/*` → PodcastPage; `/papers/*` → PaperPage; `/products/*` → ProductPage; else markdown + breadcrumb |
 
@@ -57,6 +59,7 @@ The homepage is a client-composed index driven by structured markdown under `src
 - **Section previews + indexes:** accordion sections use quiet title + brag-meta preview (first 3 from `_meta` `order`) via `formatPreviewMeta`; “see the rest →” opens `/{section}` (`SectionIndexPage`). Detail backs default to the section index. Products detail still uses ProductPage chrome; legacy `/tools` redirects to `/products`.
 - **Writing / post SEO mirrors:** republished 4geeks (and similar) essays live under `/posts/{slug}` with `canonical` pointing at the original; PostPage injects `<link rel="canonical">` and shows an “Originally published on …” link for external hosts. Link-only writing rows (e.g. old DEV posts without body) point straight at the external URL from `src/content/writing/`.
 - **Design tokens:** `--paper`, `--ink`, `--muted`, `--rule`, `--accent` with dark default + light toggle.
+- **Social share (OG):** site-wide Open Graph + Twitter Card tags live in static `index.html` (absolute `https://alesanchezr.com/og.png`). Crawlers do not see client-side meta; per-route cards need prerender/SSR later. Validate after deploy with LinkedIn Post Inspector / X Card Validator.
 - **A11y / motion:** `aria-expanded`, `aria-live` hover line, `prefers-reduced-motion` disables row rise.
 
 ---
