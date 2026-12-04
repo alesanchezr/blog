@@ -1,0 +1,28 @@
+---
+description: Site-wide content integrity and four-skill brand for markdown entries
+alwaysApply: true
+---
+
+# Content integrity
+
+Before writing or editing site content, read [memory-bank/content.md](../../memory-bank/content.md) and [memory-bank/product.md](../../memory-bank/product.md).
+
+The site sells four identities: engineer, DevRel/community, product, curriculum. Me braids all four. Every other type sells one primary identity plus at most one supporting identity. Full type map: [memory-bank/content.md](../../memory-bank/content.md).
+
+## Pairing
+
+- Index cards: `src/content/{type}/{slug}.md`
+- Detail pages: `public/content/{type}/{slug}.md`
+- Writing details: `public/content/posts/{slug}.md` (not `public/content/writing/`)
+- Awards and Me have no separate detail folder
+- New product work goes in `src/content/products/` and `public/content/products/`. `tools/` is legacy.
+
+## Facts
+
+- Never invent years, venues, attendance, installs, awards, view counts, or URLs
+- Talks and community must match the appearances inventory in `memory-bank/product.md`
+- Same metric must match across Me, index frontmatter, detail pages, and `memory-bank/product.md`
+- Off-site essays hosted here set `canonical` to the original URL
+- `_meta.md` `order:` is the homepage first-three pin list — treat it as a brand decision
+
+When adding an entry, follow the project skill `add-content`.

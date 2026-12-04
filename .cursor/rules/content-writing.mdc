@@ -1,0 +1,20 @@
+---
+description: Writing index and post details — engineer judgment and product thinking
+globs: src/content/writing/**/*.md,public/content/posts/**/*.md
+alwaysApply: false
+---
+
+# Writing
+
+Policy: [memory-bank/content.md](../../memory-bank/content.md).
+
+Primary sell: how he thinks. Engineer architecture claims with a real system as evidence. Product: what to ship, what to refuse, who the artifact is for. Curriculum or community essays are welcome when that is the thesis.
+
+Index `src/content/writing/`: `year`, `title`, `venue`, `url`, `date`, `minutes`, `topics`. Preview: topics, then minutes, then date.
+
+Detail `public/content/posts/`: `title`, `date`, `minutes`, `deck`, optional `canonical`, `back`, `next`. Off-site mirrors set `canonical` to the original URL.
+
+- `url` on a hosted post is `/posts/{slug}`
+- Link-only rows (no hosted body) point `url` at the external essay and skip `public/content/posts/`
+- Do not recap talks or paste attendance numbers
+- Event facts belong on talks/community; learning datasets belong on papers

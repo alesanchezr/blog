@@ -1,0 +1,20 @@
+---
+description: Podcasts — curriculum empathy and developer conversation
+globs: src/content/podcasts/**/*.md,public/content/podcasts/**/*.md
+alwaysApply: false
+---
+
+# Podcasts
+
+Policy: [memory-bank/content.md](../../memory-bank/content.md).
+
+Primary sell: curriculum empathy and how he talks to developers. Secondary: community voice. He hosted *Code sets you free* — that is teaching without a stage.
+
+Index `src/content/podcasts/`: `year`, `title`, `venue`, `url`, `role`, `show`, `episode`, `minutes`, `date`. Preview: `role · show · episode · minutes`.
+
+Detail `public/content/podcasts/`: `title`, `show`, `episode`, `date`, `minutes`, `role`, `audio`, `tldr`, chapter body, `resources`, `back`, `next`.
+
+- Highlight learner blockers and long unscripted conversation
+- Keep engineer architecture and product specs off episode pages unless that episode is actually about them
+- Guest spots, if added, must say so in `role`
+- `url` is `/podcasts/{slug}`

@@ -1,0 +1,21 @@
+---
+description: Papers — curriculum design with engineering rigor
+globs: src/content/papers/**/*.md,public/content/papers/**/*.md
+alwaysApply: false
+---
+
+# Papers
+
+Policy: [memory-bank/content.md](../../memory-bank/content.md).
+
+Primary sell: curriculum design with engineering rigor. Secondary: product research (what to teach, what to drop).
+
+Index `src/content/papers/`: `year`, `title`, `venue`, `url`, `kind`, `outlet`, `signal`. Preview: `kind · outlet · signal`. Signal is the curriculum + method proof.
+
+Detail `public/content/papers/` is frontmatter chrome: abstract, keywords, plain words, resources, citation, bibtex, authors, venue, doi. No body essay.
+
+- Engineer proof: method, labels, validators, reproducible repo, open license
+- Curriculum proof: what an AI engineer is hired to know; tutors; engagement; feedback latency; retention
+- Leave install counts, meetup scale, and stage invitations off this type
+- Do not invent findings. Fictional placeholders stay off homepage pins
+- `url` is `/papers/{slug}`

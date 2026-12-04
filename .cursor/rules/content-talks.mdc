@@ -1,0 +1,22 @@
+---
+description: Talks — DevRel first, then the session thesis
+globs: src/content/talks/**/*.md,public/content/talks/**/*.md
+alwaysApply: false
+---
+
+# Talks
+
+Policy: [memory-bank/content.md](../../memory-bank/content.md). Facts: appearances inventory in `memory-bank/product.md`.
+
+Primary sell: DevRel. A room invited him, he held it, he taught a hard idea live. Secondary: engineer on builder sessions, curriculum on career-path sessions. Product only as the talk thesis.
+
+Index `src/content/talks/`: `year`, `title`, `venue`, `url`, `event`, `reach`. Preview: `event · reach`. Reach is audience when known (`567 attendees`), not minutes alone.
+
+Detail `public/content/talks/`: `title`, `venue`, `date`, `minutes`, `stage`, `video` or image/deck, `tldr`, optional `tutorials[]`, `resources`, `back`, `next`.
+
+- Stage, panel, and workshop appearances only
+- Recurring organizing belongs in `community/`
+- Do not turn the talk page into a product spec or a paper
+- Never invent missing years, venues, recordings, or attendance
+- `url` is `/talks/{slug}`
+- Assets (decks, photos) live under `public/talks/`

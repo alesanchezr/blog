@@ -1,0 +1,22 @@
+---
+description: Awards — third-party check on curriculum and product
+globs: src/content/awards/**/*.md
+alwaysApply: false
+---
+
+# Awards
+
+Policy: [memory-bank/content.md](../../memory-bank/content.md).
+
+Primary sell: third-party check on curriculum and product. Community when the honor is ecosystem (for example Education Champion).
+
+Files live only in `src/content/awards/`. `/awards` is a list page, not a detail route.
+
+Frontmatter: `year`, `title`, `venue`, `url` (announcement), `blurb`.
+
+- Each blurb names which identity the honor tracks
+- Institutional 4Geeks trophies prove the education system he helped design
+- Point at a product or system choice only when that is why the award landed
+- Keep the list short. Do not import the full institutional awards page
+- Do not invent honors, years, or announcement URLs
+- `_meta.md` `intro` should keep tracking curriculum, product, and how he teaches

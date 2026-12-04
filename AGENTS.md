@@ -1,0 +1,34 @@
+# Agents
+
+Personal site for Alejandro Sánchez (`alesanchezr.com`). Vite + Preact. Content is markdown, not a CMS.
+
+## Read first
+
+- [memory-bank/product.md](memory-bank/product.md) — positioning, inventory, metrics
+- [memory-bank/engineering.md](memory-bank/engineering.md) — architecture
+- [memory-bank/content.md](memory-bank/content.md) — what each content type may brag about
+
+Cursor rules in `.cursor/rules/` apply the same policy by folder.
+
+## Content model
+
+Two files per item (same slug), except awards and Me:
+
+| Type | Index | Detail |
+|------|-------|--------|
+| writing | `src/content/writing/` | `public/content/posts/` |
+| talks | `src/content/talks/` | `public/content/talks/` |
+| community | `src/content/community/` | `public/content/community/` |
+| products | `src/content/products/` | `public/content/products/` |
+| papers | `src/content/papers/` | `public/content/papers/` |
+| podcasts | `src/content/podcasts/` | `public/content/podcasts/` |
+| awards | `src/content/awards/` | same files |
+| me | `src/content/me/_meta.md` | `/me` |
+
+New products go in `products/`, not `tools/`. Adding an entry: follow `.cursor/skills/add-content/SKILL.md`.
+
+## Build
+
+After content changes that add or rename routes, run `npm run build`. Dev server is the user’s; do not start it unless asked.
+
+Do not invent facts. Talks and community must match the inventory in `memory-bank/product.md`.

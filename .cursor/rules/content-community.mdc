@@ -1,0 +1,22 @@
+---
+description: Community — DevRel people, ritual, and teaching distribution
+globs: src/content/community/**/*.md,public/content/community/**/*.md
+alwaysApply: false
+---
+
+# Community
+
+Policy: [memory-bank/content.md](../../memory-bank/content.md). Facts: appearances inventory in `memory-bank/product.md`.
+
+Primary sell: DevRel. People, return visits, chapters, hosting. Secondary: curriculum as rooms and teaching.
+
+Index `src/content/community/`: `title`, `venue`, `url`, `impact`. Preview: `impact` only. Prefer people + ritual over generic labels.
+
+Detail `public/content/community/` uses TalkPage chrome: venue, date, stage/role, video, tldr, optional `tutorials[]`, resources.
+
+- YouTube teaching lives here as a public classroom (distribution), not a keynote
+- Argue curriculum design of those series on products and writing, then link
+- Stage keynotes stay in talks
+- Caracas Tech Meetup / The Tech Meeting is Alejandro’s 2013–2014 run. Do not conflate with today’s ccstechmeetup.com
+- Do not invent the three unnamed chapter cities or per-city attendance
+- `url` is `/community/{slug}`

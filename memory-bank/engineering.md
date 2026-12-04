@@ -101,4 +101,5 @@ The homepage is a client-composed index driven by structured markdown under `src
 | Doc | Audience |
 |-----|----------|
 | [product.md](product.md) | PM product context |
+| [content.md](content.md) | Editorial rules by content type |
 | [personal-page.html](../personal-page.html) | Design reference |

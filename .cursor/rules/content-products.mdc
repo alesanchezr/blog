@@ -1,0 +1,22 @@
+---
+description: Products — engineer and product proof, curriculum only on learning systems
+globs: src/content/products/**/*.md,public/content/products/**/*.md
+alwaysApply: false
+---
+
+# Products
+
+Policy: [memory-bank/content.md](../../memory-bank/content.md).
+
+Primary sell: engineer + product. Curriculum only when the product is a learning system (LearnPack-class: practice loop, quizzes, tutor).
+
+Index `src/content/products/`: `year`, `title`, `venue`, `url`, `kind`, `metric`. Preview: `kind · metric`. Kind is engineering shape; metric is the product brag.
+
+Detail `public/content/products/`: `title`, `tagline`, optional `since` / `version` / `license` / `downloads`, `why`, `install` when it ships, `links[]`, `back`, `next`.
+
+- Say who it is for, the tradeoff, lifecycle (active / discontinued / in design / personal use)
+- Architecture, source, and where it runs belong here
+- Meetup attendance and stage invitations belong on community / talks — link them
+- Cite only brief-backed metrics from `memory-bank/product.md`
+- New product files go here, not in `tools/`
+- `url` is `/products/{slug}`

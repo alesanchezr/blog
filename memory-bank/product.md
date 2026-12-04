@@ -1,6 +1,6 @@
 # Product context
 
-PM-facing product truth for **alesanchezr.com** (personal site). Engineering detail lives in [engineering.md](engineering.md).
+PM-facing product truth for **alesanchezr.com** (personal site). Engineering detail lives in [engineering.md](engineering.md). Editorial law for what each content type may brag about lives in [content.md](content.md).
 
 ---
 
@@ -19,6 +19,8 @@ AI education and agent tooling are moving fast; the site should present a clear 
 ## 3. Value proposition
 
 One place to meet Alejandro — name first, strong opinions second — then drill into real work by type.
+
+The site sells four identities: **engineer**, **DevRel / community**, **product**, and **curriculum design**. The homepage and `/me` braid all four. Each other content type proves the slice that looks native there (see §6 and [content.md](content.md)).
 
 ---
 
@@ -54,6 +56,7 @@ One place to meet Alejandro — name first, strong opinions second — then dril
 - Products detail pages: tagline, why, install, links under `public/content/products/`. Named **products** (not tools) so product sense is visible.
 - Talks are stage/panel/workshop appearances only (with video or deck when we have them).
 - Community is a separate section for meetups, hackathons, organizing proof, and YouTube teaching — not mixed into talks.
+- Four-skill brand: each content type has a primary sell (Me = all four; products = engineer + product; writing = engineer judgment + product thinking; papers = curriculum + engineer rigor; talks = DevRel + the session thesis; community = DevRel; podcasts = curriculum empathy; awards = third-party curriculum/product check). Folder rules and [content.md](content.md) are the editorial law. One primary identity plus at most one supporting identity per page.
 
 ---
 

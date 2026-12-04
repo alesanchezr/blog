@@ -1,0 +1,202 @@
+# Content editorial policy
+
+Long-form rules for what each content type is allowed to brag about. Product positioning lives in [product.md](product.md). Architecture lives in [engineering.md](engineering.md). Cursor rules under `.cursor/rules/` stay short and point here.
+
+The site sells four identities. Each content type sells the proof that looks native on that surface.
+
+---
+
+## 1. Four identities
+
+A visitor should leave believing Alejandro is:
+
+| Identity | What “amazing” looks like | Native proof |
+|----------|---------------------------|--------------|
+| **Engineer** | Systems other developers actually run; judgment under constraints | Architecture, source, production use, install path, method |
+| **DevRel / community** | Developers show up, return, and teach each other in rooms he built | Recurring events, attendance, chapters, hosting, teaching library |
+| **Product** | A problem, a user, a scope, and something shipped | Why, who, tradeoff, adoption, lifecycle |
+| **Curriculum** | A learner can do something new after the sequence he designed | Practice loop, sequencing, tutor/exercise design, career path, measured learning |
+
+Same fact, different job. LearnPack on a product page is problem → why → install → who it serves. LearnPack on a talk page is the live idea. LearnPack on a paper is the learning claim. Repeating an install count on every surface turns proof into a slogan.
+
+---
+
+## 2. Division of labor
+
+| Type | Primary sell | Secondary | Leave for another type |
+|------|--------------|-----------|------------------------|
+| **Me** | All four, as one career | Links into the proof | Lists, metrics dumps, syllabi |
+| **Products** | Engineer + Product | Curriculum, when the thing is a learning system | Meetup scale, stage invitations |
+| **Writing** | Engineer judgment + Product thinking | Curriculum / community opinions | Event recaps, attendance |
+| **Papers** | Curriculum + Engineer rigor | Product research | Venue names, install counts |
+| **Talks** | DevRel (a room invited him and he held it) | Engineer or curriculum, depending on the session | Product docs, dataset methods |
+| **Community** | DevRel | Curriculum as rooms and teaching | Keynote framing |
+| **Podcasts** | Curriculum empathy + developer conversation | Community voice | Architecture essays, product specs |
+| **Awards** | Third-party check on Product + Curriculum | Community, when the honor is ecosystem | Self-scored engineer claims |
+
+**Homepage first-three** (`_meta.md` `order:`) is a brand decision. A hiring manager who only opens homepage previews should still collect all four identities.
+
+---
+
+## 3. Pairing and folders
+
+Most types are two files, same slug:
+
+| Type | Index card (homepage / `/{section}`) | Detail page |
+|------|--------------------------------------|-------------|
+| Writing | `src/content/writing/` | `public/content/posts/` |
+| Talks | `src/content/talks/` | `public/content/talks/` |
+| Community | `src/content/community/` | `public/content/community/` |
+| Products | `src/content/products/` | `public/content/products/` |
+| Papers | `src/content/papers/` | `public/content/papers/` |
+| Podcasts | `src/content/podcasts/` | `public/content/podcasts/` |
+| Awards | `src/content/awards/` | same files (`/awards` list) |
+| Me | `src/content/me/_meta.md` | that one file (`/me`) |
+| Site chrome | `src/content/site.md` | homepage headline / footer |
+
+Writing is the pairing exception: details are `/posts/{slug}`, not `/writing/{slug}`.
+
+Index frontmatter is loaded by `src/lib/content.ts`. Preview lines are formatted in `src/lib/previewMeta.ts`. Detail chrome is type-specific (`PostPage`, `TalkPage`, `PodcastPage`, `PaperPage`, `ProductPage`; `/community/*` reuses TalkPage).
+
+Link-only writing rows (old DEV posts without a hosted body) point straight at the external URL from `src/content/writing/` and do not get a `public/content/posts/` file.
+
+**Legacy:** `src/content/tools/` and `public/content/tools/` are the old name. New work goes in `products`. `/tools` permanently redirects to `/products`.
+
+**Deferred:** `bets` and `causes` stay on disk, off the homepage. No dedicated brand rules until those sections return.
+
+---
+
+## 4. One identity rule
+
+When adding or rewriting a file, pick the **one identity that type is for**, then add at most one supporting identity.
+
+- A product page may say “built for juniors who need instant feedback” (curriculum as user and design). It should link Caracas attendance, not retell it.
+- A community page may say people learned in the room. It should link LearnPack, not become the LearnPack spec.
+- A talk page may say he live-coded a product. It should link the product page, not become it.
+- Me (and the homepage headline / one-liner on `site.md`) is the only place that braids all four in one breath.
+
+---
+
+## 5. What to highlight per type
+
+### Me (`src/content/me/_meta.md`, homepage `site.md`)
+
+- Name the four in headline and bio: software, how people learn it, rooms for developers, products from that loop.
+- One proof link per identity, then stop.
+- Voice: operator who has done the work. `ask` is stronger than a stack dump.
+
+### Products
+
+Primary: engineer + product. Curriculum only when the product is a learning system.
+
+- Engineer: architecture, constraints, source, where it runs.
+- Product: user, job, tradeoff, adoption, status (active / discontinued / in design / personal use).
+- Curriculum: practice runtime (lessons, quizzes, auto-grade, tutor) on LearnPack-class products.
+- Preview meta: `kind · metric`. Kind is engineering shape; metric is the product brag. Cite only brief-backed numbers from [product.md](product.md).
+
+Detail keys: `title`, `tagline`, optional `since` / `version` / `license` / `downloads`, `why`, `install` when relevant, `links[]`, `back`, `next`.
+
+### Writing
+
+Primary: how he thinks. Engineer architecture claims with a real system as evidence. Product: what to ship, what to refuse, who the artifact is for.
+
+- Topics on the preview name the *idea*. Minutes and date are chrome.
+- Off-site essays hosted here set `canonical` to the original URL so this site does not steal SEO.
+- Detail keys: `title`, `date`, `minutes`, `deck`, optional `canonical`, `back`, `next`.
+- Index keys: `year`, `title`, `venue`, `url`, `date`, `minutes`, `topics`.
+
+Keep at least one literacy or community essay eligible for the first three when pinning, so writing does not read as a pure infrastructure blog.
+
+### Papers
+
+Primary: curriculum design with engineering rigor.
+
+- Curriculum: what an AI engineer is hired to know; whether tutors help; engagement; feedback latency; retention.
+- Engineer: method, labels, validators, reproducible repo, open license.
+- Product research as the quiet third: these papers decide what to teach and what to drop.
+- Preview meta: `kind · outlet · signal`. Signal is the curriculum + method proof.
+
+Detail chrome is frontmatter-only (no body prose): abstract, keywords, plain words, resources, citation, bibtex.
+
+Placeholder papers that are still fictional stay out of homepage pins. Do not invent findings to make a paper look real.
+
+### Talks
+
+Primary: DevRel. A room invited him; he held it; he taught a hard idea live. The session topic then borrows engineer or curriculum.
+
+- Venue, audience type, stage or mic, artifact (video, deck, photo).
+- Engineer on builder sessions (vibe coding, site performance, React architecture).
+- Curriculum on career-path sessions (junior to senior, interview tips, what he wished he had been told).
+- Product only as the thesis of the talk, never a feature list.
+
+Preview meta: `event · reach`. Event is the DevRel proof. Reach should be audience when known (`567 attendees`), not duration alone. Duration is logistics.
+
+Workshops stay in talks when he is the instructor on a stage. Recurring organizing stays in Community.
+
+Talks and community facts must match the appearances inventory in [product.md](product.md).
+
+### Community
+
+Primary: DevRel, unapologetic about people.
+
+- Rooms founded or hosted, and the ritual that made people return.
+- Expansion as community craft: chapters, local hosts, same format in a new city.
+- Series scale with honest bounds. Do not conflate Caracas Tech Meetup / The Tech Meeting with today’s unrelated `ccstechmeetup.com`.
+- YouTube teaching lives here as a public classroom (distribution), not a keynote.
+- Preview meta: `impact` only. Prefer people + ritual (`12×526 Caracas · Mexico · Santiago · 20k+ series`) over generic labels.
+
+Curriculum design of tutorial series is argued on Products and Writing, then linked.
+
+### Podcasts
+
+Primary: curriculum empathy and developer conversation.
+
+- Host role, show, episode, duration.
+- Learner blockers (where people stall).
+- Long unscripted talk as DevRel.
+- Engineer / product stay off episode pages unless a future episode is actually about architecture or shipping.
+
+Preview meta: `role · show · episode · minutes`. Guest spots, if added later, are a different claim (invited into someone else’s room) and should say so in `role`.
+
+### Awards
+
+Primary: third-party check, mostly curriculum and product.
+
+- Each `blurb` names which identity the honor tracks.
+- Institutional 4Geeks trophies prove the education system he helped design. They prove engineer-him only if the blurb points at a product or system choice.
+- Keep the list short and believable. Do not import the full institutional awards page.
+
+---
+
+## 6. Integrity
+
+- Never invent years, venues, attendance, installs, awards, view counts, or URLs.
+- If a number is pending, omit it. Reconcile the same metric everywhere it appears (Me, product frontmatter, detail `downloads`, [product.md](product.md)).
+- Talks and community: do not invent missing SoFloDevCon years, the Chile Node.js community name, or the three unnamed Tech Meetup chapter cities.
+- YouTube view counts: use verified current public numbers from the product inventory. Do not reinflate older claims.
+- LearnPack VS Code installs: use the brief-backed figure recorded in [product.md](product.md). If Me, index `metric`, and detail `downloads` disagree, stop and align them to that source before shipping a number change. This docs pass does not rewrite existing copy; later content work must not widen the drift.
+- Canonical URLs for mirrored essays stay on the original publisher.
+
+---
+
+## 7. Index frontmatter keys
+
+Shared: `year`, `title`, `venue`, `url`.
+
+| Type | Extra preview keys |
+|------|--------------------|
+| Products | `kind`, `metric` |
+| Writing | `topics`, `minutes`, `date` |
+| Papers | `kind`, `outlet`, `signal` |
+| Talks | `event`, `reach` |
+| Podcasts | `role`, `show`, `episode`, `minutes` |
+| Community | `impact` |
+| Awards | `blurb` (and announcement `url`) |
+
+Section chrome in `_meta.md`: `label`, `hover`, optional `intro`, optional `order: [slug…]`.
+
+---
+
+## 8. Adding an entry
+
+Follow the project skill `add-content`: index card, detail page (when the type has one), `_meta.md` `order` if it should pin, assets under `public/`, inventory updates in [product.md](product.md) for talks/community, then `npm run build`.

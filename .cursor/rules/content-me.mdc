@@ -1,0 +1,18 @@
+---
+description: Me and homepage chrome — braid all four identities
+globs: src/content/me/**/*.md,src/content/site.md
+alwaysApply: false
+---
+
+# Me and site chrome
+
+Policy: [memory-bank/content.md](../../memory-bank/content.md).
+
+This is the only surface that braids engineer, DevRel/community, product, and curriculum.
+
+- Headline and bio name the four as one career, then one proof link per identity
+- Voice: operator, not a skills dump. `ask` beats a stack list
+- `src/content/site.md` holds homepage `name`, `headline`, `oneliner`, footer
+- `src/content/me/_meta.md` holds photo, headline, bio body, `now`, `based`, `ask`, `skip`, `write`
+- Do not paste meetup recaps, install tables, or paper methods here — link the type that owns them
+- Metrics must match `memory-bank/product.md`
