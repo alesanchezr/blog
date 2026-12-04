@@ -1,20 +1,24 @@
 ---
 label: me
-hover: "me · who I am · AI education, agents, developer communities"
+hover: "me · builder, teacher, community organizer"
 photo: "/me/alejandro.jpg"
 name: Alejandro Sánchez
-headline: I teach developers and companies to build with AI
-now: "Running LearnPack, teaching AI Engineering, and choosing my next team in AI education or developer relations"
+headline: I build the software, the curriculum and the teams that make people productive with AI.
+now: "Teaching AI Engineering, building learning tools, and choosing my next team in AI enablement, technical education or applied AI"
 based: Miami, Florida
-ask: AI enablement, agents, curriculum design, developer communities
+ask: AI enablement, agents in production, technical curriculum, developer communities
 skip: "Tabs vs. spaces"
 write: "mailto:aalejo@gmail.com"
 ---
 
-I build schools out of software. Then I rebuild them when the software changes, which lately is every few months.
+For 20 years I've done three things at once: I build software, I teach people to build it, and I bring together the communities where they learn and build it. Running the [Caracas Tech Meetup](/community/caracas-tech-meetup) taught me that people learn faster in a room full of peers, and I've kept building those rooms ever since, from [events in Miami](/community/4geeks-community-events) to [the eMerge hackathon](/community/emerge-miami-hackathon).
 
-For almost a decade I led product and technology at 4Geeks. The curricula I wrote and the platform I built trained more than 8,500 developers in long-form programs and 60,000 learners overall. Today I run LearnPack, a tool for building interactive coding courses with 111,000 VS Code installs. I still teach AI Engineering, and I help institutions like Miami Dade College put agents into production.
+Building a learning product taught me that scaling education is mostly a people problem. I got to design the curriculum, grow a team of 150+ people across three continents, and see 8,500 developers go through programs I designed. Some of that work was [recognized along the way](/awards).
 
-I have been teaching code, and now AI, for almost 20 years, starting with developer meetups in Caracas, Mexico City and Santiago. I have also started more than twenty companies. A few worked. The ones that didn't taught me more.
+Building [Caxton](/tools/caxton), a CMS run by AI agents, taught me that [agent guardrails are architecture, not prompts](/posts/agent-guardrails-are-architecture-not-prompts), a lesson that held up across [990 edits shipped through one MCP server](/posts/how-ai-agents-shipped-990-edits-through-one-mcp-server). Building [LearnPack](/tools/learnpack), now at [111,000 VS Code installs](/tools/learnpack-vscode), taught me how developers actually learn. I use both lessons to bring AI into organizations that can't afford to get it wrong, from banks to colleges.
 
-I write about what I learn, including the parts I got wrong.
+I write things down so I don't have to learn them twice: [research on AI tutors and dropout](/papers/do-ai-tutors-help), [essays](/posts/rip-ruby-on-rails), [conference talks](/talks/soflo-devcon-2025-vibe-coding) and [Code sets you free](/podcasts/your-enemies-while-learning-to-code), my podcast for people fighting their way into tech.
+
+Before all this I ran a software company and started 20+ others. A few worked. The ones that didn't taught me more.
+
+Today I teach AI Engineering and I'm choosing my next team.
