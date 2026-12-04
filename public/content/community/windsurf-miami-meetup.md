@@ -7,7 +7,7 @@ stage: organizer
 tldr: Organized the Windsurf Miami meetup as Windsurf's community representative.
 back:
   label: alejandro sánchez community
-  url: "/#community"
+  url: "/community"
 next:
   title: YouTube teaching
   url: "/community/youtube-teaching"

@@ -1,4 +1,7 @@
 ---
 label: podcasts
-hover: "podcasts · 2 · Host of Code sets you free — two episodes on fighting into tech."
+hover: "Inconsistent conversations with engineers, also other podcasts"
+order:
+  - the-struggles-when-learning-to-code
+  - your-enemies-while-learning-to-code
 ---

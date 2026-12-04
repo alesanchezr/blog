@@ -1,5 +1,9 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/tools", "destination": "/products", "permanent": true },
+    { "source": "/tools/:path*", "destination": "/products/:path*", "permanent": true }
+  ],
   "rewrites": [{ "source": "/((?!content/).*)", "destination": "/index.html" }]
 }

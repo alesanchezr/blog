@@ -8,7 +8,7 @@ video: https://youtu.be/f7-2P_9rQK4
 tldr: Crash-course Python workshop for Tech Hub South Florida — data science and ML as the pull, fundamentals as the path in.
 back:
   label: alejandro sánchez talks
-  url: "/#talks"
+  url: "/talks"
 resources:
   - kind: watch
     label: YouTube

@@ -6,7 +6,7 @@ PM-facing product truth for **alesanchezr.com** (personal site). Engineering det
 
 ## 1. What it is
 
-A personal homepage and writing surface for Alejandro Sánchez: a quiet, icon-driven index of me, papers, writing, tools, podcasts, talks, and awards, plus markdown detail pages for ventures, posts, talks (with embeddable video), podcasts (audio embed or scrubber, chapters, listen/transcript links), papers (abstract, cite, bibtex), and tools (why, install, links). Bets and causes content is retained under `src/content/` but deferred from the homepage for now.
+A personal homepage and writing surface for Alejandro Sánchez: a quiet, icon-driven index of me, papers, writing, products, podcasts, talks, and awards, plus markdown detail pages for ventures, posts, talks (with embeddable video), podcasts (audio embed or scrubber, chapters, listen/transcript links), papers (abstract, cite, bibtex), and products (why, install, links). Bets and causes content is retained under `src/content/` but deferred from the homepage for now.
 
 ---
 
@@ -48,19 +48,20 @@ One place to meet Alejandro — name first, strong opinions second — then dril
 - Content as files: folder per type, file per item.
 - Me opens as its own page (`/me`): single profile file (`me/_meta.md`) with photo, short bio, fact rows, links — not a home accordion list.
 - Awards open as their own page (not a home accordion): short believable list with candid blurbs and announcement links.
-- Papers stay on the homepage accordion but each row opens a detail page (abstract, resources, citation, bibtex) via file drop under `public/content/papers/`.
-- Podcasts stay on the homepage accordion but each row opens a detail page (player, tl;dr, chapters, listen/transcript) via file drop under `public/content/podcasts/`.
-- Tools stay on the homepage accordion but each row opens a detail page (tagline, why, install, links) via file drop under `public/content/tools/`.
+- Accordion sections (`papers`, `writing`, `products`, `podcasts`, `talks`, `community`) show a quiet home preview (top 3 pinned + “see the rest →”) and a full index at `/{section}` with section-specific brag meta (products: kind/metric; writing: topics/minutes/date; papers: kind/outlet/signal; talks: event/reach; podcasts: role/show/episode/minutes; community: impact).
+- Papers detail pages: abstract, resources, citation, bibtex under `public/content/papers/`. Real entry: `ai-engineer-interview-questions`.
+- Podcasts detail pages: player, tl;dr, chapters under `public/content/podcasts/`.
+- Products detail pages: tagline, why, install, links under `public/content/products/`. Named **products** (not tools) so product sense is visible.
 - Talks are stage/panel/workshop appearances only (with video or deck when we have them).
-- Community is a separate homepage section for meetups, hackathons, organizing proof, and YouTube teaching — not mixed into talks.
+- Community is a separate section for meetups, hackathons, organizing proof, and YouTube teaching — not mixed into talks.
 
 ---
 
 ## 7. Scope
 
-**In:** Homepage personal-page design; section folders; themed markdown routes (`/posts`, `/talks`, `/community`, `/podcasts`, `/papers`, `/tools`, `/awards`, `/4geeks`, `/sanbra`, `/learnpack`); real talks under `src/content/talks/` + `public/content/talks/`; community/organizing under `src/content/community/` + `public/content/community/`.
+**In:** Homepage personal-page design; section folders; themed markdown routes (`/posts`, `/talks`, `/community`, `/podcasts`, `/papers`, `/products`, `/awards`, `/4geeks`, `/sanbra`, `/learnpack`); real talks under `src/content/talks/` + `public/content/talks/`; community/organizing under `src/content/community/` + `public/content/community/`.
 
-**Out (TBD):** Homepage bets/causes sections (content kept, deferred via `DEFERRED_SECTIONS`); real content for remaining invented placeholders (papers where still fictional); SSR of section lists; “show all” for long sections; CMS.
+**Out (TBD):** Homepage bets/causes sections (content kept, deferred via `DEFERRED_SECTIONS`); real content for remaining invented placeholders (papers where still fictional); SSR of section lists; CMS.
 
 **Podcasts:** Homepage `#podcasts` lists the two real *Code sets you free* episodes Alejandro hosted (with Tomás González). Index under `src/content/podcasts/`; detail under `public/content/podcasts/` with Spotify embed + Buzzsprout / show links.
 
@@ -75,7 +76,7 @@ Show hub: [learn.4geeks.com/podcast](https://learn.4geeks.com/podcast) · [Spoti
 
 **Writing:** Homepage `#writing` lists real essays. Hosted mirrors under `/posts/*` carry a `canonical` to the original URL (usually 4geeks.com) so this site does not steal SEO from the source; two older DEV posts are link-only.
 
-**Tools:** Homepage `#tools` lists real inventory (index under `src/content/tools/`, detail under `public/content/tools/`). Assets such as the Canis guide live under `public/tools/`.
+**Products:** Homepage `#products` previews the first three pinned products with kind/metric; `/products` is the full index (index under `src/content/products/`, detail under `public/content/products/`). Assets such as the Canis guide live under `public/products/`. Old `/tools` URLs permanently redirect to `/products`.
 
 | Slug | Status |
 |------|--------|
@@ -85,8 +86,7 @@ Show hub: [learn.4geeks.com/podcast](https://learn.4geeks.com/podcast) · [Spoti
 | `caxton` | Active — agent-operated CMS |
 | `mcp-server-standards` | Published as design pattern / article |
 | `onhundred` | In personal use |
-| `ai-engineer-interview-questions` | Published dataset (CC BY 4.0) |
-| `canis` | Discontinued (2010–2017); PDF guide at `/tools/guia-canis.pdf` |
+| `canis` | Discontinued (2010–2017); PDF guide at `/products/guia-canis.pdf` |
 | `learnpack-v2` | In design |
 | `restdb` | In design |
 
@@ -128,7 +128,7 @@ Corrected source of truth for talks and community proof (shipped on the site). D
 - **4Geeks events:** mostly under your supervision — 21,000+ RSVPs, 3,400 attendees.
 - **Windsurf Miami meetup:** organized as Windsurf community representative.
 - **eMerge Miami hackathon:** co-organizing the next edition (listed as 2026 on site).
-- **YouTube:** React tutorial ~55k views; Gitpod explainer for juniors; channels ~25k subscribers total.
+- **YouTube teaching** (`/community/youtube-teaching`): curated top tutorials Alejandro published on 4Geeks Academy channels (thumbnail + description list). Verified standouts: Gitpod explainer (`mwXUhqOHjzY`, ~11k), LearnPack (`noKAD-d_z3c`, ~7.2k), React interactive intro (`yRjmuLAH25s`, ~5.6k), HTML/CSS intros, scalable React architecture (`qqvJR1tTBbs`, 37 min), Vite React start, landing-page live class. Older “~55k React / ~25k subs” claim not verified against current public view counts — do not reinflate.
 
 ### Corrections and open gaps
 

@@ -1,14 +1,56 @@
 ---
 title: YouTube teaching
-venue: YouTube
+venue: YouTube · 4Geeks Academy
 date: ongoing
 minutes: 0
-stage: channels
-tldr: React tutorial at ~55k views, a Gitpod explainer for juniors, and channels totaling about 25k subscribers.
+stage: a selection
+tldr: Not the full catalog — just some of the tutorials I published, including a few of the top ones (React, Gitpod, LearnPack, HTML/CSS).
+tutorials:
+  - title: What is Gitpod and how to use it
+    url: https://www.youtube.com/watch?v=mwXUhqOHjzY
+    description: Cloud IDE walkthrough for juniors — open a repo in the browser, skip local setup friction, and start coding.
+    meta: "11k views · 13 min"
+  - title: What is LearnPack and how to use it
+    url: https://www.youtube.com/watch?v=noKAD-d_z3c
+    description: How the interactive, auto-graded tutorial runtime works inside the editor — the tool behind most of my exercise series.
+    meta: "7.2k views · 9 min"
+  - title: The architecture behind a scalable React.js application
+    url: https://www.youtube.com/watch?v=qqvJR1tTBbs
+    description: Environments, routing, layouts, state with useState/useReducer, and Context — the five pieces that keep a React app from collapsing as it grows.
+    meta: "2.9k views · 37 min"
+  - title: Introduction — React Interactive Tutorial Exercises
+    url: https://www.youtube.com/watch?v=yRjmuLAH25s
+    description: Opening lesson for the React exercise series I built — JSX, rendering, components, and how to practice before watching the solutions.
+    meta: "5.6k views · 3 min"
+  - title: How to start a React project using Vite
+    url: https://www.youtube.com/watch?v=Rfv8dlzwv-Q
+    description: Why module bundlers exist, what Vite gives you, and how to stand up a React template without drowning in config.
+    meta: "24 min"
+  - title: Introduction — HTML Interactive Exercises
+    url: https://www.youtube.com/watch?v=Vd2dby9ind4
+    description: First lesson of the HTML course I authored — tags, structure, and the interactive exercise format used across 4Geeks.
+    meta: "5.9k views · 3 min"
+  - title: Introduction — CSS Interactive Exercises
+    url: https://www.youtube.com/watch?v=BDKdUPDez-U
+    description: CSS from scratch in the interactive series — selectors, rules, and the three ways to attach styles.
+    meta: "3.7k views · 2 min"
+  - title: Build a landing page with HTML, CSS, and JavaScript
+    url: https://www.youtube.com/watch?v=Qm8wMrmdjrY
+    description: Live coding-bootcamp class — ship a real landing page and deploy it, the kind of project a boss actually asks for.
+    meta: "116 min · live class"
+resources:
+  - kind: channel
+    label: 4Geeks Academy on YouTube
+    meta: English
+    url: https://www.youtube.com/@4GeeksAcademy_
+  - kind: channel
+    label: 4Geeks Academy Español
+    meta: Spanish
+    url: https://www.youtube.com/c/4GeeksAcademy
 back:
   label: alejandro sánchez community
-  url: "/#community"
+  url: "/community"
 next: null
 ---
 
-Long-form teaching that sits next to the stage work: a React tutorial that crossed fifty-five thousand views, a Gitpod walkthrough aimed at juniors, and subscriber totals around twenty-five thousand across the channels.
+Long-form teaching next to the stage work. This page is a selection: some of the tutorials I published, and some of the ones that did best — not every clip, and not a ranked “best of” list.

@@ -6,7 +6,7 @@ deck: "We sorted 1,988 AI engineer interview questions from four public sources 
 canonical: "https://4geeks.com/en/blog/ai-engineer/ai-engineer-interview-questions"
 back:
   label: alejandro sánchez writing
-  url: "/#writing"
+  url: "/writing"
 ---
 We sorted 1,988 AI engineer interview questions from four public sources and found two rankings, not one. In the questions people reported from real interviews, the repeats are defending a project you shipped, keeping an AI agent from failing in production, and choosing a vector index.
 

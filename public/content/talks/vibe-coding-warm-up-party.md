@@ -8,7 +8,7 @@ video: https://www.youtube.com/live/yDjMlrKaiN4
 tldr: Bilingual vibe-coding livestream with a Windsurf forward-deployed engineer as guest. 567 attendees — the most recent AI-era talk tied to the Windsurf community role.
 back:
   label: alejandro sánchez talks
-  url: "/#talks"
+  url: "/talks"
 resources:
   - kind: watch
     label: YouTube livestream

@@ -8,7 +8,7 @@ video: https://youtu.be/tmM8fdjAeYA
 tldr: Spanish talk for Nuwe on moving from junior to senior — ownership, judgment, and the work beyond writing code.
 back:
   label: alejandro sánchez talks
-  url: "/#talks"
+  url: "/talks"
 resources:
   - kind: watch
     label: YouTube

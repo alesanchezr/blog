@@ -1,0 +1,41 @@
+---
+title: LearnPack
+tagline: Turn any topic into interactive learning packages with AI — lessons, quizzes, tutor, export
+license: open source
+downloads: 88,268 VS Code installs
+why: Training should ship from an idea or document in minutes, not months of authoring.
+install: npm install -g @learnpack/learnpack
+back:
+  label: alejandro sánchez products
+  url: "/products"
+links:
+  - kind: web
+    label: learnpack.co
+    meta: create a course from a short brief
+    url: https://learnpack.co
+  - kind: web
+    label: Product page
+    meta: 4Geeks Academy
+    url: https://4geeksacademy.com/en/learnpack
+  - kind: github
+    label: Source code
+    meta: learnpack/learnpack
+    url: https://github.com/learnpack/learnpack
+  - kind: vs code
+    label: LearnPack for VS Code
+    meta: included in the 88,268 installs
+    url: /products/learnpack-vscode
+next:
+  title: "LearnPack for VS Code"
+  url: "/products/learnpack-vscode"
+---
+
+LearnPack turns a topic, brief, or document into an interactive learning package — lessons, quizzes, challenges, and an AI tutor — that you can refine in chat and export (including SCORM) into the LMS or editor you already use.
+
+It started as an open-source runtime for interactive, auto-graded exercises (a repo with `learn.json`, step folders, instant tests) and still runs in the browser, VS Code, Gitpod, and Codespaces. Coding tutorials are one strong use case, not the ceiling: the same engine serves corporate training, multilingual courses, and any subject you can describe.
+
+Today the product surface is [learnpack.co](https://learnpack.co): generate a course from a short brief, then chat with Rigobot to add examples, exercises, translations, or last-mile edits before publishing. Rigobot also mentors learners in context without handing over the answer.
+
+**Who it is for.** Teams and teachers who need interactive training without a months-long authoring cycle. Learners who want practice and a tutor, not a video dump. Companies that already use it behind 4Geeks training (and the upcoming LearnPack v2).
+
+**Impact.** Mid-2025 product figures: 88,268 VS Code Marketplace installs, 4,000+ students across 6 countries, and 1,000+ open-source tutorials — plus the broader learnpack.co course-generation platform.

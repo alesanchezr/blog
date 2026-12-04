@@ -6,7 +6,7 @@ deck: "Short answer: To use Claude, Anthropic's AI assistant, open it at claude.
 canonical: "https://4geeks.com/en/blog/ai-tools/how-to-use-claude"
 back:
   label: alejandro sánchez writing
-  url: "/#writing"
+  url: "/writing"
 ---
 **Short answer:** To use Claude, Anthropic's AI assistant, open it at claude.ai or in the desktop or mobile app, pick a model and give it a real task with a full brief: goal, background, source material and desired format. It works best when you attach the actual files, say who the output is for and ask for revisions.
 

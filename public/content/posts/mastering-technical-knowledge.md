@@ -6,7 +6,7 @@ deck: "Today's traditional teaching methods for achieving mastery and technical 
 canonical: "https://4geeks.com/en/blog/ai-powered-learning/mastering-technical-knowledge"
 back:
   label: alejandro sánchez writing
-  url: "/#writing"
+  url: "/writing"
 ---
 **Abstract**
 

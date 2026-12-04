@@ -8,7 +8,7 @@ video: https://www.youtube.com/live/1qPZmuap9JQ
 tldr: Panelist with industry peers on the closing day of Miami ML/AI Meetup Week, streamed from 4Geeks with Data Science Salon.
 back:
   label: alejandro sánchez talks
-  url: "/#talks"
+  url: "/talks"
 resources:
   - kind: watch
     label: YouTube livestream

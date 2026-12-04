@@ -31,9 +31,12 @@ export const SECTION_ICONS: Record<SectionId | DeferredSectionId, ComponentChild
       <path d="M14.5 6.5l3 3" />
     </Svg>
   ),
-  tools: (
+  products: (
     <Svg>
-      <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />
+      <rect x="4" y="4" width="7" height="7" rx="1" />
+      <rect x="13" y="4" width="7" height="7" rx="1" />
+      <rect x="4" y="13" width="7" height="7" rx="1" />
+      <rect x="13" y="13" width="7" height="7" rx="1" />
     </Svg>
   ),
   podcasts: (

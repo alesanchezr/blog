@@ -1,4 +1,8 @@
 ---
 label: papers
-hover: "papers · [n] · [one candid line about my papers]"
+hover: "Authored studies and publications"
+order:
+  - ai-engineer-interview-questions
+  - do-ai-tutors-help
+  - measuring-cognitive-engagement
 ---

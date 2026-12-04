@@ -1,12 +1,20 @@
 import { MarkdownViewer } from './MarkdownViewer'
 import { site } from '../lib/content'
-import { toEmbedSrc } from '../lib/videoEmbed'
+import { toEmbedSrc, youtubeThumbnailUrl } from '../lib/videoEmbed'
 
 export type TalkResource = {
   kind: string
   label: string
   meta?: string
   url: string
+}
+
+export type TalkTutorial = {
+  title: string
+  url: string
+  description?: string
+  meta?: string
+  thumbnail?: string
 }
 
 export type TalkMeta = {
@@ -20,6 +28,7 @@ export type TalkMeta = {
   image?: string
   imageCaption?: string
   tldr?: string
+  tutorials?: TalkTutorial[]
   resources?: TalkResource[]
   back?: {
     label: string
@@ -40,7 +49,7 @@ type TalkPageProps = {
 export function TalkPage({ meta, html, onNavigate }: TalkPageProps) {
   const back = meta.back ?? {
     label: 'alejandro sánchez talks',
-    url: '/#talks',
+    url: '/talks',
   }
 
   const embedSrc = toEmbedSrc(meta.video)
@@ -118,6 +127,46 @@ export function TalkPage({ meta, html, onNavigate }: TalkPageProps) {
         <div class="talk__body">
           <MarkdownViewer html={html} />
         </div>
+      ) : null}
+
+      {meta.tutorials && meta.tutorials.length > 0 ? (
+        <ul class="talk__tutorials" aria-label="Tutorials">
+          {meta.tutorials.map((tutorial) => {
+            const thumb = youtubeThumbnailUrl(tutorial.url, tutorial.thumbnail)
+            return (
+              <li key={tutorial.url} class="talk__tutorial">
+                <a
+                  class="talk__tutorial-link"
+                  href={tutorial.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {thumb ? (
+                    <img
+                      class="talk__tutorial-thumb"
+                      src={thumb}
+                      alt=""
+                      width={160}
+                      height={90}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <span class="talk__tutorial-thumb talk__tutorial-thumb--empty" aria-hidden="true" />
+                  )}
+                  <span class="talk__tutorial-copy">
+                    <span class="talk__tutorial-title">{tutorial.title}</span>
+                    {tutorial.description ? (
+                      <span class="talk__tutorial-desc">{tutorial.description}</span>
+                    ) : null}
+                    {tutorial.meta ? (
+                      <span class="talk__tutorial-meta">{tutorial.meta}</span>
+                    ) : null}
+                  </span>
+                </a>
+              </li>
+            )
+          })}
+        </ul>
       ) : null}
 
       {meta.resources && meta.resources.length > 0 ? (

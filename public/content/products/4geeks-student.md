@@ -6,15 +6,15 @@ license: free
 why: Students should get coding AI without hand-editing secrets or Copilot config files.
 install: Install "4Geeks Student" from the VS Code Marketplace
 back:
-  label: alejandro sánchez tools
-  url: "/#tools"
+  label: alejandro sánchez products
+  url: "/products"
 links:
   - kind: web
     label: 4Geeks Academy
     url: https://4geeksacademy.com
 next:
   title: "Caxton: a CMS operated by AI agents"
-  url: "/tools/caxton"
+  url: "/products/caxton"
 ---
 
 4Geeks Student connects a learner’s 4Geeks (BreatheCode) account to VS Code. It signs in through the browser, stores the personal LLM proxy key in the system keychain (never as plain text), and registers 4Geeks models (for example DeepSeek) inside GitHub Copilot.

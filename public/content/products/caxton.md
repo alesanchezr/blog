@@ -4,8 +4,8 @@ tagline: A CMS designed to be operated by AI agents
 since: 2026
 why: A small team should run a large bilingual site around the clock without losing control.
 back:
-  label: alejandro sánchez tools
-  url: "/#tools"
+  label: alejandro sánchez products
+  url: "/products"
 links:
   - kind: web
     label: How we run our website with AI agents
@@ -21,7 +21,7 @@ links:
     url: /posts/agent-guardrails-are-architecture-not-prompts
 next:
   title: "MCP Server Standards"
-  url: "/tools/mcp-server-standards"
+  url: "/products/mcp-server-standards"
 ---
 
 Caxton manages full sites — pages, blog, landings, products, SEO, translations, media — through a single MCP server. Four pieces matter:

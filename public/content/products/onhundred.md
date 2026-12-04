@@ -1,19 +1,19 @@
 ---
 title: OnHundred
-tagline: Map your 100 recurring loops — then automate, delegate, drop, or keep
+tagline: Protocol to automate your life with AI — map your 100 loops, then automate, delegate, drop, or keep
 since: 2026
 why: “Automate my life” should be a measurable system, not a vibe.
 back:
-  label: alejandro sánchez tools
-  url: "/#tools"
+  label: alejandro sánchez products
+  url: "/products"
 links:
   - kind: web
     label: Automata
     meta: public experiment
     url: https://automata.4geeks.com
 next:
-  title: "AI Engineer Interview Question Register"
-  url: "/tools/ai-engineer-interview-questions"
+  title: "Canis and Slim Canis"
+  url: "/products/canis"
 ---
 
 OnHundred is a method — backed by its own MCP server — for inventorying the ~100 recurring tasks (“loops”) in a person’s life and triaging each one: automate, delegate, eliminate, or keep.

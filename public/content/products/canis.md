@@ -5,13 +5,13 @@ since: 2010
 license: discontinued
 why: Proof that building infrastructure for other developers started long before LearnPack.
 back:
-  label: alejandro sánchez tools
-  url: "/#tools"
+  label: alejandro sánchez products
+  url: "/products"
 links:
   - kind: download
     label: Canis complete guide (PDF)
     meta: Spanish · 14 pages
-    url: /tools/guia-canis.pdf
+    url: /products/guia-canis.pdf
   - kind: github
     label: Canis
     meta: deprecated
@@ -22,7 +22,7 @@ links:
     url: https://github.com/alesanchezr/slimcanis
 next:
   title: "LearnPack v2"
-  url: "/tools/learnpack-v2"
+  url: "/products/learnpack-v2"
 ---
 
 Canis was the first major shared contribution: a PHP MVC framework for rapid development, built in 2010 before Laravel and Symfony dominated the ecosystem. It used Doctrine 2 as the ORM and a `Bindings.xml` file as the main controller. [Slim Canis](https://github.com/alesanchezr/slimcanis) was the lighter variant for RESTful APIs.

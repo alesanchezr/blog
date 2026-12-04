@@ -4,8 +4,8 @@ tagline: Design MCP servers so the server — not AGENT.md — guides the agent
 since: 2026
 why: Put the rules in code. The model can be wrong; the server still validates.
 back:
-  label: alejandro sánchez tools
-  url: "/#tools"
+  label: alejandro sánchez products
+  url: "/products"
 links:
   - kind: web
     label: How we run our website with AI agents
@@ -16,10 +16,10 @@ links:
     url: /posts/agent-guardrails-are-architecture-not-prompts
   - kind: web
     label: Caxton (reference implementation)
-    url: /tools/caxton
+    url: /products/caxton
 next:
   title: "OnHundred protocol"
-  url: "/tools/onhundred"
+  url: "/products/onhundred"
 ---
 
 MCP Server Standards is a design pattern for MCP servers that agents can operate without `AGENT.md` or client-side skills. The server itself is the graph that guides the agent. Caxton is the production reference implementation.

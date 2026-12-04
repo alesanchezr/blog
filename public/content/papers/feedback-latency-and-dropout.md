@@ -39,7 +39,7 @@ bibtex: |
 funding: "Funded by [FUNDER AND GRANT NUMBER] · © 2024 the authors · CC BY 4.0"
 back:
   label: alejandro sánchez papers
-  url: "/#papers"
+  url: "/papers"
 next:
   title: Open source curricula as a retention tool
   url: "/papers/open-source-curricula-retention"

@@ -7,7 +7,7 @@ stage: organizer
 tldr: Events run mostly under my supervision — 21,000+ RSVPs and 3,400 attendees across the program.
 back:
   label: alejandro sánchez community
-  url: "/#community"
+  url: "/community"
 next:
   title: Caracas Tech Meetup
   url: "/community/caracas-tech-meetup"

@@ -1,10 +1,31 @@
 import { useEffect, useState } from 'preact/hooks'
 import { me, sections, site, getSection, type SectionId } from '../lib/content'
+import {
+  PREVIEW_LIMIT,
+  formatPreviewMeta,
+  isPreviewSection,
+} from '../lib/previewMeta'
 import { SECTION_ICONS } from './SectionIcons'
 
 const PAGE_SECTIONS: Partial<Record<SectionId, string>> = {
   me: '/me',
   awards: '/awards',
+}
+
+function navigateInternal(
+  e: Event,
+  url: string,
+  onNavigate: (path: string) => void
+) {
+  if (
+    url.startsWith('http') ||
+    url.startsWith('mailto:') ||
+    url === '#'
+  ) {
+    return
+  }
+  e.preventDefault()
+  onNavigate(url)
 }
 
 function readHash(): SectionId | null {
@@ -52,6 +73,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const shownHover = hoverId ?? open
   const hoverSection = shownHover ? getSection(shownHover) : undefined
   const openSection = open ? getSection(open) : undefined
+  const previewItems = openSection
+    ? openSection.items.slice(0, PREVIEW_LIMIT)
+    : []
 
   return (
     <div class="home">
@@ -96,39 +120,43 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       <section
         id="home-list"
-        class="home__list"
-        hidden={!openSection}
+        class="home__preview"
+        hidden={!openSection || !isPreviewSection(openSection.id)}
       >
-        {openSection?.items.map((item, i) => (
-          <div
-            key={item.slug}
-            class="home__row"
-            style={{ animationDelay: `${i * 70}ms` }}
+        {openSection && isPreviewSection(openSection.id)
+          ? previewItems.map((item, i) => {
+              const meta = formatPreviewMeta(openSection.id, item)
+              return (
+                <a
+                  key={item.slug}
+                  class="home__preview-item"
+                  href={item.url}
+                  style={{ animationDelay: `${i * 70}ms` }}
+                  onClick={(e) => navigateInternal(e, item.url, onNavigate)}
+                  {...(item.url.startsWith('http')
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
+                >
+                  <span class="home__preview-title">{item.title}</span>
+                  {meta ? (
+                    <span class="home__preview-meta">{meta}</span>
+                  ) : null}
+                </a>
+              )
+            })
+          : null}
+        {openSection &&
+        isPreviewSection(openSection.id) &&
+        openSection.items.length > PREVIEW_LIMIT ? (
+          <button
+            type="button"
+            class="home__preview-more"
+            style={{ animationDelay: `${PREVIEW_LIMIT * 70}ms` }}
+            onClick={() => onNavigate(`/${openSection.id}`)}
           >
-            <span class="home__year">{item.year}</span>
-            <a
-              class="home__title"
-              href={item.url}
-              onClick={(e) => {
-                if (
-                  item.url.startsWith('http') ||
-                  item.url.startsWith('mailto:') ||
-                  item.url === '#'
-                ) {
-                  return
-                }
-                e.preventDefault()
-                onNavigate(item.url)
-              }}
-              {...(item.url.startsWith('http')
-                ? { target: '_blank', rel: 'noopener noreferrer' }
-                : {})}
-            >
-              {item.title}
-            </a>
-            <span class="home__venue">{item.venue}</span>
-          </div>
-        ))}
+            see the rest →
+          </button>
+        ) : null}
       </section>
 
       {site.featured && (

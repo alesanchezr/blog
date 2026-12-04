@@ -1,14 +1,14 @@
 import { MarkdownViewer } from './MarkdownViewer'
 import { site } from '../lib/content'
 
-export type ToolLink = {
+export type ProductLink = {
   kind: string
   label: string
   meta?: string
   url: string
 }
 
-export type ToolMeta = {
+export type ProductMeta = {
   title: string
   tagline?: string
   since?: string
@@ -17,7 +17,7 @@ export type ToolMeta = {
   downloads?: string
   why?: string
   install?: string
-  links?: ToolLink[]
+  links?: ProductLink[]
   back?: {
     label: string
     url: string
@@ -28,16 +28,16 @@ export type ToolMeta = {
   } | null
 }
 
-type ToolPageProps = {
-  meta: ToolMeta
+type ProductPageProps = {
+  meta: ProductMeta
   html: string
   onNavigate: (path: string) => void
 }
 
-export function ToolPage({ meta, html, onNavigate }: ToolPageProps) {
+export function ProductPage({ meta, html, onNavigate }: ProductPageProps) {
   const back = meta.back ?? {
-    label: 'alejandro sánchez tools',
-    url: '/#tools',
+    label: 'alejandro sánchez products',
+    url: '/products',
   }
 
   const metaParts = [
@@ -59,42 +59,42 @@ export function ToolPage({ meta, html, onNavigate }: ToolPageProps) {
   }
 
   return (
-    <article class="tool">
-      <a class="tool__back" href={back.url} onClick={handleBack}>
+    <article class="product">
+      <a class="product__back" href={back.url} onClick={handleBack}>
         ← {back.label}
       </a>
 
-      <h1 class="tool__title">{meta.title}</h1>
+      <h1 class="product__title">{meta.title}</h1>
 
-      {meta.tagline ? <p class="tool__tagline">{meta.tagline}</p> : null}
+      {meta.tagline ? <p class="product__tagline">{meta.tagline}</p> : null}
 
       {metaParts.length > 0 ? (
-        <p class="tool__meta">{metaParts.join(' · ')}</p>
+        <p class="product__meta">{metaParts.join(' · ')}</p>
       ) : null}
 
       {meta.why ? (
-        <p class="tool__why">
-          <span class="tool__why-label">why</span> {meta.why}
+        <p class="product__why">
+          <span class="product__why-label">why</span> {meta.why}
         </p>
       ) : null}
 
       {meta.install ? (
-        <pre class="tool__install">
+        <pre class="product__install">
           <code>{meta.install}</code>
         </pre>
       ) : null}
 
       {html ? (
-        <div class="tool__body">
+        <div class="product__body">
           <MarkdownViewer html={html} />
         </div>
       ) : null}
 
       {meta.links && meta.links.length > 0 ? (
-        <ul class="tool__links">
+        <ul class="product__links">
           {meta.links.map((link) => (
-            <li key={`${link.kind}-${link.label}`} class="tool__link">
-              <span class="tool__link-kind">{link.kind}</span>
+            <li key={`${link.kind}-${link.label}`} class="product__link">
+              <span class="product__link-kind">{link.kind}</span>
               <a
                 href={link.url}
                 onClick={(e) => handleInternal(e, link.url)}
@@ -105,7 +105,7 @@ export function ToolPage({ meta, html, onNavigate }: ToolPageProps) {
                 {link.label}
               </a>
               {link.meta ? (
-                <span class="tool__link-meta">{link.meta}</span>
+                <span class="product__link-meta">{link.meta}</span>
               ) : null}
             </li>
           ))}
@@ -113,8 +113,8 @@ export function ToolPage({ meta, html, onNavigate }: ToolPageProps) {
       ) : null}
 
       {meta.next?.title ? (
-        <p class="tool__next">
-          <span class="tool__next-label">next</span>{' '}
+        <p class="product__next">
+          <span class="product__next-label">next</span>{' '}
           <a
             href={meta.next.url}
             onClick={(e) => handleInternal(e, meta.next!.url)}
@@ -124,7 +124,7 @@ export function ToolPage({ meta, html, onNavigate }: ToolPageProps) {
         </p>
       ) : null}
 
-      <footer class="tool__footer">
+      <footer class="product__footer">
         {site.footer.map((link) => (
           <a key={link.label} href={link.url}>
             {link.label}

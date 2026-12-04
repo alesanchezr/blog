@@ -6,8 +6,8 @@ downloads: 88,268 installs
 why: Learn in the same tool you will use at work — no context switching.
 install: Install "LearnPack" from the VS Code Marketplace, then run learnpack start
 back:
-  label: alejandro sánchez tools
-  url: "/#tools"
+  label: alejandro sánchez products
+  url: "/products"
 links:
   - kind: web
     label: LearnPack product
@@ -22,7 +22,7 @@ links:
     url: https://learnpack.co
 next:
   title: "4Geeks Student for VS Code"
-  url: "/tools/4geeks-student"
+  url: "/products/4geeks-student"
 ---
 
 The LearnPack VS Code extension opens a tutorial inside the editor: step instructions in a panel, code in the editor, and tests on a button press. LearnPack detects where it is running and can open as a VS Code agent (`vscode`) or in the browser (`os`), depending on `learn.json`.

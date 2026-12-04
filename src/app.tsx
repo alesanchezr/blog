@@ -6,8 +6,15 @@ import { ThemeToggle } from './components/ThemeToggle'
 import { HomePage } from './components/HomePage'
 import { MePage } from './components/MePage'
 import { AwardsPage } from './components/AwardsPage'
+import { SectionIndexPage } from './components/SectionIndexPage'
+import { PREVIEW_SECTIONS, type PreviewSectionId } from './lib/previewMeta'
 import { PostPage, type PostMeta } from './components/PostPage'
-import { TalkPage, type TalkMeta, type TalkResource } from './components/TalkPage'
+import {
+  TalkPage,
+  type TalkMeta,
+  type TalkResource,
+  type TalkTutorial,
+} from './components/TalkPage'
 import {
   PodcastPage,
   type PodcastMeta,
@@ -21,10 +28,10 @@ import {
   type PaperResource,
 } from './components/PaperPage'
 import {
-  ToolPage,
-  type ToolMeta,
-  type ToolLink,
-} from './components/ToolPage'
+  ProductPage,
+  type ProductMeta,
+  type ProductLink,
+} from './components/ProductPage'
 import { parseFrontmatter } from './lib/parseFrontmatter'
 import './app.css'
 
@@ -57,8 +64,16 @@ function isPaperPath(pathname: string): boolean {
   return pathname.replace(/^\//, '').trim().startsWith('papers/')
 }
 
-function isToolPath(pathname: string): boolean {
-  return pathname.replace(/^\//, '').trim().startsWith('tools/')
+function isProductPath(pathname: string): boolean {
+  return pathname.replace(/^\//, '').trim().startsWith('products/')
+}
+
+function isSectionIndexPath(pathname: string): PreviewSectionId | null {
+  const path = pathname.replace(/^\//, '').trim()
+  if ((PREVIEW_SECTIONS as readonly string[]).includes(path)) {
+    return path as PreviewSectionId
+  }
+  return null
 }
 
 function isMePath(pathname: string): boolean {
@@ -98,6 +113,14 @@ type TalkResourceFrontmatter = {
   url?: string
 }
 
+type TalkTutorialFrontmatter = {
+  title?: string
+  url?: string
+  description?: string
+  meta?: string
+  thumbnail?: string
+}
+
 type TalkFrontmatter = {
   title?: string
   venue?: string
@@ -109,6 +132,7 @@ type TalkFrontmatter = {
   image?: string
   imageCaption?: string
   tldr?: string
+  tutorials?: TalkTutorialFrontmatter[]
   resources?: TalkResourceFrontmatter[]
   back?: { label?: string; url?: string }
   next?: { title?: string; url?: string } | null
@@ -173,14 +197,14 @@ type PaperFrontmatter = {
   next?: { title?: string; url?: string } | null
 }
 
-type ToolLinkFrontmatter = {
+type ProductLinkFrontmatter = {
   kind?: string
   label?: string
   meta?: string
   url?: string
 }
 
-type ToolFrontmatter = {
+type ProductFrontmatter = {
   title?: string
   tagline?: string
   since?: string | number
@@ -189,7 +213,7 @@ type ToolFrontmatter = {
   downloads?: string
   why?: string
   install?: string
-  links?: ToolLinkFrontmatter[]
+  links?: ProductLinkFrontmatter[]
   back?: { label?: string; url?: string }
   next?: { title?: string; url?: string } | null
 }
@@ -205,7 +229,7 @@ function toPostMeta(data: PostFrontmatter, fallbackTitle: string): PostMeta {
     back: data.back?.label
       ? {
           label: data.back.label,
-          url: data.back.url ?? '/#writing',
+          url: data.back.url ?? '/writing',
         }
       : undefined,
     next: data.next?.title
@@ -229,6 +253,21 @@ function toTalkMeta(data: TalkFrontmatter, fallbackTitle: string): TalkMeta {
         }))
     : []
 
+  const tutorials: TalkTutorial[] = Array.isArray(data.tutorials)
+    ? data.tutorials
+        .filter(
+          (t): t is TalkTutorialFrontmatter & { title: string; url: string } =>
+            Boolean(t?.title?.trim() && t?.url?.trim()),
+        )
+        .map((t) => ({
+          title: t.title.trim(),
+          url: t.url.trim(),
+          description: t.description?.trim() || undefined,
+          meta: t.meta?.trim() || undefined,
+          thumbnail: t.thumbnail?.trim() || undefined,
+        }))
+    : []
+
   const venue = data.venue ?? ''
   const stage = data.stage
   const videoCaption =
@@ -246,11 +285,12 @@ function toTalkMeta(data: TalkFrontmatter, fallbackTitle: string): TalkMeta {
     image: data.image?.trim() || undefined,
     imageCaption: data.imageCaption?.trim() || undefined,
     tldr: data.tldr,
+    tutorials: tutorials.length > 0 ? tutorials : undefined,
     resources: resources.length > 0 ? resources : undefined,
     back: data.back?.label
       ? {
           label: data.back.label,
-          url: data.back.url ?? '/#talks',
+          url: data.back.url ?? '/talks',
         }
       : undefined,
     next: data.next?.title
@@ -287,7 +327,7 @@ function toPodcastMeta(data: PodcastFrontmatter, fallbackTitle: string): Podcast
     back: data.back?.label
       ? {
           label: data.back.label,
-          url: data.back.url ?? '/#podcasts',
+          url: data.back.url ?? '/podcasts',
         }
       : undefined,
     next: data.next?.title
@@ -359,7 +399,7 @@ function toPaperMeta(data: PaperFrontmatter, fallbackTitle: string): PaperMeta {
     back: data.back?.label
       ? {
           label: data.back.label,
-          url: data.back.url ?? '/#papers',
+          url: data.back.url ?? '/papers',
         }
       : undefined,
     next: data.next?.title
@@ -371,10 +411,10 @@ function toPaperMeta(data: PaperFrontmatter, fallbackTitle: string): PaperMeta {
   }
 }
 
-function toToolMeta(data: ToolFrontmatter, fallbackTitle: string): ToolMeta {
-  const links: ToolLink[] = Array.isArray(data.links)
+function toProductMeta(data: ProductFrontmatter, fallbackTitle: string): ProductMeta {
+  const links: ProductLink[] = Array.isArray(data.links)
     ? data.links
-        .filter((l): l is ToolLinkFrontmatter & { label: string } => Boolean(l?.label))
+        .filter((l): l is ProductLinkFrontmatter & { label: string } => Boolean(l?.label))
         .map((l) => ({
           kind: l.kind ?? 'link',
           label: l.label,
@@ -396,7 +436,7 @@ function toToolMeta(data: ToolFrontmatter, fallbackTitle: string): ToolMeta {
     back: data.back?.label
       ? {
           label: data.back.label,
-          url: data.back.url ?? '/#tools',
+          url: data.back.url ?? '/products',
         }
       : undefined,
     next: data.next?.title
@@ -418,7 +458,7 @@ export function App() {
   const [talkMeta, setTalkMeta] = useState<TalkMeta | null>(null)
   const [podcastMeta, setPodcastMeta] = useState<PodcastMeta | null>(null)
   const [paperMeta, setPaperMeta] = useState<PaperMeta | null>(null)
-  const [toolMeta, setToolMeta] = useState<ToolMeta | null>(null)
+  const [productMeta, setProductMeta] = useState<ProductMeta | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -438,7 +478,12 @@ export function App() {
   }
 
   useEffect(() => {
-    if (isHomePath(pathname) || isMePath(pathname) || isAwardsPath(pathname)) {
+    if (
+      isHomePath(pathname) ||
+      isMePath(pathname) ||
+      isAwardsPath(pathname) ||
+      isSectionIndexPath(pathname)
+    ) {
       setLoading(false)
       setError(null)
       setHtml('')
@@ -446,7 +491,7 @@ export function App() {
       setTalkMeta(null)
       setPodcastMeta(null)
       setPaperMeta(null)
-      setToolMeta(null)
+      setProductMeta(null)
       return
     }
 
@@ -457,7 +502,7 @@ export function App() {
     setTalkMeta(null)
     setPodcastMeta(null)
     setPaperMeta(null)
-    setToolMeta(null)
+    setProductMeta(null)
 
     fetch(contentUrl)
       .then(async (res) => {
@@ -524,14 +569,14 @@ export function App() {
           return
         }
 
-        if (isToolPath(pathname)) {
-          const { data, body } = parseFrontmatter<ToolFrontmatter>(text)
-          const slug = pathname.split('/').filter(Boolean).pop() ?? 'tool'
-          const meta = toToolMeta(data, slug)
+        if (isProductPath(pathname)) {
+          const { data, body } = parseFrontmatter<ProductFrontmatter>(text)
+          const slug = pathname.split('/').filter(Boolean).pop() ?? 'product'
+          const meta = toProductMeta(data, slug)
           const result = marked(body)
           const rendered = result instanceof Promise ? await result : result
           if (cancelled) return
-          setToolMeta(meta)
+          setProductMeta(meta)
           setHtml(externalLinksNewTab(typeof rendered === 'string' ? rendered : ''))
           return
         }
@@ -576,6 +621,19 @@ export function App() {
       <>
         <ThemeToggle />
         <AwardsPage onNavigate={handleNavigate} />
+      </>
+    )
+  }
+
+  const sectionIndexId = isSectionIndexPath(pathname)
+  if (sectionIndexId) {
+    return (
+      <>
+        <ThemeToggle />
+        <SectionIndexPage
+          sectionId={sectionIndexId}
+          onNavigate={handleNavigate}
+        />
       </>
     )
   }
@@ -640,11 +698,11 @@ export function App() {
     )
   }
 
-  if (isToolPath(pathname) && toolMeta) {
+  if (isProductPath(pathname) && productMeta) {
     return (
       <>
         <ThemeToggle />
-        <ToolPage meta={toolMeta} html={html} onNavigate={handleNavigate} />
+        <ProductPage meta={productMeta} html={html} onNavigate={handleNavigate} />
       </>
     )
   }

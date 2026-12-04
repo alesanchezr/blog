@@ -9,7 +9,7 @@ audio: "https://open.spotify.com/embed/episode/7kloX4CA7VBBLsZS4eeROE"
 tldr: Leo’s second attempt at coding after a failed college start — support and perseverance beat the first try.
 back:
   label: alejandro sánchez podcasts
-  url: "/#podcasts"
+  url: "/podcasts"
 resources:
   - kind: play
     label: Listen on Spotify

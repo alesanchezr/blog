@@ -5,7 +5,7 @@ minutes: 2
 deck: "A short example post so the single-post layout can be checked quickly."
 back:
   label: alejandro sánchez writing
-  url: "/#writing"
+  url: "/writing"
 ---
 
 This is a **sample** markdown file. It loads via `fetch` and is rendered here.

@@ -5,13 +5,13 @@ since: 2026
 license: in design
 why: Turn any REST API into a SQL-queryable store that stays fresh and feeds a CMS without duplicates.
 back:
-  label: alejandro sánchez tools
-  url: "/#tools"
+  label: alejandro sánchez products
+  url: "/products"
 links:
   - kind: web
     label: Related — Caxton CMS
     meta: intended CMS sync target
-    url: /tools/caxton
+    url: /products/caxton
 next: null
 ---
 

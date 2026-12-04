@@ -19,7 +19,8 @@ export function toEmbedSrc(video: string | undefined | null): string | null {
   return trimmed
 }
 
-function extractYouTubeId(url: string): string | null {
+/** YouTube watch / youtu.be / embed / shorts / bare id → video id, else null. */
+export function extractYouTubeId(url: string): string | null {
   try {
     const parsed = new URL(url)
     const host = parsed.hostname.replace(/^www\./, '')
@@ -49,6 +50,19 @@ function extractYouTubeId(url: string): string | null {
   }
 
   return null
+}
+
+/** Prefer explicit thumb; otherwise derive from a YouTube URL. */
+export function youtubeThumbnailUrl(
+  url: string | undefined | null,
+  thumbnail?: string | null,
+): string | null {
+  const explicit = thumbnail?.trim()
+  if (explicit) return explicit
+  if (!url) return null
+  const id = extractYouTubeId(url.trim())
+  if (!id) return null
+  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
 }
 
 /** Parse `t=` / `start=` (seconds or 1h2m3s) from a YouTube URL. */

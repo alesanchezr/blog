@@ -7,7 +7,7 @@ export const SECTION_ORDER = [
   'me',
   'papers',
   'writing',
-  'tools',
+  'products',
   'podcasts',
   'talks',
   'community',
@@ -24,6 +24,26 @@ export type ContentItem = {
   venue: string
   url: string
   blurb?: string
+  /** Shared preview signals */
+  date?: string
+  minutes?: number
+  /** products */
+  kind?: string
+  metric?: string
+  /** writing */
+  topics?: string[]
+  /** papers */
+  outlet?: string
+  signal?: string
+  /** talks */
+  event?: string
+  reach?: string
+  /** podcasts */
+  role?: string
+  show?: string
+  episode?: string
+  /** community */
+  impact?: string
 }
 
 export type Section = {
@@ -73,12 +93,71 @@ type ItemFrontmatter = {
   venue?: string
   url?: string
   blurb?: string
+  date?: string
+  minutes?: number | string
+  kind?: string
+  metric?: string
+  topics?: string[]
+  outlet?: string
+  signal?: string
+  event?: string
+  reach?: string
+  role?: string
+  show?: string
+  episode?: string | number
+  impact?: string
+}
+
+function optionalString(value: unknown): string | undefined {
+  if (value == null) return undefined
+  const s = String(value).trim()
+  return s || undefined
+}
+
+function optionalMinutes(value: unknown): number | undefined {
+  if (value == null || value === '') return undefined
+  const n = Number(value)
+  return Number.isFinite(n) ? n : undefined
+}
+
+function optionalTopics(value: unknown): string[] | undefined {
+  if (!Array.isArray(value)) return undefined
+  const topics = value
+    .map((t) => String(t).trim())
+    .filter(Boolean)
+  return topics.length > 0 ? topics : undefined
+}
+
+function toContentItem(slug: string, data: ItemFrontmatter): ContentItem {
+  return {
+    slug,
+    year: String(data.year ?? ''),
+    title: data.title ?? slug,
+    venue: data.venue ?? '',
+    url: data.url ?? '#',
+    blurb: data.blurb?.trim() ? data.blurb.trim() : undefined,
+    date: optionalString(data.date),
+    minutes: optionalMinutes(data.minutes),
+    kind: optionalString(data.kind),
+    metric: optionalString(data.metric),
+    topics: optionalTopics(data.topics),
+    outlet: optionalString(data.outlet),
+    signal: optionalString(data.signal),
+    event: optionalString(data.event),
+    reach: optionalString(data.reach),
+    role: optionalString(data.role),
+    show: optionalString(data.show),
+    episode: optionalString(data.episode),
+    impact: optionalString(data.impact),
+  }
 }
 
 type MetaFrontmatter = {
   label?: string
   hover?: string
   intro?: string
+  /** Optional slug pin-order; listed items first, rest keep year/slug sort. */
+  order?: string[]
 }
 
 type MeFrontmatter = MetaFrontmatter & {
@@ -196,16 +275,19 @@ function loadSections(meProfile: MeProfile): Section[] {
     }
 
     const bucket = byFolder.get(id)
+    const pinOrder = Array.isArray(bucket?.meta?.order)
+      ? bucket.meta.order
+          .map((slug) => String(slug).trim())
+          .filter(Boolean)
+      : []
+    const pinIndex = new Map(pinOrder.map((slug, i) => [slug, i]))
+
     const items: ContentItem[] = (bucket?.items ?? [])
-      .map(({ slug, data }) => ({
-        slug,
-        year: String(data.year ?? ''),
-        title: data.title ?? slug,
-        venue: data.venue ?? '',
-        url: data.url ?? '#',
-        blurb: data.blurb?.trim() ? data.blurb.trim() : undefined,
-      }))
+      .map(({ slug, data }) => toContentItem(slug, data))
       .sort((a, b) => {
+        const aPin = pinIndex.has(a.slug) ? pinIndex.get(a.slug)! : Number.POSITIVE_INFINITY
+        const bPin = pinIndex.has(b.slug) ? pinIndex.get(b.slug)! : Number.POSITIVE_INFINITY
+        if (aPin !== bPin) return aPin - bPin
         const yearDiff = Number(b.year) - Number(a.year)
         if (yearDiff !== 0) return yearDiff
         return a.slug.localeCompare(b.slug)

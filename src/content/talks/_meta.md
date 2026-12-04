@@ -1,4 +1,8 @@
 ---
 label: talks
-hover: "talks · 13 · Stages, panels, and workshops — recorded when we can."
+hover: "Sometimes I go out and talk to a bunch of people using a mic"
+order:
+  - soflo-devcon-2025-vibe-coding
+  - vibe-coding-warm-up-party
+  - soflo-devcon-2022-junior-to-senior
 ---

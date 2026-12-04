@@ -1,6 +1,6 @@
 ---
-year: ""
-title: "YouTube teaching"
-venue: "React tutorial ~55k views · ~25k subscribers"
-url: "/community/youtube-teaching"
+title: YouTube teaching
+venue: Some tutorials · including a few of the top ones
+url: /community/youtube-teaching
+impact: tutorials · teaching library
 ---

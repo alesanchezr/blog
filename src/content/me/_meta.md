@@ -1,6 +1,6 @@
 ---
 label: me
-hover: "me · who I am · AI education, agents, developer communities"
+hover: "Who I am in a nutshell and my resumes"
 photo: "/me/alejandro.jpg"
 name: Alejandro Sánchez
 headline: I teach developers and companies to build with AI

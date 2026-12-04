@@ -50,7 +50,7 @@ type PostPageProps = {
 export function PostPage({ meta, html, onNavigate }: PostPageProps) {
   const back = meta.back ?? {
     label: 'alejandro sánchez writing',
-    url: '/#writing',
+    url: '/writing',
   }
   const canonical = meta.canonical?.trim() || undefined
   const isExternalCanonical =

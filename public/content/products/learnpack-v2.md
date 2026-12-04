@@ -5,19 +5,19 @@ since: 2026
 license: in design
 why: Sell AI adoption with evidence — graded deliveries and where teams get stuck — not just course seats.
 back:
-  label: alejandro sánchez tools
-  url: "/#tools"
+  label: alejandro sánchez products
+  url: "/products"
 links:
   - kind: web
     label: LearnPack today
     meta: open-source CLI and platform
-    url: /tools/learnpack
+    url: /products/learnpack
   - kind: web
     label: learnpack.co
     url: https://learnpack.co
 next:
   title: "restdb"
-  url: "/tools/restdb"
+  url: "/products/restdb"
 ---
 
 LearnPack v2 is in design: take LearnPack to the cloud for companies so each employee takes a course without installing anything.

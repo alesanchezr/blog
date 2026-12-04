@@ -48,7 +48,7 @@ function formatDuration(minutes: number): string {
 export function PodcastPage({ meta, html, onNavigate }: PodcastPageProps) {
   const back = meta.back ?? {
     label: 'alejandro sánchez podcasts',
-    url: '/#podcasts',
+    url: '/podcasts',
   }
 
   const embedSrc = toEmbedSrc(meta.audio)

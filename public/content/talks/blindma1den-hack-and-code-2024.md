@@ -8,7 +8,7 @@ video: https://www.youtube.com/live/_qe-sCiuI14
 tldr: Spanish-language talk on developer skills for the next decade, streamed at a cybersecurity creator's Hack & Code event.
 back:
   label: alejandro sánchez talks
-  url: "/#talks"
+  url: "/talks"
 resources:
   - kind: watch
     label: YouTube livestream

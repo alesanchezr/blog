@@ -9,7 +9,7 @@ videoCaption: GeekCon 2021 · full livestream
 tldr: GeekCon 2021 — ten things I wish someone had told me while learning to code, from method and mentors to not drowning in tutorials.
 back:
   label: alejandro sánchez talks
-  url: "/#talks"
+  url: "/talks"
 resources:
   - kind: watch
     label: YouTube livestream

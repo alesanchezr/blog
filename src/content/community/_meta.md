@@ -1,4 +1,8 @@
 ---
 label: community
 hover: "community · 5 · Meetups, hackathons, and the rooms I filled."
+order:
+  - caracas-tech-meetup
+  - 4geeks-community-events
+  - youtube-teaching
 ---

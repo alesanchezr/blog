@@ -7,7 +7,7 @@ stage: founder & host
 tldr: Founded and hosted a monthly meetup that sold out a 526-seat amphitheater for twelve editions; later launched meetups in Mexico City, Santiago (with Start-Up Chile), and three other cities.
 back:
   label: alejandro sánchez community
-  url: "/#community"
+  url: "/community"
 next:
   title: Windsurf Miami meetup
   url: "/community/windsurf-miami-meetup"

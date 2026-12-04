@@ -65,7 +65,7 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
 
   const back = meta.back ?? {
     label: 'alejandro sánchez papers',
-    url: '/#papers',
+    url: '/papers',
   }
 
   const venueHead = [meta.status, meta.venue].filter(Boolean).join(' ')

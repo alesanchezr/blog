@@ -1,4 +1,8 @@
 ---
 label: writing
-hover: "writing · essays, guides, and notes on AI, teaching, and building"
+hover: "Quotidian writing about my findings on tech and architecture"
+order:
+  - agent-guardrails-are-architecture-not-prompts
+  - how-ai-agents-shipped-990-edits-through-one-mcp-server
+  - ai-literacy
 ---

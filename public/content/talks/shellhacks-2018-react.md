@@ -7,7 +7,7 @@ stage: workshop
 tldr: Hands-on React workshop at FIU's ShellHacks — components, props, state, and a live CodeSandbox audio player.
 back:
   label: alejandro sánchez talks
-  url: "/#talks"
+  url: "/talks"
 resources:
   - kind: deck
     label: Slides
