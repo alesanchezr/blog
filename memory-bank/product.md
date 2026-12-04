@@ -124,8 +124,8 @@ Corrected source of truth for talks and community proof (shipped on the site). D
 
 ### Community / organizing / teaching (homepage `community` section — not talks)
 
-- **Caracas Tech Meetup:** founded and hosted; 12 monthly editions; sold out a 526-seat amphitheater each time; later launched meetups in Mexico City, Santiago (with Start-Up Chile), and 3 other cities. **Year of the Caracas run still unconfirmed.**
-- **4Geeks events:** mostly under your supervision — 21,000+ RSVPs, 3,400 attendees.
+- **Caracas Tech Meetup / The TechMeetup / The Tech Meeting:** founded and hosted in Caracas — **12 monthly editions**, **526-seat amphitheater**; chapters in **Mexico City**, **Santiago (with Start-Up Chile)**, and **3 other cities**. Run attested **2013–2014** ([CCS Tech MeetUp](https://www.youtube.com/watch?v=z1vKJwkCUtM) Sep 2013 on old 4Geeks channel; May 2014 edition also documented). LinkedIn self-report: **20,000+ attendees** aggregate for “The Tech Meeting.” 4Geeks history names The TechMeetup as the monthly Caracas ecosystem event. **Still missing:** names of the 3 other chapter cities; per-city attendance. Note: today’s [ccstechmeetup.com](https://ccstechmeetup.com/) is a *different* Caracas meetup (Ecosistema Startup Venezuela organizers) — do not conflate with Alejandro’s 2013–2014 run.
+- **4Geeks events:** mostly under your supervision — 21,000+ RSVPs, 3,400 attendees (broader academy-era program; distinct from the Tech Meetup series total).
 - **Windsurf Miami meetup:** organized as Windsurf community representative.
 - **eMerge Miami hackathon:** co-organizing the next edition (listed as 2026 on site).
 - **YouTube teaching** (`/community/youtube-teaching`): curated top tutorials Alejandro published on 4Geeks Academy channels (thumbnail + description list). Verified standouts: Gitpod explainer (`mwXUhqOHjzY`, ~11k), LearnPack (`noKAD-d_z3c`, ~7.2k), React interactive intro (`yRjmuLAH25s`, ~5.6k), HTML/CSS intros, scalable React architecture (`qqvJR1tTBbs`, 37 min), Vite React start, landing-page live class. Older “~55k React / ~25k subs” claim not verified against current public view counts — do not reinflate.
@@ -135,4 +135,4 @@ Corrected source of truth for talks and community proof (shipped on the site). D
 - A prior note calling `tmM8fdjAeYA` a Chile Node.js community talk was **wrong** — YouTube metadata is Nuwe, June 2021.
 - `f7-2P_9rQK4` is a Tech Hub Lunch & Learn Python workshop with Alejandro instructing, **not** a SoFloDevCon organizers reel.
 - SoFloDevCon confirmed years on record: **2022** (From Junior to Senior + deck) and **2025** (AI Unleashed / vibe coding). Resume “annual speaker” may be fairer now but still needs any other years before claiming every year on the site.
-- Still missing: Chile’s largest Node.js community name and talk year (no verified link yet); Caracas Tech Meetup calendar year; other SoFloDevCon years beyond 2022/2025 if any.
+- Still missing: Chile’s largest Node.js community name and talk year (no verified link yet); other SoFloDevCon years beyond 2022/2025 if any.

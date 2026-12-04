@@ -13,4 +13,4 @@ next:
   url: "/community/caracas-tech-meetup"
 ---
 
-Meetups, workshops, and community nights for the 4Geeks network. The numbers that stick: more than twenty-one thousand RSVPs and thirty-four hundred people who actually showed up.
+Meetups, workshops, and community nights for the 4Geeks network after the academy years — a broader program than the early [Tech Meetup](/community/caracas-tech-meetup) series. The numbers that stick: more than twenty-one thousand RSVPs and thirty-four hundred people who actually showed up.
