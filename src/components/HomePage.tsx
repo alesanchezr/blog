@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks'
-import { sections, site, getSection, type SectionId } from '../lib/content'
+import { me, sections, site, getSection, type SectionId } from '../lib/content'
 import { SECTION_ICONS } from './SectionIcons'
 
 const PAGE_SECTIONS: Partial<Record<SectionId, string>> = {
@@ -56,6 +56,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div class="home">
       <header class="home__header">
+        {me.photo ? (
+          <img class="home__photo" src={me.photo} alt="" />
+        ) : null}
         <h1>{site.name}</h1>
         <p class="home__headline">{site.headline}</p>
         <p class="home__oneliner">{site.oneliner}</p>
