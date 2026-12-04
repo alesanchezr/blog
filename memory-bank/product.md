@@ -60,7 +60,16 @@ One place to meet Alejandro — name first, strong opinions second — then dril
 
 **In:** Homepage personal-page design; section folders; themed markdown routes (`/posts`, `/talks`, `/community`, `/podcasts`, `/papers`, `/tools`, `/awards`, `/4geeks`, `/sanbra`, `/learnpack`); real talks under `src/content/talks/` + `public/content/talks/`; community/organizing under `src/content/community/` + `public/content/community/`.
 
-**Out (TBD):** Homepage bets/causes sections (content kept, deferred via `DEFERRED_SECTIONS`); real content for remaining invented placeholders (papers, podcasts where still fictional); SSR of section lists; “show all” for long sections; CMS.
+**Out (TBD):** Homepage bets/causes sections (content kept, deferred via `DEFERRED_SECTIONS`); real content for remaining invented placeholders (papers where still fictional); SSR of section lists; “show all” for long sections; CMS.
+
+**Podcasts:** Homepage `#podcasts` lists the two real *Code sets you free* episodes Alejandro hosted (with Tomás González). Index under `src/content/podcasts/`; detail under `public/content/podcasts/` with Spotify embed + Buzzsprout / show links.
+
+| Year | Episode | Show | Links |
+|------|---------|------|-------|
+| 2024 | The struggles when learning to code (Ep. 2) | Code sets you free | [Spotify](https://open.spotify.com/episode/7kloX4CA7VBBLsZS4eeROE) · [Buzzsprout](https://www.buzzsprout.com/2309390/episodes/14604775-the-struggles-when-learning-to-code) |
+| 2024 | Your enemies while learning to code (Ep. 1) | Code sets you free | [Spotify](https://open.spotify.com/episode/3zmcEOY5PyZCaA2iY3aQgc) · [Buzzsprout](https://www.buzzsprout.com/2309390/episodes/14461036-your-enemies-while-learning-to-code) |
+
+Show hub: [learn.4geeks.com/podcast](https://learn.4geeks.com/podcast) · [Spotify show](https://open.spotify.com/show/4jOf9ngqajCcVgOEXmtiNW)
 
 **Awards:** `/awards` lists six real 4Geeks recognitions curated for Alejandro’s curriculum / CTO / product lens (Forbes AI-Focused, Fortune Spanish Speakers, South Florida Tech Hub Education Champion, Excellence in Education Best Coding Bootcamp / Most Innovative / Career Oriented) — not the full institutional awards page.
 
