@@ -33,9 +33,9 @@ export function ThemeToggle() {
       title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
     >
       {theme === 'dark' ? (
-        <Sun size={20} strokeWidth={2} />
+        <Sun size={20} strokeWidth={2} aria-hidden="true" />
       ) : (
-        <Moon size={20} strokeWidth={2} />
+        <Moon size={20} strokeWidth={2} aria-hidden="true" />
       )}
     </button>
   )

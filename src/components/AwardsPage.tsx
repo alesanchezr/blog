@@ -57,7 +57,14 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
             <h2 class="awards__title">{item.title}</h2>
             <p class="awards__venue">{item.venue}</p>
             {item.blurb ? <p class="awards__blurb">{item.blurb}</p> : null}
-            <a class="awards__link" href={item.url}>
+            <a
+              class="awards__link"
+              href={item.url}
+              aria-label={`Announcement for ${item.title}`}
+              {...(item.url.startsWith('http')
+                ? { target: '_blank', rel: 'noopener noreferrer' }
+                : {})}
+            >
               announcement →
             </a>
           </article>

@@ -14,7 +14,8 @@
 [data-theme="light"] {
   --paper: #faf7f0;
   --ink: #1c1b19;
-  --muted: #6b675f;
+  /* Darker muted for AA contrast on small UI text */
+  --muted: #5c5850;
   --rule: #e4dfd3;
   --accent: #c8321a;
   --code-bg: #efebe3;
@@ -41,11 +42,71 @@ body {
 
 a {
   color: var(--ink);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, var(--ink) 28%, transparent);
 }
 
 a:hover {
   color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* Row / chrome links that already have other affordances */
+a.home__preview-item,
+a.home__ico {
+  text-decoration: none;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  padding: 0.75rem 1rem;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--paper);
+  background: var(--accent);
+  text-decoration: none;
+  transform: translateY(-120%);
+  transition: transform 0.15s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline-offset: 2px;
+}
+
+main#main:focus {
+  outline: none;
+}
+
+main#main:focus-visible {
+  outline: none;
 }
 
 /* Markdown / inner pages */
@@ -74,18 +135,29 @@ a:hover {
   color: var(--muted);
 }
 
-.breadcrumb__item {
-  display: inline;
+.breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.breadcrumb__sep {
+.breadcrumb__item {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.breadcrumb__item + .breadcrumb__item::before {
+  content: '→';
   margin: 0 0.35em;
   color: var(--muted);
 }
 
 .breadcrumb__link {
   color: var(--muted);
-  text-decoration: none;
 }
 
 .breadcrumb__link:hover {
@@ -94,6 +166,7 @@ a:hover {
 
 .breadcrumb__current {
   color: var(--ink);
+  text-decoration: none;
 }
 
 .markdown-body {
@@ -166,6 +239,7 @@ a:hover {
 
 .markdown-body a {
   color: var(--ink);
+  text-decoration: none;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -229,6 +303,13 @@ a:hover {
   border-radius: 999px;
   cursor: pointer;
   transition: color 0.15s, background-color 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .skip-link {
+    transition: none;
+  }
 }
 
 .theme-toggle:hover {

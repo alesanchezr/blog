@@ -66,7 +66,7 @@ The homepage is a client-composed index driven by structured markdown under `src
 - **Design tokens:** `--paper`, `--ink`, `--muted`, `--rule`, `--accent` with dark default + light toggle.
 - **Bot / SEO pipeline:** `npm run build` runs `vite build` then `generate-seo.mjs` + `prerender.mjs`. Every public HTML route ships title, description, canonical, OG/Twitter, and semantic body text inside `#app` for crawlers. Client boot clears `#app` (`replaceChildren`) then mounts Preact — prerender markup does not match the SPA tree, so we do not hydrate. Agents can also fetch `/llms.txt`, `/content/index.md`, and `/content/{path}.md`.
 - **Social share (OG):** defaults in `index.html`; prerender overwrites per route. Share image: `https://alesanchezr.com/og.png`. Validate after deploy with LinkedIn Post Inspector / X Card Validator.
-- **A11y / motion:** `aria-expanded`, `aria-live` hover line, `prefers-reduced-motion` disables row rise.
+- **A11y (WCAG 2.2 AA intent):** SPA shell ships skip link + `<main id="main">`, route focus moves to `h1`/`main`, polite route title announcements, loading/`role="status"` + error/`role="alert"`, breadcrumb `<ol>` + `aria-current`, section indexes as lists, labeled award announcement links, bibtex copy status, global `:focus-visible` + non-color link underlines, `prefers-reduced-motion` for entrances/theme/skip. Lint: `eslint-plugin-jsx-a11y`; smoke: `vitest` + `axe-core` (`npm run lint` / `npm test`).
 
 ---
 

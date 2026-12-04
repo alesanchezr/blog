@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'preact/hooks'
+import type { ComponentChildren } from 'preact'
+import { useState, useEffect, useRef } from 'preact/hooks'
 import { marked } from 'marked'
 import { MarkdownViewer } from './components/MarkdownViewer'
 import { Breadcrumb } from './components/Breadcrumb'
@@ -34,6 +35,41 @@ import {
 } from './components/ProductPage'
 import { parseFrontmatter } from './lib/parseFrontmatter'
 import './app.css'
+
+function AppShell({
+  children,
+  announce,
+}: {
+  children: ComponentChildren
+  announce: string
+}) {
+  return (
+    <>
+      <a class="skip-link" href="#main">
+        Skip to content
+      </a>
+      <ThemeToggle />
+      <div class="visually-hidden" aria-live="polite" aria-atomic="true">
+        {announce}
+      </div>
+      <main id="main" tabIndex={-1}>
+        {children}
+      </main>
+    </>
+  )
+}
+
+function focusMainContent() {
+  const main = document.getElementById('main')
+  if (!main) return
+  const heading = main.querySelector('h1')
+  const target =
+    heading instanceof HTMLElement ? heading : (main as HTMLElement)
+  if (target !== main && !target.hasAttribute('tabindex')) {
+    target.tabIndex = -1
+  }
+  target.focus({ preventScroll: true })
+}
 
 function pathToContentUrl(pathname: string): string {
   const path = pathname.replace(/^\//, '').trim()
@@ -461,6 +497,8 @@ export function App() {
   const [productMeta, setProductMeta] = useState<ProductMeta | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [announce, setAnnounce] = useState('')
+  const skipFocusRef = useRef(true)
 
   useEffect(() => {
     const onPopState = () => setPathname(window.location.pathname)
@@ -476,6 +514,29 @@ export function App() {
     }
     setPathname(path.split('#')[0] || path)
   }
+
+  const isStaticRoute =
+    isHomePath(pathname) ||
+    isMePath(pathname) ||
+    isAwardsPath(pathname) ||
+    Boolean(isSectionIndexPath(pathname))
+  const routeSettled = isStaticRoute || !loading
+
+  useEffect(() => {
+    if (!routeSettled) return
+
+    // Wait a tick so page meta / h1 from child effects are present.
+    const id = window.setTimeout(() => {
+      setAnnounce(document.title || pathname)
+      if (skipFocusRef.current) {
+        skipFocusRef.current = false
+        return
+      }
+      focusMainContent()
+    }, 0)
+
+    return () => window.clearTimeout(id)
+  }, [pathname, routeSettled, error, postMeta, talkMeta, podcastMeta, paperMeta, productMeta])
 
   useEffect(() => {
     if (
@@ -598,122 +659,64 @@ export function App() {
     }
   }, [contentUrl, pathname])
 
+  let page: ComponentChildren = null
+
   if (isHomePath(pathname)) {
-    return (
-      <>
-        <ThemeToggle />
-        <HomePage onNavigate={handleNavigate} />
-      </>
-    )
-  }
-
-  if (isMePath(pathname)) {
-    return (
-      <>
-        <ThemeToggle />
-        <MePage onNavigate={handleNavigate} />
-      </>
-    )
-  }
-
-  if (isAwardsPath(pathname)) {
-    return (
-      <>
-        <ThemeToggle />
-        <AwardsPage onNavigate={handleNavigate} />
-      </>
-    )
-  }
-
-  const sectionIndexId = isSectionIndexPath(pathname)
-  if (sectionIndexId) {
-    return (
-      <>
-        <ThemeToggle />
+    page = <HomePage onNavigate={handleNavigate} />
+  } else if (isMePath(pathname)) {
+    page = <MePage onNavigate={handleNavigate} />
+  } else if (isAwardsPath(pathname)) {
+    page = <AwardsPage onNavigate={handleNavigate} />
+  } else {
+    const sectionIndexId = isSectionIndexPath(pathname)
+    if (sectionIndexId) {
+      page = (
         <SectionIndexPage
           sectionId={sectionIndexId}
           onNavigate={handleNavigate}
         />
-      </>
-    )
-  }
-
-  if (loading) {
-    return (
-      <>
-        <ThemeToggle />
+      )
+    } else if (loading) {
+      page = (
         <div class="page">
           <Breadcrumb pathname={pathname} onNavigate={handleNavigate} />
-          <div class="state state-loading">Loading…</div>
+          <div class="state state-loading" role="status" aria-live="polite">
+            Loading…
+          </div>
         </div>
-      </>
-    )
-  }
-
-  if (error) {
-    return (
-      <>
-        <ThemeToggle />
+      )
+    } else if (error) {
+      page = (
         <div class="page">
           <Breadcrumb pathname={pathname} onNavigate={handleNavigate} />
-          <div class="state state-error">{error}</div>
+          <div class="state state-error" role="alert">
+            {error}
+          </div>
         </div>
-      </>
-    )
-  }
-
-  if (isPostPath(pathname) && postMeta) {
-    return (
-      <>
-        <ThemeToggle />
-        <PostPage meta={postMeta} html={html} onNavigate={handleNavigate} />
-      </>
-    )
-  }
-
-  if (isTalkPath(pathname) && talkMeta) {
-    return (
-      <>
-        <ThemeToggle />
-        <TalkPage meta={talkMeta} html={html} onNavigate={handleNavigate} />
-      </>
-    )
-  }
-
-  if (isPodcastPath(pathname) && podcastMeta) {
-    return (
-      <>
-        <ThemeToggle />
+      )
+    } else if (isPostPath(pathname) && postMeta) {
+      page = <PostPage meta={postMeta} html={html} onNavigate={handleNavigate} />
+    } else if (isTalkPath(pathname) && talkMeta) {
+      page = <TalkPage meta={talkMeta} html={html} onNavigate={handleNavigate} />
+    } else if (isPodcastPath(pathname) && podcastMeta) {
+      page = (
         <PodcastPage meta={podcastMeta} html={html} onNavigate={handleNavigate} />
-      </>
-    )
-  }
-
-  if (isPaperPath(pathname) && paperMeta) {
-    return (
-      <>
-        <ThemeToggle />
-        <PaperPage meta={paperMeta} onNavigate={handleNavigate} />
-      </>
-    )
-  }
-
-  if (isProductPath(pathname) && productMeta) {
-    return (
-      <>
-        <ThemeToggle />
+      )
+    } else if (isPaperPath(pathname) && paperMeta) {
+      page = <PaperPage meta={paperMeta} onNavigate={handleNavigate} />
+    } else if (isProductPath(pathname) && productMeta) {
+      page = (
         <ProductPage meta={productMeta} html={html} onNavigate={handleNavigate} />
-      </>
-    )
+      )
+    } else {
+      page = (
+        <div class="page">
+          <Breadcrumb pathname={pathname} onNavigate={handleNavigate} />
+          <MarkdownViewer html={html} />
+        </div>
+      )
+    }
   }
 
-  return (
-    <>
-      <ThemeToggle />
-      <div class="page">
-        <Breadcrumb pathname={pathname} onNavigate={handleNavigate} />
-        <MarkdownViewer html={html} />
-      </div>
-    </>
-  )
+  return <AppShell announce={announce}>{page}</AppShell>
 }

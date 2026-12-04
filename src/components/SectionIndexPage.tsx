@@ -78,11 +78,11 @@ export function SectionIndexPage({
 
       {intro ? <p class="section-index__intro">{intro}</p> : null}
 
-      <section class="section-index__list" aria-label={heading}>
+      <ul class="section-index__list" aria-label={heading}>
         {items.map((item, i) => {
           const meta = formatPreviewMeta(sectionId, item)
           return (
-            <div
+            <li
               key={item.slug}
               class="section-index__row"
               style={{ animationDelay: `${i * 70}ms` }}
@@ -107,10 +107,10 @@ export function SectionIndexPage({
                   <p class="section-index__meta">{meta}</p>
                 ) : null}
               </div>
-            </div>
+            </li>
           )
         })}
-      </section>
+      </ul>
 
       <footer class="section-index__footer">
         {site.footer.map((link) => (

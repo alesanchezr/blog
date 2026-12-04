@@ -29,22 +29,28 @@ export function Breadcrumb({ pathname, onNavigate }: BreadcrumbProps) {
 
   return (
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      {items.map((item, i) => (
-        <span key={item.href} class="breadcrumb__item">
-          {i > 0 && <span class="breadcrumb__sep"> → </span>}
-          {i === items.length - 1 ? (
-            <span class="breadcrumb__current">{item.label}</span>
-          ) : (
-            <a
-              href={item.href}
-              class="breadcrumb__link"
-              onClick={(e) => handleClick(e, item.href)}
-            >
-              {item.label}
-            </a>
-          )}
-        </span>
-      ))}
+      <ol class="breadcrumb__list">
+        {items.map((item, i) => {
+          const isCurrent = i === items.length - 1
+          return (
+            <li key={item.href} class="breadcrumb__item">
+              {isCurrent ? (
+                <span class="breadcrumb__current" aria-current="page">
+                  {item.label}
+                </span>
+              ) : (
+                <a
+                  href={item.href}
+                  class="breadcrumb__link"
+                  onClick={(e) => handleClick(e, item.href)}
+                >
+                  {item.label}
+                </a>
+              )}
+            </li>
+          )
+        })}
+      </ol>
     </nav>
   )
 }

@@ -1,3 +1,4 @@
+import { Fragment } from 'preact'
 import { useEffect } from 'preact/hooks'
 import { marked } from 'marked'
 import { me, site } from '../lib/content'
@@ -72,18 +73,18 @@ export function MePage({ onNavigate }: MePageProps) {
         {facts.length > 0 || me.write ? (
           <dl class="me__facts">
             {facts.map((fact) => (
-              <div key={fact.label} class="me__fact">
+              <Fragment key={fact.label}>
                 <dt>{fact.label}</dt>
                 <dd>{fact.value}</dd>
-              </div>
+              </Fragment>
             ))}
             {me.write ? (
-              <div class="me__fact">
+              <Fragment key="write">
                 <dt>write</dt>
                 <dd>
                   <a href={writeHref(me.write)}>{writeLabel(me.write)}</a>
                 </dd>
-              </div>
+              </Fragment>
             ) : null}
           </dl>
         ) : null}

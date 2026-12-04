@@ -202,13 +202,12 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
         <section class="paper__bibtex">
           <div class="paper__bibtex-head">
             <h2 class="paper__label">bibtex</h2>
-            <button
-              type="button"
-              class="paper__copy"
-              onClick={handleCopyBibtex}
-            >
+            <button type="button" class="paper__copy" onClick={handleCopyBibtex}>
               {copied ? 'copied' : 'copy'}
             </button>
+            <span class="visually-hidden" role="status" aria-live="polite">
+              {copied ? 'BibTeX copied to clipboard' : ''}
+            </span>
           </div>
           <pre class="paper__bibtex-block">
             <code>{meta.bibtex.trim()}</code>
