@@ -372,6 +372,10 @@
   line-height: 1.4;
 }
 
+.me__facts a {
+  color: var(--link);
+}
+
 .me__facts a:hover {
   color: var(--accent);
 }
@@ -430,7 +434,13 @@
 }
 
 .home__featured a {
-  border-bottom: 1px solid var(--rule);
+  color: var(--link);
+  border-bottom: 1px solid color-mix(in srgb, var(--link) 35%, transparent);
+}
+
+.home__featured a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 .home__footer {
@@ -899,7 +909,8 @@
 }
 
 .post__next a {
-  border-bottom: 1px solid var(--rule);
+  color: var(--link);
+  border-bottom: 1px solid color-mix(in srgb, var(--link) 35%, transparent);
 }
 
 .post__next a:hover {
@@ -1178,7 +1189,8 @@
 }
 
 .talk__resource a {
-  border-bottom: 1px solid var(--rule);
+  color: var(--link);
+  border-bottom: 1px solid color-mix(in srgb, var(--link) 35%, transparent);
 }
 
 .talk__resource a:hover {
@@ -1207,7 +1219,8 @@
 }
 
 .talk__next a {
-  border-bottom: 1px solid var(--rule);
+  color: var(--link);
+  border-bottom: 1px solid color-mix(in srgb, var(--link) 35%, transparent);
 }
 
 .talk__next a:hover {
@@ -1422,7 +1435,8 @@
 }
 
 .podcast__resource a {
-  border-bottom: 1px solid var(--rule);
+  color: var(--link);
+  border-bottom: 1px solid color-mix(in srgb, var(--link) 35%, transparent);
 }
 
 .podcast__resource a:hover {
@@ -1451,7 +1465,8 @@
 }
 
 .podcast__next a {
-  border-bottom: 1px solid var(--rule);
+  color: var(--link);
+  border-bottom: 1px solid color-mix(in srgb, var(--link) 35%, transparent);
 }
 
 .podcast__next a:hover {
@@ -1617,7 +1632,8 @@
 }
 
 .paper__resource a {
-  border-bottom: 1px solid var(--rule);
+  color: var(--link);
+  border-bottom: 1px solid color-mix(in srgb, var(--link) 35%, transparent);
 }
 
 .paper__resource a:hover {
@@ -1718,7 +1734,8 @@
 }
 
 .paper__next a {
-  border-bottom: 1px solid var(--rule);
+  color: var(--link);
+  border-bottom: 1px solid color-mix(in srgb, var(--link) 35%, transparent);
 }
 
 .paper__next a:hover {
@@ -1876,7 +1893,8 @@
 }
 
 .product__link a {
-  border-bottom: 1px solid var(--rule);
+  color: var(--link);
+  border-bottom: 1px solid color-mix(in srgb, var(--link) 35%, transparent);
 }
 
 .product__link a:hover {
@@ -1905,7 +1923,8 @@
 }
 
 .product__next a {
-  border-bottom: 1px solid var(--rule);
+  color: var(--link);
+  border-bottom: 1px solid color-mix(in srgb, var(--link) 35%, transparent);
 }
 
 .product__next a:hover {
