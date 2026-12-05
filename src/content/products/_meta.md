@@ -5,4 +5,5 @@ order:
   - 4geeks-lms
   - caxton
   - learnpack
+  - roleplay
 ---
