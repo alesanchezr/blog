@@ -23,6 +23,7 @@ resources:
 next:
   title: Windsurf Miami meetup
   url: "/community/windsurf-miami-meetup"
+leadership: "Founded and organized the meetup series and LATAM chapter expansion"
 ---
 
 ## Caracas — the flagship

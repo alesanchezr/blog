@@ -1,16 +1,60 @@
 {
+  "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "functions": {
+    "api/site-mcp.ts": {
+      "includeFiles": "api/mcp-data/**"
+    },
+    "api/v1/[...path].ts": {
+      "includeFiles": "api/mcp-data/**"
+    }
+  },
   "redirects": [
     { "source": "/tools", "destination": "/products", "permanent": true },
     { "source": "/tools/:path*", "destination": "/products/:path*", "permanent": true },
     { "source": "/posts/mastering-technical-knowledge", "destination": "/papers/mastering-technical-knowledge", "permanent": true }
   ],
+  "rewrites": [
+    {
+      "source": "/mcp",
+      "has": [{ "type": "header", "key": "accept", "value": ".*(application/json|text/event-stream).*" }],
+      "destination": "/api/site-mcp"
+    }
+  ],
   "headers": [
+    {
+      "source": "/openapi.json",
+      "headers": [
+        { "key": "Content-Type", "value": "application/vnd.oai.openapi+json; charset=utf-8" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/.well-known/api-catalog",
+      "headers": [
+        { "key": "Content-Type", "value": "application/linkset+json; charset=utf-8" }
+      ]
+    },
     {
       "source": "/content/(.*)\\.md",
       "headers": [
-        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" }
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "Vary", "value": "Accept" }
+      ]
+    },
+    {
+      "source": "/index.md",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "Vary", "value": "Accept" }
+      ]
+    },
+    {
+      "source": "/(.*)/index.md",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "Vary", "value": "Accept" }
       ]
     }
   ]

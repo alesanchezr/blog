@@ -90,13 +90,16 @@ When adding or rewriting a file, pick the **one identity that type is for**, the
 Primary: engineer + product. Curriculum only when the product is a learning system.
 
 - Engineer: architecture, constraints, source, where it runs.
-- Product: user, job, tradeoff, adoption, status (active / discontinued / in design / personal use).
+- Product: user, job, tradeoff, adoption, status (active / under development / personal use / discontinued / failed).
 - Curriculum: practice runtime (lessons, quizzes, auto-grade, tutor) on LearnPack-class products.
-- Preview meta: `kind · metric`. Kind is engineering shape; metric is the product brag. Cite only brief-backed numbers from [product.md](product.md).
+- Preview meta: `kind · metric · status`. Kind is engineering shape; metric is the product brag; status is lifecycle and is hidden on the list when `active`. Cite only brief-backed numbers from [product.md](product.md).
+- `status` is required on the index: `active`, `under development`, `personal use`, `discontinued`, or `failed`. A failed product is proof too: state it plainly and explain why in a `**Why it failed.**` block. Lifecycle never goes in `metric`. `validate:content` fails a `metric` badge with no number or with lifecycle words.
 
 **Dual-file KPI:** when `metric` exists, put the same `kind` and `metric` on the detail frontmatter (`public/content/products/{slug}.md`). List preview is `kind · metric`; detail header shows **`metric` only** as badge(s) (split on ` · `). Keep `downloads` aligned with `metric` when they express the same install figure.
 
-Detail keys: `title`, `tagline`, `kind`, `metric` (when available), optional `since` / `version` / `license` / `downloads`, `why`, `install` when relevant, `links[]`, `back`, `next`.
+Detail keys: `title`, `tagline`, `kind`, `metric` (when available), optional `since` / `version` / `license` / `downloads`, `why` (required), `stack` (required, or `none`), `install` when relevant, `links[]`, `back`, `next`.
+
+**Reader shape (enforced by `validate:content`):** every live product detail has `why` (the problem), `stack`, a `**Who it is for.**` block, and an `**Impact.**` or `**Status.**` block. `leadership` renders as the role line on the products list and detail header, hidden when `none`.
 
 ### Writing
 
@@ -116,11 +119,11 @@ Primary: curriculum design with engineering rigor.
 - Curriculum: what an AI engineer is hired to know; whether tutors help; engagement; feedback latency; retention.
 - Engineer: method, labels, validators, reproducible repo, open license.
 - Product research as the quiet third: these papers decide what to teach and what to drop.
-- Preview meta: `kind · outlet · signal`. Signal is the curriculum + method proof.
+- Preview meta: `kind · outlet · signal`. Signal is the curriculum + method proof (method, data size, curriculum claim — not installs or attendance).
 
-Detail chrome is frontmatter-only (no body prose). Every paper uses one abstract-first order: title + subtitle → authors + affiliations → venue line → primary resource button → **Abstract** → keywords → in plain words → optional `highlights` (`{name, body}` list) → optional `note` (author's note) → remaining resources → cite as + bibtex → next. Also: optional `date` (citation date; falls back to index `year`), `funding`. Head `description` / OG / Twitter and `citation_*` tags are derived from those fields — do not hand-type `description`, `ogDescription`, `summary`, `byline`, or `citationMeta`.
+One standard detail template. Frontmatter only (no body prose): title + subtitle → authors + affiliations → status/venue/pages/DOI → primary resource button → **Abstract** → keywords → plain words → optional `highlights` (`{name, body}` list) → optional `note` → remaining resources → citation + bibtex → next. Include optional `date` (citation date; falls back to index `year`) and `funding` when available. Resources are ordered with the first item as the main CTA. Page description and Scholar `citation_*` tags are derived; do not hand-type `summary`, `byline`, `cta`, `abstractLabel`, `whyHere`, `description`, `ogDescription`, or `citationMeta`.
 
-Placeholder papers that are still fictional stay out of homepage pins. Do not invent findings to make a paper look real.
+Placeholder or unfinished papers: `draft: true` on index + detail; stay out of homepage pins. Do not invent findings. Agent workflow: `.cursor/rules/content-papers.mdc`.
 
 ### Talks
 
@@ -190,18 +193,18 @@ Primary: third-party check, mostly curriculum and product.
 
 Badges split on ` · `. **Each badge must make sense alone to a stranger** who never opened the page.
 
-**Format:** `{number} {noun}` — what the number counts. Good: `12 monthly editions · 526 seats · 20k+ attendees`, `567 attendees`, `111,000 installs`, `18,530+ RSVPs`.
+**Format:** `{number} {noun}` — what the number counts. Good: `12 monthly editions · 526 seats · 20k+ attendees`, `567 attendees`, `88,268 installs`, `18,530+ RSVPs`.
 
 **Never write:**
 - Multiply / algebraic shorthand that needs a legend (`12×526`, bare `3×` without saying *what* grew)
 - Place names as if they were metrics (`Mexico · Santiago`)
-- Role, status, or filler in the KPI field (`volunteer every edition`, `in design`, `talk`, `personal use`) when those belong in `venue`, `kind`, `stage`, or body
+- Role, status, or filler in the KPI field (`volunteer every edition`, `under development`, `failed`, `talk`, `personal use`) when those belong in `venue`, `kind`, `stage`, or body
 - Codes, abbreviations, or insider ritual jargon as the metric itself
 
 **By field:**
 - Community `impact` — people, editions, RSVPs, views, stars. Expansion cities go in venue or body.
 - Talks `reach` — audience first (`700+ attendees`). Duration alone is logistics; use only when attendance is unknown. Omit `reach` when both are unknown. Never `reach: talk`.
-- Products `metric` — adoption or outcome numbers from [product.md](product.md). Lifecycle words are not metrics; omit `metric` when there is no verified number.
+- Products `metric` — adoption or outcome numbers from [product.md](product.md). Lifecycle words are not metrics; put them in `status` and omit `metric` when there is no verified number (enforced by `validate:content`).
 
 ---
 
@@ -211,13 +214,24 @@ Shared: `year`, `title`, `venue`, `url`.
 
 | Type | Extra preview keys | Also on detail (must match) |
 |------|--------------------|-----------------------------|
-| Products | `kind`, `metric` | `kind`, `metric` (header when metric set) |
+| Products | `kind`, **`status`**, `metric`, **`leadership`** | `kind`, `metric` (header when metric set), **`leadership`** |
 | Writing | `topics`, `minutes`, `date` | — |
 | Papers | `kind`, `outlet`, `signal` | — |
 | Talks | `event`, `reach` | `event`, `reach` |
 | Podcasts | `role`, `show`, `episode`, `minutes` | — |
-| Community | `impact` | `impact`, **`schemaType` (required)** |
+| Community | `impact`, **`leadership`** | `impact`, **`leadership`**, **`schemaType` (required)** |
 | Awards | `blurb` (and announcement `url`) | — |
+
+### Leadership (`leadership` on products + community)
+
+Agent-authored meta (same discipline as KPIs / `schemaType`), consumed by the public recruiter MCP. On products it is also shown to visitors as the role line (list and detail header).
+
+- **Required** on every live products and community index entry (and matching detail): a short leadership line, or the literal `none`.
+- Use a real line when the entry proves leading people or orgs (team ownership, founding/organizing, CPTO/CEO scope). Use `none` when it does not.
+- Dual-file sync: index and detail strings must match character-for-character (including `none`).
+- Do not put leadership blurbs into `metric` / `impact` / `reach`.
+- Numbers inside `leadership` must resolve to [`facts.yml`](../facts.yml).
+- Writing / podcasts / talks / papers: omit unless the piece clearly asserts team/org leadership (then set and sync like products).
 
 Section chrome in `_meta.md`: `label`, `hover`, optional `intro`, optional `order: [slug…]`.
 

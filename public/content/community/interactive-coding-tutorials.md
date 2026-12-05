@@ -22,6 +22,7 @@ resources:
 next:
   title: YouTube teaching
   url: "/community/youtube-teaching"
+leadership: "none"
 ---
 
 The [Interactive-Tutorials](https://github.com/4GeeksAcademy/Interactive-Tutorials) hub (by [@alesanchezr](https://github.com/alesanchezr) and contributors) is the public index of free interactive courses: auto-graded steps, video solutions, topics from HTML/CSS and the DOM through JavaScript, React, Python, SQL, Git, cybersecurity, and prompt engineering. Universities and thousands of students use them each month — the README’s own framing, not a separate headcount we can re-verify.

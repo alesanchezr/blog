@@ -13,6 +13,7 @@ back:
 next:
   title: 4Geeks community events
   url: "/community/4geeks-community-events"
+leadership: "Volunteer on every past edition; co-organizing the upcoming hackathon"
 ---
 
 The eMerge Miami hackathon is the builder floor next to eMerge Americas, South Florida’s flagship tech conference (since 2014; ~20,000+ conference attendees in recent editions). Early hackathon editions were on the order of 100–125+ coders; recent AI editions have drawn 400+ builders in a day.

@@ -1,0 +1,607 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Alejandro Sánchez public agent API",
+    "version": "1.0.0",
+    "description": "Read-only REST twin of the alesanchezr.com recruiter-shaped MCP. Public facts only for screening, networking, and citation. Prefer unknown over invention. Human contact remains email. Rate limit: 60 requests per 60-second window per IP; responses include RateLimit / RateLimit-Policy (and Retry-After on 429).",
+    "contact": {
+      "name": "Alejandro Sánchez",
+      "url": "https://alesanchezr.com/contact",
+      "email": "aalejo@gmail.com"
+    },
+    "license": {
+      "name": "Site content — see privacy",
+      "url": "https://alesanchezr.com/privacy"
+    }
+  },
+  "externalDocs": {
+    "description": "Agent docs / API hub",
+    "url": "https://alesanchezr.com/docs"
+  },
+  "servers": [
+    {
+      "url": "https://alesanchezr.com",
+      "description": "Production"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Candidate",
+      "description": "Public hiring and outreach surfaces"
+    }
+  ],
+  "paths": {
+    "/api/v1/candidate": {
+      "get": {
+        "operationId": "getCandidateSnapshot",
+        "tags": ["Candidate"],
+        "summary": "Candidate snapshot",
+        "description": "10-second screen: name, location, headline, focus, ask/skip, contact. Call first before fit scoring.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Public candidate snapshot",
+            "headers": {
+              "RateLimit-Policy": { "$ref": "#/components/headers/RateLimitPolicy" },
+              "RateLimit": { "$ref": "#/components/headers/RateLimit" },
+              "RateLimit-Limit": { "$ref": "#/components/headers/RateLimitLimit" },
+              "RateLimit-Remaining": { "$ref": "#/components/headers/RateLimitRemaining" },
+              "RateLimit-Reset": { "$ref": "#/components/headers/RateLimitReset" }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CandidateSnapshot" }
+              }
+            }
+          },
+          "429": { "$ref": "#/components/responses/TooManyRequests" },
+          "500": { "$ref": "#/components/responses/Problem" },
+          "503": { "$ref": "#/components/responses/Problem" }
+        }
+      }
+    },
+    "/api/v1/angles": {
+      "get": {
+        "operationId": "listPositioningAngles",
+        "tags": ["Candidate"],
+        "summary": "Positioning angles",
+        "description": "Named positioning angles with keywords and proof links for matching a job or intro.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Angle list with proof hooks",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AnglesResponse" }
+              }
+            }
+          },
+          "429": { "$ref": "#/components/responses/Problem" },
+          "500": { "$ref": "#/components/responses/Problem" },
+          "503": { "$ref": "#/components/responses/Problem" }
+        }
+      }
+    },
+    "/api/v1/fit": {
+      "post": {
+        "operationId": "fitForRole",
+        "tags": ["Candidate"],
+        "summary": "Fit scorecard for a role",
+        "description": "Score public fit versus a job description. Requires job_title plus must_haves or a long raw_jd. Returns a scorecard with receipts; prefers unknown over invention.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/FitRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Fit scorecard",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/FitResponse" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/Problem" },
+          "405": { "$ref": "#/components/responses/Problem" },
+          "429": { "$ref": "#/components/responses/Problem" },
+          "500": { "$ref": "#/components/responses/Problem" },
+          "503": { "$ref": "#/components/responses/Problem" }
+        }
+      }
+    },
+    "/api/v1/proof-points": {
+      "get": {
+        "operationId": "listProofPoints",
+        "tags": ["Candidate"],
+        "summary": "KPI and leadership proof points",
+        "description": "Public KPI tray and leadership notes from live site entries.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "theme",
+            "in": "query",
+            "required": false,
+            "description": "Optional filter substring (product, community, teaching, engineering, leadership).",
+            "schema": { "type": "string", "maxLength": 64 }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max rows to return (1–50, default 25).",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 50, "default": 25 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Proof point list",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ProofPointsResponse" }
+              }
+            }
+          },
+          "429": { "$ref": "#/components/responses/Problem" },
+          "500": { "$ref": "#/components/responses/Problem" },
+          "503": { "$ref": "#/components/responses/Problem" }
+        }
+      }
+    },
+    "/api/v1/flagship": {
+      "get": {
+        "operationId": "listFlagshipWork",
+        "tags": ["Candidate"],
+        "summary": "Flagship work",
+        "description": "Flagship shipped products, papers, and posts with URLs.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Flagship items",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/FlagshipResponse" }
+              }
+            }
+          },
+          "429": { "$ref": "#/components/responses/Problem" },
+          "500": { "$ref": "#/components/responses/Problem" },
+          "503": { "$ref": "#/components/responses/Problem" }
+        }
+      }
+    },
+    "/api/v1/evidence": {
+      "get": {
+        "operationId": "getEvidence",
+        "tags": ["Candidate"],
+        "summary": "Evidence body or stub",
+        "description": "Fetch public markdown for a path, slug, or URL, or a structured stub when there is no long-form body.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Path, slug, title fragment, or absolute URL of a public entry.",
+            "schema": { "type": "string", "minLength": 1, "maxLength": 2048 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Evidence payload (found true/false)",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/EvidenceResponse" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/Problem" },
+          "429": { "$ref": "#/components/responses/Problem" },
+          "500": { "$ref": "#/components/responses/Problem" },
+          "503": { "$ref": "#/components/responses/Problem" }
+        }
+      }
+    },
+    "/api/v1/social-proof": {
+      "get": {
+        "operationId": "getSocialProof",
+        "tags": ["Candidate"],
+        "summary": "Social proof",
+        "description": "Awards and public credibility signals.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Awards and notable reach",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SocialProofResponse" }
+              }
+            }
+          },
+          "429": { "$ref": "#/components/responses/Problem" },
+          "500": { "$ref": "#/components/responses/Problem" },
+          "503": { "$ref": "#/components/responses/Problem" }
+        }
+      }
+    },
+    "/api/v1/engage": {
+      "get": {
+        "operationId": "howToEngage",
+        "tags": ["Candidate"],
+        "summary": "How to engage",
+        "description": "Preferred contact and outreach fields only. Does not send email.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Engagement guidance",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/EngageResponse" }
+              }
+            }
+          },
+          "429": { "$ref": "#/components/responses/Problem" },
+          "500": { "$ref": "#/components/responses/Problem" },
+          "503": { "$ref": "#/components/responses/Problem" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ProblemDetails": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "instance",
+          "code",
+          "resolution"
+        ],
+        "properties": {
+          "type": { "type": "string", "format": "uri" },
+          "title": { "type": "string" },
+          "status": { "type": "integer", "minimum": 400, "maximum": 599 },
+          "detail": { "type": "string" },
+          "instance": { "type": "string", "format": "uri" },
+          "code": { "type": "string" },
+          "resolution": { "type": "string" },
+          "documentation_url": { "type": "string", "format": "uri" }
+        }
+      },
+      "CandidateSnapshot": {
+        "type": "object",
+        "required": [
+          "name",
+          "location",
+          "headline",
+          "current_focus",
+          "open_to",
+          "not_interested_in",
+          "contact",
+          "source_urls"
+        ],
+        "properties": {
+          "name": { "type": "string" },
+          "location": { "type": "string" },
+          "headline": { "type": "string" },
+          "current_focus": { "type": "string" },
+          "open_to": { "type": "string" },
+          "not_interested_in": { "type": "string" },
+          "contact": { "type": "string" },
+          "availability_signal": { "type": "string" },
+          "source_urls": {
+            "type": "array",
+            "items": { "type": "string", "format": "uri" }
+          }
+        }
+      },
+      "ProofHook": {
+        "type": "object",
+        "properties": {
+          "claim": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "kpi": { "type": ["string", "null"] },
+          "leadership": { "type": ["string", "null"] }
+        }
+      },
+      "Angle": {
+        "type": "object",
+        "required": ["id", "title", "pitch", "keywords"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "pitch": { "type": "string" },
+          "keywords": { "type": "array", "items": { "type": "string" } },
+          "proof": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ProofHook" }
+          }
+        }
+      },
+      "AnglesResponse": {
+        "type": "object",
+        "required": ["angles"],
+        "properties": {
+          "angles": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Angle" }
+          }
+        }
+      },
+      "FitRequest": {
+        "type": "object",
+        "required": ["job_title"],
+        "additionalProperties": false,
+        "properties": {
+          "job_title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Role title from the job description."
+          },
+          "must_haves": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Must-have requirements. Required unless raw_jd is ≥80 characters."
+          },
+          "nice_to_haves": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "location": { "type": "string" },
+          "level": { "type": "string" },
+          "raw_jd": {
+            "type": "string",
+            "description": "Full job description text (≥80 chars when must_haves is empty)."
+          }
+        }
+      },
+      "FitEvidence": {
+        "type": "object",
+        "properties": {
+          "claim": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "kpi": { "type": ["string", "null"] },
+          "excerpt": { "type": ["string", "null"] }
+        }
+      },
+      "FitScorecardRow": {
+        "type": "object",
+        "required": ["requirement", "status", "evidence"],
+        "properties": {
+          "requirement": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["met", "partial", "missing", "unknown"]
+          },
+          "evidence": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/FitEvidence" }
+          }
+        }
+      },
+      "FitResponse": {
+        "type": "object",
+        "required": [
+          "verdict",
+          "must_have_scorecard",
+          "gaps",
+          "confidence",
+          "disclaimers"
+        ],
+        "properties": {
+          "verdict": { "type": "string" },
+          "recommended_angle": {
+            "type": ["object", "null"],
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "pitch": { "type": "string" }
+            }
+          },
+          "must_have_scorecard": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/FitScorecardRow" }
+          },
+          "gaps": { "type": "array", "items": { "type": "string" } },
+          "questions_to_ask_candidate": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "confidence": { "type": "string" },
+          "disclaimers": { "type": "array", "items": { "type": "string" } },
+          "experience_spine": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "org": { "type": "string" },
+                "title": { "type": "string" },
+                "start": { "type": "string" },
+                "end": { "type": "string" },
+                "scope": { "type": "string" },
+                "source_url": { "type": "string", "format": "uri" }
+              }
+            }
+          }
+        }
+      },
+      "ProofPointsResponse": {
+        "type": "object",
+        "required": ["points"],
+        "properties": {
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": { "type": "string" },
+                "metric": { "type": ["string", "null"] },
+                "leadership": { "type": ["string", "null"] },
+                "url": { "type": "string", "format": "uri" },
+                "section": { "type": ["string", "null"] }
+              }
+            }
+          }
+        }
+      },
+      "FlagshipResponse": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "urls"],
+              "properties": {
+                "name": { "type": "string" },
+                "one_liner": { "type": ["string", "null"] },
+                "role_signal": { "type": ["string", "null"] },
+                "urls": {
+                  "type": "array",
+                  "items": { "type": "string", "format": "uri" }
+                },
+                "why_it_matters_for_hiring": { "type": ["string", "null"] }
+              }
+            }
+          }
+        }
+      },
+      "EvidenceResponse": {
+        "type": "object",
+        "required": ["found"],
+        "properties": {
+          "found": { "type": "boolean" },
+          "query": { "type": "string" },
+          "partial": { "type": "boolean" },
+          "title": { "type": "string" },
+          "type": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "markdown_url": { "type": "string", "format": "uri" },
+          "body": { "type": "string" },
+          "kpi": { "type": ["string", "null"] },
+          "leadership": { "type": ["string", "null"] },
+          "description": { "type": ["string", "null"] },
+          "note": { "type": "string" },
+          "links": {
+            "type": "array",
+            "items": { "type": "string", "format": "uri" }
+          }
+        }
+      },
+      "SocialProofResponse": {
+        "type": "object",
+        "required": ["awards"],
+        "properties": {
+          "awards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": { "type": "string" },
+                "url": { "type": "string", "format": "uri" },
+                "description": { "type": ["string", "null"] }
+              }
+            }
+          },
+          "notable_reach": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": { "type": "string" },
+                "kpi": { "type": ["string", "null"] },
+                "url": { "type": "string", "format": "uri" }
+              }
+            }
+          }
+        }
+      },
+      "EngageResponse": {
+        "type": "object",
+        "required": ["preferred_contact", "note"],
+        "properties": {
+          "preferred_contact": { "type": "string" },
+          "mention": { "type": "string" },
+          "avoid": { "type": "string" },
+          "suggested_email_fields": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+          },
+          "profiles": {
+            "type": "object",
+            "additionalProperties": { "type": "string", "format": "uri" }
+          },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "headers": {
+      "RateLimitPolicy": {
+        "description": "Quota policy in the current IETF RateLimit structured-field format (60 requests / 60s).",
+        "schema": { "type": "string", "example": "\"default\";q=60;w=60" }
+      },
+      "RateLimit": {
+        "description": "Current remaining quota and reset time in the current IETF RateLimit structured-field format.",
+        "schema": { "type": "string", "example": "\"default\";r=59;t=60" }
+      },
+      "RateLimitLimit": {
+        "description": "Compatibility form of the request quota.",
+        "schema": { "type": "integer", "example": 60 }
+      },
+      "RateLimitRemaining": {
+        "description": "Compatibility form of the remaining request quota.",
+        "schema": { "type": "integer", "example": 59 }
+      },
+      "RateLimitReset": {
+        "description": "Seconds until the current quota window resets.",
+        "schema": { "type": "integer", "example": 60 }
+      },
+      "RetryAfter": {
+        "description": "Seconds to wait before retrying after a 429.",
+        "schema": { "type": "integer", "example": 30 }
+      }
+    },
+    "responses": {
+      "Problem": {
+        "description": "RFC 9457 problem details",
+        "headers": {
+          "RateLimit-Policy": { "$ref": "#/components/headers/RateLimitPolicy" },
+          "RateLimit": { "$ref": "#/components/headers/RateLimit" },
+          "RateLimit-Limit": { "$ref": "#/components/headers/RateLimitLimit" },
+          "RateLimit-Remaining": { "$ref": "#/components/headers/RateLimitRemaining" },
+          "RateLimit-Reset": { "$ref": "#/components/headers/RateLimitReset" }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+          }
+        }
+      },
+      "TooManyRequests": {
+        "description": "Rate limit exceeded",
+        "headers": {
+          "RateLimit-Policy": { "$ref": "#/components/headers/RateLimitPolicy" },
+          "RateLimit": { "$ref": "#/components/headers/RateLimit" },
+          "RateLimit-Limit": { "$ref": "#/components/headers/RateLimitLimit" },
+          "RateLimit-Remaining": { "$ref": "#/components/headers/RateLimitRemaining" },
+          "RateLimit-Reset": { "$ref": "#/components/headers/RateLimitReset" },
+          "Retry-After": { "$ref": "#/components/headers/RetryAfter" }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+          }
+        }
+      }
+    }
+  }
+}

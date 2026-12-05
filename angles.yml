@@ -1,0 +1,80 @@
+# Positioning angles for the public recruiter MCP (fit_for_role / positioning_angles).
+# proof refs: fact keys and/or site paths. Public-safe only.
+
+angles:
+  - id: ai_enablement
+    title: AI enablement / applied AI leadership
+    pitch: Ships agent and learning systems into organizations that cannot afford to get AI wrong.
+    keywords:
+      - AI enablement
+      - applied AI
+      - agents in production
+      - AI education
+      - technical education
+    proof:
+      - path: /products/caxton
+      - path: /posts/agent-guardrails-are-architecture-not-prompts
+      - path: /posts/how-ai-agents-shipped-990-edits-through-one-mcp-server
+      - fact: caxton.agent_edits
+
+  - id: learning_product
+    title: Learning product / platform leader
+    pitch: Builds the software and curriculum loops that make people productive with AI at scale.
+    keywords:
+      - learning product
+      - edtech
+      - LMS
+      - curriculum
+      - CPTO
+      - product leader
+    proof:
+      - path: /products/learnpack
+      - path: /products/4geeks-lms
+      - fact: learnpack_vscode_installs.installs
+      - fact: fourgeeks_lms.learners
+      - fact: syllabi_learners.learners
+
+  - id: engineering
+    title: Engineer / systems builder
+    pitch: Ships production systems other developers run — agent CMS, authoring runtimes, open standards.
+    keywords:
+      - engineer
+      - software architecture
+      - open source
+      - MCP
+      - developer tools
+    proof:
+      - path: /products/caxton
+      - path: /products/learnpack
+      - path: /products/mcp-server-standards
+      - fact: caxton.agent_edits
+
+  - id: devrel_community
+    title: DevRel / community organizer
+    pitch: Fills rooms, runs recurring developer communities, and teaches in public.
+    keywords:
+      - DevRel
+      - developer community
+      - meetup
+      - hackathon
+      - developer advocate
+    proof:
+      - path: /community/caracas-tech-meetup
+      - path: /community/4geeks-community-events
+      - path: /community/youtube-teaching
+      - fact: community_events.events
+      - fact: youtube_teaching.views
+
+  - id: curriculum
+    title: Curriculum architect
+    pitch: Designs measurable learning sequences — practice loops, tutors, and career-path rigor.
+    keywords:
+      - curriculum
+      - instructional design
+      - technical curriculum
+      - AI engineering curriculum
+    proof:
+      - path: /papers/mastering-technical-knowledge
+      - path: /papers/ai-engineer-interview-questions
+      - fact: ai_engineer_interview_questions.questions
+      - fact: syllabi_learners.learners

@@ -1,5 +1,5 @@
 ---
-description: Papers — curriculum design with engineering rigor
+description: Papers — one abstract-first template; fill frontmatter only
 globs: src/content/papers/**/*.md,public/content/papers/**/*.md
 alwaysApply: false
 ---
@@ -8,9 +8,9 @@ alwaysApply: false
 
 Policy: [memory-bank/content.md](../../memory-bank/content.md).
 
-Primary sell: curriculum design with engineering rigor. Secondary: product research (what to teach, what to drop).
+Primary sell: curriculum design with engineering rigor. Secondary: product research (what to teach, what to drop). Leave install counts, meetup scale, and stage invitations off this type.
 
-Index `src/content/papers/`: `year`, `title`, `venue`, `url`, `kind`, `outlet`, `signal`. Preview: `kind · outlet · signal`. Signal is the curriculum + method proof.
+Every paper page uses **one standard template**. Fill frontmatter; do not design a layout per paper. Do not invent findings, numbers, co-authors, DOIs, or venues. Unknown means omit the field. Open the source (paper, repo, PDF, article) before writing.
 
 Detail `public/content/papers/` is frontmatter chrome only (no body essay). One standard order for every paper:
 
@@ -29,10 +29,55 @@ Detail `public/content/papers/` is frontmatter chrome only (no body essay). One 
 
 Also: optional `date` (ISO; drives `citation_publication_date`, falls back to index `year`), `funding`.
 
-Head tags are derived: description from `plainWords` → first abstract paragraph → `subtitle` (≤160 chars); `citation_*` from frontmatter. Do not hand-type `description`, `ogDescription`, `summary`, `byline`, or `citationMeta`.
+Head tags are derived: description from `plainWords` → first abstract paragraph → `subtitle` (≤160 chars); `citation_*` from frontmatter. Do not hand-type `summary`, `byline`, `cta`, `abstractLabel`, `whyHere`, `description`, `ogDescription`, or `citationMeta`.
 
-- Engineer proof: method, labels, validators, reproducible repo, open license
-- Curriculum proof: what an AI engineer is hired to know; tutors; engagement; feedback latency; retention
-- Leave install counts, meetup scale, and stage invitations off this type
-- Do not invent findings. Fictional placeholders stay off homepage pins
-- `url` is `/papers/{slug}`
+## Two files, same slug
+
+Slug: lowercase, hyphenated, short (`feedback-latency-and-dropout`).
+
+### Index: `src/content/papers/{slug}.md`
+
+`year`, `title`, `venue`, `url: /papers/{slug}`, `kind` (`publication` | `dataset` | `framework`), `outlet`, `signal`.
+
+Preview: `kind · outlet · signal`. `signal` is method / data size / curriculum claim — not installs or attendance.
+
+### Detail: `public/content/papers/{slug}.md`
+
+Frontmatter only. **No body prose.**
+
+Required / usual fields:
+
+- `title`, optional `subtitle`
+- `authors[]` (source order; one `corresponding: true`) + `affiliations[]`
+- `status` (`peer reviewed` | `published dataset` | `preprint` | `published framework`)
+- `venue` (real conference/journal for peer review; site or GitHub for self-published)
+- optional `pages`, `doi` (real DOI only — never `10.1145/[DOI]`)
+- optional `date` (publication date)
+- `abstract` — original abstract **verbatim**, complete; blank line between paragraphs. If the source has none: one ~150–250 word paragraph from the source (problem, method, finding, implication)
+- `keywords[]`
+- `plainWords` — non-expert hook; first ~160 chars must stand alone (becomes page description)
+- `resources[]` — order matters; **first item is the main button** (full paper or dataset). `kind: web | pdf | data | deck`. Use `kind: pdf` for PDFs (`citation_pdf_url`). Never `url: "#"` on a published paper
+- optional `highlights[]` — 3–5 named parts (metrics, principles, findings), one line each from the source; omit otherwise
+- optional `note` — only if Alejandro wrote or approved it; otherwise mark for his review, do not ship as his voice
+- `citation` + `bibtex` — title matches source (`Title: Subtitle` when both). `@inproceedings` / `@article` / `@misc`. Key: `{lastname}{year}{firstword}`
+- optional `funding`
+- `back` → papers; `next` → next slug in `_meta.md` order (wrap to first); update the previous paper’s `next` so the chain stays unbroken
+
+`draft: true` on **both** files when anything is still a placeholder. Drafts stay off lists/routes and never go in homepage `order:`.
+
+## Do not add
+
+`summary`, `byline`, `cta`, `abstractLabel`, `whyHere`, `description`, `ogDescription`, or `citationMeta`. Legacy; the template and prerender derive description / Scholar tags from the fields above. Do not add paper-specific code to `PaperPage.tsx` or `scripts/prerender.mjs`.
+
+## Copy
+
+- No em dashes
+- Only figures stated in the source; no rounding up, no "up to"
+- Homepage pin: ask Alejandro before adding a slug to `src/content/papers/_meta.md` `order:`
+
+## Check before PR
+
+1. `npm run build` passes
+2. Open `/papers/{slug}`: title, authors, venue, main button, abstract paragraphs, keywords, plain words, cite as, bibtex
+3. Built HTML: description ≤160 chars; `citation_*` tags present
+4. Every number and claim traces to the source

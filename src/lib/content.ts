@@ -30,6 +30,10 @@ export type ContentItem = {
   /** products */
   kind?: string
   metric?: string
+  /** products lifecycle: active | under development | personal use | discontinued | failed */
+  status?: string
+  /** products/community: role line, or `none` */
+  leadership?: string
   /** writing */
   topics?: string[]
   /** papers */
@@ -97,6 +101,8 @@ type ItemFrontmatter = {
   minutes?: number | string
   kind?: string
   metric?: string
+  status?: string
+  leadership?: string
   topics?: string[]
   outlet?: string
   signal?: string
@@ -142,6 +148,8 @@ function toContentItem(slug: string, data: ItemFrontmatter): ContentItem {
     minutes: optionalMinutes(data.minutes),
     kind: optionalString(data.kind),
     metric: optionalString(data.metric),
+    status: optionalString(data.status),
+    leadership: optionalString(data.leadership),
     topics: optionalTopics(data.topics),
     outlet: optionalString(data.outlet),
     signal: optionalString(data.signal),

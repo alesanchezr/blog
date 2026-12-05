@@ -6,6 +6,7 @@ tagline: Interactive tutorials inside the editor students already use
 license: free
 downloads: 88,268 installs
 why: Learn in the same tool you will use at work — no context switching.
+stack: "VS Code extension"
 install: Install "LearnPack" from the VS Code Marketplace, then run learnpack start
 back:
   label: products
@@ -25,6 +26,7 @@ links:
 next:
   title: "4Geeks Student for VS Code"
   url: "/products/4geeks-student"
+leadership: "Built and ships the LearnPack extension for VS Code"
 ---
 
 The LearnPack VS Code extension opens a tutorial inside the editor: step instructions in a panel, code in the editor, and tests on a button press. LearnPack detects where it is running and can open as a VS Code agent (`vscode`) or in the browser (`os`), depending on `learn.json`.

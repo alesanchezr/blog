@@ -5,7 +5,7 @@ description: Adds or updates a site content entry with the two-file markdown mod
 
 # Add content
 
-Read [memory-bank/content.md](../../../memory-bank/content.md), [memory-bank/voice.md](../../../memory-bank/voice.md), and the matching `.cursor/rules/content-*.mdc` before writing.
+Read [memory-bank/content.md](../../../memory-bank/content.md), [memory-bank/voice.md](../../../memory-bank/voice.md), and the matching `.cursor/rules/content-*.mdc` before writing. For papers, follow [content-papers.mdc](../../rules/content-papers.mdc) in full (abstract-first template, no legacy chrome fields, `next` chain).
 
 ## Checklist
 
@@ -14,6 +14,8 @@ Read [memory-bank/content.md](../../../memory-bank/content.md), [memory-bank/voi
 - [ ] Index card in src/content/{type}/{slug}.md
 - [ ] Detail page in the paired public folder (skip for Me, link-only writing; awards only when archive fails — see below)
 - [ ] Required index preview keys for that type
+- [ ] Products: index `status` set; no lifecycle words in `metric`
+- [ ] Products detail: `why`, `stack` (sourced, or `none`), `**Who it is for.**`, and `**Impact.**` or `**Status.**`
 - [ ] KPI sync on detail (same strings as index — see below)
 - [ ] Community detail: required schemaType (allowlisted Schema.org type; Event needs a parseable single-day date)
 - [ ] Other details: optional schemaType (section defaults apply — see below)
@@ -56,13 +58,21 @@ Archive.org is the default. Self-host only when archive is impossible.
 
 Shared: `year`, `title`, `venue`, `url`.
 
-- products: `kind`, `metric`
+- products: `kind`, **`status`** (`active` / `under development` / `personal use` / `discontinued` / `failed`), `metric` (only with a verified number), **`leadership`** (line or `none`)
 - writing: `topics`, `minutes`, `date`
 - papers: `kind`, `outlet`, `signal`
 - talks: `event`, `reach` (audience when known)
 - podcasts: `role`, `show`, `episode`, `minutes`
-- community: `impact`
+- community: `impact`, **`leadership`** (line or `none`)
 - awards: `blurb`
+
+### Leadership (products + community)
+
+Before opening the PR, decide: does this entry prove leading people or orgs?
+
+- If yes: set `leadership:` to one short public-safe line on **index and detail** (same string). Numbers must already be in `facts.yml`.
+- If no: set `leadership: none` on **index and detail**.
+- Do not stuff leadership into `metric` / `impact`. Do not invent headcount.
 
 `url` is the in-site path (`/posts/{slug}`, `/talks/{slug}`, …) unless the row is link-only. Awards `url` is a timestamped archive.org snapshot, or `/awards/{slug}` only when the archive fallback applies — not a live publisher URL.
 
@@ -98,10 +108,10 @@ Each badge must be readable alone. Use `{number} {noun}` — never a code a stra
 |------|-------------------|
 | `12 monthly editions · 526 seats · 20k+ attendees` | `12×526 Caracas · Mexico · Santiago` |
 | `567 attendees · 576+ RSVPs` | `567 · Windsurf` |
-| `111,000 installs` | `111k` with no unit |
+| `88,268 installs` | `111k` with no unit |
 | `700+ attendees` | `reach: talk` or minutes-only when attendance is known |
 
-**Rules:** no `N×M` shorthand; no city/chapter names as KPIs; no role/status filler (`volunteer`, `in design`, `personal use`, `talk`) in `impact`/`metric`/`reach`. Put places and roles in `venue` / `stage` / body. Talks: audience before duration; omit `reach` when attendance and duration are both unknown. Products: omit `metric` when there is no verified number.
+**Rules:** no `N×M` shorthand; no city/chapter names as KPIs; no role/status filler (`volunteer`, `under development`, `failed`, `personal use`, `talk`) in `impact`/`metric`/`reach`. Put places and roles in `venue` / `stage` / body. Talks: audience before duration; omit `reach` when attendance and duration are both unknown. Products: lifecycle goes in index `status`; omit `metric` when there is no verified number. The validator rejects a product `metric` badge without a number.
 
 ## After adding
 

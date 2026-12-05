@@ -3,8 +3,9 @@ title: Societs.com
 kind: web
 tagline: Residential-community platform accelerated by Wayra Venezuela. Shipped into buildings, then died from non-use.
 since: 2011
-license: discontinued
+license: failed
 why: Condo boards and neighbors needed a shared place for surveys, meeting minutes, complaints, and building events. Most of that work still lived in paper and WhatsApp-era chaos.
+stack: "PHP · Blackberry app · Python API"
 back:
   label: products
   url: "/products"
@@ -28,6 +29,7 @@ links:
 next:
   title: "Canis and Slim Canis"
   url: "/products/canis"
+leadership: "Founder for product and technology on a Wayra Venezuela cohort company"
 ---
 
 Societs.com was a web platform for residential communities (condos and buildings): surveys, junta meeting minutes, complaints and petitions, neighbor events, and a per-building dashboard. Wayra Venezuela selected it in December 2011 as one of ten startups from 664 applications, describing it as a service platform for residential communities connected to the main social networks. I was a founder on product and technology.
@@ -44,4 +46,4 @@ Societs.com was a web platform for residential communities (condos and buildings
 
 **Why it failed.** We got the product installed in several buildings. Almost nobody used it day to day. The go-to-market bet was HOA and junta meetings: slow rooms where a new software tool was rarely the priority, so adoption stalled even after install. Distribution without habit is just a logo on a lobby poster.
 
-**Status.** Discontinued. Domain no longer serves the product. Kept here as a clear product failure: selection and shipping were real; usage was not.
+**Status.** Failed and shut down. Domain no longer serves the product. Kept here as a clear product failure: selection and shipping were real; usage was not.

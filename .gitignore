@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Generated MCP catalogs (written by scripts/generate-mcp-data.mjs during build)
+api/mcp-data/
+
 # Local / CI agent traces (uploaded as Actions artifacts)
 agent-traces/
 

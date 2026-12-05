@@ -197,6 +197,15 @@ function absAsset(pathOrUrl: unknown): string | undefined {
   return absoluteUrl(s.startsWith('/') ? s : `/${s}`)
 }
 
+const DEFAULT_KNOWS_ABOUT = [
+  'LearnPack',
+  'Caxton',
+  'AI education',
+  'AI enablement',
+  'developer communities',
+  'technical curriculum',
+]
+
 export function personNode({
   name = 'Alejandro Sánchez',
   headline,
@@ -204,6 +213,7 @@ export function personNode({
   write,
   based,
   footer = [],
+  knowsAbout = DEFAULT_KNOWS_ABOUT,
 }: {
   name?: string
   headline?: string
@@ -211,6 +221,7 @@ export function personNode({
   write?: string
   based?: string
   footer?: FooterLink[]
+  knowsAbout?: string[]
 } = {}): JsonLdNode {
   const sameAs = (footer ?? [])
     .map((link) => String(link?.url ?? '').trim())
@@ -223,6 +234,7 @@ export function personNode({
     url: `${SITE_ORIGIN}/me`,
   }
   if (headline) node.description = headline
+  if (knowsAbout?.length) node.knowsAbout = knowsAbout
   const image = absAsset(photo)
   if (image) node.image = image
   if (based) {
@@ -248,6 +260,8 @@ export function websiteNode(site: SiteLike = {}): JsonLdNode {
     name: site.name ?? 'Alejandro Sánchez',
     url: `${SITE_ORIGIN}/`,
     description: site.description,
+    keywords:
+      'Alejandro Sánchez, LearnPack, Caxton, AI education, AI enablement',
     publisher: { '@id': `${SITE_ORIGIN}/me#person` },
   }
 }

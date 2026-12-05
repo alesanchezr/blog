@@ -53,6 +53,7 @@ back:
   label: community
   url: "/community"
 next: null
+leadership: "Built and hosted a public teaching library for developers"
 ---
 
 Long-form teaching next to the stage work. This page is a selection: some of the tutorials I published, and some of the ones that did best — not every clip, and not a ranked “best of” list.

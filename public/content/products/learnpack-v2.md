@@ -1,11 +1,11 @@
 ---
 title: LearnPack v2
-metric: in design
 kind: platform
 tagline: Cloud LearnPack for companies — one course graph, auditable progress
 since: 2026
-license: in design
+license: under development
 why: Sell AI adoption with evidence — graded deliveries and where teams get stuck — not just course seats.
+stack: "planned: Vercel · Cloudflare · Postgres on Neon · MCP server"
 back:
   label: products
   url: "/products"
@@ -18,11 +18,12 @@ links:
     label: learnpack.co
     url: https://learnpack.co
 next:
-  title: "restdb"
-  url: "/products/restdb"
+  title: "Roleplay"
+  url: "/products/roleplay"
+leadership: "none"
 ---
 
-LearnPack v2 is in design: take LearnPack to the cloud for companies so each employee takes a course without installing anything.
+LearnPack v2 is under development: take LearnPack to the cloud for companies so each employee takes a course without installing anything.
 
 The package compiles once into a shared course graph. Each employee is an enrollment record pointing at that graph. A deterministic engine picks the next step; the tutor agent only teaches inside the current step, so it cannot invent curriculum and progress stays auditable. An MCP server lets Claude, ChatGPT, or Grok be the session frontend while the server keeps authority over grading and progress.
 
@@ -30,4 +31,4 @@ Engagement signals (frustration, disconnect) stay individual for the 4Geeks team
 
 **Who it is for.** Companies buying AI adoption with measurable completion — not vanity course catalogs.
 
-**Status.** In design. No users yet; impact not evaluated.
+**Status.** Under development. No users yet; impact not evaluated.

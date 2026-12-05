@@ -30,7 +30,11 @@ export function formatPreviewMeta(
 ): string {
   switch (sectionId) {
     case 'products':
-      return joinMeta([item.kind, item.metric])
+      return joinMeta([
+        item.kind,
+        item.metric,
+        item.status && item.status !== 'active' ? item.status : undefined,
+      ])
     case 'writing':
       return joinMeta([
         item.topics?.length ? item.topics.join(', ') : undefined,

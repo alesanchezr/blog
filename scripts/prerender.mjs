@@ -36,7 +36,11 @@ function formatPreviewMeta(sectionId, item) {
   const data = item.data ?? {}
   switch (sectionId) {
     case 'products':
-      return joinMeta([data.kind, data.metric])
+      return joinMeta([
+        data.kind,
+        data.metric,
+        data.status && data.status !== 'active' ? data.status : undefined,
+      ])
     case 'writing':
       return joinMeta([
         Array.isArray(data.topics) ? data.topics.join(', ') : undefined,
@@ -173,9 +177,14 @@ function renderSection({ site, sections, route }) {
       const href = String(item.data.url ?? '#').trim() || '#'
       const meta = formatPreviewMeta(route.sectionId, item)
       const year = item.data.year != null ? String(item.data.year) : ''
+      const leadership = String(item.data.leadership ?? '').trim()
+      const role =
+        route.sectionId === 'products' && leadership && leadership.toLowerCase() !== 'none'
+          ? `\n  <span>${escapeHtml(leadership)}</span>`
+          : ''
       return `<li>
   <a href="${escapeHtml(href)}">${escapeHtml(item.data.title ?? item.slug)}</a>
-  <span>${escapeHtml(joinMeta([year, meta]))}</span>
+  <span>${escapeHtml(joinMeta([year, meta]))}</span>${role}
 </li>`
     })
     .join('\n')
@@ -409,9 +418,17 @@ function renderProduct(route, detail, site) {
   <h1>${escapeHtml(route.title)}</h1>
   ${data.tagline ? `<p>${escapeHtml(data.tagline)}</p>` : ''}
   ${data.why ? `<p>${escapeHtml(data.why)}</p>` : ''}
+  ${shown(data.leadership) ? `<p>Role: ${escapeHtml(shown(data.leadership))}</p>` : ''}
+  ${shown(data.stack) ? `<p>Stack: ${escapeHtml(shown(data.stack))}</p>` : ''}
   <div>${mdToHtml(detail?.body ?? '')}</div>
   ${footerHtml(site)}
 </article>`
+}
+
+/** Frontmatter lines that use the literal `none` to mean "nothing to show". */
+function shown(value) {
+  const text = value == null ? '' : String(value).trim()
+  return text && text.toLowerCase() !== 'none' ? text : ''
 }
 
 function renderDetailFallback(route, detail, site) {

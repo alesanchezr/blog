@@ -23,6 +23,7 @@ resources:
 next:
   title: YouTube teaching
   url: "/community/youtube-teaching"
+leadership: "Hosted the Miami vibe-coding warm-up with the Windsurf community"
 ---
 
 This is the Windsurf community night that shipped as the [Vibe Coding with AI Warm-up Party](/talks/vibe-coding-warm-up-party): open bilingual livestream, Windsurf forward-deployed engineer as guest, builders in the room. Platform floor for the same workshop (BreatheCode event `#2005`, +50% published program floor): **576+ RSVPs** and **95+ check-ins**. Live attendance on the talk inventory: **567**. Recording: [YouTube](https://www.youtube.com/live/yDjMlrKaiN4) (**469** views as of Dec 4, 2026).

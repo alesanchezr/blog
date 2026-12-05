@@ -54,6 +54,7 @@ back:
 next:
   title: Caracas Tech Meetup
   url: "/community/caracas-tech-meetup"
+leadership: "Built and ran the recurring developer community events program"
 ---
 
 Meetups, workshops, and community nights across the 4Geeks network — Miami, Madrid, Latam, Caracas, Santiago, and the 4Geeks.com calendar. This is the broader academy-era program, distinct from the early [Tech Meetup](/community/caracas-tech-meetup) series.

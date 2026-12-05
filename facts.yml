@@ -51,6 +51,18 @@ learnpack_vscode_installs:
   source: "VS Code Marketplace (mid-2025); shared by learnpack + learnpack-vscode"
   as_of: 2025-06
 
+team_led:
+  people: 150
+  source: "First-party Me bio / org records (Alejandro, Dec 2026); teachers, TAs, program managers, content creators, engineers"
+  as_of: 2026-12
+  notes: "Public display as 150+. Do not invent a tighter headcount."
+
+syllabi_learners:
+  learners: 8500
+  source: "First-party Me bio / program records (Alejandro, Dec 2026); long-term programs through syllabi he designed"
+  as_of: 2026-12
+  notes: "Public display as 8,500. Distinct from fourgeeks_lms.learners (60,000 platform users)."
+
 fourgeeks_lms:
   learners: 60000
   enterprise_mau: 2000

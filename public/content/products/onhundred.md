@@ -1,10 +1,10 @@
 ---
 title: OnHundred
-metric: personal use
 kind: protocol
 tagline: Protocol to automate your life with AI — map your 100 loops, then automate, delegate, drop, or keep
 since: 2026
 why: “Automate my life” should be a measurable system, not a vibe.
+stack: "MCP server"
 back:
   label: products
   url: "/products"
@@ -16,6 +16,7 @@ links:
 next:
   title: "Canis and Slim Canis"
   url: "/products/canis"
+leadership: "none"
 ---
 
 OnHundred is a method — backed by its own MCP server — for inventorying the ~100 recurring tasks (“loops”) in a person’s life and triaging each one: automate, delegate, eliminate, or keep.

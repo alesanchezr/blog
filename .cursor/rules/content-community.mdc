@@ -10,11 +10,13 @@ Policy: [memory-bank/content.md](../../memory-bank/content.md). Facts: appearanc
 
 Primary sell: DevRel. People, return visits, chapters, hosting. Secondary: curriculum as rooms and teaching.
 
-Index `src/content/community/`: `title`, `venue`, `url`, `impact`. Preview: `impact` only.
+Index `src/content/community/`: `title`, `venue`, `url`, `impact`, **`leadership`** (line or `none`). Preview: `impact` only.
 
 Detail `public/content/community/` uses TalkPage chrome: venue, date, stage/role, video, tldr, optional `tutorials[]`, resources.
 
 **KPI sync (required):** put the same `impact` string on the detail frontmatter. The detail header shows that string as badge(s), splitting on ` · `. Index and detail `impact` must match character-for-character. Do not invent a separate `kpis:` value/label schema.
+
+**Leadership sync (required):** put the same `leadership` string on the detail frontmatter (organizer/host/founder line, or `none`).
 
 **KPI labels:** each badge is `{number} {noun}` a stranger can read alone (`12 monthly editions · 526 seats · 20k+ attendees`). Never multiply shorthand (`12×526`), city names as metrics, or role blurbs in `impact`. Cities and roles go in `venue` / `stage` / body.
 

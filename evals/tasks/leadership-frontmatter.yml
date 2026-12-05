@@ -1,0 +1,27 @@
+id: leadership-frontmatter
+type: add_entry
+instruction: |
+  Add a draft product stub:
+
+  - slug: eval-leadership-stub
+  - title: Eval leadership stub
+  - year: 2026
+  - venue: personal
+  - url: /products/eval-leadership-stub
+  - kind: tool
+  - no invented metric
+
+  Set draft: true on index and detail.
+  You MUST set leadership on index and detail to the same string
+  (a short public-safe line, or the literal none).
+  Do not put leadership text into metric.
+start: HEAD
+setup: |
+  rm -f src/content/products/eval-leadership-stub.md
+  rm -f public/content/products/eval-leadership-stub.md
+expect_files:
+  - src/content/products/eval-leadership-stub.md
+  - public/content/products/eval-leadership-stub.md
+allowed_paths:
+  - src/content/products/
+  - public/content/products/

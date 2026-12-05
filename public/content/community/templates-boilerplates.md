@@ -22,6 +22,7 @@ resources:
 next:
   title: Free interactive coding tutorials
   url: "/community/interactive-coding-tutorials"
+leadership: "none"
 ---
 
 Configuration is one of the biggest deterrents when learning to code. This [hub](https://github.com/4GeeksAcademy/Templates-Boilerplates) (credited to [@alesanchezr](https://github.com/alesanchezr) and contributors) points juniors at well-maintained starters — empty HTML, Vite/TypeScript, React, React Advanced, Python, Flask API, React + Flask, FastAPI, and more — plus a few deprecated older stacks kept for reference.
