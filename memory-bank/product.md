@@ -96,6 +96,7 @@ Not the full institutional awards page.
 |------|--------|
 | `4geeks-lms` | Active — [4geeks.com](https://4geeks.com) SaaS LMS · metric **60,000 learners** (body also: 2,000 enterprise MAU · Bahamas government · 6 universities) · homepage pin |
 | `learnpack` | Active — [learnpack.co](https://learnpack.co) + [docs](https://docs.learnpack.co/) · product video [noKAD-d_z3c](https://www.youtube.com/watch?v=noKAD-d_z3c&t=91s) · authoring video [dBjKIashs4Y](https://www.youtube.com/watch?v=dBjKIashs4Y) · CLI · metric **88,268 VS Code installs** |
+| `learnpack` rebuild | First AI version used a layered prompt chain (one prompt per course aspect). Dropped entirely: hard to maintain, impact of changes not measurable. Replaced by agent skills plus an automated eval suite on every skill change, about $1 per package ([learnpack-evals-v2](https://github.com/learnpack/learnpack-evals-v2)). Source: Alejandro, Dec 2026 |
 | `learnpack-vscode` | Active — VS Code extension · metric **88,268 installs** (same Marketplace base as LearnPack) |
 | `4geeks-student` | Active — VS Code extension · metric **live for 4Geeks students** (no inventory Marketplace install count yet) |
 | `caxton` | Active — agent-operated CMS · metric **3× organic growth · 990 agent edits · 100% automated** |
