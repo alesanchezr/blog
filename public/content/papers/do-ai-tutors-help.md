@@ -55,6 +55,6 @@ back:
   label: papers
   url: "/papers"
 next:
-  title: Measuring cognitive engagement in auto-graded programming practice
-  url: "/papers/measuring-cognitive-engagement"
+  title: Feedback latency and dropout in self-paced bootcamps
+  url: "/papers/feedback-latency-and-dropout"
 ---

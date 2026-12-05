@@ -2,6 +2,11 @@ import { useEffect, useState } from 'preact/hooks'
 import { site } from '../lib/content'
 import { handleAppLinkClick, isBrowserHandledUrl } from '../lib/navigate'
 import { buildPaperJsonLd, resolveSchemaType } from '../lib/jsonLd.ts'
+import {
+  abstractParagraphs,
+  buildPaperCitationTags,
+  derivePaperDescription,
+} from '../lib/paperMeta'
 import { setPageMeta } from '../lib/pageMeta'
 import { SECTION_ICONS } from './SectionIcons'
 
@@ -23,42 +28,27 @@ export type PaperResource = {
   url: string
 }
 
-export type PaperFrameworkItem = {
+export type PaperHighlight = {
   name: string
   body: string
-}
-
-export type PaperCta = {
-  label: string
-  url: string
-}
-
-export type PaperCitationMeta = {
-  title: string
-  author: string
-  publicationDate: string
-  publisher: string
-  publicUrl: string
 }
 
 export type PaperMeta = {
   title: string
   subtitle?: string
-  summary?: string
-  byline?: string
   authors: PaperAuthor[]
   affiliations: PaperAffiliation[]
   status?: string
   venue?: string
   pages?: string
   doi?: string
+  date?: string
+  year?: string
   abstract?: string
-  abstractLabel?: string
   keywords?: string[]
   plainWords?: string
-  framework?: PaperFrameworkItem[]
-  whyHere?: string
-  cta?: PaperCta
+  highlights?: PaperHighlight[]
+  note?: string
   /** Index `kind` (dataset vs publication) for Schema.org default. */
   kind?: string
   schemaType?: string
@@ -66,9 +56,6 @@ export type PaperMeta = {
   citation?: string
   bibtex?: string
   funding?: string
-  description?: string
-  ogDescription?: string
-  citationMeta?: PaperCitationMeta
   back?: {
     label: string
     url: string
@@ -84,31 +71,18 @@ type PaperPageProps = {
   onNavigate: (path: string) => void
 }
 
-function abstractParagraphs(abstract: string): string[] {
-  return abstract
-    .split(/\n\s*\n/)
-    .map((p) => p.replace(/\s+/g, ' ').trim())
-    .filter(Boolean)
+function resourceAvailable(url: string): boolean {
+  return Boolean(url) && url !== '#'
 }
 
 export function PaperPage({ meta, onNavigate }: PaperPageProps) {
   const [copiedCite, setCopiedCite] = useState(false)
   const [copiedBibtex, setCopiedBibtex] = useState(false)
 
-  const summary = meta.summary || meta.plainWords
-  const showSummaryHero = Boolean(meta.summary)
-  const showClassicAuthors = !meta.byline && meta.authors.length > 0
-
   useEffect(() => {
     const path =
       typeof window !== 'undefined' ? window.location.pathname : '/papers'
-    const description =
-      meta.description ||
-      meta.summary ||
-      meta.plainWords ||
-      meta.abstract ||
-      meta.subtitle ||
-      undefined
+    const description = derivePaperDescription(meta)
     const schemaType = resolveSchemaType({
       sectionId: 'papers',
       schemaType: meta.schemaType,
@@ -117,8 +91,7 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
     setPageMeta({
       title: meta.title,
       description,
-      ogDescription: meta.ogDescription,
-      citationMeta: meta.citationMeta,
+      citationTags: buildPaperCitationTags(meta),
       jsonLd: buildPaperJsonLd({
         schemaType,
         title: meta.title,
@@ -129,16 +102,19 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
     })
   }, [
     meta.title,
-    meta.description,
-    meta.ogDescription,
-    meta.summary,
+    meta.subtitle,
     meta.plainWords,
     meta.abstract,
-    meta.subtitle,
-    meta.citationMeta,
+    meta.authors,
+    meta.affiliations,
+    meta.status,
+    meta.venue,
+    meta.doi,
+    meta.date,
+    meta.year,
+    meta.resources,
     meta.schemaType,
     meta.kind,
-    meta.venue,
   ])
 
   const back = meta.back ?? {
@@ -184,22 +160,28 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
     }
   }
 
-  const ctaButton = meta.cta ? (
-    <p class="paper__cta">
-      <a
-        class="paper__cta-link"
-        href={meta.cta.url}
-        onClick={(e) => handleInternal(e, meta.cta!.url)}
-        {...(isBrowserHandledUrl(meta.cta.url)
-          ? { target: '_blank', rel: 'noopener noreferrer' }
-          : {})}
-      >
-        {meta.cta.label}
-      </a>
-    </p>
-  ) : null
-
   const paragraphs = meta.abstract ? abstractParagraphs(meta.abstract) : []
+  const resources = meta.resources ?? []
+  const primary = resources[0]
+  const remaining = resources.slice(1)
+
+  const renderResourceLink = (resource: PaperResource) => {
+    const available = resourceAvailable(resource.url)
+    if (available) {
+      return (
+        <a
+          href={resource.url}
+          onClick={(e) => handleInternal(e, resource.url)}
+          {...(isBrowserHandledUrl(resource.url)
+            ? { target: '_blank', rel: 'noopener noreferrer' }
+            : {})}
+        >
+          {resource.label}
+        </a>
+      )
+    }
+    return <span class="paper__resource-unavailable">{resource.label}</span>
+  }
 
   return (
     <article class="paper">
@@ -209,60 +191,59 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
 
       <h1 class="paper__title">{meta.title}</h1>
 
-      {showSummaryHero && summary ? (
-        <p class="paper__summary">{summary}</p>
-      ) : meta.subtitle ? (
+      {meta.subtitle ? (
         <p class="paper__subtitle">{meta.subtitle}</p>
       ) : null}
 
-      {meta.byline ? (
-        <p class="paper__byline">{meta.byline}</p>
-      ) : (
-        <>
-          {showClassicAuthors ? (
-            <ul class="paper__authors" aria-label="Authors">
-              {meta.authors.map((author, i) => (
-                <li key={`${author.name}-${i}`} class="paper__author">
-                  <span class="paper__author-icon" aria-hidden="true">
-                    {SECTION_ICONS.me}
-                  </span>
-                  <span class="paper__author-name">{author.name}</span>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-
-          {venueParts.length > 0 ? (
-            <p class="paper__venue">{venueParts.join(' · ')}</p>
-          ) : null}
-        </>
-      )}
-
-      {ctaButton}
-
-      {meta.framework && meta.framework.length > 0 ? (
-        <section class="paper__framework">
-          <h2 class="paper__label">the framework</h2>
-          <ul class="paper__framework-list">
-            {meta.framework.map((item) => (
-              <li key={item.name}>
-                <strong>{item.name}.</strong> {item.body}
-              </li>
-            ))}
-          </ul>
-        </section>
+      {meta.authors.length > 0 ? (
+        <ul class="paper__authors" aria-label="Authors">
+          {meta.authors.map((author, i) => (
+            <li key={`${author.name}-${i}`} class="paper__author">
+              <span class="paper__author-icon" aria-hidden="true">
+                {SECTION_ICONS.me}
+              </span>
+              <span class="paper__author-name">{author.name}</span>
+            </li>
+          ))}
+        </ul>
       ) : null}
 
-      {meta.whyHere ? (
-        <section class="paper__why">
-          <h2 class="paper__label">why it&apos;s here</h2>
-          <p>{meta.whyHere}</p>
-        </section>
+      {meta.affiliations.length > 0 ? (
+        <ul class="paper__affiliations" aria-label="Affiliations">
+          {meta.affiliations.map((aff) => (
+            <li key={aff.id}>{aff.name}</li>
+          ))}
+        </ul>
+      ) : null}
+
+      {venueParts.length > 0 ? (
+        <p class="paper__venue">{venueParts.join(' · ')}</p>
+      ) : null}
+
+      {primary ? (
+        <p class="paper__cta">
+          {resourceAvailable(primary.url) ? (
+            <a
+              class="paper__cta-link"
+              href={primary.url}
+              onClick={(e) => handleInternal(e, primary.url)}
+              {...(isBrowserHandledUrl(primary.url)
+                ? { target: '_blank', rel: 'noopener noreferrer' }
+                : {})}
+            >
+              {primary.label}
+            </a>
+          ) : (
+            <span class="paper__cta-link paper__resource-unavailable">
+              {primary.label}
+            </span>
+          )}
+        </p>
       ) : null}
 
       {paragraphs.length > 0 ? (
         <section class="paper__abstract">
-          <h2 class="paper__label">{meta.abstractLabel || 'abstract'}</h2>
+          <h2 class="paper__label">Abstract</h2>
           {paragraphs.map((p) => (
             <p key={p.slice(0, 48)}>{p}</p>
           ))}
@@ -276,38 +257,43 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
         </p>
       ) : null}
 
-      {!showSummaryHero && meta.plainWords ? (
+      {meta.plainWords ? (
         <p class="paper__plain">
           <span class="paper__label">in plain words</span> {meta.plainWords}
         </p>
       ) : null}
 
-      {meta.resources && meta.resources.length > 0 ? (
-        <ul class="paper__resources">
-          {meta.resources.map((resource) => {
-            const available = Boolean(resource.url) && resource.url !== '#'
-            return (
-              <li key={`${resource.kind}-${resource.label}`} class="paper__resource">
-                <span class="paper__resource-kind">{resource.kind}</span>
-                {available ? (
-                  <a
-                    href={resource.url}
-                    onClick={(e) => handleInternal(e, resource.url)}
-                    {...(isBrowserHandledUrl(resource.url)
-                      ? { target: '_blank', rel: 'noopener noreferrer' }
-                      : {})}
-                  >
-                    {resource.label}
-                  </a>
-                ) : (
-                  <span class="paper__resource-unavailable">{resource.label}</span>
-                )}
-                {resource.meta ? (
-                  <span class="paper__resource-meta">{resource.meta}</span>
-                ) : null}
+      {meta.highlights && meta.highlights.length > 0 ? (
+        <section class="paper__highlights">
+          <h2 class="paper__label">highlights</h2>
+          <ul class="paper__highlights-list">
+            {meta.highlights.map((item) => (
+              <li key={item.name}>
+                <strong>{item.name}.</strong> {item.body}
               </li>
-            )
-          })}
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {meta.note ? (
+        <section class="paper__note">
+          <h2 class="paper__label">note</h2>
+          <p>{meta.note}</p>
+        </section>
+      ) : null}
+
+      {remaining.length > 0 ? (
+        <ul class="paper__resources">
+          {remaining.map((resource) => (
+            <li key={`${resource.kind}-${resource.label}`} class="paper__resource">
+              <span class="paper__resource-kind">{resource.kind}</span>
+              {renderResourceLink(resource)}
+              {resource.meta ? (
+                <span class="paper__resource-meta">{resource.meta}</span>
+              ) : null}
+            </li>
+          ))}
         </ul>
       ) : null}
 
@@ -344,8 +330,6 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
       ) : null}
 
       {meta.funding ? <p class="paper__funding">{meta.funding}</p> : null}
-
-      {ctaButton}
 
       {meta.next?.title ? (
         <p class="paper__next">

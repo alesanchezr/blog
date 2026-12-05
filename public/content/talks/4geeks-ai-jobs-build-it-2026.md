@@ -6,14 +6,19 @@ venue: 4Geeks · three-night AI intensive · Night 2 livestream
 date: November 4, 2026
 minutes: 60
 stage: livestream workshop
-tldr: Night 2 of a free three-night AI intensive — live build of a working AI agent from empty folder to something that takes action, uses tools, and automates tasks. Recording on 4Geeks after sign-in.
+video: https://www.youtube.com/watch?v=OUXOmKoQy3E
+tldr: "Night 2 of a free three-night AI intensive: a live build of a working AI agent, from an empty folder to something that takes action, uses tools, and automates tasks."
 back:
   label: talks
   url: "/talks"
 resources:
+  - kind: watch
+    label: Recording on YouTube
+    meta: Night 2, the live build
+    url: https://www.youtube.com/watch?v=OUXOmKoQy3E
   - kind: link
-    label: Workshop page
-    meta: recording behind free 4Geeks account
+    label: Series page
+    meta: all three nights
     url: https://4geeks.com/en/workshops/your-way-into-the-ai-jobs-that-pay-62-more
   - kind: link
     label: Luma event
@@ -24,4 +29,4 @@ next:
   url: "/talks/hablemos-de-ia-mitos-2026"
 ---
 
-Wednesday, November 4, 2026, 6:00–7:00 PM ET. Middle night of *Your Way Into the AI Jobs That Pay 62% More* (Nov 3–5). Marcelo Ricigliano opened with where the AI jobs are; this night was the build; Valentina Ancieta closed on career path. Hosted live on the 4geeks.com learning platform — no public YouTube URL; replay sits behind a free account on the workshop page.
+Wednesday, November 4, 2026, 6:00–7:00 PM ET. Middle night of *Your Way Into the AI Jobs That Pay 62% More* (Nov 3–5). Marcelo Ricigliano opened on Night 1 with where the AI jobs are. I ran Night 2, the build. Valentina Ancieta closed Night 3 on the career path. The recording above is my night.

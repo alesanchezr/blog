@@ -121,7 +121,7 @@ Primary: curriculum design with engineering rigor.
 - Product research as the quiet third: these papers decide what to teach and what to drop.
 - Preview meta: `kind · outlet · signal`. Signal is the curriculum + method proof (method, data size, curriculum claim — not installs or attendance).
 
-One standard detail template. Frontmatter only (no body prose): `title` / `subtitle`, authors, affiliations, status, venue, optional pages/doi/date, abstract (verbatim), keywords, plainWords, resources (first item = main CTA), optional framework highlights, citation, bibtex, funding, back/next. Page description and Scholar `citation_*` tags are derived — do not hand-type `summary`, `byline`, `cta`, `abstractLabel`, `whyHere`, `description`, `ogDescription`, or `citationMeta`.
+One standard detail template. Frontmatter only (no body prose): title + subtitle → authors + affiliations → status/venue/pages/DOI → primary resource button → **Abstract** → keywords → plain words → optional `highlights` (`{name, body}` list) → optional `note` → remaining resources → citation + bibtex → next. Include optional `date` (citation date; falls back to index `year`) and `funding` when available. Resources are ordered with the first item as the main CTA. Page description and Scholar `citation_*` tags are derived; do not hand-type `summary`, `byline`, `cta`, `abstractLabel`, `whyHere`, `description`, `ogDescription`, or `citationMeta`.
 
 Placeholder or unfinished papers: `draft: true` on index + detail; stay out of homepage pins. Do not invent findings. Agent workflow: `.cursor/rules/content-papers.mdc`.
 
