@@ -22,9 +22,29 @@ export type PaperResource = {
   url: string
 }
 
+export type PaperFrameworkItem = {
+  name: string
+  body: string
+}
+
+export type PaperCta = {
+  label: string
+  url: string
+}
+
+export type PaperCitationMeta = {
+  title: string
+  author: string
+  publicationDate: string
+  publisher: string
+  publicUrl: string
+}
+
 export type PaperMeta = {
   title: string
   subtitle?: string
+  summary?: string
+  byline?: string
   authors: PaperAuthor[]
   affiliations: PaperAffiliation[]
   status?: string
@@ -32,12 +52,19 @@ export type PaperMeta = {
   pages?: string
   doi?: string
   abstract?: string
+  abstractLabel?: string
   keywords?: string[]
   plainWords?: string
+  framework?: PaperFrameworkItem[]
+  whyHere?: string
+  cta?: PaperCta
   resources?: PaperResource[]
   citation?: string
   bibtex?: string
   funding?: string
+  description?: string
+  ogDescription?: string
+  citationMeta?: PaperCitationMeta
   back?: {
     label: string
     url: string
@@ -53,15 +80,44 @@ type PaperPageProps = {
   onNavigate: (path: string) => void
 }
 
+function abstractParagraphs(abstract: string): string[] {
+  return abstract
+    .split(/\n\s*\n/)
+    .map((p) => p.replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+}
+
 export function PaperPage({ meta, onNavigate }: PaperPageProps) {
-  const [copied, setCopied] = useState(false)
+  const [copiedCite, setCopiedCite] = useState(false)
+  const [copiedBibtex, setCopiedBibtex] = useState(false)
+
+  const summary = meta.summary || meta.plainWords
+  const showSummaryHero = Boolean(meta.summary)
+  const showClassicAuthors = !meta.byline && meta.authors.length > 0
 
   useEffect(() => {
     setPageMeta({
       title: meta.title,
-      description: meta.plainWords || meta.abstract || meta.subtitle || undefined,
+      description:
+        meta.description ||
+        meta.summary ||
+        meta.plainWords ||
+        meta.abstract ||
+        meta.subtitle ||
+        undefined,
+      ogDescription: meta.ogDescription,
+      citationMeta: meta.citationMeta,
     })
-  }, [meta.title, meta.plainWords, meta.abstract, meta.subtitle])
+  }, [
+    meta.title,
+    meta.description,
+    meta.ogDescription,
+    meta.summary,
+    meta.plainWords,
+    meta.abstract,
+    meta.subtitle,
+    meta.citationMeta,
+  ])
 
   const back = meta.back ?? {
     label: 'papers',
@@ -84,16 +140,44 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
     handleAppLinkClick(e, url, onNavigate)
   }
 
+  const handleCopyCitation = async () => {
+    if (!meta.citation) return
+    try {
+      await navigator.clipboard.writeText(meta.citation.trim())
+      setCopiedCite(true)
+      window.setTimeout(() => setCopiedCite(false), 1600)
+    } catch {
+      setCopiedCite(false)
+    }
+  }
+
   const handleCopyBibtex = async () => {
     if (!meta.bibtex) return
     try {
       await navigator.clipboard.writeText(meta.bibtex.trim())
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 1600)
+      setCopiedBibtex(true)
+      window.setTimeout(() => setCopiedBibtex(false), 1600)
     } catch {
-      setCopied(false)
+      setCopiedBibtex(false)
     }
   }
+
+  const ctaButton = meta.cta ? (
+    <p class="paper__cta">
+      <a
+        class="paper__cta-link"
+        href={meta.cta.url}
+        onClick={(e) => handleInternal(e, meta.cta!.url)}
+        {...(isBrowserHandledUrl(meta.cta.url)
+          ? { target: '_blank', rel: 'noopener noreferrer' }
+          : {})}
+      >
+        {meta.cta.label}
+      </a>
+    </p>
+  ) : null
+
+  const paragraphs = meta.abstract ? abstractParagraphs(meta.abstract) : []
 
   return (
     <article class="paper">
@@ -102,29 +186,64 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
       </a>
 
       <h1 class="paper__title">{meta.title}</h1>
-      {meta.subtitle ? <p class="paper__subtitle">{meta.subtitle}</p> : null}
 
-      {meta.authors.length > 0 ? (
-        <ul class="paper__authors" aria-label="Authors">
-          {meta.authors.map((author, i) => (
-            <li key={`${author.name}-${i}`} class="paper__author">
-              <span class="paper__author-icon" aria-hidden="true">
-                {SECTION_ICONS.me}
-              </span>
-              <span class="paper__author-name">{author.name}</span>
-            </li>
-          ))}
-        </ul>
+      {showSummaryHero && summary ? (
+        <p class="paper__summary">{summary}</p>
+      ) : meta.subtitle ? (
+        <p class="paper__subtitle">{meta.subtitle}</p>
       ) : null}
 
-      {venueParts.length > 0 ? (
-        <p class="paper__venue">{venueParts.join(' · ')}</p>
+      {meta.byline ? (
+        <p class="paper__byline">{meta.byline}</p>
+      ) : (
+        <>
+          {showClassicAuthors ? (
+            <ul class="paper__authors" aria-label="Authors">
+              {meta.authors.map((author, i) => (
+                <li key={`${author.name}-${i}`} class="paper__author">
+                  <span class="paper__author-icon" aria-hidden="true">
+                    {SECTION_ICONS.me}
+                  </span>
+                  <span class="paper__author-name">{author.name}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          {venueParts.length > 0 ? (
+            <p class="paper__venue">{venueParts.join(' · ')}</p>
+          ) : null}
+        </>
+      )}
+
+      {ctaButton}
+
+      {meta.framework && meta.framework.length > 0 ? (
+        <section class="paper__framework">
+          <h2 class="paper__label">the framework</h2>
+          <ul class="paper__framework-list">
+            {meta.framework.map((item) => (
+              <li key={item.name}>
+                <strong>{item.name}.</strong> {item.body}
+              </li>
+            ))}
+          </ul>
+        </section>
       ) : null}
 
-      {meta.abstract ? (
+      {meta.whyHere ? (
+        <section class="paper__why">
+          <h2 class="paper__label">why it&apos;s here</h2>
+          <p>{meta.whyHere}</p>
+        </section>
+      ) : null}
+
+      {paragraphs.length > 0 ? (
         <section class="paper__abstract">
-          <h2 class="paper__label">abstract</h2>
-          <p>{meta.abstract}</p>
+          <h2 class="paper__label">{meta.abstractLabel || 'abstract'}</h2>
+          {paragraphs.map((p) => (
+            <p key={p.slice(0, 48)}>{p}</p>
+          ))}
         </section>
       ) : null}
 
@@ -135,7 +254,7 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
         </p>
       ) : null}
 
-      {meta.plainWords ? (
+      {!showSummaryHero && meta.plainWords ? (
         <p class="paper__plain">
           <span class="paper__label">in plain words</span> {meta.plainWords}
         </p>
@@ -172,8 +291,16 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
 
       {meta.citation ? (
         <section class="paper__cite">
-          <h2 class="paper__label">cite as</h2>
-          <p>{meta.citation}</p>
+          <div class="paper__cite-head">
+            <h2 class="paper__label">cite as</h2>
+            <button type="button" class="paper__copy" onClick={handleCopyCitation}>
+              {copiedCite ? 'copied' : 'copy'}
+            </button>
+            <span class="visually-hidden" role="status" aria-live="polite">
+              {copiedCite ? 'Citation copied to clipboard' : ''}
+            </span>
+          </div>
+          <p>{meta.citation.trim()}</p>
         </section>
       ) : null}
 
@@ -182,10 +309,10 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
           <div class="paper__bibtex-head">
             <h2 class="paper__label">bibtex</h2>
             <button type="button" class="paper__copy" onClick={handleCopyBibtex}>
-              {copied ? 'copied' : 'copy'}
+              {copiedBibtex ? 'copied' : 'copy'}
             </button>
             <span class="visually-hidden" role="status" aria-live="polite">
-              {copied ? 'BibTeX copied to clipboard' : ''}
+              {copiedBibtex ? 'BibTeX copied to clipboard' : ''}
             </span>
           </div>
           <pre class="paper__bibtex-block">
@@ -195,6 +322,8 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
       ) : null}
 
       {meta.funding ? <p class="paper__funding">{meta.funding}</p> : null}
+
+      {ctaButton}
 
       {meta.next?.title ? (
         <p class="paper__next">

@@ -127,14 +127,34 @@ function absoluteUrl(pathname) {
 function descriptionFromDetail(data, site) {
   return firstNonEmpty(
     data.description,
+    data.summary,
+    data.plainWords,
     data.deck,
     data.tldr,
     data.tagline,
+    data.ogDescription,
     data.abstract,
-    data.plainWords,
     data.blurb,
     site.oneliner
   )
+}
+
+function citationMetaFromDetail(data) {
+  const meta = data?.citationMeta
+  if (!meta || typeof meta !== 'object') return undefined
+  const title = firstNonEmpty(meta.title, '')
+  const author = firstNonEmpty(meta.author, '')
+  const publicationDate = firstNonEmpty(
+    meta.publicationDate,
+    meta.publication_date,
+    ''
+  )
+  const publisher = firstNonEmpty(meta.publisher, '')
+  const publicUrl = firstNonEmpty(meta.publicUrl, meta.public_url, '')
+  if (!title || !author || !publicationDate || !publisher || !publicUrl) {
+    return undefined
+  }
+  return { title, author, publicationDate, publisher, publicUrl }
 }
 
 /**
@@ -146,6 +166,14 @@ function descriptionFromDetail(data, site) {
  *     path: string,
  *     title: string,
  *     description: string,
+ *     ogDescription?: string,
+ *     citationMeta?: {
+ *       title: string,
+ *       author: string,
+ *       publicationDate: string,
+ *       publisher: string,
+ *       publicUrl: string,
+ *     },
  *     canonical: string,
  *     markdownPath?: string | null,
  *     type: string,
@@ -252,6 +280,11 @@ export function collectRoutes() {
 
       const title = firstNonEmpty(detailData.title, item.data.title, item.slug)
       const description = descriptionFromDetail(detailData, site)
+      const ogDescription = firstNonEmpty(
+        detailData.ogDescription,
+        description
+      )
+      const citationMeta = citationMetaFromDetail(detailData)
       const canonical = firstNonEmpty(
         detailData.canonical,
         absoluteUrl(pathname)
@@ -273,6 +306,8 @@ export function collectRoutes() {
         path: pathname,
         title,
         description,
+        ogDescription,
+        citationMeta,
         canonical,
         markdownPath,
         type,
