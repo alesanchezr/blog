@@ -233,16 +233,78 @@ function renderPodcast(route, detail, site) {
 </article>`
 }
 
+function abstractParagraphsHtml(abstract) {
+  return String(abstract)
+    .split(/\n\s*\n/)
+    .map((p) => p.replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+    .map((p) => `<p>${escapeHtml(p)}</p>`)
+    .join('\n  ')
+}
+
 function renderPaper(route, detail, site) {
   const data = detail?.data ?? {}
+  const summary = firstNonEmpty(data.summary, data.plainWords, '')
+  const byline = firstNonEmpty(data.byline, '')
   const abstract = firstNonEmpty(data.abstract, '')
+  const abstractLabel = firstNonEmpty(data.abstractLabel, 'Abstract')
+  const whyHere = firstNonEmpty(data.whyHere, '')
+  const ctaLabel = firstNonEmpty(data.cta?.label, '')
+  const ctaUrl = firstNonEmpty(data.cta?.url, '')
+  const ctaHtml =
+    ctaLabel && ctaUrl
+      ? `<p><a href="${escapeHtml(ctaUrl)}">${escapeHtml(ctaLabel)}</a></p>`
+      : ''
+  const frameworkItems = Array.isArray(data.framework)
+    ? data.framework
+        .filter((item) => item?.name && item?.body)
+        .map(
+          (item) =>
+            `<li><strong>${escapeHtml(item.name)}.</strong> ${escapeHtml(
+              String(item.body).replace(/\s+/g, ' ').trim()
+            )}</li>`
+        )
+        .join('\n    ')
+    : ''
+  const frameworkHtml = frameworkItems
+    ? `<section>
+  <h2>The framework</h2>
+  <ul>
+    ${frameworkItems}
+  </ul>
+</section>`
+    : ''
+  const whyHtml = whyHere
+    ? `<section>
+  <h2>Why it's here</h2>
+  <p>${escapeHtml(String(whyHere).replace(/\s+/g, ' ').trim())}</p>
+</section>`
+    : ''
+  const abstractHtml = abstract
+    ? `<section>
+  <h2>${escapeHtml(abstractLabel)}</h2>
+  ${abstractParagraphsHtml(abstract)}
+</section>`
+    : ''
+  const citationHtml = data.citation
+    ? `<section>
+  <h2>Cite as</h2>
+  <p>${escapeHtml(String(data.citation).trim())}</p>
+</section>`
+    : ''
+
   return `<article class="prerender paper">
   <p><a href="/papers">← back to papers</a></p>
   <h1>${escapeHtml(route.title)}</h1>
-  ${data.subtitle ? `<p>${escapeHtml(data.subtitle)}</p>` : ''}
-  ${data.venue ? `<p>${escapeHtml(data.venue)}</p>` : ''}
-  ${abstract ? `<section><h2>Abstract</h2><p>${escapeHtml(abstract)}</p></section>` : ''}
-  ${data.plainWords ? `<p>${escapeHtml(data.plainWords)}</p>` : ''}
+  ${summary ? `<p>${escapeHtml(summary)}</p>` : data.subtitle ? `<p>${escapeHtml(data.subtitle)}</p>` : ''}
+  ${byline ? `<p>${escapeHtml(byline)}</p>` : data.venue ? `<p>${escapeHtml(data.venue)}</p>` : ''}
+  ${ctaHtml}
+  ${frameworkHtml}
+  ${whyHtml}
+  ${abstractHtml}
+  ${!data.summary && data.plainWords && data.plainWords !== summary ? `<p>${escapeHtml(data.plainWords)}</p>` : ''}
+  ${citationHtml}
+  ${ctaHtml}
   ${footerHtml(site)}
 </article>`
 }
@@ -378,6 +440,8 @@ function buildPageHtml(template, route, bodyHtml, ctx = null) {
         ? route.title
         : `${route.title} · Alejandro Sánchez`
 
+  const socialDescription = route.ogDescription || route.description || ''
+
   let html = template
   html = setTitle(html, pageTitle)
   html = setCanonical(html, route.canonical || `${SITE_ORIGIN}${route.path}`)
@@ -394,7 +458,7 @@ function buildPageHtml(template, route, bodyHtml, ctx = null) {
   html = replaceOrInsertMeta(html, {
     attr: 'property',
     key: 'og:description',
-    content: route.description || '',
+    content: socialDescription,
     isProperty: true,
   })
   html = replaceOrInsertMeta(html, {
@@ -415,12 +479,36 @@ function buildPageHtml(template, route, bodyHtml, ctx = null) {
   })
   html = replaceOrInsertMeta(html, {
     key: 'twitter:description',
-    content: route.description || '',
+    content: socialDescription,
   })
   html = replaceOrInsertMeta(html, {
     key: 'twitter:image',
     content: DEFAULT_IMAGE,
   })
+
+  const citation = route.citationMeta
+  if (citation) {
+    html = replaceOrInsertMeta(html, {
+      key: 'citation_title',
+      content: citation.title,
+    })
+    html = replaceOrInsertMeta(html, {
+      key: 'citation_author',
+      content: citation.author,
+    })
+    html = replaceOrInsertMeta(html, {
+      key: 'citation_publication_date',
+      content: citation.publicationDate,
+    })
+    html = replaceOrInsertMeta(html, {
+      key: 'citation_publisher',
+      content: citation.publisher,
+    })
+    html = replaceOrInsertMeta(html, {
+      key: 'citation_public_url',
+      content: citation.publicUrl,
+    })
+  }
 
   if (ctx && route.type !== '404') {
     const { detail, paperKind } = detailAndPaperKind(ctx, route)

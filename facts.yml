@@ -86,6 +86,13 @@ ai_engineer_interview_questions:
   source: "Open study dataset · CC BY 4.0"
   as_of: 2026-12
 
+mastering_technical_knowledge:
+  published: "2026-08-22"
+  title: "Mastering Technical Knowledge: A Science-Based Framework"
+  source: "https://4geeks.com/en/blog/ai-powered-learning/mastering-technical-knowledge"
+  as_of: 2026-08
+  notes: "Summary page at /papers/mastering-technical-knowledge; full text on 4geeks.com. Citation date and full title from the 4geeks.com post header."
+
 soflo_devcon_attendance:
   attendees: 1000
   source: "Tech Hub / SherlockTalent event-scale copy (2022 post-event; 2025 promo)"
