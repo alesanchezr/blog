@@ -9,7 +9,8 @@ Start set (add 2–5 more when Alejandro picks them):
 | Piece | Path | Why it counts |
 |-------|------|----------------|
 | R.I.P. Ruby on Rails | `public/content/posts/rip-ruby-on-rails.md` | Direct, opinionated, short paragraphs, evidence then punchline |
-| Mastering Technical Knowledge | `public/content/posts/mastering-technical-knowledge.md` | Curriculum rigor; defines terms, then shows the formula and the classroom consequence |
+| Mastering Technical Knowledge | `public/content/papers/mastering-technical-knowledge.md` (full essay on 4geeks.com) | Curriculum rigor; abstract names four metrics, then the framework essay shows formulas and classroom consequence |
+
 | 4Geeks open-sources its content | `public/content/posts/4geeks-open-sources-all-its-content.md` | Operator announcement: promise, catalog, why, cost of the real product |
 | Candidate | `public/content/posts/agent-guardrails-are-architecture-not-prompts.md` | Recent thesis voice — “a rule only in prose is a wish” |
 
