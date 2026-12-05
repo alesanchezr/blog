@@ -5,6 +5,7 @@ tagline: Follow REST links into DuckDB — then sync as CMS content types
 since: 2026
 license: in design
 why: Turn any REST API into a SQL-queryable store that stays fresh and feeds a CMS without duplicates.
+stack: "planned: Rust core · Python and Node bindings · DuckDB"
 back:
   label: products
   url: "/products"

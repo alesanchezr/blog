@@ -97,7 +97,9 @@ Primary: engineer + product. Curriculum only when the product is a learning syst
 
 **Dual-file KPI:** when `metric` exists, put the same `kind` and `metric` on the detail frontmatter (`public/content/products/{slug}.md`). List preview is `kind · metric`; detail header shows **`metric` only** as badge(s) (split on ` · `). Keep `downloads` aligned with `metric` when they express the same install figure.
 
-Detail keys: `title`, `tagline`, `kind`, `metric` (when available), optional `since` / `version` / `license` / `downloads`, `why`, `install` when relevant, `links[]`, `back`, `next`.
+Detail keys: `title`, `tagline`, `kind`, `metric` (when available), optional `since` / `version` / `license` / `downloads`, `why` (required), `stack` (required, or `none`), `install` when relevant, `links[]`, `back`, `next`.
+
+**Reader shape (enforced by `validate:content`):** every live product detail has `why` (the problem), `stack`, a `**Who it is for.**` block, and an `**Impact.**` or `**Status.**` block. `leadership` renders as the role line on the products list and detail header, hidden when `none`.
 
 ### Writing
 
@@ -222,7 +224,7 @@ Shared: `year`, `title`, `venue`, `url`.
 
 ### Leadership (`leadership` on products + community)
 
-Agent-authored meta (same discipline as KPIs / `schemaType`), consumed by the public recruiter MCP.
+Agent-authored meta (same discipline as KPIs / `schemaType`), consumed by the public recruiter MCP. On products it is also shown to visitors as the role line (list and detail header).
 
 - **Required** on every live products and community index entry (and matching detail): a short leadership line, or the literal `none`.
 - Use a real line when the entry proves leading people or orgs (team ownership, founding/organizing, CPTO/CEO scope). Use `none` when it does not.

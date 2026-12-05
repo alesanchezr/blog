@@ -5,6 +5,7 @@ tagline: Your 4Geeks account and AI models inside VS Code
 since: 2026
 license: free
 why: Students should get coding AI without hand-editing secrets or Copilot config files.
+stack: "VS Code extension"
 install: Install "4Geeks Student" from the VS Code Marketplace
 back:
   label: products

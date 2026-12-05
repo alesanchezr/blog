@@ -5,6 +5,7 @@ tagline: A PHP MVC framework from 2010 — historical, discontinued
 since: 2010
 license: discontinued
 why: Proof that building infrastructure for other developers started long before LearnPack.
+stack: "PHP · Doctrine 2"
 back:
   label: products
   url: "/products"

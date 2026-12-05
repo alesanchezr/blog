@@ -91,6 +91,12 @@ export function SectionIndexPage({
       <ul class="section-index__list" aria-label={heading}>
         {items.map((item, i) => {
           const meta = formatPreviewMeta(sectionId, item)
+          const role =
+            sectionId === 'products' &&
+            item.leadership &&
+            item.leadership.toLowerCase() !== 'none'
+              ? item.leadership
+              : null
           return (
             <li
               key={item.slug}
@@ -116,6 +122,7 @@ export function SectionIndexPage({
                 {meta ? (
                   <p class="section-index__meta">{meta}</p>
                 ) : null}
+                {role ? <p class="section-index__role">{role}</p> : null}
               </div>
             </li>
           )

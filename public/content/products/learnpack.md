@@ -6,6 +6,7 @@ tagline: Turn any topic into interactive learning packages with AI — lessons, 
 license: open source
 downloads: 88,268 VS Code installs
 why: Training should ship from an idea or document in minutes, not months of authoring.
+stack: "Node CLI on npm · AWS · Postgres · Redis"
 install: npm install -g @learnpack/learnpack
 back:
   label: products

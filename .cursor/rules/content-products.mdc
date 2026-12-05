@@ -10,9 +10,9 @@ Policy: [memory-bank/content.md](../../memory-bank/content.md).
 
 Primary sell: engineer + product. Curriculum only when the product is a learning system (LearnPack-class: practice loop, quizzes, tutor).
 
-Index `src/content/products/`: `year`, `title`, `venue`, `url`, `kind`, **`status`**, `metric` (only with a verified number), **`leadership`** (line or `none`). Preview: `kind · metric · status` (status hidden when `active`). Kind is engineering shape; metric is the product brag; status is lifecycle. Leadership is MCP/recruiter context, not a KPI badge.
+Index `src/content/products/`: `year`, `title`, `venue`, `url`, `kind`, **`status`**, `metric` (only with a verified number), **`leadership`** (line or `none`). Preview: `kind · metric · status` (status hidden when `active`). Kind is engineering shape; metric is the product brag; status is lifecycle. Leadership is the role line: it shows on the products list and the detail header (hidden when `none`) and feeds the recruiter MCP. Write it as what he did (`Built and operates…`, `Former CPTO; owned…`), never as a KPI.
 
-Detail `public/content/products/`: `title`, `tagline`, `kind`, `metric` when available, optional `since` / `version` / `license` / `downloads`, `why`, `install` when it ships, `links[]`, `back`, `next`.
+Detail `public/content/products/`: `title`, `tagline`, `kind`, `metric` when available, optional `since` / `version` / `license` / `downloads`, **`why`** (required, the problem in one sentence), **`stack`** (required, ` · ` separated, or `none` for non-software entries; prefix `planned:` when not built), `install` when it ships, `links[]`, `back`, `next`.
 
 **KPI sync (required when `metric` exists):** copy the same `kind` and `metric` onto the detail frontmatter. List preview is `kind · metric`; detail header shows **`metric` only** as badge(s), splitting on ` · `. Index and detail must match character-for-character. Keep `downloads` aligned with `metric` when they express the same install figure. Cite only brief-backed metrics from `memory-bank/product.md`.
 
@@ -22,6 +22,7 @@ Detail `public/content/products/`: `title`, `tagline`, `kind`, `metric` when ava
 
 **KPI labels:** `{number} {noun}` a stranger can read alone (`60,000 learners · 2,000 enterprise MAU`). Every badge needs a number. Lifecycle words in `metric` fail `validate:content`; omit `metric` when there is no verified number. No multiply shorthand without naming what grew.
 
+- **Detail body (required, enforced by `validate:content`):** a `**Who it is for.**` (or `**Who it was for.**`) block and an `**Impact.**` or `**Status.**` block. Only cite a stack you can source; never guess languages or frameworks
 - Say who it is for and the tradeoff; state lifecycle in the detail body and set index `status`
 - Architecture, source, and where it runs belong here
 - Meetup attendance and stage invitations belong on community / talks — link them
