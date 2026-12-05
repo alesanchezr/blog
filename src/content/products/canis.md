@@ -5,5 +5,5 @@ venue: php · discontinued
 url: /products/canis
 kind: framework
 status: discontinued
-leadership: "none"
+leadership: "Sole creator; built it to speed up development at 4Geeks Developer Community"
 ---

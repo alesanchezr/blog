@@ -18,7 +18,7 @@ Detail `public/content/products/`: `title`, `tagline`, `kind`, `metric` when ava
 
 **Leadership sync (required):** copy the same `leadership` string onto the detail frontmatter (`none` when the product is not people/org leadership proof).
 
-**Status (required, index only):** one of `active`, `discontinued`, `in design`, `personal use`. Lifecycle goes here and nowhere else.
+**Status (required, index only):** one of `active`, `under development`, `personal use`, `discontinued`, `failed`. Lifecycle goes here and nowhere else. `failed` is for experiments and products that did not work: say so plainly and add a `**Why it failed.**` block with the analysis. `discontinued` is for things that worked and were retired.
 
 **KPI labels:** `{number} {noun}` a stranger can read alone (`60,000 learners · 2,000 enterprise MAU`). Every badge needs a number. Lifecycle words in `metric` fail `validate:content`; omit `metric` when there is no verified number. No multiply shorthand without naming what grew.
 

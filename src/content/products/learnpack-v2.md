@@ -1,9 +1,9 @@
 ---
 year: 2026
 title: LearnPack v2
-venue: in design
+venue: under development
 url: /products/learnpack-v2
 kind: platform
-status: in design
+status: under development
 leadership: "none"
 ---

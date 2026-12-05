@@ -5,5 +5,5 @@ venue: vs code
 url: /products/4geeks-student
 kind: vscode
 status: active
-leadership: "none"
+leadership: "Built the extension that brings the 4geeks.com learning experience into the AI coding agent"
 ---

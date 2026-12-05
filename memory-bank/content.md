@@ -90,10 +90,10 @@ When adding or rewriting a file, pick the **one identity that type is for**, the
 Primary: engineer + product. Curriculum only when the product is a learning system.
 
 - Engineer: architecture, constraints, source, where it runs.
-- Product: user, job, tradeoff, adoption, status (active / discontinued / in design / personal use).
+- Product: user, job, tradeoff, adoption, status (active / under development / personal use / discontinued / failed).
 - Curriculum: practice runtime (lessons, quizzes, auto-grade, tutor) on LearnPack-class products.
 - Preview meta: `kind · metric · status`. Kind is engineering shape; metric is the product brag; status is lifecycle and is hidden on the list when `active`. Cite only brief-backed numbers from [product.md](product.md).
-- `status` is required on the index: `active`, `discontinued`, `in design`, or `personal use`. Lifecycle never goes in `metric`. `validate:content` fails a `metric` badge with no number or with lifecycle words.
+- `status` is required on the index: `active`, `under development`, `personal use`, `discontinued`, or `failed`. A failed product is proof too: state it plainly and explain why in a `**Why it failed.**` block. Lifecycle never goes in `metric`. `validate:content` fails a `metric` badge with no number or with lifecycle words.
 
 **Dual-file KPI:** when `metric` exists, put the same `kind` and `metric` on the detail frontmatter (`public/content/products/{slug}.md`). List preview is `kind · metric`; detail header shows **`metric` only** as badge(s) (split on ` · `). Keep `downloads` aligned with `metric` when they express the same install figure.
 
@@ -198,7 +198,7 @@ Badges split on ` · `. **Each badge must make sense alone to a stranger** who n
 **Never write:**
 - Multiply / algebraic shorthand that needs a legend (`12×526`, bare `3×` without saying *what* grew)
 - Place names as if they were metrics (`Mexico · Santiago`)
-- Role, status, or filler in the KPI field (`volunteer every edition`, `in design`, `talk`, `personal use`) when those belong in `venue`, `kind`, `stage`, or body
+- Role, status, or filler in the KPI field (`volunteer every edition`, `under development`, `failed`, `talk`, `personal use`) when those belong in `venue`, `kind`, `stage`, or body
 - Codes, abbreviations, or insider ritual jargon as the metric itself
 
 **By field:**

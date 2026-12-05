@@ -1,9 +1,9 @@
 ---
 year: 2026
 title: restdb
-venue: in design
+venue: experiment · failed
 url: /products/restdb
 kind: api
-status: in design
+status: failed
 leadership: "none"
 ---

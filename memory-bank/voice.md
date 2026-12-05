@@ -60,7 +60,7 @@ Use the same industry terms recruiters expect. Do not invent parallel jargon.
 |----------|--------|------------------------|
 | **Engineer** | architecture, production, source, install path, API, runtime, validators | meetup headcount as the brag |
 | **DevRel / community** | attendees, RSVPs, check-ins, chapters, host, teaching library | “thought leadership” |
-| **Product** | why, who it’s for, tradeoff, lifecycle (active / discontinued / in design), metric | stage invitations as the product proof |
+| **Product** | why, who it’s for, tradeoff, lifecycle (active / under development / personal use / discontinued / failed), metric | stage invitations as the product proof |
 | **Curriculum** | practice loop, feedback latency, retention, mastery, syllabus, prep kit | install counts as the learning claim |
 
 Same fact, different job: LearnPack on a product page is problem → why → install. On a talk page it is the live idea. On a paper it is the learning claim.
