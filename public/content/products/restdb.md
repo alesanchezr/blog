@@ -36,6 +36,8 @@ The goal was to stop depending on APIs as data connectors. An API can be slow, r
 - A question that needs the whole dataset takes 16 ms locally and about 7 seconds over the API.
 - Checking whether anything changed takes 6.99 s, the same as the first crawl, even when nothing changed.
 
+![Benchmark chart: one student and its cohort takes 0.004 ms from the local copy and 51.5 ms over the API; average grade per cohort takes 16.1 ms from the local copy and 6.99 s over the API](/products/restdb/benchmark.svg)
+
 The first two are why the idea was attractive. The third is why it did not scale. These figures describe the reconstruction, not the original beta.
 
 **Where it came from.** Caxton has API connectors. A Caxton database backed by an API has to poll it on a schedule and build a cache to stay under rate limits. I thought restdb could do that job better, once, for every API.
