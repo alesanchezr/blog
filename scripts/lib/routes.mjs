@@ -216,6 +216,52 @@ export function collectRoutes() {
     type: 'evals',
   })
 
+  const trustPages = [
+    {
+      path: '/about',
+      title: `About · ${site.name}`,
+      description: firstNonEmpty(me.headline, site.oneliner),
+      markdownPath: '/content/about.md',
+    },
+    {
+      path: '/contact',
+      title: `Contact · ${site.name}`,
+      description: 'How to reach Alejandro Sánchez.',
+      markdownPath: '/content/contact.md',
+    },
+    {
+      path: '/privacy',
+      title: `Privacy · ${site.name}`,
+      description: 'Privacy policy for alesanchezr.com.',
+      markdownPath: '/content/privacy.md',
+    },
+    {
+      path: '/docs',
+      title: `Agent docs / API · ${site.name}`,
+      description:
+        'How agents fetch markdown and use the public MCP on alesanchezr.com.',
+      markdownPath: '/content/docs.md',
+    },
+    {
+      path: '/mcp',
+      title: `MCP · screen Alejandro Sánchez`,
+      description:
+        'Public Model Context Protocol server for recruiter and agent screening of Alejandro Sánchez.',
+      markdownPath: '/content/mcp.md',
+    },
+  ]
+
+  for (const page of trustPages) {
+    addRoute({
+      path: page.path,
+      title: page.title,
+      description: page.description,
+      canonical: absoluteUrl(page.path),
+      markdownPath: page.markdownPath,
+      type: 'trust',
+    })
+  }
+
   for (const sectionId of PREVIEW_SECTIONS) {
     const section = sections.find((s) => s.id === sectionId)
     addRoute({

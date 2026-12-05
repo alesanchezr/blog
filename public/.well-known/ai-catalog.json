@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/ai-catalog.schema.json",
+  "version": "1.0.0",
+  "name": "alesanchezr.com",
+  "description": "Personal site and public MCP for Alejandro Sánchez — recruiter screening, networking, and citation of public work.",
+  "entries": [
+    {
+      "name": "com.alesanchezr/site-mcp",
+      "description": "Screen Alejandro Sánchez using public site evidence (recruiter-shaped MCP).",
+      "url": "https://alesanchezr.com/mcp/server-card"
+    }
+  ]
+}

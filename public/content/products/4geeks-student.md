@@ -17,6 +17,7 @@ links:
 next:
   title: "4geeks.com Learning Management System"
   url: "/products/4geeks-lms"
+leadership: "none"
 ---
 
 4Geeks Student connects a learner’s 4Geeks (BreatheCode) account to VS Code. It signs in through the browser, stores the personal LLM proxy key in the system keychain (never as plain text), and registers 4Geeks models (for example DeepSeek) inside GitHub Copilot.

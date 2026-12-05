@@ -22,6 +22,8 @@ import {
   SCHEMA_TYPE_ALLOWLIST,
 } from '../src/lib/jsonLd.ts'
 
+import { PRIVACY_DENYLIST } from './lib/privacy-denylist.mjs'
+
 const RULE = {
   schema: '.cursor/rules/content-*.mdc',
   pairing: 'AGENTS.md, .cursor/rules/content-integrity.mdc',
@@ -31,6 +33,9 @@ const RULE = {
   pins: 'content-integrity.mdc — _meta.md order is a brand decision',
   productSync: 'memory-bank/product.md appearances / metrics inventory',
   schemaType: 'memory-bank/content.md § Schema.org (schemaType)',
+  leadership: 'memory-bank/content.md — leadership frontmatter (products/community)',
+  privacy: 'Is Agentic MCP — public-only; privacy denylist',
+  mcpRegistry: 'angles.yml / experience.yml refs must resolve',
 }
 
 const PAIRED_TYPES = {
@@ -662,6 +667,221 @@ function checkProductSync(factsState) {
   }
 }
 
+const LEADERSHIP_TYPES = ['products', 'community']
+
+function leadershipValue(data) {
+  if (data?.leadership == null) return null
+  const text = String(data.leadership).trim()
+  return text || null
+}
+
+function checkLeadership() {
+  for (const type of LEADERSHIP_TYPES) {
+    const cfg = PAIRED_TYPES[type]
+    const { items } = loadIndexItems(type)
+    for (const item of items) {
+      if (item.draft) continue
+      const indexLeadership = leadershipValue(item.data)
+      if (!indexLeadership) {
+        fail(
+          'leadership',
+          rel(item.filePath),
+          `Missing leadership frontmatter for ${type} (set a leadership line or leadership: none)`,
+          RULE.leadership
+        )
+        continue
+      }
+
+      const detailPath = path.join(ROOT, cfg.detailDir, `${item.slug}.md`)
+      if (!fs.existsSync(detailPath)) continue
+      const { data } = parseFrontmatter(readFile(detailPath))
+      if (isDraft(data)) continue
+      const detailLeadership = leadershipValue(data)
+      if (detailLeadership !== indexLeadership) {
+        fail(
+          'leadership',
+          rel(detailPath),
+          `leadership must match index character-for-character (index: ${JSON.stringify(indexLeadership)})`,
+          RULE.leadership
+        )
+      }
+
+      if (indexLeadership.toLowerCase() === 'none') continue
+      for (const num of extractMetricNumbers(indexLeadership)) {
+        // Leadership prose may omit numbers; when present they need registry.
+        // Loaded later via factsState in main — deferred check below uses same extract.
+      }
+    }
+  }
+}
+
+function checkLeadershipFacts(factsState) {
+  if (!factsState.facts) return
+  for (const type of LEADERSHIP_TYPES) {
+    const { items } = loadIndexItems(type)
+    for (const item of items) {
+      if (item.draft) continue
+      const text = leadershipValue(item.data)
+      if (!text || text.toLowerCase() === 'none') continue
+      for (const num of extractMetricNumbers(text)) {
+        if (!factsState.allowed.has(num.key)) {
+          fail(
+            'leadership',
+            rel(item.filePath),
+            `leadership cites number "${num.display}" not found in facts.yml`,
+            RULE.leadership
+          )
+        }
+      }
+    }
+  }
+}
+
+/** Me body must not drift from LearnPack registry installs. */
+function checkMeRegistryDrift(factsState) {
+  if (!factsState.facts) return
+  const mePath = path.join(ROOT, 'src/content/me/_meta.md')
+  const raw = readFile(mePath)
+  const { body } = parseFrontmatter(raw)
+  const installs = factsState.facts.learnpack_vscode_installs?.installs
+  if (installs == null) return
+  const expected = Number(installs)
+  const display = expected.toLocaleString('en-US')
+  if (!body.includes(display) && !body.includes(String(expected))) {
+    fail(
+      'facts',
+      rel(mePath),
+      `Me bio must cite LearnPack installs as ${display} (facts.yml learnpack_vscode_installs)`,
+      RULE.facts
+    )
+  }
+  // Common drift: inflated marketplace figure without registry update
+  if (/111,?000/.test(body)) {
+    fail(
+      'facts',
+      rel(mePath),
+      'Me bio cites 111,000 LearnPack installs; registry is 88,268 — update facts.yml before raising the public figure',
+      RULE.facts
+    )
+  }
+
+  // Enforce the public Me KPIs that must stay registry-aligned (not every numeral in prose).
+  const requiredMeNeedles = [
+    {
+      label: 'team_led',
+      needles: ['150+'],
+      fact: 'team_led.people',
+    },
+    {
+      label: 'syllabi_learners',
+      needles: ['8,500', '8500'],
+      fact: 'syllabi_learners.learners',
+    },
+  ]
+  for (const row of requiredMeNeedles) {
+    if (!row.needles.some((n) => body.includes(n))) {
+      fail(
+        'facts',
+        rel(mePath),
+        `Me bio must include ${row.needles[0]} (${row.fact})`,
+        RULE.facts
+      )
+    }
+  }
+}
+
+function checkMcpRegistries() {
+  const anglesPath = path.join(ROOT, 'angles.yml')
+  const experiencePath = path.join(ROOT, 'experience.yml')
+  if (!fs.existsSync(anglesPath)) {
+    fail('mcpRegistry', 'angles.yml', 'Missing angles.yml', RULE.mcpRegistry)
+    return
+  }
+  if (!fs.existsSync(experiencePath)) {
+    fail(
+      'mcpRegistry',
+      'experience.yml',
+      'Missing experience.yml',
+      RULE.mcpRegistry
+    )
+    return
+  }
+
+  const anglesDoc = parseYaml(readFile(anglesPath)) ?? {}
+  const angles = Array.isArray(anglesDoc.angles) ? anglesDoc.angles : []
+  const { routes } = collectRoutes()
+  const pathSet = new Set(routes.map((r) => r.path))
+  const facts = parseYaml(readFile(path.join(ROOT, 'facts.yml'))) ?? {}
+
+  for (const angle of angles) {
+    const proofs = Array.isArray(angle.proof) ? angle.proof : []
+    for (const proof of proofs) {
+      if (proof?.path) {
+        const p = String(proof.path).trim()
+        if (!pathSet.has(p)) {
+          fail(
+            'mcpRegistry',
+            'angles.yml',
+            `Angle "${angle.id}" proof path "${p}" is not a live route`,
+            RULE.mcpRegistry
+          )
+        }
+      }
+      if (proof?.fact) {
+        const [factKey, field] = String(proof.fact).split('.')
+        const entry = facts[factKey]
+        if (!entry || (field && entry[field] == null)) {
+          fail(
+            'mcpRegistry',
+            'angles.yml',
+            `Angle "${angle.id}" proof fact "${proof.fact}" missing from facts.yml`,
+            RULE.mcpRegistry
+          )
+        }
+      }
+    }
+  }
+
+  const experienceDoc = parseYaml(readFile(experiencePath)) ?? {}
+  const roles = Array.isArray(experienceDoc.roles) ? experienceDoc.roles : []
+  for (const role of roles) {
+    for (const key of ['org', 'title', 'start', 'scope', 'source_url']) {
+      if (!role?.[key] || !String(role[key]).trim()) {
+        fail(
+          'mcpRegistry',
+          'experience.yml',
+          `Role missing required "${key}"`,
+          RULE.mcpRegistry
+        )
+      }
+    }
+  }
+}
+
+function checkPrivacyDenylist() {
+  const files = [
+    'angles.yml',
+    'experience.yml',
+    'src/content/me/_meta.md',
+    'public/llms.txt',
+  ]
+  for (const relPath of files) {
+    const abs = path.join(ROOT, relPath)
+    if (!fs.existsSync(abs)) continue
+    const text = readFile(abs)
+    for (const needle of PRIVACY_DENYLIST) {
+      if (text.includes(needle)) {
+        fail(
+          'privacy',
+          relPath,
+          `Public surface contains denylisted string ${JSON.stringify(needle)}`,
+          RULE.privacy
+        )
+      }
+    }
+  }
+}
+
 function printErrorsAndExit() {
   if (errors.length === 0) {
     console.log('validate-content: ok')
@@ -701,6 +921,11 @@ function main() {
   const factsState = loadFacts()
   checkFactsRegistry(factsState)
   checkProductSync(factsState)
+  checkLeadership()
+  checkLeadershipFacts(factsState)
+  checkMeRegistryDrift(factsState)
+  checkMcpRegistries()
+  checkPrivacyDenylist()
 
   printErrorsAndExit()
 }

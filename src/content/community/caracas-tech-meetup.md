@@ -4,4 +4,5 @@ title: Caracas Tech Meetup
 venue: Caracas → LATAM chapters
 url: /community/caracas-tech-meetup
 impact: 12 monthly editions · 526 seats · 20k+ attendees
+leadership: "Founded and organized the meetup series and LATAM chapter expansion"
 ---

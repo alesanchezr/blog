@@ -24,6 +24,7 @@ links:
 next:
   title: "MCP Server Standards"
   url: "/products/mcp-server-standards"
+leadership: "Built and operates an agentic CMS on production marketing sites"
 ---
 
 Caxton manages full sites — pages, blog, landings, products, SEO, translations, media — through a single MCP server. Four pieces matter:

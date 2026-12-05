@@ -20,6 +20,7 @@ links:
 next:
   title: "restdb"
   url: "/products/restdb"
+leadership: "none"
 ---
 
 LearnPack v2 is in design: take LearnPack to the cloud for companies so each employee takes a course without installing anything.

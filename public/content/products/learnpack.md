@@ -38,6 +38,7 @@ links:
 next:
   title: "LearnPack for VS Code"
   url: "/products/learnpack-vscode"
+leadership: "CEO and CTO; owns product and curriculum delivery for the LearnPack learning platform"
 ---
 
 LearnPack turns a topic, brief, or document into an interactive learning package — lessons, quizzes, challenges, and an AI tutor — that you can refine in chat and export (including SCORM) into the LMS or editor you already use.

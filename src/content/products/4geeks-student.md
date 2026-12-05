@@ -5,4 +5,5 @@ venue: vs code
 url: /products/4geeks-student
 kind: vscode
 metric: live for 4Geeks students
+leadership: "none"
 ---

@@ -22,6 +22,7 @@ links:
 next:
   title: "OnHundred protocol"
   url: "/products/onhundred"
+leadership: "none"
 ---
 
 MCP Server Standards is a design pattern for MCP servers that agents can operate without `AGENT.md` or client-side skills. The server itself is the graph that guides the agent. Caxton is the production reference implementation.

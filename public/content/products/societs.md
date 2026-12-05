@@ -28,6 +28,7 @@ links:
 next:
   title: "Canis and Slim Canis"
   url: "/products/canis"
+leadership: "Founder for product and technology on a Wayra Venezuela cohort company"
 ---
 
 Societs.com was a web platform for residential communities (condos and buildings): surveys, junta meeting minutes, complaints and petitions, neighbor events, and a per-building dashboard. Wayra Venezuela selected it in December 2011 as one of ten startups from 664 applications, describing it as a service platform for residential communities connected to the main social networks. I was a founder on product and technology.

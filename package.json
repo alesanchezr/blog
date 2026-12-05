@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "node --experimental-strip-types scripts/validate-content.mjs && tsc -b && vite build && node scripts/generate-seo.mjs && node --experimental-strip-types scripts/prerender.mjs",
+    "build": "node --experimental-strip-types scripts/validate-content.mjs && tsc -b && vite build && node scripts/generate-seo.mjs && node scripts/generate-markdown-twins.mjs && node scripts/generate-mcp-data.mjs && node --experimental-strip-types scripts/prerender.mjs",
     "validate:content": "node --experimental-strip-types scripts/validate-content.mjs",
     "check:content-scope": "node scripts/check-content-scope.mjs",
     "lint:prose": "vale src/content",
@@ -22,6 +22,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@vercel/functions": "^3.12.1",
     "lucide-preact": "^0.577.0",
     "marked": "^17.0.4",
     "preact": "^10.27.2",

@@ -11,4 +11,12 @@ footer:
     url: https://github.com/alesanchezr
   - label: x
     url: https://x.com/aalejo
+  - label: about
+    url: /about
+  - label: contact
+    url: /contact
+  - label: privacy
+    url: /privacy
+  - label: mcp
+    url: /mcp
 ---

@@ -190,7 +190,7 @@ Primary: third-party check, mostly curriculum and product.
 
 Badges split on ` · `. **Each badge must make sense alone to a stranger** who never opened the page.
 
-**Format:** `{number} {noun}` — what the number counts. Good: `12 monthly editions · 526 seats · 20k+ attendees`, `567 attendees`, `111,000 installs`, `18,530+ RSVPs`.
+**Format:** `{number} {noun}` — what the number counts. Good: `12 monthly editions · 526 seats · 20k+ attendees`, `567 attendees`, `88,268 installs`, `18,530+ RSVPs`.
 
 **Never write:**
 - Multiply / algebraic shorthand that needs a legend (`12×526`, bare `3×` without saying *what* grew)
@@ -211,13 +211,24 @@ Shared: `year`, `title`, `venue`, `url`.
 
 | Type | Extra preview keys | Also on detail (must match) |
 |------|--------------------|-----------------------------|
-| Products | `kind`, `metric` | `kind`, `metric` (header when metric set) |
+| Products | `kind`, `metric`, **`leadership`** | `kind`, `metric` (header when metric set), **`leadership`** |
 | Writing | `topics`, `minutes`, `date` | — |
 | Papers | `kind`, `outlet`, `signal` | — |
 | Talks | `event`, `reach` | `event`, `reach` |
 | Podcasts | `role`, `show`, `episode`, `minutes` | — |
-| Community | `impact` | `impact`, **`schemaType` (required)** |
+| Community | `impact`, **`leadership`** | `impact`, **`leadership`**, **`schemaType` (required)** |
 | Awards | `blurb` (and announcement `url`) | — |
+
+### Leadership (`leadership` on products + community)
+
+Agent-authored meta (same discipline as KPIs / `schemaType`), consumed by the public recruiter MCP.
+
+- **Required** on every live products and community index entry (and matching detail): a short leadership line, or the literal `none`.
+- Use a real line when the entry proves leading people or orgs (team ownership, founding/organizing, CPTO/CEO scope). Use `none` when it does not.
+- Dual-file sync: index and detail strings must match character-for-character (including `none`).
+- Do not put leadership blurbs into `metric` / `impact` / `reach`.
+- Numbers inside `leadership` must resolve to [`facts.yml`](../facts.yml).
+- Writing / podcasts / talks / papers: omit unless the piece clearly asserts team/org leadership (then set and sync like products).
 
 Section chrome in `_meta.md`: `label`, `hover`, optional `intro`, optional `order: [slug…]`.
 

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.alesanchezr/site-mcp",
+  "title": "Alejandro Sánchez public MCP",
+  "description": "Read-only recruiter-shaped MCP over alesanchezr.com public content: snapshot, fit_for_role, proof points, evidence.",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://alesanchezr.com/mcp"
+    }
+  ]
+}

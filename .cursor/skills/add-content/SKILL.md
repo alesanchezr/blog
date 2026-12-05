@@ -56,13 +56,21 @@ Archive.org is the default. Self-host only when archive is impossible.
 
 Shared: `year`, `title`, `venue`, `url`.
 
-- products: `kind`, `metric`
+- products: `kind`, `metric`, **`leadership`** (line or `none`)
 - writing: `topics`, `minutes`, `date`
 - papers: `kind`, `outlet`, `signal`
 - talks: `event`, `reach` (audience when known)
 - podcasts: `role`, `show`, `episode`, `minutes`
-- community: `impact`
+- community: `impact`, **`leadership`** (line or `none`)
 - awards: `blurb`
+
+### Leadership (products + community)
+
+Before opening the PR, decide: does this entry prove leading people or orgs?
+
+- If yes: set `leadership:` to one short public-safe line on **index and detail** (same string). Numbers must already be in `facts.yml`.
+- If no: set `leadership: none` on **index and detail**.
+- Do not stuff leadership into `metric` / `impact`. Do not invent headcount.
 
 `url` is the in-site path (`/posts/{slug}`, `/talks/{slug}`, …) unless the row is link-only. Awards `url` is a timestamped archive.org snapshot, or `/awards/{slug}` only when the archive fallback applies — not a live publisher URL.
 
@@ -98,7 +106,7 @@ Each badge must be readable alone. Use `{number} {noun}` — never a code a stra
 |------|-------------------|
 | `12 monthly editions · 526 seats · 20k+ attendees` | `12×526 Caracas · Mexico · Santiago` |
 | `567 attendees · 576+ RSVPs` | `567 · Windsurf` |
-| `111,000 installs` | `111k` with no unit |
+| `88,268 installs` | `111k` with no unit |
 | `700+ attendees` | `reach: talk` or minutes-only when attendance is known |
 
 **Rules:** no `N×M` shorthand; no city/chapter names as KPIs; no role/status filler (`volunteer`, `in design`, `personal use`, `talk`) in `impact`/`metric`/`reach`. Put places and roles in `venue` / `stage` / body. Talks: audience before duration; omit `reach` when attendance and duration are both unknown. Products: omit `metric` when there is no verified number.

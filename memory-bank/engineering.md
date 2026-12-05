@@ -45,10 +45,17 @@ The homepage is a client-composed index driven by structured markdown under `src
 | `src/lib/jsonLd.ts` | Shared Schema.org JSON-LD builders (`schemaType` resolve, Person/WebSite/BlogPosting/Event/…) used by prerender + SPA |
 | `scripts/lib/routes.mjs` | Build-time public route inventory from `src/content` + `public/content` |
 | `scripts/generate-seo.mjs` | Writes `dist/robots.txt`, `dist/sitemap.xml`, `dist/content/index.md` |
+| `scripts/generate-markdown-twins.mjs` | Accept-negotiation markdown twins (`dist/**/index.md`) beside prerendered HTML |
+| `scripts/generate-mcp-data.mjs` | Writes MCP catalog + copies `angles.yml` / `experience.yml` / `facts.yml` into `dist/mcp-data` and `api/mcp-data` |
 | `scripts/prerender.mjs` | Per-route `dist/**/index.html` + `dist/404.html` with real body HTML + `page-json-ld` for crawlers |
 | `public/llms.txt` | Agent-oriented site map (copied into `dist/` by Vite) |
+| `middleware.ts` | PageSpeed-safe `Accept: text/markdown` negotiation (narrow matcher, no I/O on HTML fast path, `Vary: Accept`) |
+| `api/site-mcp.ts` | Streamable HTTP MCP (8 recruiter-shaped tools); POST `/mcp` rewritten here; not in the client bundle |
+| `angles.yml` / `experience.yml` | Public positioning angles + career spine for MCP |
 
-**Tooling:** Preact 10, Vite 7, TypeScript 5.9, `marked`, `yaml`, Vercel static hosting (`vercel.json` redirects + markdown `Content-Type` headers; no SPA catch-all — unknown paths use `404.html`).
+**Tooling:** Preact 10, Vite 7, TypeScript 5.9, `marked`, `yaml`, Vercel static `dist` + Routing Middleware + one serverless MCP function (`vercel.json` redirects/rewrites + markdown headers; no SPA catch-all — unknown paths use `404.html`).
+
+**PageSpeed:** Homepage Lighthouse **100** is a ship gate. Middleware must stay tiny (no fetch/catalog/MCP). MCP stays on `/mcp` POST / API only — never imported into client JS.
 
 ---
 
@@ -66,7 +73,8 @@ The homepage is a client-composed index driven by structured markdown under `src
 - **Section previews + indexes:** accordion sections use quiet title + brag-meta preview (first 3 from `_meta` `order`) via `formatPreviewMeta`; “see the rest →” opens `/{section}` (`SectionIndexPage`). Detail backs default to the section index. Products detail still uses ProductPage chrome; legacy `/tools` redirects to `/products`.
 - **Writing / post SEO mirrors:** republished 4geeks (and similar) essays live under `/posts/{slug}` with `canonical` pointing at the original; PostPage injects `<link rel="canonical">` and shows an “Originally published on …” link for external hosts. Link-only writing rows (e.g. old DEV posts without body) point straight at the external URL from `src/content/writing/`.
 - **Design tokens:** `--paper`, `--ink`, `--muted`, `--rule`, `--accent`, `--link` with dark default + light toggle. Body/markdown links use soft `--link`; hover steps up to `--accent`. Chrome (footer, breadcrumb) stays `--muted`.
-- **Bot / SEO pipeline:** `npm run build` runs `vite build` then `generate-seo.mjs` + `prerender.mjs`. Every public HTML route ships title, description, canonical, OG/Twitter, Schema.org JSON-LD (`#page-json-ld`), and semantic body text inside `#app` for crawlers. Client boot clears `#app` (`replaceChildren`) then mounts Preact — prerender markup does not match the SPA tree, so we do not hydrate. SPA navigations re-apply the same JSON-LD builders via `setPageMeta`. Agents can also fetch `/llms.txt`, `/content/index.md`, and `/content/{path}.md`.
+- **Bot / SEO / agent pipeline:** `npm run build` runs validate → `vite build` → `generate-seo.mjs` → `generate-markdown-twins.mjs` → `generate-mcp-data.mjs` → `prerender.mjs`. Every public HTML route ships title, description, canonical, OG/Twitter, Schema.org JSON-LD (`#page-json-ld`), and semantic body text inside `#app` for crawlers. Client boot clears `#app` (`replaceChildren`) then mounts Preact — prerender markup does not match the SPA tree, so we do not hydrate. SPA navigations re-apply the same JSON-LD builders via `setPageMeta`. Agents: `/llms.txt`, `Accept: text/markdown` negotiation, `/content/index.md`, `/content/{path}.md`, trust pages (`/about` reuses Me bio), `/docs`, and Streamable HTTP MCP at `/mcp` (8 tools; public facts only; rate-limited).
+- **Leadership meta:** products + community require `leadership` (line or `none`) dual-synced index/detail; MCP reads it with KPIs + `experience.yml`. Validator + privacy denylist block private resume strings.
 - **Schema.org:** Detail pages may set `schemaType` (allowlisted). Community details **require** it. Defaults: posts → `BlogPosting` (mirrors keep external `canonical` as structured `url`), podcasts → `PodcastEpisode`, products → `SoftwareApplication`, papers → `Dataset`/`Article` from index `kind`, talks/awards → `CreativeWork`. `Event` fails validation without a parseable single-day `date`. Policy: [content.md](content.md) § Schema.org.
 - **Social share (OG):** defaults in `index.html`; prerender overwrites per route. Share image: `https://alesanchezr.com/og.png`. Validate after deploy with LinkedIn Post Inspector / X Card Validator.
 - **A11y (WCAG 2.2 AA intent):** SPA shell ships skip link + `<main id="main">`, route focus moves to `h1`/`main`, polite route title announcements, loading/`role="status"` + error/`role="alert"`, breadcrumb `<ol>` + `aria-current`, section indexes as lists, labeled award announcement links, bibtex copy status, global `:focus-visible` + non-color link underlines, `prefers-reduced-motion` for entrances/theme/skip. Lint: `eslint-plugin-jsx-a11y`; smoke: `vitest` + `axe-core` (`npm run lint` / `npm test`).

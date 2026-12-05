@@ -15,6 +15,7 @@ links:
     meta: intended CMS sync target
     url: /products/caxton
 next: null
+leadership: "none"
 ---
 
 restdb is an open-source library in design: pull data from any REST API, follow nested links and pagination, store it in DuckDB, and dump it as CMS content types.

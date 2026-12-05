@@ -25,6 +25,7 @@ links:
 next:
   title: "LearnPack v2"
   url: "/products/learnpack-v2"
+leadership: "none"
 ---
 
 Canis was the first major shared contribution: a PHP MVC framework for rapid development, built in 2010 before Laravel and Symfony dominated the ecosystem. It used Doctrine 2 as the ORM and a `Bindings.xml` file as the main controller. [Slim Canis](https://github.com/alesanchezr/slimcanis) was the lighter variant for RESTful APIs.

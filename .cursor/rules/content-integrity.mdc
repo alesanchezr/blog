@@ -23,6 +23,7 @@ The site sells four identities: engineer, DevRel/community, product, curriculum.
 - Talks and community must match the appearances inventory in `memory-bank/product.md`
 - Same metric must match across Me, index frontmatter, detail pages, `facts.yml`, and `memory-bank/product.md`
 - Numbers in `impact` / `metric` / `reach` / `signal` must resolve to [`facts.yml`](../../facts.yml) (cite a fact key or repeat an exact registry value). New metrics need `source` + `as_of` in the registry before they ship
+- Products and community require `leadership` (line or `none`) dual-synced like KPIs; numbers inside leadership resolve to `facts.yml`. Me LearnPack installs must match the registry (no 111k vs 88,268 drift)
 - Unfinished or fictional entries: `draft: true` on index + detail — omitted from lists/routes; placeholder checks relaxed
 - KPI badges (`impact` / `metric` / `reach`) are `{number} {noun}` a stranger can read alone — never `12×526`-style codes, city names as metrics, or role filler. See [memory-bank/content.md](../../memory-bank/content.md) § KPI labels
 - Off-site essays hosted here set `canonical` to the original URL

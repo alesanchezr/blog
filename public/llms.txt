@@ -5,17 +5,31 @@
 Site: https://alesanchezr.com
 Preferred contact: mailto:aalejo@gmail.com
 
+## When to use this
+
+Use this site and its public MCP when you need Alejandro Sánchez’s **public record** for:
+
+- **Hire / screen:** AI enablement, technical education, applied AI, DevRel, product or engineering leadership roles — call `https://alesanchezr.com/mcp` (`candidate_snapshot` → `fit_for_role` with a real JD).
+- **Network:** partners, founders, community — snapshot, `flagship_work`, `how_to_engage`.
+- **Cite / research:** essays, papers, talks, products — `flagship_work` / `get_evidence`, or fetch `/content/{path}.md`.
+
+Do **not** use this MCP for private resume data, compensation, auto-apply, or inventing metrics. Prefer `unknown` over guesses. Human email remains the way to start a real conversation.
+
 ## How to read this site
 
 - Human HTML pages use clean paths (`/posts/...`, `/papers/...`, `/products/...`).
-- Fetchable markdown sources live under `/content/{path}.md` when a detail page has a body.
-- Machine inventory of all public pages: https://alesanchezr.com/content/index.md
+- Requests with `Accept: text/markdown` on those URLs return markdown (`Content-Type: text/markdown`, `Vary: Accept`).
+- Fetchable markdown sources also live under `/content/{path}.md` when a detail page has a body.
+- Machine inventory: https://alesanchezr.com/content/index.md
 - Sitemap: https://alesanchezr.com/sitemap.xml
+- Agent API docs: https://alesanchezr.com/docs
+- MCP: https://alesanchezr.com/mcp
 
 ## Start here
 
 - [Home](https://alesanchezr.com/): name, headline, section index
 - [Me](https://alesanchezr.com/me): bio, current focus, what to ask / skip
+- [About](https://alesanchezr.com/about) · [Contact](https://alesanchezr.com/contact) · [Privacy](https://alesanchezr.com/privacy)
 - [Writing](https://alesanchezr.com/writing): essays and long-form posts
 - [Papers](https://alesanchezr.com/papers): research
 - [Products](https://alesanchezr.com/products): tools and platforms
@@ -30,7 +44,6 @@ Preferred contact: mailto:aalejo@gmail.com
 - [How AI Agents Shipped 990 Edits Through One MCP Server](https://alesanchezr.com/posts/how-ai-agents-shipped-990-edits-through-one-mcp-server) — markdown: https://alesanchezr.com/content/posts/how-ai-agents-shipped-990-edits-through-one-mcp-server.md
 - [Mastering Technical Knowledge](https://alesanchezr.com/papers/mastering-technical-knowledge) — markdown: https://alesanchezr.com/content/papers/mastering-technical-knowledge.md
 - [What the Market Expects from AI Engineers](https://alesanchezr.com/papers/ai-engineer-interview-questions) — markdown: https://alesanchezr.com/content/papers/ai-engineer-interview-questions.md
-
 - [LearnPack](https://alesanchezr.com/products/learnpack) — markdown: https://alesanchezr.com/content/products/learnpack.md
 - [Caxton](https://alesanchezr.com/products/caxton) — markdown: https://alesanchezr.com/content/products/caxton.md
 

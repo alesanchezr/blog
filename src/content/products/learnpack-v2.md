@@ -5,4 +5,5 @@ venue: in design
 url: /products/learnpack-v2
 kind: platform
 metric: in design
+leadership: "none"
 ---

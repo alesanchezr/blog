@@ -25,6 +25,7 @@ links:
 next:
   title: "4Geeks Student for VS Code"
   url: "/products/4geeks-student"
+leadership: "Ships the VS Code surface of LearnPack used across the shared install base"
 ---
 
 The LearnPack VS Code extension opens a tutorial inside the editor: step instructions in a panel, code in the editor, and tests on a button press. LearnPack detects where it is running and can open as a VS Code agent (`vscode`) or in the browser (`os`), depending on `learn.json`.

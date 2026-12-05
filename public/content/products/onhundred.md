@@ -16,6 +16,7 @@ links:
 next:
   title: "Canis and Slim Canis"
   url: "/products/canis"
+leadership: "none"
 ---
 
 OnHundred is a method — backed by its own MCP server — for inventorying the ~100 recurring tasks (“loops”) in a person’s life and triaging each one: automate, delegate, eliminate, or keep.

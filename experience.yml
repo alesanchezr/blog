@@ -1,0 +1,53 @@
+# Public-safe career spine for the recruiter MCP.
+# Functional titles (no co-founder-first). No private client names.
+# Numbers in scope must resolve to facts.yml when cited as metrics elsewhere.
+
+roles:
+  - org: LearnPack, Inc.
+    title: CEO and CTO
+    start: 2025-05
+    end: present
+    scope: Learning product and curriculum platform; core product and technology ownership.
+    source_url: https://alesanchezr.com/products/learnpack
+
+  - org: 4geeks.com
+    title: Chief Product and Technology Officer
+    start: 2016-10
+    end: 2025-08
+    scope: Online learning platform (SaaS plus live classes); product, technology, and curriculum systems.
+    source_url: https://alesanchezr.com/products/4geeks-lms
+
+  - org: Caxton
+    title: Creator
+    start: 2026
+    end: present
+    scope: Open-source agentic CMS operating production marketing sites.
+    source_url: https://alesanchezr.com/products/caxton
+
+  - org: Miami Dade College
+    title: Instructor, Full Stack Development
+    start: 2017
+    end: 2022
+    scope: Taught full-stack development in continuing and credit programs.
+    source_url: https://alesanchezr.com/me
+
+  - org: Gitpod
+    title: Developer Advocate
+    start: 2019
+    end: 2022
+    scope: Developer advocacy for cloud development environments.
+    source_url: https://alesanchezr.com/me
+
+  - org: 4Geeks Developer Community
+    title: CEO and Product Lead
+    start: 2008-12
+    end: 2016-03
+    scope: Software company leadership across product and delivery; later acquired.
+    source_url: https://alesanchezr.com/me
+
+  - org: Caracas Tech Meetup
+    title: Founder and organizer
+    start: 2013
+    end: 2014
+    scope: Founded and ran a recurring developer meetup series with LATAM chapters.
+    source_url: https://alesanchezr.com/community/caracas-tech-meetup

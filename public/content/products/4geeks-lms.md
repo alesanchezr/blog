@@ -28,6 +28,7 @@ links:
 next:
   title: "LearnPack: interactive courses built with AI"
   url: "/products/learnpack"
+leadership: "Former CPTO; owned product and technology for the learning platform"
 ---
 
 [4geeks.com](https://4geeks.com) is a **SaaS learning platform** in production: curriculum delivery, live classes, and the LMS that learners, universities, governments, and enterprise seats use every day. On public surfaces call it **4geeks.com** — an online learning platform — not a “coding school.”
