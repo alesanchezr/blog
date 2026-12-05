@@ -1,0 +1,96 @@
+# Machine-readable metrics the site may cite.
+# Content may use a fact key or an exact registry value in metric fields.
+# Every entry needs source + as_of. Alejandro owns this file (CODEOWNERS).
+
+caracas_tech_meetup:
+  editions: 12
+  seats_per_edition: 526
+  attendees_aggregate: "20k+"
+  attendees_aggregate_long: "20000+"
+  source: "LinkedIn self-report / organizer records (The Tech Meeting aggregate)"
+  as_of: 2014-05
+  notes: "20k+ is aggregate across chapters; not 12 × 526."
+
+community_events:
+  events: 277
+  rsvps: 18530
+  checkins: 4134
+  source: "4Geeks program floor (Alejandro, Dec 4 2026); BreatheCode undercounts Luma/Eventbrite"
+  as_of: 2026-12
+
+windsurf_miami_meetup:
+  attendees: 567
+  rsvps: 576
+  checkins: 95
+  youtube_views: 469
+  source: "BreatheCode event #2005 / Luma + YouTube (measured Dec 4 2026)"
+  as_of: 2026-12
+
+youtube_teaching:
+  tutorials: 705
+  views: 1155019
+  source: "Public 4Geeks YouTube channels (measured Dec 4 2026)"
+  as_of: 2026-12
+
+templates_boilerplates:
+  templates: 16
+  stars: 2768
+  forks: 14766
+  source: "GitHub hub + child repos (measured Dec 4 2026)"
+  as_of: 2026-12
+
+interactive_coding_tutorials:
+  tutorials: 35
+  stars: 4773
+  forks: 17412
+  source: "GitHub hub + child repos (measured Dec 4 2026)"
+  as_of: 2026-12
+
+learnpack_vscode_installs:
+  installs: 88268
+  source: "VS Code Marketplace (mid-2025); shared by learnpack + learnpack-vscode"
+  as_of: 2025-06
+
+fourgeeks_lms:
+  learners: 60000
+  enterprise_mau: 2000
+  universities: 6
+  source: "Alejandro, Dec 4 2026"
+  as_of: 2026-12
+
+caxton:
+  organic_growth_multiplier: 3
+  agent_edits: 990
+  automated_pct: 100
+  proposals: 1891
+  approvals: 1425
+  validation_issues_resolved: 468
+  reopens: 63
+  source: "Caxton case study + post how-ai-agents-shipped-990-edits-through-one-mcp-server"
+  as_of: 2026-12
+
+ai_engineer_interview_questions:
+  questions: 1988
+  source: "Open study dataset · CC BY 4.0"
+  as_of: 2026-12
+
+soflo_devcon_attendance:
+  attendees: 1000
+  source: "Tech Hub / SherlockTalent event-scale copy (2022 post-event; 2025 promo)"
+  as_of: 2025-05
+
+shellhacks_2018:
+  attendees: 700
+  source: "ShellHacks 2018 FIU event scale"
+  as_of: 2018-09
+
+build_ai_customer_support_agent_2026:
+  attendees: 63
+  source: "Luma went count"
+  as_of: 2026-07
+
+canis:
+  discontinued_start: 2010
+  discontinued_end: 2017
+  source: "Product inventory (memory-bank/product.md)"
+  as_of: 2017-12

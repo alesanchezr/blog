@@ -338,10 +338,21 @@ main#main:focus-visible {
   padding: 1.5rem;
   background: color-mix(in srgb, var(--paper) 82%, transparent);
   backdrop-filter: blur(8px);
+}
+
+.markdown-lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
   cursor: zoom-out;
 }
 
 .markdown-lightbox__img {
+  position: relative;
+  z-index: 1;
   max-width: min(96vw, 1200px);
   max-height: 92vh;
   width: auto;
@@ -350,10 +361,12 @@ main#main:focus-visible {
   border: 1px solid var(--rule);
   box-shadow: 0 18px 60px color-mix(in srgb, #000 45%, transparent);
   cursor: default;
+  pointer-events: none;
 }
 
 .markdown-lightbox__close {
   position: fixed;
+  z-index: 2;
   top: 0.85rem;
   right: 0.85rem;
   width: 2.25rem;

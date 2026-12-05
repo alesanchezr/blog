@@ -64,7 +64,7 @@ The site sells four identities: **engineer**, **DevRel / community**, **product*
 
 **In:** Homepage personal-page design; section folders; themed markdown routes (`/posts`, `/talks`, `/community`, `/podcasts`, `/papers`, `/products`, `/awards`, `/4geeks`, `/sanbra`, `/learnpack`); real talks under `src/content/talks/` + `public/content/talks/`; community/organizing under `src/content/community/` + `public/content/community/`.
 
-**Out (TBD):** Homepage bets/causes sections (content kept, deferred via `DEFERRED_SECTIONS`); real content for remaining invented placeholders (papers where still fictional); SSR of section lists; CMS.
+**Out (TBD):** Homepage bets/causes sections (content kept, deferred via `DEFERRED_SECTIONS`, marked `draft: true`); fictional placeholder papers kept on disk as `draft: true` (not listed or prerendered); SSR of section lists; CMS. Guardrails Phases 3–5 (voice, agent intake, evals) sketched in [docs/guardrails-roadmap.md](../docs/guardrails-roadmap.md).
 
 **Podcasts:** Homepage `#podcasts` lists the two real *Code sets you free* episodes Alejandro hosted (with Tomás González). Index under `src/content/podcasts/`; detail under `public/content/podcasts/` with Spotify embed + Buzzsprout / show links.
 

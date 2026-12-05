@@ -259,8 +259,13 @@ export function MarkdownViewer({ html }: MarkdownViewerProps) {
           role="dialog"
           aria-modal="true"
           aria-label={lightbox.alt || 'Enlarged image'}
-          onClick={() => setLightbox(null)}
         >
+          <button
+            type="button"
+            class="markdown-lightbox__backdrop"
+            aria-label="Close image"
+            onClick={() => setLightbox(null)}
+          />
           <button
             type="button"
             class="markdown-lightbox__close"
@@ -273,7 +278,6 @@ export function MarkdownViewer({ html }: MarkdownViewerProps) {
             class="markdown-lightbox__img"
             src={lightbox.src}
             alt={lightbox.alt}
-            onClick={(event) => event.stopPropagation()}
           />
         </div>
       ) : null}

@@ -58,6 +58,7 @@ The homepage is a client-composed index driven by structured markdown under `src
 - **Awards page:** `/awards` is a 3×2 card grid (Awards.pdf): ribbon mark, year, title, venue, blurb, announcement link; content from bundled `src/content/awards/*.md`; home icon navigates instead of accordion; `/#awards` redirects to `/awards`.
 - **Paper detail pages:** homepage `#papers` accordion links to `/papers/{slug}`; chrome is frontmatter-only (no body prose); bibtex `copy` uses `navigator.clipboard`.
 - **Convention over config:** folder name = section id; `SECTION_ORDER` is the only ordered registry in code (`me` first, then papers → talks → community → awards). `DEFERRED_SECTIONS` (`bets`, `causes`) keeps content folders off the homepage until re-enabled. `/community/*` reuses TalkPage.
+- **Drafts:** index (and matching detail) frontmatter may set `draft: true`. Drafts are omitted from homepage/section lists and from SEO/prerender routes. The content validator relaxes placeholder checks for drafts. Use for unfinished or fictional placeholders that must stay on disk without shipping.
 - **Ports for prose:** URL path → `/content/{path}.md` adapter keeps venture/post/talk/podcast/paper/product pages independent of the homepage model.
 - **Flexible video embeds:** talk `video` frontmatter accepts YouTube or any iframe player URL; missing/`#` hides the player.
 - **Podcast detail pages:** `/podcasts/{slug}` mirrors talks; `audio` uses the same embed helper; missing/`#` shows a static scrubber with duration; chapter timestamps live in the markdown body.
@@ -82,7 +83,9 @@ The homepage is a client-composed index driven by structured markdown under `src
 
 - Content is build-bundled via glob (no runtime filesystem listing).
 - External markdown links get `target="_blank"` + `rel="noopener noreferrer"`.
-- No secrets in content; placeholders remain explicit (`[YOUR EMAIL]`, `#` urls).
+- No secrets in content; unfinished placeholders use `draft: true` (skipped by build + relaxed in the validator).
+- **Content validator:** `npm run validate:content` (`scripts/validate-content.mjs`) runs inside `npm run build` and in GitHub Actions CI. Checks schema, pairing, placeholders, award/internal links, homepage pins, and `facts.yml` registry consistency. See [docs/branch-protection.md](../docs/branch-protection.md).
+- **Facts registry:** [`facts.yml`](../facts.yml) is the machine-readable list of every metric the site may cite (key or exact value). `memory-bank/product.md` remains the human inventory; the validator keeps selected figures in sync.
 
 ---
 
@@ -102,4 +105,6 @@ The homepage is a client-composed index driven by structured markdown under `src
 |-----|----------|
 | [product.md](product.md) | PM product context |
 | [content.md](content.md) | Editorial rules by content type |
+| [docs/guardrails-roadmap.md](../docs/guardrails-roadmap.md) | Phases 3–5 (voice, intake, evals) |
+| [docs/branch-protection.md](../docs/branch-protection.md) | GitHub branch protection checklist |
 | [personal-page.html](../personal-page.html) | Design reference |

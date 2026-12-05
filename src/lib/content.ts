@@ -106,6 +106,8 @@ type ItemFrontmatter = {
   show?: string
   episode?: string | number
   impact?: string
+  /** Unfinished entries — omitted from lists and production routes */
+  draft?: boolean
 }
 
 function optionalString(value: unknown): string | undefined {
@@ -260,8 +262,11 @@ function loadSections(meProfile: MeProfile): Section[] {
       continue
     }
 
+    const itemData = data as ItemFrontmatter
+    if (itemData.draft === true) continue
+
     const slug = filename.replace(/\.md$/, '')
-    bucket.items.push({ slug, data: data as ItemFrontmatter })
+    bucket.items.push({ slug, data: itemData })
   }
 
   return SECTION_ORDER.map((id) => {

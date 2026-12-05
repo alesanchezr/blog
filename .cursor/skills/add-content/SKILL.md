@@ -15,12 +15,13 @@ Read [memory-bank/content.md](../../../memory-bank/content.md) and the matching 
 - [ ] Detail page in the paired public folder (skip for Me, link-only writing; awards only when archive fails — see below)
 - [ ] Required index preview keys for that type
 - [ ] KPI sync on detail (same strings as index — see below)
-- [ ] _meta.md order if the item should pin on the homepage
+- [ ] _meta.md order if the item should pin on the homepage (never pin drafts)
+- [ ] Unfinished/fictional entries: draft: true on index + detail (build skips them; validator relaxes placeholders)
 - [ ] Assets under public/ (talks decks/photos, product PDFs, Me photo, award fallback media)
 - [ ] Talks/community: update appearances inventory in memory-bank/product.md
 - [ ] Awards: sync announcement URLs into memory-bank/product.md
-- [ ] Product metrics: update product.md when inventing or changing a brief-backed number
-- [ ] Metrics match product.md; no invented facts
+- [ ] Product metrics: update product.md + facts.yml when inventing or changing a brief-backed number
+- [ ] Metrics match facts.yml / product.md; no invented facts
 - [ ] npm run build
 ```
 

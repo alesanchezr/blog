@@ -83,6 +83,8 @@ function loadSectionBucket(sectionId) {
       meta = data
       continue
     }
+    if (data.draft === true) continue
+
     const slug = filename.replace(/\.md$/, '')
     items.push({ slug, data, body, filePath })
   }
