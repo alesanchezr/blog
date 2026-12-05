@@ -11,7 +11,7 @@ back:
   url: "/products"
 links:
   - kind: web
-    label: Related — Caxton CMS
+    label: Caxton CMS
     meta: intended CMS sync target
     url: /products/caxton
 next: null
