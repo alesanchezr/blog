@@ -6,11 +6,16 @@ venue: 4Geeks · virtual livestream
 date: July 30, 2026
 minutes: 60
 stage: livestream workshop
-tldr: Live build from an empty folder — an AI customer-support agent that reads help docs and answers real questions. Free online; 63 people went on Luma; session hosted on 4geeks.com.
+video: https://www.youtube.com/watch?v=yEqQnP9ISBI
+tldr: "Live build from an empty folder: an AI customer-support agent that reads help docs and answers real questions. Free online; 63 people went on Luma; session hosted on 4geeks.com."
 back:
   label: talks
   url: "/talks"
 resources:
+  - kind: watch
+    label: Recording on YouTube
+    meta: full workshop
+    url: https://www.youtube.com/watch?v=yEqQnP9ISBI
   - kind: link
     label: Luma event
     meta: 63 went
@@ -24,4 +29,4 @@ next:
   url: "/talks/soflo-devcon-2025-vibe-coding"
 ---
 
-July 30, 2026, 6:00–7:00 PM (GMT-4). Free one-hour live workshop: bring your own FAQ or policy PDF, then watch (and follow) a support agent that answers from that content. Hosted on the 4geeks.com learning platform; Luma listed **63** people who went. Recording available to free 4Geeks accounts after the session.
+July 30, 2026, 6:00–7:00 PM (GMT-4). Free one-hour live workshop: bring your own FAQ or policy PDF, then watch (and follow) a support agent that answers from that content. Hosted on the 4geeks.com learning platform; Luma listed **63** people who went. Recording is on the [4Geeks Academy YouTube channel](https://www.youtube.com/watch?v=yEqQnP9ISBI).
