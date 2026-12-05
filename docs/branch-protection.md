@@ -30,6 +30,8 @@ Docs: [Creating rulesets](https://docs.github.com/en/repositories/configuring-br
 
 Do **not** target `agent/**` with this ruleset. Agents push only there; merges into `main` still go through this ruleset’s PR + `build` check.
 
+Setup for intake: [docs/agent-intake.md](agent-intake.md) (`CURSOR_API_KEY`, labels).
+
 ## CODEOWNERS
 
 `facts.yml` is listed in `CODEOWNERS` so registry changes request Alejandro’s review. CODEOWNERS only requests reviewers — it does not block merge by itself. Pair it with “Require a pull request” + your approval above.

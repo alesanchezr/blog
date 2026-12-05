@@ -87,6 +87,7 @@ The homepage is a client-composed index driven by structured markdown under `src
 - **Content validator:** `npm run validate:content` (`scripts/validate-content.mjs`) runs inside `npm run build` and in GitHub Actions CI. Checks schema, pairing, placeholders, award/internal links, homepage pins, and `facts.yml` registry consistency. See [docs/branch-protection.md](../docs/branch-protection.md).
 - **Facts registry:** [`facts.yml`](../facts.yml) is the machine-readable list of every metric the site may cite (key or exact value). `memory-bank/product.md` remains the human inventory; the validator keeps selected figures in sync.
 - **Voice / prose lint:** [memory-bank/voice.md](voice.md) is the guide. Vale (`.vale.ini`, `.vale/styles/Ale`) lints `src/content/` in CI (`vale src/content` / `npm run lint:prose`). No em-dashes; banned AI filler. Essay bodies under `public/content/` are not in the Vale scope yet.
+- **Agent intake:** Issue label `agent` (or `/agent` comment) → `.github/workflows/agent-task.yml` runs Cursor headless on `agent/<n>`, retries `validate:content` up to 3×, opens a PR. See [docs/agent-intake.md](../docs/agent-intake.md).
 
 ---
 

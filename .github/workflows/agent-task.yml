@@ -1,0 +1,240 @@
+name: Agent task
+
+# Alejandro opens an issue with the `agent` label, or comments `/agent …` on
+# that issue / its PR, and Cursor headless turns it into a pull request.
+on:
+  issues:
+    types: [labeled]
+  issue_comment:
+    types: [created]
+
+concurrency:
+  group: agent-task-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  run:
+    if: >-
+      (
+        github.event_name == 'issues' &&
+        github.event.label.name == 'agent'
+      ) || (
+        github.event_name == 'issue_comment' &&
+        startsWith(github.event.comment.body, '/agent') &&
+        (
+          github.event.issue.pull_request != null ||
+          contains(join(github.event.issue.labels.*.name, ','), 'agent')
+        ) &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      BRANCH: agent/${{ github.event.issue.number }}
+
+    steps:
+      - name: Require CURSOR_API_KEY
+        run: |
+          if [ -z "${CURSOR_API_KEY:-}" ]; then
+            echo "::error::Add repository secret CURSOR_API_KEY (Cursor dashboard → API key)."
+            exit 1
+          fi
+
+      - name: Resolve instructions
+        id: prompt
+        env:
+          COMMENT_BODY: ${{ github.event.comment.body || '' }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body || '' }}
+        run: |
+          set -euo pipefail
+          EXTRA=""
+          if [ -n "${COMMENT_BODY}" ] && [[ "${COMMENT_BODY}" == /agent* ]]; then
+            EXTRA="${COMMENT_BODY#/agent}"
+            EXTRA="$(echo "$EXTRA" | sed 's/^[[:space:]]*//')"
+          fi
+          {
+            echo "You are working in the alesanchezr/blog repo (Vite + Preact personal site)."
+            echo "Read AGENTS.md, memory-bank/product.md, memory-bank/content.md, memory-bank/voice.md, and facts.yml before editing."
+            echo "Follow .cursor/skills/add-content/SKILL.md for new entries."
+            echo ""
+            echo "Hard rules:"
+            echo "- Do not invent years, venues, attendance, installs, awards, view counts, or URLs."
+            echo "- Every new metric goes in facts.yml with source (URL) and as_of. No source → draft: true."
+            echo "- Prefer draft: true over fabricating facts (especially research / trap cases)."
+            echo "- No em-dashes. No AI filler (delve, seamless, passionate, …)."
+            echo "- Do not change src/lib/, src/components/, or scripts/ unless the task is explicitly a route rename."
+            echo "- Content PRs stay in src/content/, public/content/, facts.yml, memory-bank/, and assets under public/."
+            echo ""
+            echo "Research web access (allowlist only): event pages, YouTube, LinkedIn, archive.org / web.archive.org, 4geeks.com, learn.4geeks.com, alesanchezr.com, GitHub repos you already cite."
+            echo "If a fact is not on the allowlist or has no URL, stop and leave draft: true (or ask in the PR body)."
+            echo ""
+            echo "Issue #${ISSUE_NUMBER}: ${ISSUE_TITLE}"
+            echo ""
+            echo "${ISSUE_BODY}"
+            if [ -n "${EXTRA}" ]; then
+              echo ""
+              echo "Additional instructions from /agent comment:"
+              echo "${EXTRA}"
+            fi
+            echo ""
+            echo "When done: leave the working tree ready to commit. Summarize changes and list every new fact with its source URL."
+          } > /tmp/agent-prompt.txt
+          echo "Wrote prompt ($(wc -c < /tmp/agent-prompt.txt) bytes)"
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create or reset agent branch
+        run: |
+          set -euo pipefail
+          git config user.name "alesanchezr-agent"
+          git config user.email "agent@users.noreply.github.com"
+          git fetch origin main
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git checkout -B "$BRANCH" "origin/$BRANCH"
+            # Re-runs (/agent): keep branch history; merge main so gates stay current
+            git merge origin/main --no-edit || true
+          else
+            git checkout -B "$BRANCH" origin/main
+          fi
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Install Cursor CLI
+        run: |
+          curl https://cursor.com/install -fsS | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.cursor/bin" >> "$GITHUB_PATH"
+          # Refresh PATH for this step
+          export PATH="$HOME/.local/bin:$HOME/.cursor/bin:$PATH"
+          (command -v agent && agent --version) || (command -v cursor-agent && cursor-agent --version)
+
+      - name: Run agent with validator retries
+        id: agent
+        env:
+          CURSOR_MODEL: ${{ vars.CURSOR_MODEL || '' }}
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.local/bin:$HOME/.cursor/bin:$PATH"
+          TRACE="agent-traces/${ISSUE_NUMBER}-$(date -u +%Y%m%dT%H%M%SZ).ndjson"
+          mkdir -p agent-traces
+          chmod +x scripts/run-agent-task.sh
+          # Do not fail the job solely on validator; we still open a PR for review.
+          set +e
+          scripts/run-agent-task.sh /tmp/agent-prompt.txt "$TRACE" 3
+          STATUS=$?
+          set -e
+          echo "trace=$TRACE" >> "$GITHUB_OUTPUT"
+          echo "status=$STATUS" >> "$GITHUB_OUTPUT"
+          if [ "$STATUS" -ne 0 ]; then
+            echo "::warning::Validator still failing after retries — opening PR for Alejandro to review."
+          fi
+
+      - name: Commit and push
+        id: commit
+        run: |
+          set -euo pipefail
+          git add -A
+          # Keep traces out of the content PR by default (upload as artifact instead)
+          git reset HEAD -- agent-traces 2>/dev/null || true
+          if git diff --cached --quiet && git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No file changes from the agent."
+            exit 0
+          fi
+          git add -A
+          git reset HEAD -- agent-traces 2>/dev/null || true
+          git commit -m "$(cat <<EOF
+          agent: issue #${ISSUE_NUMBER}
+
+          Triggered by the agent label / /agent comment.
+          EOF
+          )" || {
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          }
+          git push -u origin "HEAD:$BRANCH"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Upload trace
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-trace-${{ github.event.issue.number }}
+          path: agent-traces/
+          if-no-files-found: ignore
+
+      - name: Open or update pull request
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GATE_STATUS: ${{ steps.agent.outputs.status }}
+        run: |
+          set -euo pipefail
+          EXISTING="$(gh pr list --head "$BRANCH" --json number --jq '.[0].number // empty')"
+          BODY="$(cat <<EOF
+          ## Agent task
+
+          Closes #${ISSUE_NUMBER}
+
+          Automated run from the \`agent\` label / \`/agent\` comment.
+
+          - Trace artifact: \`agent-trace-${ISSUE_NUMBER}\` on this workflow run
+          - Validator after retries: $([ "${GATE_STATUS}" = "0" ] && echo "passed" || echo "still failing — review carefully")
+
+          ### Review checklist
+          - [ ] Every new fact has a source URL (or \`draft: true\`)
+          - [ ] \`facts.yml\` entries include \`source\` + \`as_of\`
+          - [ ] I read the text (voice)
+
+          Comment \`/agent <instructions>\` on this PR to send it back for another pass.
+          EOF
+          )"
+          if [ -n "$EXISTING" ]; then
+            gh pr edit "$EXISTING" --body "$BODY"
+            echo "Updated PR #$EXISTING"
+          else
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "agent: #${ISSUE_NUMBER} ${{ github.event.issue.title }}" \
+              --body "$BODY" \
+              --label content || \
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "agent: #${ISSUE_NUMBER} ${{ github.event.issue.title }}" \
+              --body "$BODY"
+          fi
+
+      - name: Comment on issue
+        if: always()
+        env:
+          CHANGED: ${{ steps.commit.outputs.changed }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if [ "${CHANGED}" = "true" ]; then
+            PR="$(gh pr list --head "$BRANCH" --json url --jq '.[0].url // empty')"
+            gh issue comment "$ISSUE_NUMBER" --body "Agent finished. PR: ${PR:-"(open PRs for \`$BRANCH\`)"}\n\nRun: $RUN_URL"
+          else
+            gh issue comment "$ISSUE_NUMBER" --body "Agent run completed with no file changes.\n\nRun: $RUN_URL"
+          fi

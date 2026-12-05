@@ -14,17 +14,14 @@ Phase 3 shipped (v1): `memory-bank/voice.md`, Vale on `src/content/`, PR templat
 
 **Still open:** pick 2–5 more reference pieces.
 
-## Phase 4 — Task intake
+## Phase 4 — Task intake (implemented)
 
-1. Issue with `agent` label.
-2. Action runs Cursor headless on `agent/<n>`, saves trace, writes new facts to `facts.yml`.
-3. Gates run; up to three attempts with rule-named errors.
-4. PR: summary, every new fact + source URL, voice score.
-5. Alejandro merges or comments `/agent` + instructions.
+- [x] `.github/workflows/agent-task.yml` — `agent` label + `/agent` comment
+- [x] `scripts/run-agent-task.sh` — Cursor headless, NDJSON trace, up to 3 validator retries
+- [x] Scope gate `scripts/check-content-scope.mjs` on `content`-labeled PRs
+- [x] Docs: [docs/agent-intake.md](agent-intake.md) (secrets, allowlist, how to file)
 
-Also: scope gate for `content`-labeled PRs; Cursor API secret; push only to `agent/**`; research web allowlist (event pages, YouTube, LinkedIn, archive.org, owned domains).
-
-**Blocked on:** web-access policy; Cursor secret in repo settings.
+**You still need:** repo secret `CURSOR_API_KEY`, issue labels `agent` + `content`. Then open a real research issue to exercise the loop.
 
 ## Phase 5 — Evals + viewing results
 

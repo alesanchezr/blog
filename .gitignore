@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Local / CI agent traces (uploaded as Actions artifacts)
+agent-traces/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
