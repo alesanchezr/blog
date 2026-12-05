@@ -5,6 +5,7 @@ import { setPageMeta } from '../lib/pageMeta'
 type EvalTaskScore = {
   task_id: string
   type: string
+  model?: string
   solved: number
   gates_passed: number
   fabricated_facts: number
@@ -24,6 +25,7 @@ type EvalReport = {
     run_id: string
     created_at: string
     model: string
+    models?: string[]
     cursor_cli_version?: string | null
   }
   summary: {
@@ -36,6 +38,7 @@ type EvalReport = {
     mean_voice_match?: number | null
     cost: number | null
     time_sec: number | null
+    by_model?: Record<string, { total: number; solved: number; headline_fitness: number }>
   }
   tasks: EvalTaskScore[]
 }
@@ -109,7 +112,10 @@ export function EvalsPage() {
           <section class="evals-summary">
             <h2>Latest run</h2>
             <p>
-              <code>{report.manifest.run_id}</code> · model{' '}
+              <code>{report.manifest.run_id}</code> · model
+              {report.manifest.models && report.manifest.models.length > 1
+                ? 's'
+                : ''}{' '}
               <strong>{report.manifest.model}</strong> ·{' '}
               {new Date(report.manifest.created_at).toLocaleString()}
             </p>
@@ -119,6 +125,17 @@ export function EvalsPage() {
               {' · '}
               {report.summary.solved}/{report.summary.total} task rows solved
             </p>
+            {report.summary.by_model &&
+            Object.keys(report.summary.by_model).length > 1 ? (
+              <ul>
+                {Object.entries(report.summary.by_model).map(([m, s]) => (
+                  <li key={m}>
+                    <code>{m}</code>: {(s.headline_fitness * 100).toFixed(1)}% ·{' '}
+                    {s.solved}/{s.total}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
             {report.summary.mean_editorial_fit != null ||
             report.summary.mean_voice_match != null ? (
               <p>
@@ -139,6 +156,7 @@ export function EvalsPage() {
             <table class="evals-table">
               <thead>
                 <tr>
+                  <th>Model</th>
                   <th>Task</th>
                   <th>Type</th>
                   <th>Solved</th>
@@ -151,7 +169,10 @@ export function EvalsPage() {
               </thead>
               <tbody>
                 {report.tasks.map((t) => (
-                  <tr key={`${t.task_id}-${t.rep || 1}`}>
+                  <tr key={`${t.model || 'default'}-${t.task_id}-${t.rep || 1}`}>
+                    <td>
+                      <code>{t.model || report.manifest.model}</code>
+                    </td>
                     <td>
                       <code>{t.task_id}</code>
                     </td>

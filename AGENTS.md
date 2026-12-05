@@ -1,9 +1,10 @@
 # Agents
 
-Personal site for Alejandro Sánchez (`alesanchezr.com`). Vite + Preact. Content is markdown, not a CMS.
+Personal site for Alejandro Sánchez (`alesanchezr.com`). Project name: **Public Self**. Vite + Preact. Content is markdown, not a CMS.
 
 ## Read first
 
+- Humans: [README.md](README.md) — how to interact with Public Self (site, agents, updates)
 - [memory-bank/product.md](memory-bank/product.md) — positioning, inventory, metrics
 - [memory-bank/engineering.md](memory-bank/engineering.md) — architecture
 - [memory-bank/content.md](memory-bank/content.md) — what each content type may brag about

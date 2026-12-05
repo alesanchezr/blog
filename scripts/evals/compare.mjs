@@ -26,7 +26,7 @@ function loadReport(arg) {
 function byTask(report) {
   const map = new Map()
   for (const t of report.tasks) {
-    const key = `${t.task_id}#${t.rep || 1}`
+    const key = `${t.model || report.manifest.model || 'default'}#${t.task_id}#${t.rep || 1}`
     map.set(key, t)
   }
   return map

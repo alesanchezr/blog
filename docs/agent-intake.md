@@ -47,6 +47,7 @@ Issue titles may include quotes; the workflow passes the title via env + `--titl
 ## Local dry-run
 
 ```bash
+# Or put CURSOR_API_KEY in repo-root `.env` (see `.env.example`; used by npm run eval)
 export CURSOR_API_KEY=…
 # Install: curl https://cursor.com/install -fsS | bash
 printf '%s\n' 'Add a draft talk stub only; do not invent attendance.' > /tmp/p.txt

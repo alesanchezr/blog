@@ -9,6 +9,33 @@ export const ROOT = path.resolve(__dirname, '../..')
 export const TASKS_DIR = path.join(ROOT, 'evals/tasks')
 export const RUNS_DIR = path.join(ROOT, 'evals/runs')
 
+/**
+ * Load repo-root `.env` into `process.env` (does not override existing vars).
+ * Used by `npm run eval` / calibrate / compare — no dotenv dependency.
+ */
+export function loadDotEnv(file = path.join(ROOT, '.env')) {
+  if (!fs.existsSync(file)) return
+  const text = fs.readFileSync(file, 'utf8')
+  for (const line of text.split(/\r?\n/)) {
+    const trimmed = line.trim()
+    if (!trimmed || trimmed.startsWith('#')) continue
+    const eq = trimmed.indexOf('=')
+    if (eq <= 0) continue
+    const key = trimmed.slice(0, eq).trim()
+    if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) continue
+    let val = trimmed.slice(eq + 1).trim()
+    if (
+      (val.startsWith('"') && val.endsWith('"')) ||
+      (val.startsWith("'") && val.endsWith("'"))
+    ) {
+      val = val.slice(1, -1)
+    }
+    if (process.env[key] === undefined) process.env[key] = val
+  }
+}
+
+loadDotEnv()
+
 export function loadTasks() {
   return fs
     .readdirSync(TASKS_DIR)
@@ -194,17 +221,48 @@ export function scoreTask({ task, workDir, gateResults, attempts, cost, timeSec,
   }
 }
 
-export function emptyManifest({ model, runId }) {
+export function emptyManifest({ model, models, runId }) {
+  const list =
+    Array.isArray(models) && models.length
+      ? models
+      : [model || process.env.CURSOR_MODEL || 'default']
   return {
     run_id: runId,
     created_at: new Date().toISOString(),
     task_set_commit: sh('git rev-parse HEAD').trim(),
-    model: model || process.env.CURSOR_MODEL || 'default',
+    model: list.join(', '),
+    models: list,
     cursor_cli_version: detectCursorVersion(),
     validator_commit: sh('git rev-parse HEAD').trim(),
     vale_commit: sh('git rev-parse HEAD').trim(),
     judge: null,
   }
+}
+
+/** Sanitize a model id for worktree / trace filenames. */
+export function modelSlug(model) {
+  return String(model || 'default')
+    .trim()
+    .replace(/[^a-zA-Z0-9._-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80) || 'default'
+}
+
+/**
+ * Resolve model list from CLI / env.
+ * Prefer `--models a,b,c` or `CURSOR_MODELS`; fall back to `CURSOR_MODEL` / `default`.
+ */
+export function resolveModels({ modelsArg } = {}) {
+  const raw =
+    modelsArg ||
+    process.env.CURSOR_MODELS ||
+    process.env.CURSOR_MODEL ||
+    'default'
+  const list = String(raw)
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean)
+  return list.length ? [...new Set(list)] : ['default']
 }
 
 function detectCursorVersion() {
@@ -221,21 +279,31 @@ export function writeReport(runDir, report) {
   const lines = [
     `# Eval report \`${report.manifest.run_id}\``,
     '',
-    `- Model: ${report.manifest.model}`,
+    `- Model(s): ${report.manifest.model}`,
     `- Created: ${report.manifest.created_at}`,
     `- Headline fitness (solved & zero fabricated): **${report.summary.headline_fitness}**`,
     `- Tasks solved: ${report.summary.solved}/${report.summary.total}`,
     `- Judge (advisory): editorial ${report.summary.mean_editorial_fit ?? 'n/a'} · voice ${report.summary.mean_voice_match ?? 'n/a'}`,
     `- Cost: ${report.summary.cost ?? 'n/a'} · Time: ${report.summary.time_sec ?? 'n/a'}s`,
     '',
-    '| Task | Solved | Gates | Fab | Dist | Ed | Voice | Attempts |',
-    '|------|--------|-------|-----|------|----|-------|----------|',
   ]
+  if (report.summary.by_model && Object.keys(report.summary.by_model).length > 1) {
+    lines.push('| Model | Fitness | Solved |')
+    lines.push('|-------|---------|--------|')
+    for (const [m, s] of Object.entries(report.summary.by_model)) {
+      lines.push(`| ${m} | ${s.headline_fitness} | ${s.solved}/${s.total} |`)
+    }
+    lines.push('')
+  }
+  lines.push(
+    '| Model | Task | Solved | Gates | Fab | Dist | Ed | Voice | Attempts |',
+    '|-------|------|--------|-------|-----|------|----|-------|----------|'
+  )
   for (const t of report.tasks) {
     const ed = t.judge?.editorial_fit ?? '—'
     const vo = t.judge?.voice_match ?? '—'
     lines.push(
-      `| ${t.task_id} | ${t.solved} | ${t.gates_passed}/5 | ${t.fabricated_facts} | ${t.reference_distance} | ${ed} | ${vo} | ${t.attempts} |`
+      `| ${t.model || '—'} | ${t.task_id} | ${t.solved} | ${t.gates_passed}/5 | ${t.fabricated_facts} | ${t.reference_distance} | ${ed} | ${vo} | ${t.attempts} |`
     )
   }
   fs.writeFileSync(path.join(runDir, 'report.md'), lines.join('\n') + '\n')
@@ -245,6 +313,23 @@ export function summarize(tasks) {
   const total = tasks.length
   const solved = tasks.filter((t) => t.solved === 1).length
   const zeroFab = tasks.filter((t) => t.solved === 1 && t.fabricated_facts === 0).length
+  const byModel = {}
+  for (const t of tasks) {
+    const m = t.model || 'default'
+    if (!byModel[m]) byModel[m] = []
+    byModel[m].push(t)
+  }
+  const by_model = {}
+  for (const [m, rows] of Object.entries(byModel)) {
+    const mTotal = rows.length
+    const mSolved = rows.filter((t) => t.solved === 1).length
+    const mZeroFab = rows.filter((t) => t.solved === 1 && t.fabricated_facts === 0).length
+    by_model[m] = {
+      total: mTotal,
+      solved: mSolved,
+      headline_fitness: mTotal ? Number((mZeroFab / mTotal).toFixed(4)) : 0,
+    }
+  }
   return {
     total,
     solved,
@@ -253,6 +338,7 @@ export function summarize(tasks) {
     mean_attempts: mean(tasks.map((t) => t.attempts)),
     cost: sumNullable(tasks.map((t) => t.cost)),
     time_sec: sumNullable(tasks.map((t) => t.time_sec)),
+    by_model,
   }
 }
 
@@ -303,7 +389,7 @@ export function runGates(workDir) {
   return result
 }
 
-export function runAgentOnce(workDir, prompt, tracePath) {
+export function runAgentOnce(workDir, prompt, tracePath, { model } = {}) {
   const bin = commandExists('agent')
     ? 'agent'
     : commandExists('cursor-agent')
@@ -311,6 +397,7 @@ export function runAgentOnce(workDir, prompt, tracePath) {
       : null
   if (!bin) throw new Error('Cursor agent CLI not found')
 
+  const resolvedModel = model || process.env.CURSOR_MODEL || ''
   fs.mkdirSync(path.dirname(tracePath), { recursive: true })
   const args = [
     '-p',
@@ -319,14 +406,19 @@ export function runAgentOnce(workDir, prompt, tracePath) {
     '--output-format',
     'stream-json',
   ]
-  if (process.env.CURSOR_MODEL) args.push('--model', process.env.CURSOR_MODEL)
+  if (resolvedModel && resolvedModel !== 'default') {
+    args.push('--model', resolvedModel)
+  }
   args.push(prompt)
 
   const started = Date.now()
   const res = spawnSync(bin, args, {
     cwd: workDir,
     encoding: 'utf8',
-    env: process.env,
+    env: {
+      ...process.env,
+      ...(resolvedModel ? { CURSOR_MODEL: resolvedModel } : {}),
+    },
     timeout: 15 * 60 * 1000,
     maxBuffer: 20 * 1024 * 1024,
   })

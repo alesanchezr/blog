@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Local secrets for evals / agent (copy from .env.example)
+.env
+.env.local
+
 # Generated MCP catalogs (written by scripts/generate-mcp-data.mjs during build)
 api/mcp-data/
 

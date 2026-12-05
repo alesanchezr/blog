@@ -6,7 +6,7 @@ PM-facing product truth for **alesanchezr.com** (personal site). Engineering det
 
 ## 1. What it is
 
-A personal homepage and writing surface for Alejandro Sánchez: a quiet, icon-driven index of me, papers, writing, products, podcasts, talks, and awards, plus markdown detail pages for ventures, posts, talks (with embeddable video), podcasts (audio embed or scrubber, chapters, listen/transcript links), papers (abstract, cite, bibtex), and products (why, install, links). Bets and causes content is retained under `src/content/` but deferred from the homepage for now.
+**Public Self** is the project name for this presence (see [README.md](../README.md)). A personal homepage and writing surface for Alejandro Sánchez: a quiet, icon-driven index of me, papers, writing, products, podcasts, talks, and awards, plus markdown detail pages for ventures, posts, talks (with embeddable video), podcasts (audio embed or scrubber, chapters, listen/transcript links), papers (abstract, cite, bibtex), and products (why, install, links). Bets and causes content is retained under `src/content/` but deferred from the homepage for now.
 
 ---
 
@@ -31,15 +31,16 @@ The site sells four identities: **engineer**, **DevRel / community**, **product*
 | **Company buyers** | Recruiters, partners, press evaluating credibility |
 | **Individual buyers/users** | Engineers, educators, founders following AI edtech |
 | **Beachhead (priority)** | People landing from talks, LinkedIn, GitHub, or 4Geeks |
-| **Long-tail / vision** | Archive of work that compounds SEO and LLM discoverability (prerendered HTML, `/llms.txt`, `/content/*.md`, sitemap) |
+| **Long-tail / vision** | Archive of work that compounds SEO and **agent** discoverability — Is Agentic **100** via `/llms.txt`, markdown negotiation, OpenAPI/MCP, prerendered HTML + JSON-LD (see [engineering.md](engineering.md) §2) |
 
 ---
 
 ## 5. Jobs to be done
 
 - Visitor: understand who Alejandro is in under ten seconds, then open one section.
-- Alejandro: add a talk/paper/post by dropping one markdown file, never editing layout.
+- Alejandro: add a talk/paper/post by dropping one markdown file, never editing layout — or open a GitHub issue with label `agent` and let a headless agent open a PR under CI guardrails.
 - Reader: open a linked post, talk, podcast, paper, tool, or venture page without leaving the same visual system.
+- Agent / recruiter bot: screen or cite Alejandro from public facts via `/mcp` or `/api/v1/*` without inventing metrics.
 
 ---
 
@@ -64,7 +65,9 @@ The site sells four identities: **engineer**, **DevRel / community**, **product*
 
 **In:** Homepage personal-page design; section folders; themed markdown routes (`/posts`, `/talks`, `/community`, `/podcasts`, `/papers`, `/products`, `/awards`, `/4geeks`, `/sanbra`, `/learnpack`); real talks under `src/content/talks/` + `public/content/talks/`; community/organizing under `src/content/community/` + `public/content/community/`.
 
-**Out (TBD):** Homepage bets/causes sections (content kept, deferred via `DEFERRED_SECTIONS`, marked `draft: true`); fictional placeholder papers kept on disk as `draft: true` (not listed or prerendered); SSR of section lists; CMS. Guardrails Phases 3–5 (voice, agent intake, evals) sketched in [docs/guardrails-roadmap.md](../docs/guardrails-roadmap.md).
+**Out (TBD):** Homepage bets/causes sections (content kept, deferred via `DEFERRED_SECTIONS`, marked `draft: true`); fictional placeholder papers kept on disk as `draft: true` (not listed or prerendered); SSR of section lists; CMS.
+
+**Shipped (guardrails):** Voice (Vale + `voice.md`), agent intake (issue → Cursor → PR), and evals v1 (23 tasks, fitness gates, Jev advisory judge, `/evals`) — see [engineering.md](engineering.md) §3 and [docs/guardrails-roadmap.md](../docs/guardrails-roadmap.md). Open: full multi-model Cursor suites + finishing Jev calibration (≥17/20 within 1pt).
 
 **Podcasts:** Homepage `#podcasts` lists the two real *Code sets you free* episodes Alejandro hosted (with Tomás González). Index under `src/content/podcasts/`; detail under `public/content/podcasts/` with Spotify embed + Buzzsprout / show links.
 

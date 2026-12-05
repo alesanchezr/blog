@@ -17,7 +17,7 @@ Phase 1–4 shipped. Phase 5 harness + `/evals` page shipped (v1); full multi-mo
 
 ## Phase 5 — Evals (v1)
 
-- [x] 17 tasks under `evals/tasks/` (add / update / proof / traps)
+- [x] 23 tasks under `evals/tasks/` (add / update / proof / traps)
 - [x] Harness `npm run eval` (+ `--dry-run`, `--task`, reps)
 - [x] Fitness + `report.json` / `report.md`
 - [x] `npm run eval:compare`
@@ -26,29 +26,33 @@ Phase 1–4 shipped. Phase 5 harness + `/evals` page shipped (v1); full multi-mo
 - [x] OpenRouter + Jev judge (advisory editorial_fit + voice_match; needs `OPENROUTER_API_KEY`)
 - [x] Calibration harness `npm run eval:calibrate` + `evals/calibration/`
 - [ ] Label agent PRs `calibrate`, import (`/calibrate-jev` or `npm run eval:calibrate:import`), score 20 cases by hand; confirm ≥17/20 within 1pt
-- [ ] Full suite × 3 reps × 2 models with Cursor (set `dry_run=false` on the workflow)
+- [ ] Full suite × 3 reps × 2–3 models with Cursor (`CURSOR_MODELS=…` or `--models`; Actions `dry_run=false`)
 
 ### Commands
 
 ```bash
+cp .env.example .env               # once; fill CURSOR_API_KEY / OPENROUTER_API_KEY
 npm run eval -- --dry-run          # gates only, writes latest.json
 npm run eval -- --task trap-pycon-attendees
-CURSOR_API_KEY=… npm run eval      # real agent runs (expensive)
-OPENROUTER_API_KEY=… npm run eval  # same + advisory Jev scores via OpenRouter when gates allow
+npm run eval                       # live agent if CURSOR_API_KEY set in .env or shell
+npm run eval -- --models a,b,c     # multi-model sweep (or set CURSOR_MODELS in .env)
 npm run eval:compare -- evals/baselines/latest.json public/evals/reports/latest.json
-OPENROUTER_API_KEY=… npm run eval:calibrate
+npm run eval:calibrate             # needs OPENROUTER_API_KEY
 ```
 
 ### Secrets
 
 | Secret / var | Where |
 |--------------|--------|
-| `CURSOR_API_KEY` | Agent intake + live evals |
-| `OPENROUTER_API_KEY` | Advisory judge ([openrouter.ai/keys](https://openrouter.ai/keys)) — bills Jev |
-| `OPENROUTER_MODEL` (optional repo variable) | Default `typesafe/jev-1.14` (Decisions API) |
+| `CURSOR_API_KEY` | Local `.env` (gitignored) or Actions secret — agent intake + live evals |
+| `OPENROUTER_API_KEY` | Local `.env` or Actions secret — advisory judge ([openrouter.ai/keys](https://openrouter.ai/keys)) |
+| `CURSOR_MODELS` / `--models` | Comma-separated Cursor models for one harness run (per-model fitness in report) |
+| `CURSOR_MODEL` | Single-model fallback when `CURSOR_MODELS` unset |
+| `OPENROUTER_MODEL` (optional) | `.env` or repo variable; default `typesafe/jev-1.14` |
+
+Harness loads repo-root `.env` automatically (does not override existing shell env). Template: `.env.example`.
 
 ### Open questions
 
-- First two Cursor models + baseline model
 - Voice reference pieces (2–5 more)
 - Public “PR Evals” product branding vs this-repo suite only

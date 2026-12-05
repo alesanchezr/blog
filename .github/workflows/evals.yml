@@ -16,6 +16,10 @@ on:
         required: false
         default: '1'
         type: string
+      models:
+        description: 'Comma-separated Cursor models (overrides CURSOR_MODELS / CURSOR_MODEL)'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -29,6 +33,7 @@ jobs:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL || 'typesafe/jev-1.14' }}
       CURSOR_MODEL: ${{ vars.CURSOR_MODEL || '' }}
+      CURSOR_MODELS: ${{ vars.CURSOR_MODELS || '' }}
       EVAL_REPS: ${{ inputs.reps }}
     steps:
       - uses: actions/checkout@v5
@@ -65,6 +70,9 @@ jobs:
           fi
           if [ -n "${{ inputs.task }}" ]; then
             ARGS+=(--task "${{ inputs.task }}")
+          fi
+          if [ -n "${{ inputs.models }}" ]; then
+            ARGS+=(--models "${{ inputs.models }}")
           fi
           npm run eval -- "${ARGS[@]}"
           REPORT_DIR="$(ls -1d evals/runs/run-* | sort | tail -1)"

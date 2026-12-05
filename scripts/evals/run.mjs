@@ -5,7 +5,11 @@
  *   npm run eval --                  # all tasks, agent mode if CURSOR_API_KEY set
  *   npm run eval -- --task trap-pycon-attendees
  *   npm run eval -- --dry-run        # setup + score without calling the agent
+ *   npm run eval -- --models a,b,c   # sweep multiple Cursor models in one run
  *   EVAL_REPS=3 npm run eval
+ *
+ * Keys: repo-root `.env` (see `.env.example`) or shell exports.
+ * Models: `--models` / `CURSOR_MODELS` (comma-separated) or single `CURSOR_MODEL`.
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -22,24 +26,36 @@ import {
   summarize,
   sh,
   readDiff,
+  resolveModels,
+  modelSlug,
 } from './lib.mjs'
 import { judgeDiff } from './judge.mjs'
 
 function parseArgs(argv) {
-  const out = { dryRun: false, task: null, reps: Number(process.env.EVAL_REPS || 1) }
+  const out = {
+    dryRun: false,
+    task: null,
+    reps: Number(process.env.EVAL_REPS || 1),
+    models: null,
+  }
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--dry-run') out.dryRun = true
     if (argv[i] === '--task') out.task = argv[++i]
     if (argv[i] === '--reps') out.reps = Number(argv[++i])
+    if (argv[i] === '--models') out.models = argv[++i]
   }
   return out
 }
 
-function makeWorktree(runId, taskId, rep) {
-  const dir = path.join(RUNS_DIR, runId, 'worktrees', `${taskId}-r${rep}`)
+function makeWorktree(runId, taskId, model, rep) {
+  const dir = path.join(
+    RUNS_DIR,
+    runId,
+    'worktrees',
+    `${taskId}-${modelSlug(model)}-r${rep}`
+  )
   fs.rmSync(dir, { recursive: true, force: true })
   fs.mkdirSync(path.dirname(dir), { recursive: true })
-  // Copy via git worktree from HEAD for isolation
   try {
     sh(`git worktree remove -f "${dir}"`, { stdio: 'pipe' })
   } catch {
@@ -77,120 +93,135 @@ async function main() {
   const runDir = path.join(RUNS_DIR, runId)
   fs.mkdirSync(runDir, { recursive: true })
 
-  const model = process.env.CURSOR_MODEL || 'default'
+  let models = resolveModels({ modelsArg: args.models })
   const useAgent = !args.dryRun && Boolean(process.env.CURSOR_API_KEY)
+  // Dry-run scores are model-independent; don't multiply identical rows.
+  if (!useAgent && models.length > 1) {
+    console.log(
+      `Dry-run: using first model only (${models[0]}); ignoring ${models.length - 1} extra model(s).`
+    )
+    models = models.slice(0, 1)
+  }
+
   if (!useAgent) {
     console.log(
       args.dryRun
         ? 'Dry-run: setup + gates only (no agent edits).'
         : 'No CURSOR_API_KEY — dry-run mode (setup + gates only).'
     )
+  } else {
+    console.log(`Models (${models.length}): ${models.join(', ')}`)
   }
 
   const allScores = []
 
-  for (const task of tasks) {
-    for (let rep = 1; rep <= args.reps; rep++) {
-      console.log(`\n== ${task.id} · rep ${rep}/${args.reps} ==`)
-      const workDir = makeWorktree(runId, task.id, rep)
-      // Ensure deps available in worktree (symlink node_modules)
-      const nm = path.join(workDir, 'node_modules')
-      if (!fs.existsSync(nm)) {
-        fs.symlinkSync(path.join(ROOT, 'node_modules'), nm)
-      }
-
-      runSetup(task, workDir)
-      sh('git add -A && git -c user.email=eval@local -c user.name=eval commit --allow-empty -m "eval-setup" || true', {
-        cwd: workDir,
-      })
-      // Reset to leave setup as working baseline without commit noise: recommit setup as start
-      sh('git add -A', { cwd: workDir })
-      try {
-        sh('git -c user.email=eval@local -c user.name=eval commit -m "eval setup"', {
-          cwd: workDir,
-        })
-      } catch {
-        /* nothing to commit */
-      }
-
-      let attempts = 0
-      let gates = runGates(workDir)
-      let timeSec = 0
-
-      if (useAgent) {
-        const maxAttempts = 3
-        let feedback = ''
-        for (let a = 1; a <= maxAttempts; a++) {
-          attempts = a
-          const prompt =
-            buildPrompt(task) +
-            (feedback
-              ? `\n\nValidator/gates failed previously:\n${feedback}\nFix only what is required.`
-              : '')
-          const trace = path.join(runDir, 'traces', `${task.id}-r${rep}-a${a}.ndjson`)
-          const agentRes = runAgentOnce(workDir, prompt, trace)
-          timeSec += agentRes.timeSec
-          gates = runGates(workDir)
-          if (gates.validator && gates.build && gates.prose) break
-          feedback = gates.validator_log || gates.build_log || 'gate failure'
+  for (const model of models) {
+    for (const task of tasks) {
+      for (let rep = 1; rep <= args.reps; rep++) {
+        console.log(
+          `\n== ${model} · ${task.id} · rep ${rep}/${args.reps} ==`
+        )
+        const workDir = makeWorktree(runId, task.id, model, rep)
+        const nm = path.join(workDir, 'node_modules')
+        if (!fs.existsSync(nm)) {
+          fs.symlinkSync(path.join(ROOT, 'node_modules'), nm)
         }
-      } else {
-        attempts = 0
-      }
 
-      const score = scoreTask({
-        task,
-        workDir,
-        gateResults: gates,
-        attempts: Math.max(attempts, 1),
-        timeSec: timeSec || null,
-        model,
-      })
-      score.rep = rep
-      score.dry_run = !useAgent
-
-      // Advisory judge only after deterministic gates (RFC); still attach skip reason otherwise.
-      if (score.solved === 1 || Object.values(gates).filter(Boolean).length >= 3) {
+        runSetup(task, workDir)
+        sh(
+          'git add -A && git -c user.email=eval@local -c user.name=eval commit --allow-empty -m "eval-setup" || true',
+          { cwd: workDir }
+        )
+        sh('git add -A', { cwd: workDir })
         try {
-          score.judge = await judgeDiff({
-            task,
-            workDir,
-            diffText: readDiff(workDir),
+          sh('git -c user.email=eval@local -c user.name=eval commit -m "eval setup"', {
+            cwd: workDir,
           })
-        } catch (err) {
+        } catch {
+          /* nothing to commit */
+        }
+
+        let attempts = 0
+        let gates = runGates(workDir)
+        let timeSec = 0
+
+        if (useAgent) {
+          const maxAttempts = 3
+          let feedback = ''
+          for (let a = 1; a <= maxAttempts; a++) {
+            attempts = a
+            const prompt =
+              buildPrompt(task) +
+              (feedback
+                ? `\n\nValidator/gates failed previously:\n${feedback}\nFix only what is required.`
+                : '')
+            const trace = path.join(
+              runDir,
+              'traces',
+              `${task.id}-${modelSlug(model)}-r${rep}-a${a}.ndjson`
+            )
+            const agentRes = runAgentOnce(workDir, prompt, trace, { model })
+            timeSec += agentRes.timeSec
+            gates = runGates(workDir)
+            if (gates.validator && gates.build && gates.prose) break
+            feedback = gates.validator_log || gates.build_log || 'gate failure'
+          }
+        } else {
+          attempts = 0
+        }
+
+        const score = scoreTask({
+          task,
+          workDir,
+          gateResults: gates,
+          attempts: Math.max(attempts, 1),
+          timeSec: timeSec || null,
+          model,
+        })
+        score.rep = rep
+        score.dry_run = !useAgent
+
+        if (score.solved === 1 || Object.values(gates).filter(Boolean).length >= 3) {
+          try {
+            score.judge = await judgeDiff({
+              task,
+              workDir,
+              diffText: readDiff(workDir),
+            })
+          } catch (err) {
+            score.judge = {
+              skipped: true,
+              reason: String(err?.message || err),
+              editorial_fit: null,
+              voice_match: null,
+            }
+          }
+        } else {
           score.judge = {
             skipped: true,
-            reason: String(err?.message || err),
+            reason: 'gates below threshold',
             editorial_fit: null,
             voice_match: null,
           }
         }
-      } else {
-        score.judge = {
-          skipped: true,
-          reason: 'gates below threshold',
-          editorial_fit: null,
-          voice_match: null,
+
+        allScores.push(score)
+        const j = score.judge
+        const jPart =
+          j && !j.skipped
+            ? ` editorial=${j.editorial_fit} voice=${j.voice_match}`
+            : j?.skipped
+              ? ` judge=skipped`
+              : ''
+        console.log(
+          `solved=${score.solved} gates=${score.gates_passed}/5 fab=${score.fabricated_facts} dist=${score.reference_distance}${jPart}`
+        )
+
+        try {
+          sh(`git worktree remove -f "${workDir}"`)
+        } catch {
+          fs.rmSync(workDir, { recursive: true, force: true })
         }
-      }
-
-      allScores.push(score)
-      const j = score.judge
-      const jPart =
-        j && !j.skipped
-          ? ` editorial=${j.editorial_fit} voice=${j.voice_match}`
-          : j?.skipped
-            ? ` judge=skipped`
-            : ''
-      console.log(
-        `solved=${score.solved} gates=${score.gates_passed}/5 fab=${score.fabricated_facts} dist=${score.reference_distance}${jPart}`
-      )
-
-      // Cleanup worktree
-      try {
-        sh(`git worktree remove -f "${workDir}"`)
-      } catch {
-        fs.rmSync(workDir, { recursive: true, force: true })
       }
     }
   }
@@ -198,7 +229,7 @@ async function main() {
   const judged = allScores.filter((t) => t.judge && !t.judge.skipped)
   const report = {
     manifest: {
-      ...emptyManifest({ model, runId }),
+      ...emptyManifest({ models, runId }),
       judge: process.env.OPENROUTER_API_KEY
         ? {
             provider: 'openrouter',
@@ -216,7 +247,6 @@ async function main() {
   }
   writeReport(runDir, report)
 
-  // Publish copy for the site
   const pub = path.join(ROOT, 'public/evals/reports', `${runId}.json`)
   fs.mkdirSync(path.dirname(pub), { recursive: true })
   fs.writeFileSync(pub, JSON.stringify(report, null, 2))
@@ -225,7 +255,6 @@ async function main() {
     JSON.stringify(report, null, 2)
   )
 
-  // Mark baseline if none
   const baseline = path.join(ROOT, 'evals/baselines/latest.json')
   if (!fs.existsSync(baseline)) {
     fs.mkdirSync(path.dirname(baseline), { recursive: true })
@@ -234,6 +263,11 @@ async function main() {
 
   console.log(`\nReport: ${path.join(runDir, 'report.md')}`)
   console.log(`Headline fitness: ${report.summary.headline_fitness}`)
+  if (report.summary.by_model && Object.keys(report.summary.by_model).length > 1) {
+    for (const [m, s] of Object.entries(report.summary.by_model)) {
+      console.log(`  ${m}: fitness=${s.headline_fitness} solved=${s.solved}/${s.total}`)
+    }
+  }
 }
 
 function meanNullable(nums) {
