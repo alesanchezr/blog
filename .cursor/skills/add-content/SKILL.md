@@ -5,7 +5,7 @@ description: Adds or updates a site content entry with the two-file markdown mod
 
 # Add content
 
-Read [memory-bank/content.md](../../../memory-bank/content.md) and the matching `.cursor/rules/content-*.mdc` before writing.
+Read [memory-bank/content.md](../../../memory-bank/content.md), [memory-bank/voice.md](../../../memory-bank/voice.md), and the matching `.cursor/rules/content-*.mdc` before writing.
 
 ## Checklist
 

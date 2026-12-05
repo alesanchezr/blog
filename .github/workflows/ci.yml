@@ -27,6 +27,17 @@ jobs:
       - name: Validate content
         run: npm run validate:content
 
+      - name: Install Vale
+        run: |
+          VALE_VERSION=3.9.4
+          curl -sL "https://github.com/errata-ai/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz" \
+            | tar xz -C /tmp
+          sudo mv /tmp/vale /usr/local/bin/vale
+          vale --version
+
+      - name: Lint prose
+        run: vale src/content
+
       - name: Lint
         run: npm run lint
 

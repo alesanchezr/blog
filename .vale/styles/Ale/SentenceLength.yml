@@ -1,0 +1,6 @@
+extends: occurrence
+message: "Sentence may be too long (>35 words). Prefer under ~30 (memory-bank/voice.md)."
+level: suggestion
+scope: sentence
+max: 35
+token: \b(\w+)\b

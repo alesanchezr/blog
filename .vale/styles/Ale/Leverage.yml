@@ -1,0 +1,8 @@
+extends: substitution
+message: "Avoid '%s' in new copy — prefer use, run, ship, or apply (memory-bank/voice.md)."
+level: suggestion
+ignorecase: true
+swap:
+  leverage: use / run / ship / apply
+  leverages: uses / runs / ships / applies
+  leveraging: using / running / shipping

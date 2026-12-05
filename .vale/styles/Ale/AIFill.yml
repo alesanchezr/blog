@@ -1,0 +1,23 @@
+extends: substitution
+message: "Avoid '%s'. Prefer concrete operator language (memory-bank/voice.md)."
+level: error
+ignorecase: true
+swap:
+  delve: look at / open / measure
+  delved: looked at
+  delving: looking at
+  seamless: say what shipped or what broke
+  passionately: (drop)
+  passionate: (drop; show the work)
+  utilize: use
+  utilizes: uses
+  utilizing: using
+  cutting-edge: name the tech
+  game-changer: name the outcome
+  game changer: name the outcome
+  unlock: name the user outcome
+  unlocks: names the user outcome
+  empower: name the user outcome
+  empowers: names the user outcome
+  synergy: (drop)
+  holistic: (avoid in new copy)

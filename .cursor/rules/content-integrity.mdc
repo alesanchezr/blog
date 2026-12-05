@@ -28,4 +28,6 @@ The site sells four identities: engineer, DevRel/community, product, curriculum.
 - Off-site essays hosted here set `canonical` to the original URL
 - `_meta.md` `order:` is the homepage first-three pin list — treat it as a brand decision (never pin drafts)
 
+Voice: read [memory-bank/voice.md](../../memory-bank/voice.md). No em-dashes; no AI filler. Vale lints `src/content/` in CI (`npm run lint:prose`).
+
 When adding an entry, follow the project skill `add-content`. Run `npm run validate:content` (also part of `npm run build`).

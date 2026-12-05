@@ -1,17 +1,18 @@
 # Guardrails roadmap (Phases 3–5)
 
 Phase 1–2 shipped: `scripts/validate-content.mjs`, CI, `draft: true`, `facts.yml`.
-Phases below stay architecture-only until open questions are answered.
+Phase 3 shipped (v1): `memory-bank/voice.md`, Vale on `src/content/`, PR template.
 
-## Phase 3 — Voice standard
+## Phase 3 — Voice standard (done for v1)
 
-- `memory-bank/voice.md` from 5–8 reference pieces (start: RIP Ruby on Rails, Mastering Technical Knowledge, 4Geeks open-sourcing content; Alejandro picks 2–5 more).
-- Vale in CI (`.vale/`): no em-dashes, banned AI filler, terminology substitutions, sentence length / passive limits.
-- PR template: content type, fact source, “I read the text” checkbox.
-- Blind test once after guide + Vale land.
-- Voice judge (Jev) lands with Phase 5; advisory on PRs later.
+- [x] `memory-bank/voice.md` from three reference essays (+ candidate fourth)
+- [x] Vale in CI (`.vale/styles/Ale`): em-dashes + AI filler as errors; leverage as suggestion
+- [x] Scope v1: `src/content/**/*.md` only (essay bodies under `public/content/` later)
+- [x] PR template: content type, fact source, read checkbox
+- [ ] Blind test (10 + 10 paragraphs) — run once with Alejandro; record outcome in `voice.md`
+- Voice judge (Jev) still Phase 5
 
-**Blocked on:** which 5–8 voice references.
+**Still open:** pick 2–5 more reference pieces.
 
 ## Phase 4 — Task intake
 
@@ -36,9 +37,9 @@ Also: scope gate for `content`-labeled PRs; Cursor API secret; push only to `age
 
 **Blocked on:** which two Cursor models / baseline; whether this is a separate “PR Evals” product or this-repo benchmark only.
 
-## Open questions (unchanged)
+## Open questions
 
-- Voice reference pieces
+- Voice reference pieces (2–5 more)
 - First two models + baseline
 - Research web access allowlist
 - Caracas `20k+` reconciliation (registry holds LinkedIn self-report for now)

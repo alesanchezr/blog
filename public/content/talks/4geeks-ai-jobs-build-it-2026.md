@@ -1,5 +1,5 @@
 ---
-title: "Build It — Your Way Into the AI Jobs That Pay 62% More"
+title: "Build It: Your Way Into the AI Jobs That Pay 62% More"
 reach: 60 min
 event: 4Geeks AI Jobs intensive
 venue: 4Geeks · three-night AI intensive · Night 2 livestream
