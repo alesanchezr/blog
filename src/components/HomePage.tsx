@@ -7,6 +7,7 @@ import {
 } from '../lib/previewMeta'
 import { buildHomeJsonLd } from '../lib/jsonLd.ts'
 import { setPageMeta } from '../lib/pageMeta'
+import { CONTACT_ICON_LABELS, CONTACT_ICONS } from './ContactIcons'
 import { SECTION_ICONS } from './SectionIcons'
 
 const PAGE_SECTIONS: Partial<Record<SectionId, string>> = {
@@ -100,6 +101,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const previewItems = openSection
     ? openSection.items.slice(0, PREVIEW_LIMIT)
     : []
+  const contactLinks = site.footer.filter((link) =>
+    CONTACT_ICON_LABELS.has(link.label.toLowerCase())
+  )
+  const footerLinks = site.footer.filter(
+    (link) => !CONTACT_ICON_LABELS.has(link.label.toLowerCase())
+  )
 
   return (
     <div class="home">
@@ -109,6 +116,27 @@ export function HomePage({ onNavigate }: HomePageProps) {
         ) : null}
         <h1>{site.name}</h1>
         <p class="home__headline">{site.headline}</p>
+        {contactLinks.length > 0 ? (
+          <nav class="home__contacts" aria-label="Contact">
+            {contactLinks.map((link) => {
+              const key = link.label.toLowerCase()
+              const icon = CONTACT_ICONS[key]
+              const external = link.url.startsWith('http')
+              return (
+                <a
+                  key={link.label}
+                  href={link.url}
+                  aria-label={link.label}
+                  {...(external
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
+                >
+                  {icon}
+                </a>
+              )
+            })}
+          </nav>
+        ) : null}
         <p class="home__oneliner">{site.oneliner}</p>
       </header>
 
@@ -192,7 +220,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       )}
 
       <footer class="home__footer">
-        {site.footer.map((link) => (
+        {footerLinks.map((link) => (
           <a key={link.label} href={link.url}>
             {link.label}
           </a>
