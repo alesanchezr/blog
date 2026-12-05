@@ -28,7 +28,9 @@ Preferred contact: mailto:aalejo@gmail.com
 
 - [Agent Guardrails Are Architecture, Not Prompts](https://alesanchezr.com/posts/agent-guardrails-are-architecture-not-prompts) — markdown: https://alesanchezr.com/content/posts/agent-guardrails-are-architecture-not-prompts.md
 - [How AI Agents Shipped 990 Edits Through One MCP Server](https://alesanchezr.com/posts/how-ai-agents-shipped-990-edits-through-one-mcp-server) — markdown: https://alesanchezr.com/content/posts/how-ai-agents-shipped-990-edits-through-one-mcp-server.md
-- [Do AI tutors help novices finish?](https://alesanchezr.com/papers/do-ai-tutors-help) — markdown: https://alesanchezr.com/content/papers/do-ai-tutors-help.md
+- [Mastering Technical Knowledge](https://alesanchezr.com/papers/mastering-technical-knowledge) — markdown: https://alesanchezr.com/content/papers/mastering-technical-knowledge.md
+- [What the Market Expects from AI Engineers](https://alesanchezr.com/papers/ai-engineer-interview-questions) — markdown: https://alesanchezr.com/content/papers/ai-engineer-interview-questions.md
+
 - [LearnPack](https://alesanchezr.com/products/learnpack) — markdown: https://alesanchezr.com/content/products/learnpack.md
 - [Caxton](https://alesanchezr.com/products/caxton) — markdown: https://alesanchezr.com/content/products/caxton.md
 
