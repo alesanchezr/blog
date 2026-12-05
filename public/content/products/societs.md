@@ -3,7 +3,7 @@ title: Societs.com
 kind: web
 tagline: Residential-community platform accelerated by Wayra Venezuela. Shipped into buildings, then died from non-use.
 since: 2011
-license: discontinued
+license: failed
 why: Condo boards and neighbors needed a shared place for surveys, meeting minutes, complaints, and building events. Most of that work still lived in paper and WhatsApp-era chaos.
 stack: "PHP · Blackberry app · Python API"
 back:
@@ -46,4 +46,4 @@ Societs.com was a web platform for residential communities (condos and buildings
 
 **Why it failed.** We got the product installed in several buildings. Almost nobody used it day to day. The go-to-market bet was HOA and junta meetings: slow rooms where a new software tool was rarely the priority, so adoption stalled even after install. Distribution without habit is just a logo on a lobby poster.
 
-**Status.** Discontinued. Domain no longer serves the product. Kept here as a clear product failure: selection and shipping were real; usage was not.
+**Status.** Failed and shut down. Domain no longer serves the product. Kept here as a clear product failure: selection and shipping were real; usage was not.

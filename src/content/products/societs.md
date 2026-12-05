@@ -1,9 +1,9 @@
 ---
 year: 2012
 title: Societs.com
-venue: Wayra Venezuela · discontinued
+venue: Wayra Venezuela · failed
 url: /products/societs
 kind: web
-status: discontinued
+status: failed
 leadership: "Founder for product and technology on a Wayra Venezuela cohort company"
 ---

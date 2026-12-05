@@ -98,12 +98,12 @@ Not the full institutional awards page.
 | `learnpack` | Active — [learnpack.co](https://learnpack.co) + [docs](https://docs.learnpack.co/) · product video [noKAD-d_z3c](https://www.youtube.com/watch?v=noKAD-d_z3c&t=91s) · authoring video [dBjKIashs4Y](https://www.youtube.com/watch?v=dBjKIashs4Y) · CLI · metric **88,268 VS Code installs** |
 | `learnpack` rebuild | First AI version used a layered prompt chain (one prompt per course aspect). Dropped entirely: hard to maintain, impact of changes not measurable. Replaced by agent skills plus an automated eval suite on every skill change, about $1 per package ([learnpack-evals-v2](https://github.com/learnpack/learnpack-evals-v2)). Source: Alejandro, Dec 2026 |
 | `learnpack-vscode` | Active — VS Code extension · metric **88,268 installs** (same Marketplace base as LearnPack) |
-| `4geeks-student` | Active — VS Code extension · live for 4Geeks students · no metric (no inventory Marketplace install count yet) |
+| `4geeks-student` | Active — VS Code extension for 4geeks.com LMS students; ports the learning experience into the AI coding agent (more models, telemetry) (Alejandro, Dec 5 2026) · live for 4Geeks students · no metric (no inventory Marketplace install count yet) |
 | `caxton` | Active — agent-operated CMS · metric **3× organic growth · 990 agent edits · 100% automated** |
 | `mcp-server-standards` | Published as design pattern / article |
-| `onhundred` | In personal use |
-| `canis` | Discontinued (2010–2017); PDF guide at `/products/guia-canis.pdf` |
-| `societs` | Discontinued. Societs.com residential-community platform; Wayra Venezuela cohort (selected Dec 2011; accelerated 2012 in Caracas). Founder role: product + technology. Stack: PHP web, Blackberry app, Python API; team of 6. Screenshots at `/products/societs/`. Failed after installs in several buildings: almost no day-to-day use; HOA/junta GTM was a weak priority channel. No verified building/user metric; omit `metric`. |
+| `onhundred` | In personal use. A protocol and publication, not a product yet (Alejandro, Dec 5 2026). Draft paper entry at `papers/onhundred`; move it out of products and redirect `/products/onhundred` once the protocol PDF, quick start and consent contracts are in `public/papers/` |
+| `canis` | Discontinued (2010–2017). Sole creator; became the main framework at 4Geeks Developer Community, cut development time by half, standardized development techniques (Alejandro, Dec 5 2026); PDF guide at `/products/guia-canis.pdf` |
+| `societs` | Failed. Societs.com residential-community platform; Wayra Venezuela cohort (selected Dec 2011; accelerated 2012 in Caracas). Founder role: product + technology. Stack: PHP web, Blackberry app, Python API; team of 6. Screenshots at `/products/societs/`. Failed after installs in several buildings: almost no day-to-day use; HOA/junta GTM was a weak priority channel. No verified building/user metric; omit `metric`. |
 | `learnpack-v2` | Under development |
 | `restdb` | Failed experiment (Alejandro, Dec 5 2026: bad design pattern; full analysis to be added to the page) |
 | `roleplay` | Active, early stage. [roleplay.4geeks.com](https://roleplay.4geeks.com) · repo [breatheco-de/roleplay](https://github.com/breatheco-de/roleplay) · one cohort of 12 learners (Alejandro, Dec 2026) · no metric until a number is in `facts.yml` |
