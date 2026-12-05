@@ -6,7 +6,6 @@
     { "source": "/tools/:path*", "destination": "/products/:path*", "permanent": true },
     { "source": "/posts/mastering-technical-knowledge", "destination": "/papers/mastering-technical-knowledge", "permanent": true }
   ],
-
   "headers": [
     {
       "source": "/content/(.*)\\.md",

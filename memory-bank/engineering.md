@@ -23,7 +23,7 @@ The homepage is a client-composed index driven by structured markdown under `src
 | `src/components/PostPage.tsx` | Single-post chrome: back, title, meta, optional originally-published + `rel=canonical`, deck, body, next, footer |
 | `src/components/TalkPage.tsx` | Single-talk chrome: back, title, venue, meta, video iframe, tl;dr, optional `tutorials[]` (YouTube thumb + title + description), resources, next, footer |
 | `src/components/PodcastPage.tsx` | Single-podcast chrome (Single_podcast.pdf): back, title, show·episode, meta, compact audio embed or scrubber, tl;dr, body/chapters, resources, next, footer |
-| `src/components/PaperPage.tsx` | Single-paper chrome (Single_paper.pdf): back, title/subtitle, authors, affiliations, venue/doi, abstract, keywords, plain words, resources, cite, bibtex copy, funding, next, footer |
+| `src/components/PaperPage.tsx` | Single-paper chrome (Single_paper.pdf): back, title/subtitle or summary, byline or authors/venue, optional CTA, framework, why-here, abstract (paragraph-aware), keywords, plain words, resources, cite copy, bibtex copy, funding, next, footer |
 | `src/components/ProductPage.tsx` | Single-product chrome: back, title, tagline, since/version/license/downloads, why, install, body, links, next, footer |
 | `src/lib/content.ts` | `import.meta.glob` loader; groups `_meta.md` + items by folder; extended preview fields on `ContentItem` |
 | `src/lib/previewMeta.ts` | `PREVIEW_SECTIONS`, `formatPreviewMeta` per section brag line |

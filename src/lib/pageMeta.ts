@@ -4,11 +4,22 @@ const DEFAULT_TITLE = 'Alejandro Sánchez'
 const DEFAULT_IMAGE = 'https://alesanchezr.com/og.png'
 const SITE_ORIGIN = 'https://alesanchezr.com'
 
+export type CitationMetaInput = {
+  title: string
+  author: string
+  publicationDate: string
+  publisher: string
+  publicUrl: string
+}
+
 export type PageMetaInput = {
   title?: string
   description?: string
+  /** When set, used for og:description and twitter:description instead of description. */
+  ogDescription?: string
   canonical?: string | null
   image?: string
+  citationMeta?: CitationMetaInput
   /** Schema.org graph; null removes the script tag. */
   jsonLd?: object | object[] | null
 }
@@ -40,6 +51,29 @@ function setCanonicalLink(href: string | null) {
   if (!existing) document.head.appendChild(link)
 }
 
+function upsertCitationMeta(meta: CitationMetaInput | undefined) {
+  const tags: Array<[string, string | undefined]> = [
+    ['citation_title', meta?.title],
+    ['citation_author', meta?.author],
+    ['citation_publication_date', meta?.publicationDate],
+    ['citation_publisher', meta?.publisher],
+    ['citation_public_url', meta?.publicUrl],
+  ]
+  for (const [name, content] of tags) {
+    const existing = document.head.querySelector<HTMLMetaElement>(
+      `meta[name="${name}"]`
+    )
+    if (!content?.trim()) {
+      existing?.remove()
+      continue
+    }
+    upsertMeta(`meta[name="${name}"]`, {
+      name,
+      content: content.trim(),
+    })
+  }
+}
+
 function setJsonLdScript(jsonLd: object | object[] | null | undefined) {
   const existing = document.getElementById(JSON_LD_SCRIPT_ID)
   if (jsonLd == null) {
@@ -60,8 +94,10 @@ function setJsonLdScript(jsonLd: object | object[] | null | undefined) {
 export function setPageMeta({
   title,
   description,
+  ogDescription,
   canonical,
   image = DEFAULT_IMAGE,
+  citationMeta,
   jsonLd,
 }: PageMetaInput): void {
   const pageTitle = title?.trim()
@@ -77,13 +113,23 @@ export function setPageMeta({
       name: 'description',
       content: description,
     })
+    const socialDescription = ogDescription?.trim() || description
     upsertMeta('meta[property="og:description"]', {
       property: 'og:description',
-      content: description,
+      content: socialDescription,
     })
     upsertMeta('meta[name="twitter:description"]', {
       name: 'twitter:description',
-      content: description,
+      content: socialDescription,
+    })
+  } else if (ogDescription != null) {
+    upsertMeta('meta[property="og:description"]', {
+      property: 'og:description',
+      content: ogDescription,
+    })
+    upsertMeta('meta[name="twitter:description"]', {
+      name: 'twitter:description',
+      content: ogDescription,
     })
   }
 
@@ -120,6 +166,8 @@ export function setPageMeta({
       content: image,
     })
   }
+
+  upsertCitationMeta(citationMeta)
 
   if (jsonLd !== undefined) {
     setJsonLdScript(jsonLd)
