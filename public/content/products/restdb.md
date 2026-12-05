@@ -1,6 +1,7 @@
 ---
 title: restdb
 kind: api
+metric: 0.004 ms lookup vs 51.5 ms over the API in a 2026 rebuild
 tagline: Point it at any REST API, get a SQL database that stays fresh
 since: 2026
 license: failed experiment
