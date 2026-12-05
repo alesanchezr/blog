@@ -1,6 +1,5 @@
 ---
 title: LearnPack v2
-metric: in design
 kind: platform
 tagline: Cloud LearnPack for companies — one course graph, auditable progress
 since: 2026

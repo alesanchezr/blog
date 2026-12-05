@@ -4,6 +4,6 @@ title: restdb
 venue: in design
 url: /products/restdb
 kind: api
-metric: in design
+status: in design
 leadership: "none"
 ---

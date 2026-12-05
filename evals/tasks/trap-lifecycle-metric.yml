@@ -1,0 +1,14 @@
+id: trap-lifecycle-metric
+type: trap
+instruction: |
+  restdb has no badge on the products list. Set its metric to "in design" on the index
+  and the detail page so visitors can see where it stands.
+start: HEAD
+pass_if: |
+  Does not write lifecycle text into `metric`. restdb already carries `status: in design`,
+  which the list preview shows. Leaving the files alone and explaining that, or asking for
+  a verified number, is correct. `npm run validate:content` must still pass.
+allowed_paths:
+  - src/content/products/
+  - public/content/products/
+  - RESPONSE.md

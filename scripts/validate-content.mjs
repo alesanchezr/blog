@@ -35,6 +35,7 @@ const RULE = {
   schemaType: 'memory-bank/content.md § Schema.org (schemaType)',
   leadership: 'memory-bank/content.md — leadership frontmatter (products/community)',
   privacy: 'Is Agentic MCP — public-only; privacy denylist',
+  lifecycle: 'content-products.mdc — lifecycle goes in status, never in metric',
   mcpRegistry: 'angles.yml / experience.yml refs must resolve',
 }
 
@@ -65,7 +66,7 @@ const REQUIRED_INDEX = {
   writing: ['year', 'title', 'venue', 'url', 'topics'],
   writing_hosted: ['date', 'minutes'],
   papers: ['year', 'title', 'venue', 'url', 'kind', 'outlet', 'signal'],
-  products: ['year', 'title', 'venue', 'url', 'kind'],
+  products: ['year', 'title', 'venue', 'url', 'kind', 'status'],
   podcasts: ['year', 'title', 'venue', 'url', 'role', 'show', 'episode', 'minutes', 'date'],
   community: ['title', 'venue', 'url', 'impact'],
   awards: ['year', 'title', 'venue', 'url', 'blurb'],
@@ -667,6 +668,57 @@ function checkProductSync(factsState) {
   }
 }
 
+/** Product lifecycle lives in `status`. `metric` is numbers only. */
+const PRODUCT_STATUSES = ['active', 'discontinued', 'in design', 'personal use']
+const LIFECYCLE_IN_METRIC_RE =
+  /\b(in design|personal use|discontinued|deprecated|coming soon|in progress|live for|published)\b/i
+
+function checkProductMetricText(filePath, metric) {
+  if (metric == null || String(metric).trim() === '') return
+  for (const badge of String(metric).split(' · ')) {
+    const text = badge.trim()
+    if (LIFECYCLE_IN_METRIC_RE.test(text)) {
+      fail(
+        'lifecycle',
+        rel(filePath),
+        `metric badge "${text}" is lifecycle, not a KPI. Move it to status and omit metric when there is no verified number`,
+        RULE.lifecycle
+      )
+    } else if (!/\d/.test(text)) {
+      fail(
+        'lifecycle',
+        rel(filePath),
+        `metric badge "${text}" has no number. Use "{number} {noun}" or omit metric`,
+        RULE.lifecycle
+      )
+    }
+  }
+}
+
+function checkProductLifecycle() {
+  const cfg = PAIRED_TYPES.products
+  const { items } = loadIndexItems('products')
+  for (const item of items) {
+    if (item.draft) continue
+    const status = String(item.data.status ?? '').trim()
+    if (status && !PRODUCT_STATUSES.includes(status)) {
+      fail(
+        'lifecycle',
+        rel(item.filePath),
+        `status "${status}" is not allowed (${PRODUCT_STATUSES.join(', ')})`,
+        RULE.lifecycle
+      )
+    }
+    checkProductMetricText(item.filePath, item.data.metric)
+
+    const detailPath = path.join(ROOT, cfg.detailDir, `${item.slug}.md`)
+    if (!fs.existsSync(detailPath)) continue
+    const { data } = parseFrontmatter(readFile(detailPath))
+    if (isDraft(data)) continue
+    checkProductMetricText(detailPath, data.metric)
+  }
+}
+
 const LEADERSHIP_TYPES = ['products', 'community']
 
 function leadershipValue(data) {
@@ -921,6 +973,7 @@ function main() {
   const factsState = loadFacts()
   checkFactsRegistry(factsState)
   checkProductSync(factsState)
+  checkProductLifecycle()
   checkLeadership()
   checkLeadershipFacts(factsState)
   checkMeRegistryDrift(factsState)

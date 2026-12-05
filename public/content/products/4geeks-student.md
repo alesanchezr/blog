@@ -1,6 +1,5 @@
 ---
 title: 4Geeks Student
-metric: live for 4Geeks students
 kind: vscode
 tagline: Your 4Geeks account and AI models inside VS Code
 since: 2026
