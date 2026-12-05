@@ -25,6 +25,8 @@ The homepage is a client-composed index driven by structured markdown under `src
 | `src/components/PodcastPage.tsx` | Single-podcast chrome (Single_podcast.pdf): back, title, show·episode, meta, compact audio embed or scrubber, tl;dr, body/chapters, resources, next, footer |
 | `src/components/PaperPage.tsx` | Single-paper chrome (Single_paper.pdf): back, title/subtitle or summary, byline or authors/venue, optional CTA, framework, why-here, abstract (paragraph-aware), keywords, plain words, resources, cite copy, bibtex copy, funding, next, footer |
 | `src/components/ProductPage.tsx` | Single-product chrome: back, title, tagline, since/version/license/downloads, why, install, body, links, next, footer |
+| `src/components/CiStatus.tsx` | Fixed bottom-left CI pill: polls public GitHub Actions (`ci.yml` on `main`) after idle; yellow/red/green dot + run timestamp; click opens the run |
+| `src/lib/ciStatus.ts` | Maps Actions workflow run → tone/label/href; no secrets (public repo API) |
 | `src/lib/content.ts` | `import.meta.glob` loader; groups `_meta.md` + items by folder; extended preview fields on `ContentItem` |
 | `src/lib/previewMeta.ts` | `PREVIEW_SECTIONS`, `formatPreviewMeta` per section brag line |
 | `src/lib/parseFrontmatter.ts` | YAML frontmatter parse via `yaml` |
@@ -50,12 +52,14 @@ The homepage is a client-composed index driven by structured markdown under `src
 | `scripts/prerender.mjs` | Per-route `dist/**/index.html` + `dist/404.html` with real body HTML + `page-json-ld` for crawlers |
 | `public/llms.txt` | Agent-oriented site map (copied into `dist/` by Vite) |
 | `middleware.ts` | PageSpeed-safe `Accept: text/markdown` negotiation (narrow matcher, no I/O on HTML fast path, `Vary: Accept`) |
-| `api/site-mcp.ts` | Streamable HTTP MCP (8 recruiter-shaped tools); POST `/mcp` rewritten here; not in the client bundle |
+| `api/site-mcp.ts` | Streamable HTTP MCP (8 recruiter-shaped tools); POST `/mcp` rewritten here from middleware (vercel.json cannot match methods); GET with MCP Accept headers via vercel rewrite; not in the client bundle |
 | `angles.yml` / `experience.yml` | Public positioning angles + career spine for MCP |
 
 **Tooling:** Preact 10, Vite 7, TypeScript 5.9, `marked`, `yaml`, Vercel static `dist` + Routing Middleware + one serverless MCP function (`vercel.json` redirects/rewrites + markdown headers; no SPA catch-all — unknown paths use `404.html`).
 
-**PageSpeed:** Homepage Lighthouse **100** is a ship gate. Middleware must stay tiny (no fetch/catalog/MCP). MCP stays on `/mcp` POST / API only — never imported into client JS.
+**PageSpeed:** Homepage Lighthouse **100** is a ship gate. Middleware must stay tiny (no fetch/catalog/MCP). MCP stays on `/mcp` POST / API only — never imported into client JS. `CiStatus` defers its GitHub fetch off first paint and hides itself on failure so a dead API cannot clutter the chrome.
+
+- **CI status chrome:** Site-wide fixed control (with `ThemeToggle`) reads the latest `main` run of `.github/workflows/ci.yml` via the public Actions API. Pending runs poll ~20s; this is CI status, not Vercel production READY.
 
 ---
 

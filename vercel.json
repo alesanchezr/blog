@@ -9,11 +9,6 @@
   "rewrites": [
     {
       "source": "/mcp",
-      "has": [{ "type": "request-method", "value": "POST" }],
-      "destination": "/api/site-mcp"
-    },
-    {
-      "source": "/mcp",
       "has": [{ "type": "header", "key": "accept", "value": ".*(application/json|text/event-stream).*" }],
       "destination": "/api/site-mcp"
     }

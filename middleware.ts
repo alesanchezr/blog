@@ -65,13 +65,15 @@ function twinPath(pathname: string): string {
 export default function middleware(request: Request): Response {
   const url = new URL(request.url)
 
-  // MCP Streamable HTTP (POST / JSON) is handled by /api/site-mcp via vercel rewrites.
-  // Never negotiate markdown for those requests.
+  // MCP Streamable HTTP: vercel.json cannot match on request method, so POST/DELETE/etc.
+  // to /mcp rewrite here. GET with Accept application/json|text/event-stream uses the
+  // vercel.json Accept rewrite. Never negotiate markdown for non-GET MCP traffic.
   if (
     url.pathname === '/mcp' &&
-    (request.method !== 'GET' && request.method !== 'HEAD')
+    request.method !== 'GET' &&
+    request.method !== 'HEAD'
   ) {
-    return next()
+    return rewrite(new URL('/api/site-mcp', url.origin))
   }
 
   if (!prefersMarkdown(request.headers.get('accept'))) {

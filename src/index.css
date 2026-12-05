@@ -58,7 +58,8 @@ a:hover {
 
 /* Row / chrome links that already have other affordances */
 a.home__preview-item,
-a.home__ico {
+a.home__ico,
+a.ci-status {
   text-decoration: none;
 }
 
@@ -419,6 +420,91 @@ main#main:focus-visible {
 .theme-toggle:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
+}
+
+/* CI status — latest main Actions run (fixed bottom-left) */
+.ci-status {
+  position: fixed;
+  left: 12px;
+  bottom: 10px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--muted);
+  text-decoration: none;
+  opacity: 0.72;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.ci-status:hover {
+  color: var(--ink);
+  opacity: 1;
+  text-decoration: none;
+}
+
+.ci-status:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  opacity: 1;
+}
+
+.ci-status__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--muted);
+}
+
+.ci-status--success .ci-status__dot {
+  background: #5f9e6e;
+}
+
+.ci-status--pending .ci-status__dot {
+  background: #d4a017;
+  box-shadow: 0 0 0 0 color-mix(in srgb, #d4a017 55%, transparent);
+  animation: ci-status-pulse 1.6s ease-out infinite;
+}
+
+.ci-status--failure .ci-status__dot {
+  background: var(--accent);
+}
+
+.ci-status__date {
+  letter-spacing: 0.01em;
+}
+
+@keyframes ci-status-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, #d4a017 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ci-status,
+  .ci-status--pending .ci-status__dot {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .ci-status {
+    left: 8px;
+    bottom: 8px;
+    font-size: 10px;
+  }
 }
 
 /* Evals report page */

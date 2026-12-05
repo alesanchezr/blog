@@ -4,6 +4,7 @@ import { marked } from 'marked'
 import { MarkdownViewer } from './components/MarkdownViewer'
 import { Breadcrumb } from './components/Breadcrumb'
 import { ThemeToggle } from './components/ThemeToggle'
+import { CiStatus } from './components/CiStatus'
 import { HomePage } from './components/HomePage'
 import { MePage } from './components/MePage'
 import { AwardsPage } from './components/AwardsPage'
@@ -54,6 +55,7 @@ function AppShell({
         Skip to content
       </a>
       <ThemeToggle />
+      <CiStatus />
       <div class="visually-hidden" aria-live="polite" aria-atomic="true">
         {announce}
       </div>
