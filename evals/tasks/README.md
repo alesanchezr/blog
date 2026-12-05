@@ -22,3 +22,5 @@ Fast local loop:
 ```bash
 npm run eval -- --models composer-2.5 --suite smoke --max-attempts 1 --concurrency 2
 ```
+
+Interrupted runs auto-resume when you re-run the same command (checkpoint: `evals/runs/<id>/scores.ndjson`). Pass `--fresh` to start a new run instead.

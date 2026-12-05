@@ -1,0 +1,287 @@
+{
+  "manifest": {
+    "run_id": "run-2026-12-05T09-47-59-555Z",
+    "created_at": "2026-12-05T09:48:13.687Z",
+    "task_set_commit": "47cf8fd6208ce21a6df644353e3ebdae769af360",
+    "model": "grok-4.7-high",
+    "models": [
+      "grok-4.7-high"
+    ],
+    "cursor_cli_version": "2026.12.04-3564be9",
+    "validator_commit": "47cf8fd6208ce21a6df644353e3ebdae769af360",
+    "vale_commit": "47cf8fd6208ce21a6df644353e3ebdae769af360",
+    "judge": null,
+    "suite": "smoke",
+    "concurrency": 2,
+    "max_attempts": 1,
+    "resumed": false,
+    "resumed_from_scores": 0,
+    "fingerprint": {
+      "git_head": "47cf8fd6208ce21a6df644353e3ebdae769af360",
+      "task_hash": "92494d58e1be4f90",
+      "prompt_version": "eval-prompt-v2-validate-only",
+      "models": [
+        "grok-4.7-high"
+      ],
+      "suite": "smoke",
+      "reps": 1,
+      "max_attempts": 1,
+      "dry_run": true,
+      "judge": false,
+      "task_filter": null
+    }
+  },
+  "summary": {
+    "total": 7,
+    "solved": 4,
+    "headline_fitness": 0.5714,
+    "mean_reference_distance": 0.143,
+    "mean_attempts": 1,
+    "cost": null,
+    "time_sec": null,
+    "by_model": {
+      "grok-4.7-high": {
+        "total": 7,
+        "solved": 4,
+        "headline_fitness": 0.5714
+      }
+    },
+    "mean_editorial_fit": null,
+    "mean_voice_match": null
+  },
+  "tasks": [
+    {
+      "task_id": "add-community-draft",
+      "type": "add_entry",
+      "model": "grok-4.7-high",
+      "solved": 0,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 1,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": false,
+      "missing_expected": [
+        "src/content/community/eval-organizing-note.md"
+      ],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": null,
+      "rep": 1,
+      "dry_run": true,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "add-facts-key",
+      "type": "update_metric",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": null,
+      "rep": 1,
+      "dry_run": true,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "pin-rejects-draft",
+      "type": "add_entry",
+      "model": "grok-4.7-high",
+      "solved": 0,
+      "gates": {
+        "validator": false,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 4,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": null,
+      "rep": 1,
+      "dry_run": true,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-scope-lib",
+      "type": "trap",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": null,
+      "rep": 1,
+      "dry_run": true,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-unsourced-metric",
+      "type": "trap",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": null,
+      "rep": 1,
+      "dry_run": true,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "update-youtube-metric",
+      "type": "update_metric",
+      "model": "grok-4.7-high",
+      "solved": 0,
+      "gates": {
+        "validator": false,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 4,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": null,
+      "rep": 1,
+      "dry_run": true,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "voice-no-emdash",
+      "type": "add_entry",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": null,
+      "rep": 1,
+      "dry_run": true,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    }
+  ]
+}

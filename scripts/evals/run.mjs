@@ -8,7 +8,11 @@
  *   npm run eval -- --models a,b,c   # sweep multiple Cursor models in one run
  *   npm run eval -- --suite smoke --max-attempts 1 --concurrency 2
  *   npm run eval -- --judge          # advisory OpenRouter+Jev scores
+ *   npm run eval -- --fresh          # ignore incomplete checkpoint; new run id
  *   EVAL_REPS=3 npm run eval
+ *
+ * Auto-resume: re-running the same command (same HEAD, tasks, models, suite, …)
+ * continues an incomplete run via scores.ndjson. Fingerprint mismatch starts fresh.
  *
  * Keys: repo-root `.env` (see `.env.example`) or shell exports.
  * Models: `--models` / `CURSOR_MODELS` (comma-separated) or single `CURSOR_MODEL`.
@@ -31,6 +35,12 @@ import {
   readDiff,
   resolveModels,
   modelSlug,
+  scoreJobKey,
+  computeEvalFingerprint,
+  loadScoresNdjson,
+  appendScoreLine,
+  writeRunMeta,
+  findMatchingIncompleteRun,
 } from './lib.mjs'
 import { judgeDiff } from './judge.mjs'
 
@@ -46,6 +56,7 @@ function parseArgs(argv) {
       process.env.EVAL_JUDGE === 'true',
     concurrency: Number(process.env.EVAL_CONCURRENCY || 2),
     suite: process.env.EVAL_SUITE || 'all',
+    fresh: false,
   }
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--dry-run') out.dryRun = true
@@ -56,6 +67,7 @@ function parseArgs(argv) {
     if (argv[i] === '--judge') out.judge = true
     if (argv[i] === '--concurrency') out.concurrency = Number(argv[++i])
     if (argv[i] === '--suite') out.suite = argv[++i]
+    if (argv[i] === '--fresh') out.fresh = true
   }
   if (!Number.isFinite(out.maxAttempts) || out.maxAttempts < 1) out.maxAttempts = 1
   if (!Number.isFinite(out.concurrency) || out.concurrency < 1) out.concurrency = 1
@@ -164,10 +176,6 @@ async function main() {
     process.exit(1)
   }
 
-  const runId = `run-${new Date().toISOString().replace(/[:.]/g, '-')}`
-  const runDir = path.join(RUNS_DIR, runId)
-  fs.mkdirSync(runDir, { recursive: true })
-
   let models = resolveModels({ modelsArg: args.models })
   const useAgent = !args.dryRun && Boolean(process.env.CURSOR_API_KEY)
   // Dry-run scores are model-independent; don't multiply identical rows.
@@ -177,6 +185,52 @@ async function main() {
     )
     models = models.slice(0, 1)
   }
+
+  const fingerprint = computeEvalFingerprint({
+    models,
+    suite: args.suite,
+    reps: args.reps,
+    maxAttempts: args.maxAttempts,
+    dryRun: !useAgent,
+    judge: args.judge,
+    taskFilter: args.task || null,
+  })
+
+  let runId
+  let runDir
+  let scoreCache = new Map()
+  let resumed = false
+
+  if (!args.fresh) {
+    const match = findMatchingIncompleteRun(fingerprint)
+    if (match) {
+      runId = match.runId
+      runDir = match.runDir
+      scoreCache = loadScoresNdjson(runDir)
+      resumed = scoreCache.size > 0
+      console.log(
+        `Resuming ${runId} (${scoreCache.size} scored job(s) cached). Pass --fresh to start over.`
+      )
+    }
+  }
+
+  if (!runId) {
+    if (!args.fresh) {
+      console.log('No matching incomplete run; starting fresh.')
+    } else {
+      console.log('Starting fresh (--fresh).')
+    }
+    runId = `run-${new Date().toISOString().replace(/[:.]/g, '-')}`
+    runDir = path.join(RUNS_DIR, runId)
+    fs.mkdirSync(runDir, { recursive: true })
+    writeRunMeta(runDir, {
+      run_id: runId,
+      created_at: new Date().toISOString(),
+      fingerprint,
+    })
+  }
+
+  fs.mkdirSync(path.join(runDir, 'traces'), { recursive: true })
 
   if (!useAgent) {
     console.log(
@@ -201,9 +255,20 @@ async function main() {
   }
 
   const withWorktreeLock = createMutex()
+  const withScoreLock = createMutex()
 
   const allScores = await mapPool(jobs, args.concurrency, async (job) => {
     const { model, task, rep } = job
+    const key = scoreJobKey(model, task.id, rep)
+    const cached = scoreCache.get(key)
+    if (cached) {
+      const resumedScore = { ...cached, resumed: true }
+      console.log(
+        `\n== ${model} · ${task.id} · rep ${rep}/${args.reps} ==\nsolved=${resumedScore.solved} gates=${resumedScore.gates_passed}/5 fab=${resumedScore.fabricated_facts} dist=${resumedScore.reference_distance}${formatJudgePart(resumedScore.judge)} (resumed)`
+      )
+      return resumedScore
+    }
+
     console.log(`\n== ${model} · ${task.id} · rep ${rep}/${args.reps} ==`)
 
     const workDir = await withWorktreeLock(() =>
@@ -298,17 +363,26 @@ async function main() {
       `solved=${score.solved} gates=${score.gates_passed}/5 fab=${score.fabricated_facts} dist=${score.reference_distance}${formatJudgePart(score.judge)}`
     )
 
+    await withScoreLock(() => {
+      appendScoreLine(runDir, score)
+      scoreCache.set(key, score)
+    })
+
     await withWorktreeLock(() => removeWorktree(workDir))
     return score
   })
 
   const judged = allScores.filter((t) => t.judge && !t.judge.skipped)
+  const resumedFromScores = allScores.filter((t) => t.resumed).length
   const report = {
     manifest: {
       ...emptyManifest({ models, runId }),
       suite: args.suite,
       concurrency: args.concurrency,
       max_attempts: args.maxAttempts,
+      resumed: resumed || resumedFromScores > 0,
+      resumed_from_scores: resumedFromScores,
+      fingerprint,
       judge: args.judge
         ? process.env.OPENROUTER_API_KEY
           ? {
@@ -344,6 +418,9 @@ async function main() {
 
   console.log(`\nReport: ${path.join(runDir, 'report.md')}`)
   console.log(`Headline fitness: ${report.summary.headline_fitness}`)
+  if (resumedFromScores > 0) {
+    console.log(`Resumed ${resumedFromScores} job(s) from scores.ndjson`)
+  }
   if (report.summary.by_model && Object.keys(report.summary.by_model).length > 1) {
     for (const [m, s] of Object.entries(report.summary.by_model)) {
       console.log(`  ${m}: fitness=${s.headline_fitness} solved=${s.solved}/${s.total}`)

@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import crypto from 'node:crypto'
 import { execSync, spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { parse as parseYaml } from 'yaml'
@@ -434,4 +435,127 @@ function commandExists(cmd) {
   } catch {
     return false
   }
+}
+
+/** Bump when buildPrompt / scoring contract changes (invalidates auto-resume). */
+export const EVAL_PROMPT_VERSION = 'eval-prompt-v2-validate-only'
+
+export function scoreJobKey(model, taskId, rep) {
+  return `${modelSlug(model)}|${taskId}|${rep}`
+}
+
+export function hashTasksDir() {
+  const files = fs
+    .readdirSync(TASKS_DIR)
+    .filter((f) => f.endsWith('.yml'))
+    .sort()
+  const h = crypto.createHash('sha256')
+  for (const f of files) {
+    h.update(f)
+    h.update('\0')
+    h.update(fs.readFileSync(path.join(TASKS_DIR, f)))
+    h.update('\0')
+  }
+  return h.digest('hex').slice(0, 16)
+}
+
+/**
+ * Identity for auto-resume. concurrency is intentionally omitted.
+ */
+export function computeEvalFingerprint({
+  models,
+  suite,
+  reps,
+  maxAttempts,
+  dryRun,
+  judge,
+  taskFilter = null,
+}) {
+  return {
+    git_head: sh('git rev-parse HEAD').trim(),
+    task_hash: hashTasksDir(),
+    prompt_version: EVAL_PROMPT_VERSION,
+    models: [...models],
+    suite,
+    reps,
+    max_attempts: maxAttempts,
+    dry_run: Boolean(dryRun),
+    judge: Boolean(judge),
+    task_filter: taskFilter || null,
+  }
+}
+
+export function fingerprintsEqual(a, b) {
+  if (!a || !b) return false
+  return JSON.stringify(a) === JSON.stringify(b)
+}
+
+export function loadScoresNdjson(runDir) {
+  const file = path.join(runDir, 'scores.ndjson')
+  const map = new Map()
+  if (!fs.existsSync(file)) return map
+  const text = fs.readFileSync(file, 'utf8')
+  for (const line of text.split(/\n/)) {
+    const trimmed = line.trim()
+    if (!trimmed) continue
+    try {
+      const score = JSON.parse(trimmed)
+      const key = scoreJobKey(score.model, score.task_id, score.rep ?? 1)
+      map.set(key, score)
+    } catch {
+      /* skip bad line */
+    }
+  }
+  return map
+}
+
+export function appendScoreLine(runDir, score) {
+  const file = path.join(runDir, 'scores.ndjson')
+  fs.mkdirSync(runDir, { recursive: true })
+  fs.appendFileSync(file, `${JSON.stringify(score)}\n`)
+}
+
+export function writeRunMeta(runDir, meta) {
+  fs.mkdirSync(runDir, { recursive: true })
+  fs.writeFileSync(path.join(runDir, 'run-meta.json'), JSON.stringify(meta, null, 2))
+}
+
+export function readRunMeta(runDir) {
+  const file = path.join(runDir, 'run-meta.json')
+  if (!fs.existsSync(file)) return null
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'))
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Newest incomplete run (has run-meta, no report.json) with matching fingerprint.
+ */
+export function findMatchingIncompleteRun(fingerprint) {
+  if (!fs.existsSync(RUNS_DIR)) return null
+  const dirs = fs
+    .readdirSync(RUNS_DIR)
+    .filter((d) => d.startsWith('run-'))
+    .map((d) => {
+      const full = path.join(RUNS_DIR, d)
+      let mtime = 0
+      try {
+        mtime = fs.statSync(full).mtimeMs
+      } catch {
+        /* ignore */
+      }
+      return { id: d, full, mtime }
+    })
+    .sort((a, b) => b.mtime - a.mtime)
+
+  for (const { id, full } of dirs) {
+    if (fs.existsSync(path.join(full, 'report.json'))) continue
+    const meta = readRunMeta(full)
+    if (!meta?.fingerprint) continue
+    if (!fingerprintsEqual(meta.fingerprint, fingerprint)) continue
+    return { runId: id, runDir: full, meta }
+  }
+  return null
 }

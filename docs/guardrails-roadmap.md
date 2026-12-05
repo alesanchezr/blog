@@ -38,9 +38,12 @@ npm run eval -- --suite smoke --max-attempts 1 --concurrency 2   # fast local lo
 npm run eval                       # live agent if CURSOR_API_KEY set in .env or shell
 npm run eval -- --models a,b,c     # multi-model sweep (or set CURSOR_MODELS in .env)
 npm run eval -- --judge            # advisory OpenRouter+Jev (needs OPENROUTER_API_KEY)
+npm run eval -- --fresh            # ignore incomplete checkpoint; new run id
 npm run eval:compare -- evals/baselines/latest.json public/evals/reports/latest.json
 npm run eval:calibrate             # needs OPENROUTER_API_KEY
 ```
+
+Re-running the **same** eval command after an interrupt **auto-resumes** (skips jobs already in `scores.ndjson`) when HEAD, task YAMLs, prompt version, models, suite, reps, max-attempts, dry-run, and judge match. Otherwise a new run starts. Use `--fresh` to discard a partial checkpoint on purpose.
 
 ### Secrets
 
@@ -55,6 +58,7 @@ npm run eval:calibrate             # needs OPENROUTER_API_KEY
 | `EVAL_CONCURRENCY` / `--concurrency` | Parallel task workers (default `2`) |
 | `EVAL_MAX_ATTEMPTS` / `--max-attempts` | Agent retry cap (default `3`) |
 | `EVAL_JUDGE` / `--judge` | Set `1` or pass `--judge` for advisory Jev scores |
+| `--fresh` | Force a new run id; do not auto-resume |
 
 Harness loads repo-root `.env` automatically (does not override existing shell env). Template: `.env.example`.
 
