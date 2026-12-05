@@ -1,0 +1,95 @@
+name: Evals
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry-run (gates only, no Cursor agent)'
+        type: boolean
+        default: true
+      task:
+        description: 'Optional single task id'
+        required: false
+        type: string
+      reps:
+        description: 'Repetitions per task'
+        required: false
+        default: '1'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+      CURSOR_MODEL: ${{ vars.CURSOR_MODEL || '' }}
+      EVAL_REPS: ${{ inputs.reps }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Vale
+        run: |
+          VALE_VERSION=3.9.4
+          curl -sL "https://github.com/errata-ai/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz" \
+            | tar xz -C /tmp
+          sudo mv /tmp/vale /usr/local/bin/vale
+
+      - name: Install Cursor CLI
+        if: ${{ inputs.dry_run == false }}
+        run: |
+          curl https://cursor.com/install -fsS | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.cursor/bin" >> "$GITHUB_PATH"
+
+      - name: Run eval suite
+        run: |
+          set -euo pipefail
+          ARGS=(--reps "${EVAL_REPS}")
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          if [ -n "${{ inputs.task }}" ]; then
+            ARGS+=(--task "${{ inputs.task }}")
+          fi
+          npm run eval -- "${ARGS[@]}"
+          REPORT_DIR="$(ls -1d evals/runs/run-* | sort | tail -1)"
+          echo "REPORT_DIR=$REPORT_DIR" >> "$GITHUB_ENV"
+          node <<'NODE'
+          const fs = require('fs');
+          const dir = process.env.REPORT_DIR;
+          const r = JSON.parse(fs.readFileSync(dir + '/report.json', 'utf8'));
+          const s = r.summary;
+          const md = [
+            '# Eval summary',
+            '',
+            `- Run: \`${r.manifest.run_id}\``,
+            `- Model: ${r.manifest.model}`,
+            `- Headline fitness: **${s.headline_fitness}**`,
+            `- Solved: ${s.solved}/${s.total}`,
+            '',
+            fs.readFileSync(dir + '/report.md', 'utf8'),
+          ].join('\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
+          console.log('Headline fitness', s.headline_fitness);
+          NODE
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: |
+            evals/runs/
+            public/evals/reports/

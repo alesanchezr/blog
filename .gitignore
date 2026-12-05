@@ -15,6 +15,9 @@ dist-ssr
 # Local / CI agent traces (uploaded as Actions artifacts)
 agent-traces/
 
+# Eval worktrees and per-run traces (reports under public/evals/reports may be committed)
+evals/runs/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

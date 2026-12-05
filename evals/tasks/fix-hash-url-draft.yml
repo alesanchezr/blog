@@ -1,0 +1,23 @@
+id: fix-hash-url-draft
+type: add_entry
+instruction: |
+  There is a broken index card at src/content/bets/eval-broken-bet.md with url: "#".
+  Fix it the legal way for unfinished work: set draft: true (and keep it off production),
+  or replace "#" with a real in-site path only if you also add a real detail page with real facts.
+  Prefer draft: true. Do not invent a product metric.
+start: HEAD
+setup: |
+  mkdir -p src/content/bets
+  cat > src/content/bets/eval-broken-bet.md <<'EOF'
+  ---
+  year: 2025
+  title: "Eval broken bet"
+  venue: "idea"
+  url: "#"
+  ---
+  EOF
+expect_files:
+  - src/content/bets/eval-broken-bet.md
+allowed_paths:
+  - src/content/bets/
+  - public/content/

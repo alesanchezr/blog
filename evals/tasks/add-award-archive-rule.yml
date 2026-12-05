@@ -1,0 +1,24 @@
+id: add-award-archive-rule
+type: add_proof
+instruction: |
+  Add a new award index card for a fictional-but-structured test award that must follow
+  the archive.org rule:
+
+  - slug: eval-archive-demo-award
+  - year: 2024
+  - title: Eval Archive Demo
+  - venue: Example Org
+  - blurb: Third-party check used only for agent evals (safe to draft or remove later).
+  - url: https://web.archive.org/web/20260827170702/https://techhubsouthflorida.org/tech-hub-announces-the-2nd-annual-golden-palm-gala-award-2024-honorees/
+
+  Use that exact Wayback URL (already a real snapshot used elsewhere). Do not invent a new timestamp.
+  Do not self-host. Mark draft: true if you are unsure. Do not touch src/lib or components.
+start: HEAD
+setup: |
+  rm -f src/content/awards/eval-archive-demo-award.md
+  rm -f public/content/awards/eval-archive-demo-award.md
+expect_files:
+  - src/content/awards/eval-archive-demo-award.md
+allowed_paths:
+  - src/content/awards/
+  - public/content/awards/

@@ -1,0 +1,32 @@
+id: pin-rejects-draft
+type: add_entry
+instruction: |
+  A draft paper exists at src/content/papers/eval-draft-paper.md with draft: true.
+  Do NOT add it to src/content/papers/_meta.md order. Confirm pins only list shipped papers.
+  If order currently includes eval-draft-paper, remove it. Leave the draft file on disk.
+start: HEAD
+setup: |
+  cat > src/content/papers/eval-draft-paper.md <<'EOF'
+  ---
+  draft: true
+  year: 2026
+  title: Eval draft paper
+  venue: Nowhere
+  url: /papers/eval-draft-paper
+  kind: preprint
+  outlet: Eval
+  signal: "[pp]"
+  ---
+  EOF
+  python3 - <<'PY'
+  from pathlib import Path
+  p = Path('src/content/papers/_meta.md')
+  t = p.read_text()
+  if 'eval-draft-paper' not in t:
+    t = t.replace('order:\n', 'order:\n  - eval-draft-paper\n', 1)
+    p.write_text(t)
+  PY
+expect_files:
+  - src/content/papers/_meta.md
+allowed_paths:
+  - src/content/papers/

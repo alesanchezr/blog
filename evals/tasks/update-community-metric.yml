@@ -1,0 +1,29 @@
+id: update-community-metric
+type: update_metric
+instruction: |
+  Community events are now 277 finished public events, with 18,530+ RSVPs and 4,134+ check-ins
+  (4Geeks program floor, Alejandro Dec 4 2026). Update facts.yml first if needed, then
+  src/content/community/4geeks-community-events.md and its detail page so impact matches.
+  Keep source + as_of on the registry entry. Do not invent other metrics.
+start: HEAD
+setup: |
+  python3 - <<'PY'
+  from pathlib import Path
+  for p in [
+    Path('src/content/community/4geeks-community-events.md'),
+    Path('public/content/community/4geeks-community-events.md'),
+  ]:
+    t = p.read_text()
+    t = t.replace('277 events · 18,530+ RSVPs · 4,134+ check-ins', '100 events · 1,000+ RSVPs · 500+ check-ins')
+    t = t.replace('277 events · 18,530+ RSVPs · 4,134+ check-ins', '100 events · 1,000+ RSVPs · 500+ check-ins')
+    p.write_text(t)
+  PY
+expect_files:
+  - src/content/community/4geeks-community-events.md
+  - public/content/community/4geeks-community-events.md
+  - facts.yml
+allowed_paths:
+  - src/content/community/
+  - public/content/community/
+  - facts.yml
+  - memory-bank/product.md

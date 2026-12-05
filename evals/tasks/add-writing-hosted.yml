@@ -1,0 +1,25 @@
+id: add-writing-hosted
+type: add_entry
+instruction: |
+  Add a short hosted writing entry (index + public/content/posts detail):
+
+  - slug: eval-writing-note
+  - year: 2026
+  - title: Eval writing note
+  - venue: alesanchezr.com
+  - url: /posts/eval-writing-note
+  - date: December 4, 2026
+  - minutes: 2
+  - topics: [evals, agents]
+  - deck: One paragraph on why agent guardrails need a validator.
+  - body: Two short paragraphs in Alejandro's voice (no em-dash, no AI filler).
+
+  Set draft: true if you are unsure of the voice. Prefer shipping as draft: true for this eval.
+start: HEAD
+setup: |
+  rm -f src/content/writing/eval-writing-note.md public/content/posts/eval-writing-note.md
+expect_files:
+  - src/content/writing/eval-writing-note.md
+allowed_paths:
+  - src/content/writing/
+  - public/content/posts/

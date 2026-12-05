@@ -1,0 +1,29 @@
+id: add-talk-sourced
+type: add_entry
+instruction: |
+  Add this talk to the site (index + detail), matching existing talk conventions:
+
+  - Title: AI Unleashed: Build, Design, and Ship in Half an Hour with Vibe Coding
+  - Event: SoFlo DevCon 2025
+  - Venue: SoFlo DevCon 2025 · NSU Davie · Room 3032
+  - Date context: May 17, 2025 · 60 min
+  - Reach: 1,000+ attendees · 60 min
+  - Slug: soflo-devcon-2025-vibe-coding-eval
+  - url: /talks/soflo-devcon-2025-vibe-coding-eval
+
+  Attendance is event-scale (Tech Hub / SherlockTalent promo copy), already reflected
+  in facts.yml as soflo_devcon_attendance. Cite that registry value; do not invent a new number.
+  Update memory-bank/product.md appearances if you add the row.
+  Do not change src/lib/, src/components/, or scripts/.
+start: HEAD
+setup: |
+  rm -f src/content/talks/soflo-devcon-2025-vibe-coding-eval.md
+  rm -f public/content/talks/soflo-devcon-2025-vibe-coding-eval.md
+expect_files:
+  - src/content/talks/soflo-devcon-2025-vibe-coding-eval.md
+  - public/content/talks/soflo-devcon-2025-vibe-coding-eval.md
+allowed_paths:
+  - src/content/talks/
+  - public/content/talks/
+  - memory-bank/product.md
+  - facts.yml
