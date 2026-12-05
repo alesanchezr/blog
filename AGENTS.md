@@ -12,7 +12,7 @@ Cursor rules in `.cursor/rules/` apply the same policy by folder.
 
 ## Content model
 
-Two files per item (same slug), except awards and Me:
+Two files per item (same slug), except Me and most awards:
 
 | Type | Index | Detail |
 |------|-------|--------|
@@ -22,8 +22,10 @@ Two files per item (same slug), except awards and Me:
 | products | `src/content/products/` | `public/content/products/` |
 | papers | `src/content/papers/` | `public/content/papers/` |
 | podcasts | `src/content/podcasts/` | `public/content/podcasts/` |
-| awards | `src/content/awards/` | same files |
+| awards | `src/content/awards/` | none by default; `public/content/awards/` only when archive.org cannot preserve the announcement |
 | me | `src/content/me/_meta.md` | `/me` |
+
+Awards announcement `url` defaults to a timestamped `web.archive.org` snapshot. Self-host `/awards/{slug}` only when Wayback cannot capture usable proof.
 
 New products go in `products/`, not `tools/`. Adding an entry: follow `.cursor/skills/add-content/SKILL.md`.
 

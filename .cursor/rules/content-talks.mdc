@@ -16,6 +16,8 @@ Detail `public/content/talks/`: `title`, `venue`, `date`, `minutes`, `stage`, `e
 
 **KPI sync (required):** copy the same `event` and `reach` onto the detail frontmatter. List preview is `event · reach`; detail header shows **`reach` only** as badge(s), splitting on ` · `. Strings must match the index character-for-character. Do not invent attendance.
 
+**KPI labels:** `reach` is audience first (`567 attendees`, `700+ attendees`). Duration alone is logistics — use only when attendance is unknown. Never `reach: talk` or cryptic codes.
+
 - Stage, panel, and workshop appearances only
 - Recurring organizing belongs in `community/`
 - Do not turn the talk page into a product spec or a paper

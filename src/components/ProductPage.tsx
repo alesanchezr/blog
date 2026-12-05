@@ -1,6 +1,7 @@
 import { useEffect } from 'preact/hooks'
 import { MarkdownViewer } from './MarkdownViewer'
 import { site } from '../lib/content'
+import { handleAppLinkClick, isBrowserHandledUrl } from '../lib/navigate'
 import { setPageMeta } from '../lib/pageMeta'
 
 export type ProductLink = {
@@ -71,9 +72,7 @@ export function ProductPage({ meta, html, onNavigate }: ProductPageProps) {
   }
 
   const handleInternal = (e: Event, url: string) => {
-    if (url.startsWith('http') || url === '#') return
-    e.preventDefault()
-    onNavigate(url)
+    handleAppLinkClick(e, url, onNavigate)
   }
 
   return (
@@ -120,23 +119,30 @@ export function ProductPage({ meta, html, onNavigate }: ProductPageProps) {
 
       {meta.links && meta.links.length > 0 ? (
         <ul class="product__links">
-          {meta.links.map((link) => (
-            <li key={`${link.kind}-${link.label}`} class="product__link">
-              <span class="product__link-kind">{link.kind}</span>
-              <a
-                href={link.url}
-                onClick={(e) => handleInternal(e, link.url)}
-                {...(link.url.startsWith('http')
-                  ? { target: '_blank', rel: 'noopener noreferrer' }
-                  : {})}
-              >
-                {link.label}
-              </a>
-              {link.meta ? (
-                <span class="product__link-meta">{link.meta}</span>
-              ) : null}
-            </li>
-          ))}
+          {meta.links.map((link) => {
+            const available = Boolean(link.url) && link.url !== '#'
+            return (
+              <li key={`${link.kind}-${link.label}`} class="product__link">
+                <span class="product__link-kind">{link.kind}</span>
+                {available ? (
+                  <a
+                    href={link.url}
+                    onClick={(e) => handleInternal(e, link.url)}
+                    {...(isBrowserHandledUrl(link.url)
+                      ? { target: '_blank', rel: 'noopener noreferrer' }
+                      : {})}
+                  >
+                    {link.label}
+                  </a>
+                ) : (
+                  <span class="product__link-unavailable">{link.label}</span>
+                )}
+                {link.meta ? (
+                  <span class="product__link-meta">{link.meta}</span>
+                ) : null}
+              </li>
+            )
+          })}
         </ul>
       ) : null}
 

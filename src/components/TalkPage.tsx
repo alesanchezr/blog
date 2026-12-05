@@ -1,6 +1,7 @@
 import { useEffect } from 'preact/hooks'
 import { MarkdownViewer } from './MarkdownViewer'
 import { site } from '../lib/content'
+import { handleAppLinkClick, isBrowserHandledUrl } from '../lib/navigate'
 import { setPageMeta } from '../lib/pageMeta'
 import { toEmbedSrc, youtubeThumbnailUrl } from '../lib/videoEmbed'
 
@@ -83,9 +84,7 @@ export function TalkPage({ meta, html, onNavigate }: TalkPageProps) {
   }
 
   const handleInternal = (e: Event, url: string) => {
-    if (url.startsWith('http') || url === '#') return
-    e.preventDefault()
-    onNavigate(url)
+    handleAppLinkClick(e, url, onNavigate)
   }
 
   return (
@@ -199,23 +198,30 @@ export function TalkPage({ meta, html, onNavigate }: TalkPageProps) {
 
       {meta.resources && meta.resources.length > 0 ? (
         <ul class="talk__resources">
-          {meta.resources.map((resource) => (
-            <li key={`${resource.kind}-${resource.label}`} class="talk__resource">
-              <span class="talk__resource-kind">{resource.kind}</span>
-              <a
-                href={resource.url}
-                onClick={(e) => handleInternal(e, resource.url)}
-                {...(resource.url.startsWith('http')
-                  ? { target: '_blank', rel: 'noopener noreferrer' }
-                  : {})}
-              >
-                {resource.label}
-              </a>
-              {resource.meta ? (
-                <span class="talk__resource-meta">{resource.meta}</span>
-              ) : null}
-            </li>
-          ))}
+          {meta.resources.map((resource) => {
+            const available = Boolean(resource.url) && resource.url !== '#'
+            return (
+              <li key={`${resource.kind}-${resource.label}`} class="talk__resource">
+                <span class="talk__resource-kind">{resource.kind}</span>
+                {available ? (
+                  <a
+                    href={resource.url}
+                    onClick={(e) => handleInternal(e, resource.url)}
+                    {...(isBrowserHandledUrl(resource.url)
+                      ? { target: '_blank', rel: 'noopener noreferrer' }
+                      : {})}
+                  >
+                    {resource.label}
+                  </a>
+                ) : (
+                  <span class="talk__resource-unavailable">{resource.label}</span>
+                )}
+                {resource.meta ? (
+                  <span class="talk__resource-meta">{resource.meta}</span>
+                ) : null}
+              </li>
+            )
+          })}
         </ul>
       ) : null}
 

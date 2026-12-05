@@ -12,12 +12,13 @@ Read [memory-bank/content.md](../../../memory-bank/content.md) and the matching 
 ```
 - [ ] Pick the type and primary identity from content.md
 - [ ] Index card in src/content/{type}/{slug}.md
-- [ ] Detail page in the paired public folder (skip for awards, Me, link-only writing)
+- [ ] Detail page in the paired public folder (skip for Me, link-only writing; awards only when archive fails — see below)
 - [ ] Required index preview keys for that type
 - [ ] KPI sync on detail (same strings as index — see below)
 - [ ] _meta.md order if the item should pin on the homepage
-- [ ] Assets under public/ (talks decks/photos, product PDFs, Me photo)
+- [ ] Assets under public/ (talks decks/photos, product PDFs, Me photo, award fallback media)
 - [ ] Talks/community: update appearances inventory in memory-bank/product.md
+- [ ] Awards: sync announcement URLs into memory-bank/product.md
 - [ ] Product metrics: update product.md when inventing or changing a brief-backed number
 - [ ] Metrics match product.md; no invented facts
 - [ ] npm run build
@@ -33,12 +34,20 @@ Read [memory-bank/content.md](../../../memory-bank/content.md) and the matching 
 | products | `src/content/products/{slug}.md` | `public/content/products/{slug}.md` |
 | papers | `src/content/papers/{slug}.md` | `public/content/papers/{slug}.md` |
 | podcasts | `src/content/podcasts/{slug}.md` | `public/content/podcasts/{slug}.md` |
-| awards | `src/content/awards/{slug}.md` | none |
+| awards | `src/content/awards/{slug}.md` | none by default; `public/content/awards/{slug}.md` only when archive.org cannot preserve the proof |
 | me | `src/content/me/_meta.md` | none |
 
 Link-only writing (no hosted body): index `url` is the external essay; do not add `public/content/posts/`.
 
 Off-site essays hosted here: set `canonical` on the post to the original URL. `back.url` is `/{section}` except writing, which uses `/writing`.
+
+### Awards announcement URLs
+
+Archive.org is the default. Self-host only when archive is impossible.
+
+1. Save or reuse a Wayback snapshot of the announcement (`web.archive.org/save/` or CDX). Never invent timestamps.
+2. Set index `url` to `https://web.archive.org/web/{timestamp}/…`.
+3. Only if archive.org cannot capture usable proof (login walls, failed saves, media missing): add `public/content/awards/{slug}.md`, set `url: /awards/{slug}`, store assets under `public/awards/{slug}/`, and put any partial Wayback links in detail `resources`.
 
 ## Index keys
 
@@ -52,7 +61,7 @@ Shared: `year`, `title`, `venue`, `url`.
 - community: `impact`
 - awards: `blurb`
 
-`url` is the in-site path (`/posts/{slug}`, `/talks/{slug}`, …) unless the row is link-only.
+`url` is the in-site path (`/posts/{slug}`, `/talks/{slug}`, …) unless the row is link-only. Awards `url` is a timestamped archive.org snapshot, or `/awards/{slug}` only when the archive fallback applies — not a live publisher URL.
 
 ## Detail KPI sync (list meta on the entry header)
 
@@ -65,6 +74,19 @@ Copy the list KPI fields onto the detail frontmatter. Detail pages render them a
 | products | `kind`, `metric` (when metric exists) | `metric` only |
 
 Products without a real metric omit the header KPI. Cite only brief-backed numbers from `memory-bank/product.md`.
+
+### Choosing KPI text
+
+Each badge must be readable alone. Use `{number} {noun}` — never a code a stranger has to decode.
+
+| Good | Bad (do not ship) |
+|------|-------------------|
+| `12 monthly editions · 526 seats · 20k+ attendees` | `12×526 Caracas · Mexico · Santiago` |
+| `567 attendees · 576+ RSVPs` | `567 · Windsurf` |
+| `111,000 installs` | `111k` with no unit |
+| `700+ attendees` | `reach: talk` or minutes-only when attendance is known |
+
+**Rules:** no `N×M` shorthand; no city/chapter names as KPIs; no role/status filler (`volunteer`, `in design`, `personal use`, `talk`) in `impact`/`metric`/`reach`. Put places and roles in `venue` / `stage` / body. Talks: audience before duration; omit `reach` when attendance and duration are both unknown. Products: omit `metric` when there is no verified number.
 
 ## After adding
 

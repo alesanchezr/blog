@@ -14,7 +14,7 @@ The site sells four identities: engineer, DevRel/community, product, curriculum.
 - Index cards: `src/content/{type}/{slug}.md`
 - Detail pages: `public/content/{type}/{slug}.md`
 - Writing details: `public/content/posts/{slug}.md` (not `public/content/writing/`)
-- Awards and Me have no separate detail folder
+- Awards have no detail folder by default; add `public/content/awards/` only when archive.org cannot preserve the announcement. Me has no separate detail folder
 - New product work goes in `src/content/products/` and `public/content/products/`. `tools/` is legacy.
 
 ## Facts
@@ -22,6 +22,7 @@ The site sells four identities: engineer, DevRel/community, product, curriculum.
 - Never invent years, venues, attendance, installs, awards, view counts, or URLs
 - Talks and community must match the appearances inventory in `memory-bank/product.md`
 - Same metric must match across Me, index frontmatter, detail pages, and `memory-bank/product.md`
+- KPI badges (`impact` / `metric` / `reach`) are `{number} {noun}` a stranger can read alone — never `12×526`-style codes, city names as metrics, or role filler. See [memory-bank/content.md](../../memory-bank/content.md) § KPI labels
 - Off-site essays hosted here set `canonical` to the original URL
 - `_meta.md` `order:` is the homepage first-three pin list — treat it as a brand decision
 

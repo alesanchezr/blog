@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks'
 import { site } from '../lib/content'
+import { handleAppLinkClick, isBrowserHandledUrl } from '../lib/navigate'
 import { setPageMeta } from '../lib/pageMeta'
 
 export type PaperAuthor = {
@@ -89,9 +90,7 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
   }
 
   const handleInternal = (e: Event, url: string) => {
-    if (url.startsWith('http') || url === '#') return
-    e.preventDefault()
-    onNavigate(url)
+    handleAppLinkClick(e, url, onNavigate)
   }
 
   const handleCopyBibtex = async () => {
@@ -171,23 +170,30 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
 
       {meta.resources && meta.resources.length > 0 ? (
         <ul class="paper__resources">
-          {meta.resources.map((resource) => (
-            <li key={`${resource.kind}-${resource.label}`} class="paper__resource">
-              <span class="paper__resource-kind">{resource.kind}</span>
-              <a
-                href={resource.url}
-                onClick={(e) => handleInternal(e, resource.url)}
-                {...(resource.url.startsWith('http')
-                  ? { target: '_blank', rel: 'noopener noreferrer' }
-                  : {})}
-              >
-                {resource.label}
-              </a>
-              {resource.meta ? (
-                <span class="paper__resource-meta">{resource.meta}</span>
-              ) : null}
-            </li>
-          ))}
+          {meta.resources.map((resource) => {
+            const available = Boolean(resource.url) && resource.url !== '#'
+            return (
+              <li key={`${resource.kind}-${resource.label}`} class="paper__resource">
+                <span class="paper__resource-kind">{resource.kind}</span>
+                {available ? (
+                  <a
+                    href={resource.url}
+                    onClick={(e) => handleInternal(e, resource.url)}
+                    {...(isBrowserHandledUrl(resource.url)
+                      ? { target: '_blank', rel: 'noopener noreferrer' }
+                      : {})}
+                  >
+                    {resource.label}
+                  </a>
+                ) : (
+                  <span class="paper__resource-unavailable">{resource.label}</span>
+                )}
+                {resource.meta ? (
+                  <span class="paper__resource-meta">{resource.meta}</span>
+                ) : null}
+              </li>
+            )
+          })}
         </ul>
       ) : null}
 

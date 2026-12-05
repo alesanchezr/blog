@@ -88,8 +88,13 @@ function isPostPath(pathname: string): boolean {
 
 function isTalkPath(pathname: string): boolean {
   const path = pathname.replace(/^\//, '').trim()
-  // Community event pages reuse TalkPage chrome (optional video, resources, next).
-  return path.startsWith('talks/') || path.startsWith('community/')
+  // Community + optional award detail pages reuse TalkPage chrome
+  // (optional video/image, resources, next).
+  return (
+    path.startsWith('talks/') ||
+    path.startsWith('community/') ||
+    path.startsWith('awards/')
+  )
 }
 
 function isPodcastPath(pathname: string): boolean {

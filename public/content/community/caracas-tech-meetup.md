@@ -1,6 +1,6 @@
 ---
 title: Caracas Tech Meetup
-impact: "12×526 Caracas · Mexico · Santiago · 20k+ series"
+impact: "12 monthly editions · 526 seats · 20k+ attendees"
 venue: Caracas → LATAM chapters
 date: 2013–2014 · twelve monthly editions in Caracas
 minutes: 1

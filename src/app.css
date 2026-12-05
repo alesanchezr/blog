@@ -1221,6 +1221,10 @@
   border-bottom-color: var(--accent);
 }
 
+.talk__resource-unavailable {
+  color: var(--muted);
+}
+
 .talk__resource-meta {
   font-family: var(--mono);
   font-size: 12px;
@@ -1467,6 +1471,10 @@
   border-bottom-color: var(--accent);
 }
 
+.podcast__resource-unavailable {
+  color: var(--muted);
+}
+
 .podcast__resource-meta {
   font-family: var(--mono);
   font-size: 12px;
@@ -1662,6 +1670,10 @@
 .paper__resource a:hover {
   color: var(--accent);
   border-bottom-color: var(--accent);
+}
+
+.paper__resource-unavailable {
+  color: var(--muted);
 }
 
 .paper__resource-meta {
@@ -1923,6 +1935,10 @@
 .product__link a:hover {
   color: var(--accent);
   border-bottom-color: var(--accent);
+}
+
+.product__link-unavailable {
+  color: var(--muted);
 }
 
 .product__link-meta {

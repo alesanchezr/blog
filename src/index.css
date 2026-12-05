@@ -288,6 +288,89 @@ main#main:focus-visible {
   border-top: 1px solid var(--rule);
 }
 
+.markdown-body img,
+.markdown-body .markdown-img,
+.markdown-body .markdown-gallery__img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.markdown-body .markdown-img,
+.markdown-body .markdown-gallery__img {
+  cursor: zoom-in;
+}
+
+.markdown-body p:has(> img:only-child) {
+  margin-bottom: 1em;
+}
+
+.markdown-gallery {
+  position: relative;
+  margin: 1em 0;
+  min-height: 1px;
+}
+
+.markdown-gallery__item {
+  margin: 0;
+  min-width: 0;
+}
+
+.markdown-gallery--masonry .markdown-gallery__item {
+  position: absolute;
+}
+
+.markdown-gallery__img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--rule);
+  background: var(--code-bg);
+}
+
+.markdown-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  backdrop-filter: blur(8px);
+  cursor: zoom-out;
+}
+
+.markdown-lightbox__img {
+  max-width: min(96vw, 1200px);
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--rule);
+  box-shadow: 0 18px 60px color-mix(in srgb, #000 45%, transparent);
+  cursor: default;
+}
+
+.markdown-lightbox__close {
+  position: fixed;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.markdown-lightbox__close:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 /* Theme toggle */
 .theme-toggle {
   position: fixed;

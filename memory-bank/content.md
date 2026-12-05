@@ -50,7 +50,7 @@ Most types are two files, same slug:
 | Products | `src/content/products/` | `public/content/products/` |
 | Papers | `src/content/papers/` | `public/content/papers/` |
 | Podcasts | `src/content/podcasts/` | `public/content/podcasts/` |
-| Awards | `src/content/awards/` | same files (`/awards` list) |
+| Awards | `src/content/awards/` | none by default (`/awards` list); `public/content/awards/` only when archive.org cannot preserve the announcement |
 | Me | `src/content/me/_meta.md` | that one file (`/me`) |
 | Site chrome | `src/content/site.md` | homepage headline / footer |
 
@@ -147,7 +147,7 @@ Primary: DevRel, unapologetic about people.
 - Expansion as community craft: chapters, local hosts, same format in a new city.
 - Series scale with honest bounds. Do not conflate Caracas Tech Meetup / The Tech Meeting with today’s unrelated `ccstechmeetup.com`.
 - YouTube teaching lives here as a public classroom (distribution), not a keynote.
-- Preview meta: `impact` only. Prefer people + ritual (`12×526 Caracas · Mexico · Santiago · 20k+ series`) over generic labels.
+- Preview meta: `impact` only. Quantified people proof (`12 monthly editions · 526 seats · 20k+ attendees`), never cryptic codes. City/chapter names belong in venue or body, not as fake KPIs.
 
 **Dual-file KPI:** copy the same `impact` onto the detail frontmatter (`public/content/community/{slug}.md`). The detail header shows that string as badge(s) (split on ` · `). Do not invent a separate `kpis:` schema.
 
@@ -171,6 +171,7 @@ Primary: third-party check, mostly curriculum and product.
 - Each `blurb` names which identity the honor tracks.
 - Institutional 4Geeks trophies prove the education system he helped design. They prove engineer-him only if the blurb points at a product or system choice.
 - Keep the list short and believable. Do not import the full institutional awards page.
+- **Announcement URLs:** default index `url` to a concrete `https://web.archive.org/web/{timestamp}/…` snapshot. Never invent timestamps. Self-host `/awards/{slug}` (`public/content/awards/` + assets under `public/awards/`) only when archive.org cannot capture usable proof.
 
 ---
 
@@ -182,6 +183,23 @@ Primary: third-party check, mostly curriculum and product.
 - YouTube view counts: use verified current public numbers from the product inventory. Do not reinflate older claims.
 - LearnPack VS Code installs: use the brief-backed figure recorded in [product.md](product.md). If Me, index `metric`, and detail `downloads` disagree, stop and align them to that source before shipping a number change. This docs pass does not rewrite existing copy; later content work must not widen the drift.
 - Canonical URLs for mirrored essays stay on the original publisher.
+
+### KPI labels (`impact` / `metric` / `reach`)
+
+Badges split on ` · `. **Each badge must make sense alone to a stranger** who never opened the page.
+
+**Format:** `{number} {noun}` — what the number counts. Good: `12 monthly editions · 526 seats · 20k+ attendees`, `567 attendees`, `111,000 installs`, `18,530+ RSVPs`.
+
+**Never write:**
+- Multiply / algebraic shorthand that needs a legend (`12×526`, bare `3×` without saying *what* grew)
+- Place names as if they were metrics (`Mexico · Santiago`)
+- Role, status, or filler in the KPI field (`volunteer every edition`, `in design`, `talk`, `personal use`) when those belong in `venue`, `kind`, `stage`, or body
+- Codes, abbreviations, or insider ritual jargon as the metric itself
+
+**By field:**
+- Community `impact` — people, editions, RSVPs, views, stars. Expansion cities go in venue or body.
+- Talks `reach` — audience first (`700+ attendees`). Duration alone is logistics; use only when attendance is unknown. Omit `reach` when both are unknown. Never `reach: talk`.
+- Products `metric` — adoption or outcome numbers from [product.md](product.md). Lifecycle words are not metrics; omit `metric` when there is no verified number.
 
 ---
 

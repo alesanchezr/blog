@@ -1,6 +1,5 @@
 ---
 title: Tips para una buena entrevista
-reach: talk
 event: GeekCon 2021
 venue: GeekCon 2021 · online
 date: May 2021

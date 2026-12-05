@@ -1,6 +1,5 @@
 ---
 title: Ser developer
-reach: talk
 event: JOINCIC 2013
 venue: JOINCIC 2013 · Aula Magna, UCAB, Caracas
 date: May–June 2013

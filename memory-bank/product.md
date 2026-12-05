@@ -49,9 +49,9 @@ The site sells four identities: **engineer**, **DevRel / community**, **product*
 - One composition: no cards, no stat strips, one accent used sparingly.
 - Content as files: folder per type, file per item.
 - Me opens as its own page (`/me`): single profile file (`me/_meta.md`) with photo, short bio, fact rows, links — not a home accordion list.
-- Awards open as their own page (not a home accordion): short believable list with candid blurbs and announcement links.
+- Awards open as their own page (not a home accordion): short believable list with candid blurbs. Announcement `url` defaults to a timestamped archive.org snapshot; self-hosted `/awards/{slug}` only when Wayback cannot preserve the proof.
 - Accordion sections (`papers`, `writing`, `products`, `podcasts`, `talks`, `community`) show a quiet home preview (top 3 pinned + “see the rest →”) and a full index at `/{section}` with section-specific brag meta (products: kind/metric; writing: topics/minutes/date; papers: kind/outlet/signal; talks: event/reach; podcasts: role/show/episode/minutes; community: impact).
-- Papers detail pages: abstract, resources, citation, bibtex under `public/content/papers/`. Real entry: `ai-engineer-interview-questions`.
+- Papers detail pages: abstract, resources, citation, bibtex under `public/content/papers/`. Real entry: `ai-engineer-interview-questions` (**What the Market Expects from AI Engineers** — open study of 1,988 labeled questions + companion prep kit at `/papers/ai-engineering-interview-student-kit.pdf`).
 - Podcasts detail pages: player, tl;dr, chapters under `public/content/podcasts/`.
 - Products detail pages: tagline, why, install, links under `public/content/products/`. Named **products** (not tools) so product sense is visible.
 - Talks are stage/panel/workshop appearances only (with video or deck when we have them).
@@ -77,7 +77,16 @@ Show hub: [learn.4geeks.com/podcast](https://learn.4geeks.com/podcast) · [Spoti
 
 **4geeks.com (SaaS LMS, production):** Product page `/products/4geeks-lms`. Online learning platform (SaaS + live classes) — not a “coding school” on public surfaces. Frame as **4geeks.com**, not “4Geeks Academy,” when talking company/product. Verified scale (Alejandro, Dec 4, 2026): **60,000 learners**; official training platform for the **Bahamas government** (citizens); used by **6 universities**; **2,000** monthly active **enterprise seat** users. Index/detail metric: `60,000 learners` (enterprise MAU / Bahamas / universities in body). Resume split still valid when needed: 60,000+ users ≈ 10,000+ long-form paid + 50,000+ short-form — never tie learner counts to Stripe. LMS ops proof also includes prior −46% maintenance cost / −75% maintenance time (resume skill). Distinct from LearnPack (authoring runtime) and Caxton (agent CMS that runs the marketing site).
 
-**Awards:** `/awards` lists seven recognitions: six 4Geeks-era curriculum / product checks (Forbes AI-Focused, Fortune Spanish Speakers, South Florida Tech Hub Education Champion, Excellence in Education Best Coding Bootcamp / Most Innovative / Career Oriented) plus **Gitpod Community Hero** (May 19, 2022 — [Ona/Gitpod announcement](https://x.com/ona_hq/status/1527312132689104896) naming `@alesanchezr` with Aurélie Vache, J.P. Baconnais, and Julien Lengrand-Lambert; prize-kit photos on [Alejandro’s follow-up](https://x.com/alesanchezr/status/1527703259670249473), May 20, 2022). Card `url` is the Ona announcement. Not the full institutional awards page.
+**Awards:** `/awards` lists seven recognitions; card `url` values are timestamped archive.org snapshots. Inventory:
+
+- Forbes AI-Focused — [archive](https://web.archive.org/web/20261124193911/https://www.forbes.com/advisor/education/bootcamps/best-full-stack-developer-bootcamp/)
+- Fortune Spanish Speakers — [archive](https://web.archive.org/web/20260806195925/https://fortune.com/education/articles/best-software-engineering-bootcamps/)
+- South Florida Tech Hub Education Champion — [archive](https://web.archive.org/web/20260827170702/https://techhubsouthflorida.org/tech-hub-announces-the-2nd-annual-golden-palm-gala-award-2024-honorees/)
+- Excellence Best Coding Bootcamp 2022 PDF — [archive](https://web.archive.org/web/20260827170659/http://premiosexcelenciaeducativa.org/wp-content/uploads/2022/03/PALMAR%C3%89S-EXCELENCIA-2022.pdf)
+- Excellence Most Innovative / Career Oriented 2020 PDF — [archive](https://web.archive.org/web/20260519224832/http://premiosexcelenciaeducativa.org/wp-content/uploads/2016/05/PALMARE%CC%81S-EXCELENCIA-2020-1.pdf)
+- **Gitpod Community Hero** (May 19, 2022) — self-hosted proof at [`/awards/gitpod-community-hero`](/awards/gitpod-community-hero) with local screenshots + prize photos under `public/awards/gitpod-community-hero/`; announcement [archive](https://web.archive.org/web/20220519153703/https://twitter.com/gitpod/status/1527312132689104896) / live [x.com/ona_hq/…](https://x.com/ona_hq/status/1527312132689104896); prize-kit [archive](https://web.archive.org/web/20220520173100/https://twitter.com/alesanchezr/status/1527703259670249473) / live [x.com/alesanchezr/…](https://x.com/alesanchezr/status/1527703259670249473). Card `url` is the in-site detail (archive + live tweet links in `resources`).
+
+Not the full institutional awards page.
 
 **Writing:** Homepage `#writing` lists real essays. Hosted mirrors under `/posts/*` carry a `canonical` to the original URL (usually 4geeks.com) so this site does not steal SEO from the source; two older DEV posts are link-only.
 

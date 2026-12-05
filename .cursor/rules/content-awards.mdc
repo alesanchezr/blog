@@ -1,6 +1,6 @@
 ---
 description: Awards — third-party check on curriculum and product
-globs: src/content/awards/**/*.md
+globs: src/content/awards/**/*.md, public/content/awards/**/*.md
 alwaysApply: false
 ---
 
@@ -10,9 +10,20 @@ Policy: [memory-bank/content.md](../../memory-bank/content.md).
 
 Primary sell: third-party check on curriculum and product. Community when the honor is ecosystem (for example Education Champion).
 
-Files live only in `src/content/awards/`. `/awards` is a list page, not a detail route.
+## Announcement URLs (archive.org default)
 
-Frontmatter: `year`, `title`, `venue`, `url` (announcement), `blurb`.
+1. **Default:** index `url` is a concrete `https://web.archive.org/web/{timestamp}/...` snapshot of the announcement.
+2. **Fallback only:** self-hosted `/awards/{slug}` when archive.org cannot capture usable proof (login walls, X deletions, failed saves, media missing from the snapshot).
+
+Do not self-host just because a link looks fragile. Try Wayback first; host locally only after archive fails. Never invent timestamps — use CDX lookup or a successful save page.
+
+## Files
+
+- Index cards always live in `src/content/awards/{slug}.md`.
+- `/awards` is the list/grid.
+- Detail pages are optional: only when the archive fallback applies, add `public/content/awards/{slug}.md` and assets under `public/awards/{slug}/`, and set index `url` to `/awards/{slug}`.
+
+Frontmatter: `year`, `title`, `venue`, `url` (archived announcement, or in-site fallback path), `blurb`.
 
 - Each blurb names which identity the honor tracks
 - Institutional 4Geeks trophies prove the education system he helped design

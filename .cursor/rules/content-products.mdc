@@ -16,6 +16,8 @@ Detail `public/content/products/`: `title`, `tagline`, `kind`, `metric` when ava
 
 **KPI sync (required when `metric` exists):** copy the same `kind` and `metric` onto the detail frontmatter. List preview is `kind · metric`; detail header shows **`metric` only** as badge(s), splitting on ` · `. Index and detail must match character-for-character. Keep `downloads` aligned with `metric` when they express the same install figure. Cite only brief-backed metrics from `memory-bank/product.md`.
 
+**KPI labels:** `{number} {noun}` a stranger can read alone (`60,000 learners · 2,000 enterprise MAU`). Lifecycle (`discontinued`, `in design`, `personal use`) is not a metric — omit `metric` when there is no verified number. No multiply shorthand without naming what grew.
+
 - Say who it is for, the tradeoff, lifecycle (active / discontinued / in design / personal use)
 - Architecture, source, and where it runs belong here
 - Meetup attendance and stage invitations belong on community / talks — link them

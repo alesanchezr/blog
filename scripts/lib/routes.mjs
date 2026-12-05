@@ -218,11 +218,14 @@ export function collectRoutes() {
   }
 
   for (const section of sections) {
-    if (section.id === 'me' || section.id === 'awards') continue
+    if (section.id === 'me') continue
 
     for (const item of section.items) {
       const url = String(item.data.url ?? '').trim()
+      // Awards are usually external archive.org links; only in-site
+      // `/awards/{slug}` fallbacks get detail routes.
       if (!url.startsWith('/')) continue
+      if (section.id === 'awards' && !url.startsWith('/awards/')) continue
 
       const pathname = url.split('#')[0] || url
       const markdownPath = markdownPathForUrl(pathname)
@@ -244,7 +247,11 @@ export function collectRoutes() {
 
       let type = 'detail'
       if (pathname.startsWith('/posts/')) type = 'post'
-      else if (pathname.startsWith('/talks/') || pathname.startsWith('/community/'))
+      else if (
+        pathname.startsWith('/talks/') ||
+        pathname.startsWith('/community/') ||
+        pathname.startsWith('/awards/')
+      )
         type = 'talk'
       else if (pathname.startsWith('/podcasts/')) type = 'podcast'
       else if (pathname.startsWith('/papers/')) type = 'paper'

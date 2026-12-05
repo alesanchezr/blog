@@ -14,7 +14,7 @@ We sorted 1,988 AI engineer interview questions from four public sources and fou
 
 Study banks rank a different list first: system design, eval catalogs, serving internals, and fine-tuning. Fine-tuning shows up in 137 questions across the lists and in zero that a candidate reported. Unlike a top-50 list, this study tags every question by where it came from, so you can tell a question a room asked from one a coach wrote down.
 
-> **Open data:** Every one of the 1,988 questions is public on GitHub, with its source, its label, and its confidence score. You can check any number in this post, rerun the counts yourself, or add an interview you sat. [Browse the AI Engineer Interview Register](https://github.com/breatheco-de/ai-engineer-interview-questions)
+> **Open data:** Every one of the 1,988 questions is public on GitHub, with its source, its label, and its confidence score. You can check any number in this post, rerun the counts yourself, or add an interview you sat. [Browse *What the Market Expects from AI Engineers*](https://github.com/breatheco-de/ai-engineer-interview-questions)
 
 New to the role? Start with [what an AI engineer actually does](https://4geeks.com/en/blog/ai-engineer/what-is-an-ai-engineer) day to day before working through this question set.
 
@@ -63,7 +63,7 @@ Seven of the 45 candidate-reported questions ask you to walk through a project y
 - Walk through the RAG pipeline you built and which embedding model you used.
 - Walk through the end-to-end architecture of a production system you shipped.
 
-Three of the seven ask you to defend your choices, not just describe them. Three also come from a single post, so read this as a strong pattern, not a rate. Study banks list 21 more project-defense prompts. You can [read all 45 candidate-reported questions](https://github.com/breatheco-de/ai-engineer-interview-questions/blob/HEAD/catalog/sittings.md) in the open register.
+Three of the seven ask you to defend your choices, not just describe them. Three also come from a single post, so read this as a strong pattern, not a rate. Study banks list 21 more project-defense prompts. You can [read all 45 candidate-reported questions](https://github.com/breatheco-de/ai-engineer-interview-questions/blob/HEAD/catalog/sittings.md) in the open study.
 
 Build one project story before anything else: the architecture, the retrieval pipeline, the model you picked and why, and what broke in production. Candidates without a shipped project yet can see how [AI engineering from scratch](https://4geeks.com/en/blog/ai-powered-learning/ai-engineering-from-scratch) works in practice, from first Python lessons to a deployed RAG application.
 
@@ -227,7 +227,7 @@ pie title Where company names come from
 
 *1,309 of 1,326 company mentions are bank tags. Candidates named three employers, none of them AI labs.*
 
-Use a company tag to see what a bank author thinks that company cares about. Don't read it as what that company asked. The register's [company tag page](https://github.com/breatheco-de/ai-engineer-interview-questions/blob/HEAD/catalog/companies.md) lists every tagged question with its source.
+Use a company tag to see what a bank author thinks that company cares about. Don't read it as what that company asked. The study's [company tag page](https://github.com/breatheco-de/ai-engineer-interview-questions/blob/HEAD/catalog/companies.md) lists every tagged question with its source.
 
 ## How to prepare for an AI engineer interview with this data
 
@@ -306,4 +306,4 @@ pie title Level of the 45 first-hand reports
 
 Forty-five candidate questions are not the whole industry. A zero in the candidate column means these posts didn't describe that prompt, not that no company asks it.
 
-**Get the data.** The full question register, labels, and figures are open on GitHub under CC BY 4.0: [AI engineer interview question register](https://github.com/breatheco-de/ai-engineer-interview-questions). A script re-checks the headline numbers against the data on every push, 85 checks in all.
+**Get the data.** The full study — questions, labels, and figures — is open on GitHub under CC BY 4.0: [*What the Market Expects from AI Engineers*](https://github.com/breatheco-de/ai-engineer-interview-questions). A script re-checks the headline numbers against the data on every push, 85 checks in all. The companion [interview prep kit](/papers/ai-engineering-interview-student-kit.pdf) turns those priorities into a 60-minute practice loop.
