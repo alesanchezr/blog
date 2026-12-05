@@ -34,7 +34,7 @@ The homepage is a client-composed index driven by structured markdown under `src
 | `public/content/talks/` | Full talks (`title`, `venue`, `date`, `minutes`, `stage`, `video`, optional `image`/`imageCaption`, `tldr`, `tutorials[]`, `resources`, `back`, `next`) |
 | `public/content/community/` | Community/organizing pages (same TalkPage chrome as talks; routes under `/community/`). YouTube teaching uses `tutorials[]` with optional `thumbnail` (else derived from YouTube id via `youtubeThumbnailUrl`). |
 | `public/content/podcasts/` | Full podcasts (`title`, `show`, `episode`, `date`, `minutes`, `role`, `audio`, `tldr`, `resources`, `back`, `next`) |
-| `public/content/papers/` | Full papers (`title`, `subtitle`, `authors`, `affiliations`, `status`, `venue`, `pages`, `doi`, `abstract`, `keywords`, `plainWords`, `resources`, `citation`, `bibtex`, `funding`, `back`, `next`) |
+| `public/content/papers/` | Full papers (`title`, `subtitle`, `authors`, `affiliations`, `status`, `venue`, `pages`, `doi`, optional `date`, `abstract`, `keywords`, `plainWords`, optional `highlights` / `note`, `resources`, `citation`, `bibtex`, `funding`, `back`, `next`) |
 | `public/content/products/` | Full products (`title`, `tagline`, `since`, `version`, `license`, `downloads`, `why`, `install`, `links`, `back`, `next`) |
 | `public/products/` | Product static assets (e.g. Canis PDF guide linked from detail `links[]`) |
 | `public/og.png` | Site-wide Open Graph / Twitter share image (1200×630) |

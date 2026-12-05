@@ -118,7 +118,7 @@ Primary: curriculum design with engineering rigor.
 - Product research as the quiet third: these papers decide what to teach and what to drop.
 - Preview meta: `kind · outlet · signal`. Signal is the curriculum + method proof.
 
-Detail chrome is frontmatter-only (no body prose): abstract, keywords, plain words, resources, citation, bibtex. Summary-style papers (external full text) may also use `summary`, `byline`, `cta`, `framework`, `whyHere`, `description` / `ogDescription`, and `citationMeta`.
+Detail chrome is frontmatter-only (no body prose). Every paper uses one abstract-first order: title + subtitle → authors + affiliations → venue line → primary resource button → **Abstract** → keywords → in plain words → optional `highlights` (`{name, body}` list) → optional `note` (author's note) → remaining resources → cite as + bibtex → next. Also: optional `date` (citation date; falls back to index `year`), `funding`. Head `description` / OG / Twitter and `citation_*` tags are derived from those fields — do not hand-type `description`, `ogDescription`, `summary`, `byline`, or `citationMeta`.
 
 Placeholder papers that are still fictional stay out of homepage pins. Do not invent findings to make a paper look real.
 

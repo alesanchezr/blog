@@ -12,7 +12,24 @@ Primary sell: curriculum design with engineering rigor. Secondary: product resea
 
 Index `src/content/papers/`: `year`, `title`, `venue`, `url`, `kind`, `outlet`, `signal`. Preview: `kind · outlet · signal`. Signal is the curriculum + method proof.
 
-Detail `public/content/papers/` is frontmatter chrome: abstract, keywords, plain words, resources, citation, bibtex, authors, venue, doi. Summary-style papers (full text hosted elsewhere) may use `summary`, `byline`, `cta`, `framework`, `whyHere`, `description` / `ogDescription`, and `citationMeta`. No body essay.
+Detail `public/content/papers/` is frontmatter chrome only (no body essay). One standard order for every paper:
+
+1. title + subtitle
+2. authors + affiliations
+3. venue line (`status` · `venue` · `pages` · `doi`)
+4. primary link (first `resources` item, as a button)
+5. **Abstract** (full; label always "Abstract")
+6. keywords
+7. in plain words
+8. *optional* `highlights` — list of `{name, body}`
+9. *optional* `note` — author's note
+10. remaining resources
+11. cite as + bibtex
+12. next paper
+
+Also: optional `date` (ISO; drives `citation_publication_date`, falls back to index `year`), `funding`.
+
+Head tags are derived: description from `plainWords` → first abstract paragraph → `subtitle` (≤160 chars); `citation_*` from frontmatter. Do not hand-type `description`, `ogDescription`, `summary`, `byline`, or `citationMeta`.
 
 - Engineer proof: method, labels, validators, reproducible repo, open license
 - Curriculum proof: what an AI engineer is hired to know; tutors; engagement; feedback latency; retention

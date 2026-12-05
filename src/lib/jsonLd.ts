@@ -770,11 +770,10 @@ export function buildJsonLdForRoute({
       return buildPaperJsonLd({
         schemaType,
         title: String(data.title ?? route.title),
-        // Prefer short meta (description / summary / plainWords via route.description)
-        // over the full abstract so summary-style papers stay scannable in JSON-LD.
+        // Prefer derived route.description (plainWords → abstract → subtitle)
+        // over the full abstract blob.
         description:
-          (typeof data.description === 'string' ? data.description : undefined) ||
-          (typeof data.summary === 'string' ? data.summary : undefined) ||
+          route.description ||
           (typeof data.plainWords === 'string' ? data.plainWords : undefined) ||
           description,
         path: route.path,

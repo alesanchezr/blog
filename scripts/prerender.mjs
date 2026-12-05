@@ -242,50 +242,119 @@ function abstractParagraphsHtml(abstract) {
     .join('\n  ')
 }
 
+function resourceAvailable(url) {
+  return Boolean(url) && url !== '#'
+}
+
 function renderPaper(route, detail, site) {
   const data = detail?.data ?? {}
-  const summary = firstNonEmpty(data.summary, data.plainWords, '')
-  const byline = firstNonEmpty(data.byline, '')
+  const authors = Array.isArray(data.authors)
+    ? data.authors.filter((a) => a?.name)
+    : []
+  const affiliations = Array.isArray(data.affiliations)
+    ? data.affiliations.filter((a) => a?.name)
+    : []
+  const resources = Array.isArray(data.resources) ? data.resources : []
+  const primary = resources[0]
+  const remaining = resources.slice(1)
+  const keywords = Array.isArray(data.keywords)
+    ? data.keywords.filter((k) => typeof k === 'string' && k)
+    : []
+  const highlights = Array.isArray(data.highlights)
+    ? data.highlights.filter((item) => item?.name && item?.body)
+    : []
   const abstract = firstNonEmpty(data.abstract, '')
-  const abstractLabel = firstNonEmpty(data.abstractLabel, 'Abstract')
-  const whyHere = firstNonEmpty(data.whyHere, '')
-  const ctaLabel = firstNonEmpty(data.cta?.label, '')
-  const ctaUrl = firstNonEmpty(data.cta?.url, '')
-  const ctaHtml =
-    ctaLabel && ctaUrl
-      ? `<p><a href="${escapeHtml(ctaUrl)}">${escapeHtml(ctaLabel)}</a></p>`
-      : ''
-  const frameworkItems = Array.isArray(data.framework)
-    ? data.framework
-        .filter((item) => item?.name && item?.body)
-        .map(
-          (item) =>
-            `<li><strong>${escapeHtml(item.name)}.</strong> ${escapeHtml(
-              String(item.body).replace(/\s+/g, ' ').trim()
-            )}</li>`
-        )
-        .join('\n    ')
+  const note = firstNonEmpty(data.note, '')
+
+  const venueHead = [data.status, data.venue].filter(Boolean).join(' ')
+  const venueParts = [
+    venueHead,
+    data.pages ? `pp. ${data.pages}` : '',
+    data.doi ? `doi:${data.doi}` : '',
+  ].filter(Boolean)
+
+  const authorsHtml = authors.length
+    ? `<ul aria-label="Authors">
+    ${authors
+      .map((a) => `<li>${escapeHtml(a.name)}</li>`)
+      .join('\n    ')}
+  </ul>`
     : ''
-  const frameworkHtml = frameworkItems
-    ? `<section>
-  <h2>The framework</h2>
-  <ul>
-    ${frameworkItems}
-  </ul>
-</section>`
+
+  const affiliationsHtml = affiliations.length
+    ? `<ul aria-label="Affiliations">
+    ${affiliations
+      .map((a) => `<li>${escapeHtml(a.name)}</li>`)
+      .join('\n    ')}
+  </ul>`
     : ''
-  const whyHtml = whyHere
-    ? `<section>
-  <h2>Why it's here</h2>
-  <p>${escapeHtml(String(whyHere).replace(/\s+/g, ' ').trim())}</p>
-</section>`
+
+  const primaryHtml = primary
+    ? resourceAvailable(primary.url)
+      ? `<p><a href="${escapeHtml(primary.url)}">${escapeHtml(primary.label || primary.kind || 'Resource')}</a></p>`
+      : `<p>${escapeHtml(primary.label || primary.kind || 'Resource')}</p>`
     : ''
+
   const abstractHtml = abstract
     ? `<section>
-  <h2>${escapeHtml(abstractLabel)}</h2>
+  <h2>Abstract</h2>
   ${abstractParagraphsHtml(abstract)}
 </section>`
     : ''
+
+  const keywordsHtml = keywords.length
+    ? `<p><strong>keywords:</strong> ${escapeHtml(keywords.join(', '))}</p>`
+    : ''
+
+  const plainWordsHtml = data.plainWords
+    ? `<p><strong>in plain words</strong> ${escapeHtml(
+        String(data.plainWords).replace(/\s+/g, ' ').trim()
+      )}</p>`
+    : ''
+
+  const highlightsHtml = highlights.length
+    ? `<section>
+  <h2>highlights</h2>
+  <ul>
+    ${highlights
+      .map(
+        (item) =>
+          `<li><strong>${escapeHtml(item.name)}.</strong> ${escapeHtml(
+            String(item.body).replace(/\s+/g, ' ').trim()
+          )}</li>`
+      )
+      .join('\n    ')}
+  </ul>
+</section>`
+    : ''
+
+  const noteHtml = note
+    ? `<section>
+  <h2>note</h2>
+  <p>${escapeHtml(String(note).replace(/\s+/g, ' ').trim())}</p>
+</section>`
+    : ''
+
+  const remainingHtml = remaining.length
+    ? `<ul>
+    ${remaining
+      .map((resource) => {
+        const label = escapeHtml(resource.label || resource.kind || 'Resource')
+        const kind = resource.kind
+          ? `<span>${escapeHtml(resource.kind)}</span> `
+          : ''
+        const link = resourceAvailable(resource.url)
+          ? `<a href="${escapeHtml(resource.url)}">${label}</a>`
+          : label
+        const meta = resource.meta
+          ? ` <span>${escapeHtml(resource.meta)}</span>`
+          : ''
+        return `<li>${kind}${link}${meta}</li>`
+      })
+      .join('\n    ')}
+  </ul>`
+    : ''
+
   const citationHtml = data.citation
     ? `<section>
   <h2>Cite as</h2>
@@ -293,18 +362,42 @@ function renderPaper(route, detail, site) {
 </section>`
     : ''
 
+  const bibtexHtml = data.bibtex
+    ? `<section>
+  <h2>bibtex</h2>
+  <pre><code>${escapeHtml(String(data.bibtex).trim())}</code></pre>
+</section>`
+    : ''
+
+  const fundingHtml = data.funding
+    ? `<p>${escapeHtml(String(data.funding).trim())}</p>`
+    : ''
+
+  const nextHtml =
+    data.next?.title && data.next?.url
+      ? `<p>next <a href="${escapeHtml(data.next.url)}">${escapeHtml(
+          data.next.title
+        )} →</a></p>`
+      : ''
+
   return `<article class="prerender paper">
   <p><a href="/papers">← back to papers</a></p>
   <h1>${escapeHtml(route.title)}</h1>
-  ${summary ? `<p>${escapeHtml(summary)}</p>` : data.subtitle ? `<p>${escapeHtml(data.subtitle)}</p>` : ''}
-  ${byline ? `<p>${escapeHtml(byline)}</p>` : data.venue ? `<p>${escapeHtml(data.venue)}</p>` : ''}
-  ${ctaHtml}
-  ${frameworkHtml}
-  ${whyHtml}
+  ${data.subtitle ? `<p>${escapeHtml(data.subtitle)}</p>` : ''}
+  ${authorsHtml}
+  ${affiliationsHtml}
+  ${venueParts.length ? `<p>${escapeHtml(venueParts.join(' · '))}</p>` : ''}
+  ${primaryHtml}
   ${abstractHtml}
-  ${!data.summary && data.plainWords && data.plainWords !== summary ? `<p>${escapeHtml(data.plainWords)}</p>` : ''}
+  ${keywordsHtml}
+  ${plainWordsHtml}
+  ${highlightsHtml}
+  ${noteHtml}
+  ${remainingHtml}
   ${citationHtml}
-  ${ctaHtml}
+  ${bibtexHtml}
+  ${fundingHtml}
+  ${nextHtml}
   ${footerHtml(site)}
 </article>`
 }
@@ -368,6 +461,27 @@ function replaceOrInsertMeta(html, { attr, key, content, isProperty = false }) {
     return html.replace(matcher, tag)
   }
   return html.replace('</head>', `    ${tag}\n  </head>`)
+}
+
+/** Insert citation_* tags; allow multiple citation_author entries. */
+function insertCitationTags(html, tags) {
+  if (!Array.isArray(tags) || tags.length === 0) return html
+  const names = new Set(tags.map((t) => t?.name).filter(Boolean))
+  for (const name of names) {
+    html = html.replace(
+      new RegExp(`\\s*<meta\\s+[^>]*name=["']${name}["'][^>]*>`, 'gi'),
+      ''
+    )
+  }
+  const block = tags
+    .filter((t) => t?.name && t?.content)
+    .map(
+      (t) =>
+        `    <meta name="${escapeHtml(t.name)}" content="${escapeHtml(t.content)}" />`
+    )
+    .join('\n')
+  if (!block) return html
+  return html.replace('</head>', `${block}\n  </head>`)
 }
 
 function setCanonical(html, href) {
@@ -440,7 +554,7 @@ function buildPageHtml(template, route, bodyHtml, ctx = null) {
         ? route.title
         : `${route.title} · Alejandro Sánchez`
 
-  const socialDescription = route.ogDescription || route.description || ''
+  const socialDescription = route.description || ''
 
   let html = template
   html = setTitle(html, pageTitle)
@@ -486,29 +600,7 @@ function buildPageHtml(template, route, bodyHtml, ctx = null) {
     content: DEFAULT_IMAGE,
   })
 
-  const citation = route.citationMeta
-  if (citation) {
-    html = replaceOrInsertMeta(html, {
-      key: 'citation_title',
-      content: citation.title,
-    })
-    html = replaceOrInsertMeta(html, {
-      key: 'citation_author',
-      content: citation.author,
-    })
-    html = replaceOrInsertMeta(html, {
-      key: 'citation_publication_date',
-      content: citation.publicationDate,
-    })
-    html = replaceOrInsertMeta(html, {
-      key: 'citation_publisher',
-      content: citation.publisher,
-    })
-    html = replaceOrInsertMeta(html, {
-      key: 'citation_public_url',
-      content: citation.publicUrl,
-    })
-  }
+  html = insertCitationTags(html, route.citationTags)
 
   if (ctx && route.type !== '404') {
     const { detail, paperKind } = detailAndPaperKind(ctx, route)

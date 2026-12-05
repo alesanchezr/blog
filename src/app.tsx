@@ -28,9 +28,7 @@ import {
   type PaperAuthor,
   type PaperAffiliation,
   type PaperResource,
-  type PaperFrameworkItem,
-  type PaperCta,
-  type PaperCitationMeta,
+  type PaperHighlight,
 } from './components/PaperPage'
 import {
   ProductPage,
@@ -233,51 +231,33 @@ type PaperResourceFrontmatter = {
   url?: string
 }
 
-type PaperFrameworkFrontmatter = {
+type PaperHighlightFrontmatter = {
   name?: string
   body?: string
-}
-
-type PaperCtaFrontmatter = {
-  label?: string
-  url?: string
-}
-
-type PaperCitationMetaFrontmatter = {
-  title?: string
-  author?: string
-  publicationDate?: string
-  publisher?: string
-  publicUrl?: string
 }
 
 type PaperFrontmatter = {
   title?: string
   subtitle?: string
-  summary?: string
-  byline?: string
   authors?: PaperAuthorFrontmatter[]
   affiliations?: PaperAffiliationFrontmatter[]
   status?: string
   venue?: string
   pages?: string
   doi?: string
+  date?: string
+  year?: string | number
   abstract?: string
-  abstractLabel?: string
   keywords?: string[]
   plainWords?: string
-  framework?: PaperFrameworkFrontmatter[]
-  whyHere?: string
-  cta?: PaperCtaFrontmatter
+  highlights?: PaperHighlightFrontmatter[]
+  note?: string
   kind?: string
   schemaType?: string
   resources?: PaperResourceFrontmatter[]
   citation?: string
   bibtex?: string
   funding?: string
-  description?: string
-  ogDescription?: string
-  citationMeta?: PaperCitationMetaFrontmatter
   back?: { label?: string; url?: string }
   next?: { title?: string; url?: string } | null
 }
@@ -475,10 +455,10 @@ function toPaperMeta(data: PaperFrontmatter, fallbackTitle: string): PaperMeta {
     ? data.keywords.filter((k): k is string => typeof k === 'string' && Boolean(k))
     : []
 
-  const framework: PaperFrameworkItem[] = Array.isArray(data.framework)
-    ? data.framework
+  const highlights: PaperHighlight[] = Array.isArray(data.highlights)
+    ? data.highlights
         .filter(
-          (item): item is PaperFrameworkFrontmatter & { name: string; body: string } =>
+          (item): item is PaperHighlightFrontmatter & { name: string; body: string } =>
             Boolean(item?.name?.trim() && item?.body?.trim()),
         )
         .map((item) => ({
@@ -487,54 +467,28 @@ function toPaperMeta(data: PaperFrontmatter, fallbackTitle: string): PaperMeta {
         }))
     : []
 
-  const cta: PaperCta | undefined =
-    data.cta?.label?.trim() && data.cta?.url?.trim()
-      ? { label: data.cta.label.trim(), url: data.cta.url.trim() }
-      : undefined
-
-  const citationMetaRaw = data.citationMeta
-  const citationMeta: PaperCitationMeta | undefined =
-    citationMetaRaw?.title?.trim() &&
-    citationMetaRaw?.author?.trim() &&
-    citationMetaRaw?.publicationDate?.trim() &&
-    citationMetaRaw?.publisher?.trim() &&
-    citationMetaRaw?.publicUrl?.trim()
-      ? {
-          title: citationMetaRaw.title.trim(),
-          author: citationMetaRaw.author.trim(),
-          publicationDate: citationMetaRaw.publicationDate.trim(),
-          publisher: citationMetaRaw.publisher.trim(),
-          publicUrl: citationMetaRaw.publicUrl.trim(),
-        }
-      : undefined
-
   return {
     title: data.title ?? fallbackTitle,
     subtitle: data.subtitle,
-    summary: data.summary?.trim() || undefined,
-    byline: data.byline?.trim() || undefined,
     authors,
     affiliations,
     status: data.status,
     venue: data.venue,
     pages: data.pages,
     doi: data.doi,
+    date: data.date?.trim() || undefined,
+    year: data.year != null ? String(data.year).trim() || undefined : undefined,
     abstract: data.abstract,
-    abstractLabel: data.abstractLabel?.trim() || undefined,
     keywords: keywords.length > 0 ? keywords : undefined,
     plainWords: data.plainWords,
-    framework: framework.length > 0 ? framework : undefined,
-    whyHere: data.whyHere?.trim() || undefined,
-    cta,
+    highlights: highlights.length > 0 ? highlights : undefined,
+    note: data.note?.trim() || undefined,
     kind: data.kind?.trim() || undefined,
     schemaType: data.schemaType?.trim() || undefined,
     resources: resources.length > 0 ? resources : undefined,
     citation: data.citation,
     bibtex: data.bibtex,
     funding: data.funding,
-    description: data.description?.trim() || undefined,
-    ogDescription: data.ogDescription?.trim() || undefined,
-    citationMeta,
     back: data.back?.label
       ? {
           label: data.back.label,
@@ -734,12 +688,12 @@ export function App() {
         if (isPaperPath(pathname)) {
           const { data } = parseFrontmatter<PaperFrontmatter>(text)
           const slug = pathname.split('/').filter(Boolean).pop() ?? 'paper'
-          const indexKind = getSection('papers')?.items.find((i) => i.slug === slug)
-            ?.kind
+          const indexItem = getSection('papers')?.items.find((i) => i.slug === slug)
           const meta = toPaperMeta(
             {
               ...data,
-              kind: data.kind?.trim() || indexKind,
+              kind: data.kind?.trim() || indexItem?.kind,
+              year: data.year ?? indexItem?.year,
             },
             slug
           )
