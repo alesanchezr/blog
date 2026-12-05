@@ -5,6 +5,7 @@ tagline: Residential-community platform accelerated by Wayra Venezuela. Shipped 
 since: 2011
 license: discontinued
 why: Condo boards and neighbors needed a shared place for surveys, meeting minutes, complaints, and building events. Most of that work still lived in paper and WhatsApp-era chaos.
+stack: "PHP · Blackberry app · Python API"
 back:
   label: products
   url: "/products"

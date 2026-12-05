@@ -36,6 +36,7 @@ const RULE = {
   leadership: 'memory-bank/content.md — leadership frontmatter (products/community)',
   privacy: 'Is Agentic MCP — public-only; privacy denylist',
   lifecycle: 'content-products.mdc — lifecycle goes in status, never in metric',
+  productShape: 'content-products.mdc — detail needs why, stack, Who it is for, Impact or Status',
   mcpRegistry: 'angles.yml / experience.yml refs must resolve',
 }
 
@@ -719,6 +720,46 @@ function checkProductLifecycle() {
   }
 }
 
+/** Every live product detail answers the same reader questions. */
+const PRODUCT_BODY_SECTIONS = [
+  { label: '**Who it is for.** (or **Who it was for.**)', re: /\*\*Who it (is|was) for\.\*\*/ },
+  { label: '**Impact.** or **Status.**', re: /\*\*(Impact|Status)\.\*\*/ },
+]
+
+function checkProductDetailShape() {
+  const cfg = PAIRED_TYPES.products
+  const { items } = loadIndexItems('products')
+  for (const item of items) {
+    if (item.draft) continue
+    const detailPath = path.join(ROOT, cfg.detailDir, `${item.slug}.md`)
+    if (!fs.existsSync(detailPath)) continue
+    const { data, body } = parseFrontmatter(readFile(detailPath))
+    if (isDraft(data)) continue
+    for (const key of ['why', 'stack']) {
+      if (missingField(data, key)) {
+        fail(
+          'productShape',
+          rel(detailPath),
+          key === 'stack'
+            ? 'Missing stack frontmatter (tech stack line, or stack: none for non-software entries)'
+            : 'Missing why frontmatter (the problem, in one sentence)',
+          RULE.productShape
+        )
+      }
+    }
+    for (const section of PRODUCT_BODY_SECTIONS) {
+      if (!section.re.test(body ?? '')) {
+        fail(
+          'productShape',
+          rel(detailPath),
+          `Body is missing the ${section.label} block`,
+          RULE.productShape
+        )
+      }
+    }
+  }
+}
+
 const LEADERSHIP_TYPES = ['products', 'community']
 
 function leadershipValue(data) {
@@ -974,6 +1015,7 @@ function main() {
   checkFactsRegistry(factsState)
   checkProductSync(factsState)
   checkProductLifecycle()
+  checkProductDetailShape()
   checkLeadership()
   checkLeadershipFacts(factsState)
   checkMeRegistryDrift(factsState)

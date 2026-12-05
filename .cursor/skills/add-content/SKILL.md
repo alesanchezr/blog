@@ -15,6 +15,7 @@ Read [memory-bank/content.md](../../../memory-bank/content.md), [memory-bank/voi
 - [ ] Detail page in the paired public folder (skip for Me, link-only writing; awards only when archive fails — see below)
 - [ ] Required index preview keys for that type
 - [ ] Products: index `status` set; no lifecycle words in `metric`
+- [ ] Products detail: `why`, `stack` (sourced, or `none`), `**Who it is for.**`, and `**Impact.**` or `**Status.**`
 - [ ] KPI sync on detail (same strings as index — see below)
 - [ ] Community detail: required schemaType (allowlisted Schema.org type; Event needs a parseable single-day date)
 - [ ] Other details: optional schemaType (section defaults apply — see below)

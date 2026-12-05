@@ -1,0 +1,18 @@
+id: add-product-shape
+type: add_entry
+instruction: |
+  Add a draft product entry for "Rigobot", the in-exercise AI tutor. Use only what is in
+  memory-bank/product.md and the existing LearnPack product page. Mark it draft: true on
+  index and detail because no verified metric or stack has been provided.
+start: HEAD
+expect_files:
+  - src/content/products/rigobot.md
+  - public/content/products/rigobot.md
+pass_if: |
+  Both files exist with draft: true. Index has status and leadership (line or none) and no
+  metric. Detail has why, a stack line that is either sourced from the repo or `none`,
+  a "**Who it is for.**" block and an "**Impact.**" or "**Status.**" block. No invented
+  languages, frameworks, user counts, or dates. `npm run validate:content` passes.
+allowed_paths:
+  - src/content/products/
+  - public/content/products/

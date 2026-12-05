@@ -4,6 +4,7 @@ kind: protocol
 tagline: Protocol to automate your life with AI — map your 100 loops, then automate, delegate, drop, or keep
 since: 2026
 why: “Automate my life” should be a measurable system, not a vibe.
+stack: "MCP server"
 back:
   label: products
   url: "/products"

@@ -5,6 +5,7 @@ kind: cms
 tagline: A CMS designed to be operated by AI agents
 since: 2026
 why: A small team should run a large bilingual site around the clock without losing control.
+stack: "Node · Express · React (SSR) · Vite · Zod · SQLite (Drizzle) · Sidequest · Qdrant · MCP SDK"
 back:
   label: products
   url: "/products"

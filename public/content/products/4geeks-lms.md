@@ -5,6 +5,7 @@ metric: 60,000 learners · 2,000 enterprise MAU
 tagline: SaaS LMS in production — programs, live classes, and the platform institutions run on
 since: 2016
 why: Institutions and enterprises need a real learning system, not a brochure site with video embeds.
+stack: "Python · Django · Postgres · Redis · Celery · BigQuery · Heroku"
 back:
   label: products
   url: "/products"
@@ -35,6 +36,6 @@ leadership: "Former CPTO; owned product and technology for the learning platform
 
 **Who it is for.** Self-paced and cohort learners, university partners, government training programs, and companies buying seats for internal talent.
 
-**Scale.** **60,000 learners** on the platform. **2,000** monthly active **enterprise seat** users. Used by **6 universities**. Official training platform for the **Bahamas government** (citizens).
+**Impact.** **60,000 learners** on the platform. **2,000** monthly active **enterprise seat** users. Used by **6 universities**. Official training platform for the **Bahamas government** (citizens).
 
 **How it sits next to other products.** [LearnPack](/products/learnpack) is the interactive authoring / practice runtime that feeds packages into learning systems. [Caxton](/products/caxton) is the agent-operated CMS that runs the public marketing site — distinct from this LMS. More on the residency framing: [/4geeks](/4geeks).

@@ -5,6 +5,7 @@ tagline: Cloud LearnPack for companies — one course graph, auditable progress
 since: 2026
 license: in design
 why: Sell AI adoption with evidence — graded deliveries and where teams get stuck — not just course seats.
+stack: "planned: Vercel · Cloudflare · Postgres on Neon · MCP server"
 back:
   label: products
   url: "/products"

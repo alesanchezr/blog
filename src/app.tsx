@@ -303,6 +303,10 @@ type ProductFrontmatter = {
   license?: string
   downloads?: string
   why?: string
+  /** Role line shown on the page; `none` hides it */
+  leadership?: string
+  /** Tech stack line; `none` hides it */
+  stack?: string
   install?: string
   links?: ProductLinkFrontmatter[]
   back?: { label?: string; url?: string }
@@ -552,6 +556,13 @@ function toPaperMeta(data: PaperFrontmatter, fallbackTitle: string): PaperMeta {
   }
 }
 
+/** Frontmatter lines that use the literal `none` to mean "nothing to show". */
+function shownOrUndefined(value: unknown): string | undefined {
+  if (value == null) return undefined
+  const text = String(value).trim()
+  return text && text.toLowerCase() !== 'none' ? text : undefined
+}
+
 function toProductMeta(data: ProductFrontmatter, fallbackTitle: string): ProductMeta {
   const links: ProductLink[] = Array.isArray(data.links)
     ? data.links
@@ -578,6 +589,8 @@ function toProductMeta(data: ProductFrontmatter, fallbackTitle: string): Product
     license: data.license,
     downloads: data.downloads,
     why: data.why,
+    role: shownOrUndefined(data.leadership),
+    stack: shownOrUndefined(data.stack),
     install: data.install,
     links: links.length > 0 ? links : undefined,
     back: data.back?.label

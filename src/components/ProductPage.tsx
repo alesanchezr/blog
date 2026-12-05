@@ -24,6 +24,9 @@ export type ProductMeta = {
   license?: string
   downloads?: string
   why?: string
+  /** From `leadership` frontmatter, hidden when `none`. */
+  role?: string
+  stack?: string
   install?: string
   links?: ProductLink[]
   back?: {
@@ -128,6 +131,23 @@ export function ProductPage({ meta, html, onNavigate }: ProductPageProps) {
         <p class="product__why">
           <span class="product__why-label">why</span> {meta.why}
         </p>
+      ) : null}
+
+      {meta.role || meta.stack ? (
+        <dl class="product__facts">
+          {meta.role ? (
+            <div class="product__fact">
+              <dt>role</dt>
+              <dd>{meta.role}</dd>
+            </div>
+          ) : null}
+          {meta.stack ? (
+            <div class="product__fact">
+              <dt>stack</dt>
+              <dd>{meta.stack}</dd>
+            </div>
+          ) : null}
+        </dl>
       ) : null}
 
       {meta.install ? (
