@@ -81,7 +81,7 @@ export function formatAuthorLastFirst(name: string): string {
 export function isPlaceholderDoi(doi: string | undefined): boolean {
   if (!doi?.trim()) return true
   const value = doi.trim()
-  if (/[\[\]]/.test(value)) return true
+  if (/[[\]]/.test(value)) return true
   if (/^arXiv:\[/i.test(value)) return true
   return false
 }
