@@ -8,6 +8,14 @@ minutes: 0
 stage: a selection
 tldr: Not the full catalog — just some of the tutorials I published, including a few of the top ones (React, Gitpod, LearnPack, HTML/CSS).
 tutorials:
+  - title: Build an MCP server from scratch
+    url: https://www.youtube.com/watch?v=izbkb5XPhBg
+    description: Live class for software engineers. I build an MCP server from an empty project, coding in Cursor.
+    meta: "live class · 2026"
+  - title: Master OpenClaw
+    url: https://www.youtube.com/watch?v=oN2xSd3OSXE
+    description: Live session on agentic workflow architecture, with an onboarding automation built from scratch.
+    meta: "live session · 2026"
   - title: What is Gitpod and how to use it
     url: https://www.youtube.com/watch?v=mwXUhqOHjzY
     description: Cloud IDE walkthrough for juniors — open a repo in the browser, skip local setup friction, and start coding.
@@ -40,6 +48,10 @@ tutorials:
     url: https://www.youtube.com/watch?v=Qm8wMrmdjrY
     description: Live coding-bootcamp class — ship a real landing page and deploy it, the kind of project a boss actually asks for.
     meta: "116 min · live class"
+  - title: A real 4Geeks class session
+    url: https://www.youtube.com/watch?v=UJup4mlY5xk
+    description: A full class recording with hands-on coding and student questions, as it happened.
+    meta: "class recording · 2020"
 resources:
   - kind: channel
     label: 4Geeks Academy on YouTube

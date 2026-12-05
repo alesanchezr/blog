@@ -5,6 +5,9 @@ tagline: Practice a hard conversation with an AI counterpart, by chat or voice, 
 since: 2026
 why: Projects and auto-graded challenges can be gamed. A live conversation shows what a learner can do.
 stack: "TypeScript · React · Next.js · Vercel · Deepgram · ElevenLabs"
+videos:
+  - title: Roleplay demo
+    url: https://www.veed.io/embed/0d58cec6-8cce-45a4-aee1-a7a5d61d55ac
 back:
   label: products
   url: "/products"

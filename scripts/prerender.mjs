@@ -420,9 +420,18 @@ function renderProduct(route, detail, site) {
   ${data.why ? `<p>${escapeHtml(data.why)}</p>` : ''}
   ${shown(data.leadership) ? `<p>Role: ${escapeHtml(shown(data.leadership))}</p>` : ''}
   ${shown(data.stack) ? `<p>Stack: ${escapeHtml(shown(data.stack))}</p>` : ''}
+  ${productVideoLinks(data.videos)}
   <div>${mdToHtml(detail?.body ?? '')}</div>
   ${footerHtml(site)}
 </article>`
+}
+
+function productVideoLinks(videos) {
+  if (!Array.isArray(videos)) return ''
+  return videos
+    .filter((v) => v?.title && v?.url)
+    .map((v) => `<p>Video: <a href="${escapeHtml(v.url)}">${escapeHtml(v.title)}</a></p>`)
+    .join('\n  ')
 }
 
 /** Frontmatter lines that use the literal `none` to mean "nothing to show". */
