@@ -7,12 +7,40 @@ Twenty judged diffs scored by hand once. The Jev judge (via OpenRouter) stays on
 ```text
 evals/calibration/
   cases/
-    001.json   # { id, task_id, diff, human: { editorial_fit, voice_match } }
+    004.json   # usually named after PR number
   results/
     latest.json
 ```
 
-## Run
+## Cursor command
+
+In Agent chat, run **`/calibrate-jev`**. It imports agent PR stubs, asks you for 1–5 scores, then runs `npm run eval:calibrate`.
+
+## From agent issues / PRs (recommended)
+
+1. Run agent tasks as usual (issue + `agent` label → PR on `agent/<n>`).
+2. Merge ones you like; close the rest.
+3. Import closed/merged agent PRs into case stubs (or use `/calibrate-jev`):
+
+```bash
+npm run eval:calibrate:import
+# optional: -- --limit 20  --force
+```
+
+Each file gets `diff`, `instruction` (from the issue body), and `source.outcome` (`merged` | `closed`). `human.*` stays `null`.
+
+4. Open each case and set scores (1–5):
+
+```json
+"human": {
+  "editorial_fit": 4,
+  "voice_match": 5
+}
+```
+
+Merge/close is only a hint for you — Jev still calibrates against the two scores.
+
+5. Run:
 
 ```bash
 export OPENROUTER_API_KEY=…          # https://openrouter.ai/keys
@@ -22,10 +50,8 @@ export OPENROUTER_MODEL=typesafe/jev-1.14
 npm run eval:calibrate
 ```
 
-Exit code 0 if agreement ≥ 17/20 on both axes (when n≥20); otherwise 1.
+Exit code 0 if agreement ≥ 17/20 on both axes (when n≥20); otherwise 1. Stubs without `human` scores are skipped.
 
-## Collecting cases
+## Manual cases
 
-1. Take 10 diffs Alejandro wrote (or approved) and 10 agent diffs.
-2. Blind-score `editorial_fit` and `voice_match` 1–5.
-3. Store each as `cases/NNN.json` with the raw `diff` string (no author label).
+You can also drop hand-built `{ id, task_id, type, instruction, diff, human }` JSON under `cases/` without using the importer.

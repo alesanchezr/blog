@@ -30,8 +30,22 @@ async function main() {
   let editorialOk = 0
   let voiceOk = 0
 
+  let unscored = 0
+
   for (const file of files) {
     const c = JSON.parse(fs.readFileSync(path.join(CASES, file), 'utf8'))
+    const human = c.human || {}
+    if (
+      typeof human.editorial_fit !== 'number' ||
+      typeof human.voice_match !== 'number'
+    ) {
+      unscored++
+      console.warn(
+        `${file}: skip — set human.editorial_fit and human.voice_match (1–5)`
+      )
+      continue
+    }
+
     const judged = await judgeDiff({
       task: {
         id: c.task_id || c.id,
@@ -43,15 +57,16 @@ async function main() {
     })
     const eAgree =
       judged.editorial_fit != null &&
-      Math.abs(judged.editorial_fit - c.human.editorial_fit) <= 1
+      Math.abs(judged.editorial_fit - human.editorial_fit) <= 1
     const vAgree =
       judged.voice_match != null &&
-      Math.abs(judged.voice_match - c.human.voice_match) <= 1
+      Math.abs(judged.voice_match - human.voice_match) <= 1
     if (eAgree) editorialOk++
     if (vAgree) voiceOk++
     rows.push({
       id: c.id || file,
-      human: c.human,
+      source: c.source || null,
+      human,
       judge: {
         editorial_fit: judged.editorial_fit,
         voice_match: judged.voice_match,
@@ -62,16 +77,26 @@ async function main() {
       reason: judged.reason,
     })
     console.log(
-      `${file}: editorial ${c.human.editorial_fit}→${judged.editorial_fit} voice ${c.human.voice_match}→${judged.voice_match}`
+      `${file}: editorial ${human.editorial_fit}→${judged.editorial_fit} voice ${human.voice_match}→${judged.voice_match}`
     )
   }
 
   const n = rows.length
+  if (n < 1) {
+    console.error(
+      unscored
+        ? `No scored cases yet (${unscored} stubs waiting for human.*). Fill scores, then re-run.`
+        : 'No calibration cases found.'
+    )
+    process.exit(1)
+  }
+
   const report = {
     created_at: new Date().toISOString(),
     provider: 'openrouter',
     model: process.env.OPENROUTER_MODEL || 'typesafe/jev-1.14',
     n,
+    unscored_stubs: unscored,
     editorial_within_one: editorialOk,
     voice_within_one: voiceOk,
     pass_threshold: 17,
@@ -85,13 +110,14 @@ async function main() {
   console.log(
     `\nAgreement within 1pt: editorial ${editorialOk}/${n}, voice ${voiceOk}/${n}`
   )
+  if (unscored) console.warn(`${unscored} stub(s) still missing human scores.`)
 
   if (n >= 20 && (editorialOk < 17 || voiceOk < 17)) {
     console.error('Calibration failed — change OPENROUTER_MODEL or revise Score criteria.')
     process.exit(1)
   }
   if (n < 20) {
-    console.warn(`Only ${n}/20 cases — provisional result written, not a full calibration.`)
+    console.warn(`Only ${n}/20 scored cases — provisional result written, not a full calibration.`)
   }
 }
 

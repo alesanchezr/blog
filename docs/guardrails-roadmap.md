@@ -25,7 +25,7 @@ Phase 1–4 shipped. Phase 5 harness + `/evals` page shipped (v1); full multi-mo
 - [x] Public `/evals` page reading `public/evals/reports/latest.json`
 - [x] OpenRouter + Jev judge (advisory editorial_fit + voice_match; needs `OPENROUTER_API_KEY`)
 - [x] Calibration harness `npm run eval:calibrate` + `evals/calibration/`
-- [ ] Fill 20 human-scored calibration cases; confirm ≥17/20 within 1pt
+- [ ] Import agent PRs (`/calibrate-jev` or `npm run eval:calibrate:import`), score 20 cases by hand; confirm ≥17/20 within 1pt
 - [ ] Full suite × 3 reps × 2 models with Cursor (set `dry_run=false` on the workflow)
 
 ### Commands

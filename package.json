@@ -15,6 +15,7 @@
     "eval": "node scripts/evals/run.mjs",
     "eval:compare": "node scripts/evals/compare.mjs",
     "eval:calibrate": "node scripts/evals/calibrate.mjs",
+    "eval:calibrate:import": "node scripts/evals/import-calibration-from-prs.mjs",
     "preview": "vite preview",
     "lint": "eslint src",
     "test": "vitest run",
