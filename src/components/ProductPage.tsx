@@ -2,6 +2,7 @@ import { useEffect } from 'preact/hooks'
 import { MarkdownViewer } from './MarkdownViewer'
 import { site } from '../lib/content'
 import { handleAppLinkClick, isBrowserHandledUrl } from '../lib/navigate'
+import { buildProductJsonLd, resolveSchemaType } from '../lib/jsonLd.ts'
 import { setPageMeta } from '../lib/pageMeta'
 
 export type ProductLink = {
@@ -16,6 +17,8 @@ export type ProductMeta = {
   tagline?: string
   /** Detail header: product `metric`, split on · into badges. */
   kpi?: string
+  kind?: string
+  schemaType?: string
   since?: string
   version?: string
   license?: string
@@ -48,11 +51,33 @@ function kpiBadges(kpi: string): string[] {
 
 export function ProductPage({ meta, html, onNavigate }: ProductPageProps) {
   useEffect(() => {
+    const path =
+      typeof window !== 'undefined' ? window.location.pathname : '/products'
+    const description = meta.tagline || meta.why || undefined
+    const schemaType = resolveSchemaType({
+      sectionId: 'products',
+      schemaType: meta.schemaType,
+    })
     setPageMeta({
       title: meta.title,
-      description: meta.tagline || meta.why || undefined,
+      description,
+      jsonLd: buildProductJsonLd({
+        schemaType,
+        title: meta.title,
+        description,
+        path,
+        kind: meta.kind,
+        links: meta.links,
+      }),
     })
-  }, [meta.title, meta.tagline, meta.why])
+  }, [
+    meta.title,
+    meta.tagline,
+    meta.why,
+    meta.schemaType,
+    meta.kind,
+    meta.links,
+  ])
 
   const back = meta.back ?? {
     label: 'products',

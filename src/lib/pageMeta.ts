@@ -1,3 +1,5 @@
+import { JSON_LD_SCRIPT_ID, serializeJsonLd } from './jsonLd.ts'
+
 const DEFAULT_TITLE = 'Alejandro Sánchez'
 const DEFAULT_IMAGE = 'https://alesanchezr.com/og.png'
 const SITE_ORIGIN = 'https://alesanchezr.com'
@@ -7,6 +9,8 @@ export type PageMetaInput = {
   description?: string
   canonical?: string | null
   image?: string
+  /** Schema.org graph; null removes the script tag. */
+  jsonLd?: object | object[] | null
 }
 
 function upsertMeta(
@@ -36,12 +40,29 @@ function setCanonicalLink(href: string | null) {
   if (!existing) document.head.appendChild(link)
 }
 
+function setJsonLdScript(jsonLd: object | object[] | null | undefined) {
+  const existing = document.getElementById(JSON_LD_SCRIPT_ID)
+  if (jsonLd == null) {
+    existing?.remove()
+    return
+  }
+  const script =
+    existing instanceof HTMLScriptElement
+      ? existing
+      : document.createElement('script')
+  script.id = JSON_LD_SCRIPT_ID
+  script.type = 'application/ld+json'
+  script.textContent = serializeJsonLd(jsonLd)
+  if (!existing) document.head.appendChild(script)
+}
+
 /** Update document head for client-side navigations. Reuses existing tags. */
 export function setPageMeta({
   title,
   description,
   canonical,
   image = DEFAULT_IMAGE,
+  jsonLd,
 }: PageMetaInput): void {
   const pageTitle = title?.trim()
     ? title.includes(DEFAULT_TITLE)
@@ -98,6 +119,10 @@ export function setPageMeta({
       name: 'twitter:image',
       content: image,
     })
+  }
+
+  if (jsonLd !== undefined) {
+    setJsonLdScript(jsonLd)
   }
 }
 

@@ -15,6 +15,8 @@ Read [memory-bank/content.md](../../../memory-bank/content.md), [memory-bank/voi
 - [ ] Detail page in the paired public folder (skip for Me, link-only writing; awards only when archive fails — see below)
 - [ ] Required index preview keys for that type
 - [ ] KPI sync on detail (same strings as index — see below)
+- [ ] Community detail: required schemaType (allowlisted Schema.org type; Event needs a parseable single-day date)
+- [ ] Other details: optional schemaType (section defaults apply — see below)
 - [ ] _meta.md order if the item should pin on the homepage (never pin drafts)
 - [ ] Unfinished/fictional entries: draft: true on index + detail (build skips them; validator relaxes placeholders)
 - [ ] Assets under public/ (talks decks/photos, product PDFs, Me photo, award fallback media)
@@ -63,6 +65,18 @@ Shared: `year`, `title`, `venue`, `url`.
 - awards: `blurb`
 
 `url` is the in-site path (`/posts/{slug}`, `/talks/{slug}`, …) unless the row is link-only. Awards `url` is a timestamped archive.org snapshot, or `/awards/{slug}` only when the archive fallback applies — not a live publisher URL.
+
+## Detail `schemaType` (Schema.org JSON-LD)
+
+Set on **detail** frontmatter only (`public/content/...`). Allowlist: `BlogPosting`, `Article`, `CreativeWork`, `Event`, `PodcastEpisode`, `SoftwareApplication`, `SoftwareSourceCode`, `Dataset`.
+
+| Type | Rule |
+|------|------|
+| community | **Required.** Pick deliberately (e.g. one-night meetup → `Event` with a single-day `date`; GitHub catalog → `SoftwareSourceCode`; series / aggregate / YouTube library → `CreativeWork`). |
+| talks / awards detail | Optional; default `CreativeWork`. Use `Event` only with a parseable single-day `date`. |
+| posts / podcasts / products / papers | Optional; defaults are `BlogPosting`, `PodcastEpisode`, `SoftwareApplication`, and `Dataset`/`Article` from paper `kind`. |
+
+`Event` with a fuzzy date fails the build. Off-site writing mirrors stay `BlogPosting` with `canonical` as the structured URL. Talk + community for the same night may both be `Event`.
 
 ## Detail KPI sync (list meta on the entry header)
 

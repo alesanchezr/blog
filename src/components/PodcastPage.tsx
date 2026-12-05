@@ -2,6 +2,7 @@ import { useEffect } from 'preact/hooks'
 import { MarkdownViewer } from './MarkdownViewer'
 import { site } from '../lib/content'
 import { handleAppLinkClick, isBrowserHandledUrl } from '../lib/navigate'
+import { buildPodcastJsonLd } from '../lib/jsonLd.ts'
 import { setPageMeta } from '../lib/pageMeta'
 import { toEmbedSrc } from '../lib/videoEmbed'
 
@@ -50,11 +51,35 @@ function formatDuration(minutes: number): string {
 
 export function PodcastPage({ meta, html, onNavigate }: PodcastPageProps) {
   useEffect(() => {
+    const path =
+      typeof window !== 'undefined' ? window.location.pathname : '/podcasts'
+    const description =
+      meta.tldr ||
+      [meta.show, meta.episode].filter(Boolean).join(' · ') ||
+      undefined
     setPageMeta({
       title: meta.title,
-      description: meta.tldr || [meta.show, meta.episode].filter(Boolean).join(' · ') || undefined,
+      description,
+      jsonLd: buildPodcastJsonLd({
+        title: meta.title,
+        description: meta.tldr,
+        show: meta.show,
+        episode: meta.episode,
+        date: meta.date,
+        minutes: meta.minutes,
+        audio: meta.audio,
+        path,
+      }),
     })
-  }, [meta.title, meta.tldr, meta.show, meta.episode])
+  }, [
+    meta.title,
+    meta.tldr,
+    meta.show,
+    meta.episode,
+    meta.date,
+    meta.minutes,
+    meta.audio,
+  ])
 
   const back = meta.back ?? {
     label: 'podcasts',

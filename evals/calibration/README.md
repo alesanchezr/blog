@@ -19,17 +19,18 @@ In Agent chat, run **`/calibrate-jev`**. It imports agent PR stubs, asks you for
 ## From agent issues / PRs (recommended)
 
 1. Run agent tasks as usual (issue + `agent` label → PR on `agent/<n>`).
-2. Merge ones you like; close the rest.
-3. Import closed/merged agent PRs into case stubs (or use `/calibrate-jev`):
+2. The agent recommends Jev enrollment via `agent-traces/calibration.json`; the Action applies or clears label **`calibrate`**. Override on the PR if needed (useful closes you want scored → add; merges without prose signal → remove).
+3. Merge ones you like; close the rest. Only labeled PRs enter the pool.
+4. Import those PRs into case stubs (or use `/calibrate-jev`):
 
 ```bash
 npm run eval:calibrate:import
 # optional: -- --limit 20  --force
 ```
 
-Each file gets `diff`, `instruction` (from the issue body), and `source.outcome` (`merged` | `closed`). `human.*` stays `null`.
+Importer requires closed/merged `agent/*` PRs **with** `calibrate`. Each file gets `diff`, `instruction` (from the issue body), and `source.outcome` (`merged` | `closed`). `human.*` stays `null`.
 
-4. Open each case and set scores (1–5):
+5. Open each case and set scores (1–5):
 
 ```json
 "human": {
@@ -40,7 +41,7 @@ Each file gets `diff`, `instruction` (from the issue body), and `source.outcome`
 
 Merge/close is only a hint for you — Jev still calibrates against the two scores.
 
-5. Run:
+6. Run:
 
 ```bash
 export OPENROUTER_API_KEY=…          # https://openrouter.ai/keys

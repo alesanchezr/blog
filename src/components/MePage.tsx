@@ -2,6 +2,7 @@ import { Fragment } from 'preact'
 import { useEffect } from 'preact/hooks'
 import { marked } from 'marked'
 import { me, site } from '../lib/content'
+import { buildMeJsonLd } from '../lib/jsonLd.ts'
 import { setPageMeta } from '../lib/pageMeta'
 import { MarkdownViewer } from './MarkdownViewer'
 import { SECTION_ICONS } from './SectionIcons'
@@ -27,6 +28,7 @@ export function MePage({ onNavigate }: MePageProps) {
       title: `${me.name} · me`,
       description: me.headline,
       canonical: 'https://alesanchezr.com/me',
+      jsonLd: buildMeJsonLd({ site, me }),
     })
   }, [])
 

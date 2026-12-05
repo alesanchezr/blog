@@ -34,6 +34,7 @@ import {
   type ProductMeta,
   type ProductLink,
 } from './components/ProductPage'
+import { getSection } from './lib/content'
 import { parseFrontmatter } from './lib/parseFrontmatter'
 import './app.css'
 
@@ -178,6 +179,7 @@ type TalkFrontmatter = {
   /** Talks list KPI parts — must match src/content/talks/{slug}.md */
   event?: string
   reach?: string
+  schemaType?: string
   video?: string
   videoCaption?: string
   image?: string
@@ -240,6 +242,8 @@ type PaperFrontmatter = {
   abstract?: string
   keywords?: string[]
   plainWords?: string
+  kind?: string
+  schemaType?: string
   resources?: PaperResourceFrontmatter[]
   citation?: string
   bibtex?: string
@@ -261,6 +265,7 @@ type ProductFrontmatter = {
   /** List KPI parts — must match src/content/products/{slug}.md */
   kind?: string
   metric?: string
+  schemaType?: string
   since?: string | number
   version?: string
   license?: string
@@ -330,6 +335,7 @@ function toTalkMeta(data: TalkFrontmatter, fallbackTitle: string): TalkMeta {
   const impact = data.impact?.trim()
   // Community: full impact. Talks: reach only (event lives in title/venue).
   const kpi = impact || data.reach?.trim() || data.event?.trim() || undefined
+  const schemaType = data.schemaType?.trim() || undefined
 
   return {
     title: data.title ?? fallbackTitle,
@@ -338,6 +344,7 @@ function toTalkMeta(data: TalkFrontmatter, fallbackTitle: string): TalkMeta {
     minutes: Number(data.minutes) || 0,
     stage,
     kpi,
+    schemaType,
     video: data.video,
     videoCaption,
     image: data.image?.trim() || undefined,
@@ -450,6 +457,8 @@ function toPaperMeta(data: PaperFrontmatter, fallbackTitle: string): PaperMeta {
     abstract: data.abstract,
     keywords: keywords.length > 0 ? keywords : undefined,
     plainWords: data.plainWords,
+    kind: data.kind?.trim() || undefined,
+    schemaType: data.schemaType?.trim() || undefined,
     resources: resources.length > 0 ? resources : undefined,
     citation: data.citation,
     bibtex: data.bibtex,
@@ -488,6 +497,8 @@ function toProductMeta(data: ProductFrontmatter, fallbackTitle: string): Product
     title: data.title ?? fallbackTitle,
     tagline: data.tagline,
     kpi,
+    kind: data.kind?.trim() || undefined,
+    schemaType: data.schemaType?.trim() || undefined,
     since: data.since != null ? String(data.since) : undefined,
     version: data.version,
     license: data.license,
@@ -651,7 +662,15 @@ export function App() {
         if (isPaperPath(pathname)) {
           const { data } = parseFrontmatter<PaperFrontmatter>(text)
           const slug = pathname.split('/').filter(Boolean).pop() ?? 'paper'
-          const meta = toPaperMeta(data, slug)
+          const indexKind = getSection('papers')?.items.find((i) => i.slug === slug)
+            ?.kind
+          const meta = toPaperMeta(
+            {
+              ...data,
+              kind: data.kind?.trim() || indexKind,
+            },
+            slug
+          )
           if (cancelled) return
           setPaperMeta(meta)
           setHtml('')

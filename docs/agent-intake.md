@@ -5,7 +5,7 @@ Open a GitHub issue, add the `agent` label, and a Cursor headless run turns it i
 ## One-time setup
 
 1. **Cursor API key** — Cursor dashboard → create an API key → repo **Settings → Secrets and variables → Actions →** `CURSOR_API_KEY`.
-2. **Label** — create issue label `agent` (and optionally `content` for the scope gate).
+2. **Labels** — create issue label `agent` (and optionally `content` for the scope gate). Create PR label `calibrate` for opt-in Jev calibration imports.
 3. **Optional model** — repo variable `CURSOR_MODEL` (e.g. a specific model id). Empty = CLI default.
 4. **Optional OpenRouter key** — for eval advisory Jev scores: [openrouter.ai/keys](https://openrouter.ai/keys) → secret `OPENROUTER_API_KEY` (optional variable `OPENROUTER_MODEL`, default `typesafe/jev-1.14`).
 5. **Ruleset** — keep `main` protected ([branch-protection.md](branch-protection.md)). Do **not** apply that ruleset to `agent/**`; the Action pushes only there.
@@ -21,6 +21,7 @@ Open a GitHub issue, add the `agent` label, and a Cursor headless run turns it i
 ## Review loop
 
 - Merge when CI is green and facts look sourced.
+- **`calibrate`:** the agent writes `agent-traces/calibration.json` (`recommend` + `reason`) using the criteria in the workflow prompt. The Action puts that on the PR body and applies or clears the `calibrate` label. Override anytime: label = enroll in `npm run eval:calibrate:import`; unlabeled merges do not count (see [evals/calibration/README.md](../evals/calibration/README.md)).
 - Or comment on the issue/PR:  
   `/agent <extra instructions>`  
   (OWNER / MEMBER / COLLABORATOR only.) That re-runs on the same `agent/<n>` branch.

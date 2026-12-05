@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks'
+import { buildWebPageJsonLd } from '../lib/jsonLd.ts'
 import { setPageMeta } from '../lib/pageMeta'
 
 type EvalTaskScore = {
@@ -44,11 +45,17 @@ export function EvalsPage() {
   const [error, setError] = useState('')
 
   useEffect(() => {
+    const description =
+      'Agent quality on this repo’s content conventions — reports from the eval harness.'
     setPageMeta({
       title: 'Evals · Alejandro Sánchez',
-      description:
-        'Agent quality on this repo’s content conventions — reports from the eval harness.',
+      description,
       canonical: 'https://alesanchezr.com/evals',
+      jsonLd: buildWebPageJsonLd({
+        title: 'Evals',
+        description,
+        path: '/evals',
+      }),
     })
   }, [])
 

@@ -1,5 +1,6 @@
 import { useEffect } from 'preact/hooks'
 import { getSection, site } from '../lib/content'
+import { buildCollectionJsonLd } from '../lib/jsonLd.ts'
 import { setPageMeta } from '../lib/pageMeta'
 import { SECTION_ICONS } from './SectionIcons'
 
@@ -19,8 +20,17 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
       title: 'Awards',
       description: intro,
       canonical: 'https://alesanchezr.com/awards',
+      jsonLd: buildCollectionJsonLd({
+        path: '/awards',
+        title: section?.label ?? 'Awards',
+        description: intro,
+        items: items.map((item) => ({
+          title: item.title,
+          url: item.url,
+        })),
+      }),
     })
-  }, [intro])
+  }, [intro, section?.label, items])
 
   const handleBack = (e: Event) => {
     e.preventDefault()

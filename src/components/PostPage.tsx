@@ -1,6 +1,7 @@
 import { useEffect } from 'preact/hooks'
 import { MarkdownViewer } from './MarkdownViewer'
 import { site } from '../lib/content'
+import { buildPostJsonLd } from '../lib/jsonLd.ts'
 import { setPageMeta } from '../lib/pageMeta'
 
 function hostLabel(url: string): string {
@@ -45,12 +46,21 @@ export function PostPage({ meta, html, onNavigate }: PostPageProps) {
     !/^https?:\/\/(www\.)?alesanchezr\.com\b/i.test(canonical!)
 
   useEffect(() => {
+    const path =
+      typeof window !== 'undefined' ? window.location.pathname : '/posts'
     setPageMeta({
       title: meta.title,
       description: meta.deck,
       canonical: canonical ?? undefined,
+      jsonLd: buildPostJsonLd({
+        title: meta.title,
+        description: meta.deck,
+        date: meta.date,
+        canonical,
+        path,
+      }),
     })
-  }, [meta.title, meta.deck, canonical])
+  }, [meta.title, meta.deck, meta.date, canonical])
 
   const handleBack = (e: Event) => {
     e.preventDefault()

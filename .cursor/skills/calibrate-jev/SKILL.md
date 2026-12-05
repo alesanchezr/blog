@@ -15,9 +15,10 @@ Follow [.cursor/commands/calibrate-jev.md](../../commands/calibrate-jev.md) exac
 Quick path:
 
 ```bash
+# PRs need the `calibrate` label first
 npm run eval:calibrate:import
 # fill human.* in evals/calibration/cases/*.json (Alejandro only)
 OPENROUTER_API_KEY=… npm run eval:calibrate
 ```
 
-Never invent human scores. Never auto-map merge/close to 1–5.
+Never invent human scores. Never auto-map merge/close to 1–5. Only PRs labeled `calibrate` are imported.

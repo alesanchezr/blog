@@ -151,6 +151,8 @@ Primary: DevRel, unapologetic about people.
 
 **Dual-file KPI:** copy the same `impact` onto the detail frontmatter (`public/content/community/{slug}.md`). The detail header shows that string as badge(s) (split on ` · `). Do not invent a separate `kpis:` schema.
 
+**`schemaType` (required on community detail):** every `public/content/community/{slug}.md` must set `schemaType` to an allowlisted Schema.org type. Community is a mixed bucket (one-night meetups, multi-year series, GitHub catalogs, YouTube libraries), so path alone must not imply `Event`. See § Schema.org below.
+
 Curriculum design of tutorial series is argued on Products and Writing, then linked.
 
 ### Podcasts
@@ -214,10 +216,31 @@ Shared: `year`, `title`, `venue`, `url`.
 | Papers | `kind`, `outlet`, `signal` | — |
 | Talks | `event`, `reach` | `event`, `reach` |
 | Podcasts | `role`, `show`, `episode`, `minutes` | — |
-| Community | `impact` | `impact` |
+| Community | `impact` | `impact`, **`schemaType` (required)** |
 | Awards | `blurb` (and announcement `url`) | — |
 
 Section chrome in `_meta.md`: `label`, `hover`, optional `intro`, optional `order: [slug…]`.
+
+---
+
+## 7b. Schema.org (`schemaType` on detail pages)
+
+JSON-LD is emitted at build and on SPA navigation from detail frontmatter plus section defaults. See [engineering.md](engineering.md).
+
+**Allowlist:** `BlogPosting` | `Article` | `CreativeWork` | `Event` | `PodcastEpisode` | `SoftwareApplication` | `SoftwareSourceCode` | `Dataset`.
+
+| Detail family | `schemaType` |
+|---------------|--------------|
+| Community | **Required** on every detail page |
+| Posts | Default `BlogPosting` (mirrors stay BlogPosting; structured `url` follows `canonical`) |
+| Podcasts | Default `PodcastEpisode` |
+| Products | Default `SoftwareApplication` |
+| Papers | Default `Dataset` when index `kind: dataset`, else `Article` |
+| Talks / self-hosted awards | Default `CreativeWork` |
+
+**`Event`:** only when detail `date` parses to a specific calendar day. Fuzzy ranges (`2013–2014`), `ongoing`, month-year-only, and year-only fail `validate:content`. Do not invent ISO dates to unlock Event.
+
+Same-night talk + community pages may both be `Event` if each page opts in and each date parses. No uniqueness check across sections.
 
 ---
 

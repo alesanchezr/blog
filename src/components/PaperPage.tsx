@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks'
 import { site } from '../lib/content'
 import { handleAppLinkClick, isBrowserHandledUrl } from '../lib/navigate'
+import { buildPaperJsonLd, resolveSchemaType } from '../lib/jsonLd.ts'
 import { setPageMeta } from '../lib/pageMeta'
 import { SECTION_ICONS } from './SectionIcons'
 
@@ -34,6 +35,9 @@ export type PaperMeta = {
   abstract?: string
   keywords?: string[]
   plainWords?: string
+  /** Index `kind` (dataset vs publication) for Schema.org default. */
+  kind?: string
+  schemaType?: string
   resources?: PaperResource[]
   citation?: string
   bibtex?: string
@@ -57,11 +61,35 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
+    const path =
+      typeof window !== 'undefined' ? window.location.pathname : '/papers'
+    const description =
+      meta.plainWords || meta.abstract || meta.subtitle || undefined
+    const schemaType = resolveSchemaType({
+      sectionId: 'papers',
+      schemaType: meta.schemaType,
+      paperKind: meta.kind,
+    })
     setPageMeta({
       title: meta.title,
-      description: meta.plainWords || meta.abstract || meta.subtitle || undefined,
+      description,
+      jsonLd: buildPaperJsonLd({
+        schemaType,
+        title: meta.title,
+        description,
+        path,
+        venue: meta.venue,
+      }),
     })
-  }, [meta.title, meta.plainWords, meta.abstract, meta.subtitle])
+  }, [
+    meta.title,
+    meta.plainWords,
+    meta.abstract,
+    meta.subtitle,
+    meta.schemaType,
+    meta.kind,
+    meta.venue,
+  ])
 
   const back = meta.back ?? {
     label: 'papers',

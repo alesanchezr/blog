@@ -4,6 +4,7 @@ import {
   site,
   type SectionId,
 } from '../lib/content'
+import { buildCollectionJsonLd } from '../lib/jsonLd.ts'
 import { setPageMeta } from '../lib/pageMeta'
 import { formatPreviewMeta, isPreviewSection } from '../lib/previewMeta'
 import { SECTION_ICONS } from './SectionIcons'
@@ -42,8 +43,17 @@ export function SectionIndexPage({
       title: heading,
       description: intro || section?.hover || undefined,
       canonical: `https://alesanchezr.com/${sectionId}`,
+      jsonLd: buildCollectionJsonLd({
+        path: `/${sectionId}`,
+        title: label,
+        description: intro || section?.hover || undefined,
+        items: items.map((item) => ({
+          title: item.title,
+          url: item.url,
+        })),
+      }),
     })
-  }, [heading, intro, section?.hover, sectionId])
+  }, [heading, intro, section?.hover, sectionId, label, items])
 
   const handleBack = (e: Event) => {
     e.preventDefault()

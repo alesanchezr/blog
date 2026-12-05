@@ -1,5 +1,6 @@
 ---
 title: Free interactive coding tutorials
+schemaType: SoftwareSourceCode
 impact: "35 tutorials · 4,773 stars · 17,412 forks"
 venue: GitHub · 4Geeks Academy
 date: since 2020

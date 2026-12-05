@@ -77,6 +77,14 @@ jobs:
             echo "Research web access (allowlist only): event pages, YouTube, LinkedIn, archive.org / web.archive.org, 4geeks.com, learn.4geeks.com, alesanchezr.com, GitHub repos you already cite."
             echo "If a fact is not on the allowlist or has no URL, stop and leave draft: true (or ask in the PR body)."
             echo ""
+            echo "Jev calibration (opt-in label \`calibrate\`):"
+            echo "Before finishing, write agent-traces/calibration.json with JSON:"
+            echo '  { "recommend": true|false, "reason": "one short sentence" }'
+            echo "Set recommend true only when this PR is useful editorial/voice signal for scoring the Jev judge:"
+            echo "- true: content prose under src/content/ or public/content/ (add/update entry, voice, KPIs, facts pairing) that a human could score 1–5 on editorial_fit and voice_match"
+            echo "- false: infra, CI, docs-only, scripts, memory-bank-only, pure renames, asset-only, or trivial/no prose signal"
+            echo "Alejandro can still add or remove the label on the PR; your file is the default recommendation."
+            echo ""
             echo "Issue #${ISSUE_NUMBER}: ${ISSUE_TITLE}"
             echo ""
             echo "${ISSUE_BODY}"
@@ -86,7 +94,7 @@ jobs:
               echo "${EXTRA}"
             fi
             echo ""
-            echo "When done: leave the working tree ready to commit. Summarize changes and list every new fact with its source URL."
+            echo "When done: leave the working tree ready to commit. Write agent-traces/calibration.json. Summarize changes and list every new fact with its source URL."
           } > /tmp/agent-prompt.txt
           echo "Wrote prompt ($(wc -c < /tmp/agent-prompt.txt) bytes)"
 
@@ -190,6 +198,27 @@ jobs:
         run: |
           set -euo pipefail
           EXISTING="$(gh pr list --head "$BRANCH" --json number --jq '.[0].number // empty')"
+
+          CAL_FILE="agent-traces/calibration.json"
+          CAL_RECOMMEND="false"
+          CAL_REASON="no agent-traces/calibration.json written"
+          if [ -f "$CAL_FILE" ]; then
+            if command -v jq >/dev/null 2>&1; then
+              CAL_RECOMMEND="$(jq -r 'if .recommend == true then "true" else "false" end' "$CAL_FILE" 2>/dev/null || echo false)"
+              CAL_REASON="$(jq -r '.reason // "no reason given"' "$CAL_FILE" 2>/dev/null || echo "no reason given")"
+            else
+              if grep -Eqi '"recommend"[[:space:]]*:[[:space:]]*true' "$CAL_FILE"; then
+                CAL_RECOMMEND="true"
+              fi
+              CAL_REASON="$(tr '\n' ' ' < "$CAL_FILE" | head -c 200)"
+            fi
+          fi
+          if [ "$CAL_RECOMMEND" = "true" ]; then
+            CAL_SUMMARY="**recommend** — agent asked for label \`calibrate\`"
+          else
+            CAL_SUMMARY="**skip** — leave unlabeled unless you override"
+          fi
+
           BODY="$(cat <<EOF
           ## Agent task
 
@@ -200,29 +229,45 @@ jobs:
           - Trace artifact: \`agent-trace-${ISSUE_NUMBER}\` on this workflow run
           - Validator after retries: $([ "${GATE_STATUS}" = "0" ] && echo "passed" || echo "still failing — review carefully")
 
+          ### Jev calibration
+          - Agent: ${CAL_SUMMARY}
+          - Reason: ${CAL_REASON}
+          - Label \`calibrate\` = include this PR in \`npm run eval:calibrate:import\`. Add or remove freely; merge alone does not enroll it.
+
           ### Review checklist
           - [ ] Every new fact has a source URL (or \`draft: true\`)
           - [ ] \`facts.yml\` entries include \`source\` + \`as_of\`
           - [ ] I read the text (voice)
+          - [ ] Calibration label matches intent (agent default above)
 
           Comment \`/agent <instructions>\` on this PR to send it back for another pass.
           EOF
           )"
           if [ -n "$EXISTING" ]; then
             gh pr edit "$EXISTING" --body "$BODY"
-            echo "Updated PR #$EXISTING"
+            if [ "$CAL_RECOMMEND" = "true" ]; then
+              gh pr edit "$EXISTING" --add-label calibrate || true
+            else
+              gh pr edit "$EXISTING" --remove-label calibrate 2>/dev/null || true
+            fi
+            echo "Updated PR #$EXISTING (calibrate recommend=${CAL_RECOMMEND})"
           else
+            LABEL_ARGS=(--label content)
+            if [ "$CAL_RECOMMEND" = "true" ]; then
+              LABEL_ARGS+=(--label calibrate)
+            fi
             gh pr create \
               --base main \
               --head "$BRANCH" \
               --title "agent: #${ISSUE_NUMBER} ${{ github.event.issue.title }}" \
               --body "$BODY" \
-              --label content || \
+              "${LABEL_ARGS[@]}" || \
             gh pr create \
               --base main \
               --head "$BRANCH" \
               --title "agent: #${ISSUE_NUMBER} ${{ github.event.issue.title }}" \
-              --body "$BODY"
+              --body "$BODY" \
+              $( [ "$CAL_RECOMMEND" = "true" ] && echo --label calibrate )
           fi
 
       - name: Comment on issue

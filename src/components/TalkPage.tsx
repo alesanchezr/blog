@@ -2,6 +2,10 @@ import { useEffect } from 'preact/hooks'
 import { MarkdownViewer } from './MarkdownViewer'
 import { site } from '../lib/content'
 import { handleAppLinkClick, isBrowserHandledUrl } from '../lib/navigate'
+import {
+  buildCreativeDetailJsonLd,
+  resolveSchemaType,
+} from '../lib/jsonLd.ts'
 import { setPageMeta } from '../lib/pageMeta'
 import { toEmbedSrc, youtubeThumbnailUrl } from '../lib/videoEmbed'
 
@@ -28,6 +32,8 @@ export type TalkMeta = {
   stage?: string
   /** Detail header: community `impact` or talks `reach`, split on · into badges. */
   kpi?: string
+  /** Schema.org @type override (required for community details). */
+  schemaType?: string
   video?: string
   videoCaption?: string
   image?: string
@@ -59,17 +65,45 @@ function kpiBadges(kpi: string): string[] {
 }
 
 export function TalkPage({ meta, html, onNavigate }: TalkPageProps) {
-  useEffect(() => {
-    setPageMeta({
-      title: meta.title,
-      description: meta.tldr || meta.venue || undefined,
-    })
-  }, [meta.title, meta.tldr, meta.venue])
-
   const back = meta.back ?? {
     label: 'talks',
     url: '/talks',
   }
+
+  useEffect(() => {
+    const path =
+      typeof window !== 'undefined' ? window.location.pathname : back.url
+    const sectionPath = back.url.startsWith('/') ? back.url : `/${back.url}`
+    const sectionId = sectionPath.replace(/^\//, '').split('/')[0] || 'talks'
+    const schemaType = resolveSchemaType({
+      sectionId,
+      schemaType: meta.schemaType,
+    })
+    setPageMeta({
+      title: meta.title,
+      description: meta.tldr || meta.venue || undefined,
+      jsonLd: buildCreativeDetailJsonLd({
+        schemaType,
+        title: meta.title,
+        description: meta.tldr || meta.venue || undefined,
+        date: meta.date,
+        venue: meta.venue,
+        video: meta.video,
+        path,
+        sectionPath: `/${sectionId}`,
+        sectionLabel: back.label,
+      }),
+    })
+  }, [
+    meta.title,
+    meta.tldr,
+    meta.venue,
+    meta.date,
+    meta.video,
+    meta.schemaType,
+    back.label,
+    back.url,
+  ])
 
   const embedSrc = toEmbedSrc(meta.video)
   const metaParts = [

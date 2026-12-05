@@ -5,6 +5,7 @@ import {
   formatPreviewMeta,
   isPreviewSection,
 } from '../lib/previewMeta'
+import { buildHomeJsonLd } from '../lib/jsonLd.ts'
 import { setPageMeta } from '../lib/pageMeta'
 import { SECTION_ICONS } from './SectionIcons'
 
@@ -50,6 +51,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       title: site.name,
       description: [site.headline, site.oneliner].filter(Boolean).join('. '),
       canonical: 'https://alesanchezr.com/',
+      jsonLd: buildHomeJsonLd({ site, me }),
     })
   }, [])
 

@@ -9,6 +9,11 @@ import {
   SITE_ORIGIN,
 } from './lib/routes.mjs'
 import { escapeHtml, firstNonEmpty, parseFrontmatter } from './lib/frontmatter.mjs'
+import {
+  buildJsonLdForRoute,
+  JSON_LD_SCRIPT_ID,
+  serializeJsonLd,
+} from '../src/lib/jsonLd.ts'
 
 const distDir = path.join(ROOT, 'dist')
 
@@ -318,7 +323,54 @@ function setTitle(html, title) {
   return html.replace('</head>', `    <title>${escapeHtml(title)}</title>\n  </head>`)
 }
 
-function buildPageHtml(template, route, bodyHtml) {
+function setJsonLd(html, graph) {
+  if (!graph) {
+    return html.replace(
+      new RegExp(
+        `<script[^>]*id=["']${JSON_LD_SCRIPT_ID}["'][^>]*>[\\s\\S]*?<\\/script>\\s*`,
+        'i'
+      ),
+      ''
+    )
+  }
+  const tag = `<script id="${JSON_LD_SCRIPT_ID}" type="application/ld+json">${serializeJsonLd(graph)}</script>`
+  const existing = new RegExp(
+    `<script[^>]*id=["']${JSON_LD_SCRIPT_ID}["'][^>]*>[\\s\\S]*?<\\/script>`,
+    'i'
+  )
+  if (existing.test(html)) {
+    return html.replace(existing, tag)
+  }
+  return html.replace('</head>', `    ${tag}\n  </head>`)
+}
+
+function detailAndPaperKind(ctx, route) {
+  const loaded = loadDetail(route)
+  let detail = loaded?.data ?? null
+  let paperKind = detail?.kind ?? null
+
+  if (route.sectionId === 'papers' || route.type === 'paper') {
+    const section = ctx.sections.find((s) => s.id === 'papers')
+    const indexItem = section?.items.find((i) => i.slug === route.slug)
+    paperKind = detail?.kind || indexItem?.data?.kind || null
+    if (detail && !detail.kind && paperKind) {
+      detail = { ...detail, kind: paperKind }
+    }
+  }
+
+  // Merge index fields that detail may omit (e.g. product kind)
+  if (detail && route.sectionId && route.slug) {
+    const section = ctx.sections.find((s) => s.id === route.sectionId)
+    const indexItem = section?.items.find((i) => i.slug === route.slug)
+    if (indexItem?.data) {
+      detail = { ...indexItem.data, ...detail }
+    }
+  }
+
+  return { detail, paperKind }
+}
+
+function buildPageHtml(template, route, bodyHtml, ctx = null) {
   const pageTitle =
     route.path === '/'
       ? route.title
@@ -370,6 +422,21 @@ function buildPageHtml(template, route, bodyHtml) {
     content: DEFAULT_IMAGE,
   })
 
+  if (ctx && route.type !== '404') {
+    const { detail, paperKind } = detailAndPaperKind(ctx, route)
+    const graph = buildJsonLdForRoute({
+      route,
+      site: ctx.site,
+      me: ctx.me,
+      sections: ctx.sections,
+      detail,
+      paperKind,
+    })
+    html = setJsonLd(html, graph)
+  } else if (route.type === '404') {
+    html = setJsonLd(html, null)
+  }
+
   if (!/<div id="app">[\s\S]*?<\/div>/i.test(html)) {
     throw new Error('dist/index.html missing #app container')
   }
@@ -398,7 +465,7 @@ function main() {
 
   for (const route of ctx.routes) {
     const body = renderBody(ctx, route)
-    const html = buildPageHtml(template, route, body)
+    const html = buildPageHtml(template, route, body, ctx)
     const outPath = outputPathForRoute(route.path)
     ensureDir(path.dirname(outPath))
     fs.writeFileSync(outPath, html)
@@ -419,7 +486,8 @@ function main() {
       canonical: `${SITE_ORIGIN}/404`,
       type: '404',
     },
-    `<main class="prerender not-found">${notFoundBody}</main>`
+    `<main class="prerender not-found">${notFoundBody}</main>`,
+    null
   )
   fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml)
 
