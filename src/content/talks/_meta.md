@@ -2,7 +2,7 @@
 label: talks
 hover: "Sometimes I go out and talk to a bunch of people using a mic"
 order:
-  - soflo-devcon-2025-vibe-coding
-  - vibe-coding-warm-up-party
-  - soflo-devcon-2022-junior-to-senior
+  - 4geeks-ai-jobs-build-it-2026
+  - hablemos-de-ia-mitos-2026
+  - build-ai-customer-support-agent-2026
 ---
