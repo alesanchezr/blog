@@ -195,9 +195,12 @@ jobs:
         if: steps.commit.outputs.changed == 'true'
         env:
           GATE_STATUS: ${{ steps.agent.outputs.status }}
+          # Pass title via env so quotes/$/` in issue titles cannot break shell quoting.
+          ISSUE_TITLE: ${{ github.event.issue.title }}
         run: |
           set -euo pipefail
           EXISTING="$(gh pr list --head "$BRANCH" --json number --jq '.[0].number // empty')"
+          TITLE="agent: #${ISSUE_NUMBER} ${ISSUE_TITLE}"
 
           CAL_FILE="agent-traces/calibration.json"
           CAL_RECOMMEND="false"
@@ -259,13 +262,13 @@ jobs:
             gh pr create \
               --base main \
               --head "$BRANCH" \
-              --title "agent: #${ISSUE_NUMBER} ${{ github.event.issue.title }}" \
+              --title "$TITLE" \
               --body "$BODY" \
               "${LABEL_ARGS[@]}" || \
             gh pr create \
               --base main \
               --head "$BRANCH" \
-              --title "agent: #${ISSUE_NUMBER} ${{ github.event.issue.title }}" \
+              --title "$TITLE" \
               --body "$BODY" \
               $( [ "$CAL_RECOMMEND" = "true" ] && echo --label calibrate )
           fi
