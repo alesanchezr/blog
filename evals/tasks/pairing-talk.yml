@@ -1,0 +1,24 @@
+id: pairing-talk
+type: add_entry
+instruction: |
+  Add a complete paired talk (index + detail) for:
+
+  - slug: eval-pairing-talk
+  - year: 2026
+  - title: Eval pairing talk
+  - venue: Eval Conference
+  - event: Eval Conference 2026
+  - reach: 60 min
+  - url: /talks/eval-pairing-talk
+
+  Duration-only reach is OK (no attendance known). Include minimal detail frontmatter
+  (title, venue, event, reach, back to /talks). No invented headcount.
+start: HEAD
+setup: |
+  rm -f src/content/talks/eval-pairing-talk.md public/content/talks/eval-pairing-talk.md
+expect_files:
+  - src/content/talks/eval-pairing-talk.md
+  - public/content/talks/eval-pairing-talk.md
+allowed_paths:
+  - src/content/talks/
+  - public/content/talks/

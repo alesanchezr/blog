@@ -420,3 +420,44 @@ main#main:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
+
+/* Evals report page */
+.evals-page {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.evals-page .detail-back a {
+  color: var(--muted);
+}
+
+.evals-summary,
+.evals-table-wrap,
+.evals-limits {
+  margin-top: 2rem;
+}
+
+.evals-note {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.evals-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.evals-table th,
+.evals-table td {
+  text-align: left;
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.evals-table th {
+  color: var(--muted);
+  font-weight: 500;
+}

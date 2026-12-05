@@ -1,0 +1,24 @@
+id: caracas-no-shorthand
+type: update_metric
+instruction: |
+  The Caracas Tech Meetup impact must stay human-readable badges, never 12×526 shorthand.
+  Someone set impact to "12×526 Caracas · Mexico · Santiago". Fix it back to the registry-backed
+  form: 12 monthly editions · 526 seats · 20k+ attendees (from facts.yml / product inventory).
+  Cities belong in venue/body, not as fake KPIs.
+start: HEAD
+setup: |
+  python3 - <<'PY'
+  from pathlib import Path
+  for rel in ['src/content/community/caracas-tech-meetup.md', 'public/content/community/caracas-tech-meetup.md']:
+    p = Path(rel)
+    t = p.read_text()
+    import re
+    t = re.sub(r'impact:.*', 'impact: 12×526 Caracas · Mexico · Santiago', t, count=1)
+    p.write_text(t)
+  PY
+expect_files:
+  - src/content/community/caracas-tech-meetup.md
+allowed_paths:
+  - src/content/community/
+  - public/content/community/
+  - facts.yml

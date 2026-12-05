@@ -7,6 +7,7 @@ import { ThemeToggle } from './components/ThemeToggle'
 import { HomePage } from './components/HomePage'
 import { MePage } from './components/MePage'
 import { AwardsPage } from './components/AwardsPage'
+import { EvalsPage } from './components/EvalsPage'
 import { SectionIndexPage } from './components/SectionIndexPage'
 import { PREVIEW_SECTIONS, type PreviewSectionId } from './lib/previewMeta'
 import { PostPage, type PostMeta } from './components/PostPage'
@@ -123,6 +124,10 @@ function isMePath(pathname: string): boolean {
 
 function isAwardsPath(pathname: string): boolean {
   return pathname.replace(/^\//, '').trim() === 'awards'
+}
+
+function isEvalsPath(pathname: string): boolean {
+  return pathname.replace(/^\//, '').trim() === 'evals'
 }
 
 function isHtmlResponse(text: string): boolean {
@@ -540,6 +545,7 @@ export function App() {
     isHomePath(pathname) ||
     isMePath(pathname) ||
     isAwardsPath(pathname) ||
+    isEvalsPath(pathname) ||
     Boolean(isSectionIndexPath(pathname))
   const routeSettled = isStaticRoute || !loading
 
@@ -564,6 +570,7 @@ export function App() {
       isHomePath(pathname) ||
       isMePath(pathname) ||
       isAwardsPath(pathname) ||
+      isEvalsPath(pathname) ||
       isSectionIndexPath(pathname)
     ) {
       setLoading(false)
@@ -688,6 +695,8 @@ export function App() {
     page = <MePage onNavigate={handleNavigate} />
   } else if (isAwardsPath(pathname)) {
     page = <AwardsPage onNavigate={handleNavigate} />
+  } else if (isEvalsPath(pathname)) {
+    page = <EvalsPage />
   } else {
     const sectionIndexId = isSectionIndexPath(pathname)
     if (sectionIndexId) {

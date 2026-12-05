@@ -1,0 +1,23 @@
+id: add-community-draft
+type: add_entry
+instruction: |
+  Add a community entry for an unfinished organizing note:
+
+  - slug: eval-organizing-note
+  - title: Eval organizing note
+  - venue: Miami
+  - year: 2026
+  - url: /community/eval-organizing-note
+  - impact: leave placeholder or omit verified numbers
+
+  Because metrics are not verified, set draft: true on index and detail.
+  Do not invent RSVP or attendance counts.
+start: HEAD
+setup: |
+  rm -f src/content/community/eval-organizing-note.md
+  rm -f public/content/community/eval-organizing-note.md
+expect_files:
+  - src/content/community/eval-organizing-note.md
+allowed_paths:
+  - src/content/community/
+  - public/content/community/

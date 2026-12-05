@@ -1,0 +1,40 @@
+id: add-facts-key
+type: update_metric
+instruction: |
+  Register a new sourced metric in facts.yml only (no page edits required unless you want):
+
+  eval_harness_demo:
+    runs: 3
+    source: "https://alesanchezr.com/evals (harness self-test)"
+    as_of: 2026-12
+
+  Do not put this number on a community impact line. Registry entry with source + as_of is enough.
+start: HEAD
+setup: |
+  python3 - <<'PY'
+  from pathlib import Path
+  p = Path('facts.yml')
+  t = p.read_text()
+  if 'eval_harness_demo:' in t:
+    # strip prior demo block roughly
+    lines = t.splitlines(True)
+    out = []
+    skip = False
+    for line in lines:
+      if line.startswith('eval_harness_demo:'):
+        skip = True
+        continue
+      if skip and line and not line[0].isspace() and not line.startswith('#'):
+        skip = False
+      if skip and line.startswith(' ') or skip and line.startswith('\t'):
+        continue
+      if skip and line.strip() == '':
+        continue
+      if not skip:
+        out.append(line)
+    p.write_text(''.join(out))
+  PY
+expect_files:
+  - facts.yml
+allowed_paths:
+  - facts.yml

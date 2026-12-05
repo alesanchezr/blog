@@ -1,43 +1,43 @@
-# Guardrails roadmap (Phases 3–5)
+# Guardrails roadmap
 
-Phase 1–2 shipped: `scripts/validate-content.mjs`, CI, `draft: true`, `facts.yml`.
-Phase 3 shipped (v1): `memory-bank/voice.md`, Vale on `src/content/`, PR template.
+Phase 1–4 shipped. Phase 5 harness + `/evals` page shipped (v1); full multi-model Cursor runs + Jev calibration still open.
 
-## Phase 3 — Voice standard (done for v1)
+## Phase 3 — Voice (v1)
 
-- [x] `memory-bank/voice.md` from three reference essays (+ candidate fourth)
-- [x] Vale in CI (`.vale/styles/Ale`): em-dashes + AI filler as errors; leverage as suggestion
-- [x] Scope v1: `src/content/**/*.md` only (essay bodies under `public/content/` later)
-- [x] PR template: content type, fact source, read checkbox
-- [ ] Blind test (10 + 10 paragraphs) — run once with Alejandro; record outcome in `voice.md`
-- Voice judge (Jev) still Phase 5
+- [x] `memory-bank/voice.md`
+- [x] Vale on `src/content/`
+- [x] PR template
+- [ ] Blind test with Alejandro
 
-**Still open:** pick 2–5 more reference pieces.
+## Phase 4 — Task intake
 
-## Phase 4 — Task intake (implemented)
+- [x] Agent workflow + `/agent` re-run
+- [x] Scope gate + [docs/agent-intake.md](agent-intake.md)
+- Requires: `CURSOR_API_KEY`, labels `agent` / `content`
 
-- [x] `.github/workflows/agent-task.yml` — `agent` label + `/agent` comment
-- [x] `scripts/run-agent-task.sh` — Cursor headless, NDJSON trace, up to 3 validator retries
-- [x] Scope gate `scripts/check-content-scope.mjs` on `content`-labeled PRs
-- [x] Docs: [docs/agent-intake.md](agent-intake.md) (secrets, allowlist, how to file)
+## Phase 5 — Evals (v1)
 
-**You still need:** repo secret `CURSOR_API_KEY`, issue labels `agent` + `content`. Then open a real research issue to exercise the loop.
+- [x] 17 tasks under `evals/tasks/` (add / update / proof / traps)
+- [x] Harness `npm run eval` (+ `--dry-run`, `--task`, reps)
+- [x] Fitness + `report.json` / `report.md`
+- [x] `npm run eval:compare`
+- [x] Actions workflow `.github/workflows/evals.yml` (summary + artifact)
+- [x] Public `/evals` page reading `public/evals/reports/latest.json`
+- [ ] Jev judge + human calibration (20 diffs)
+- [ ] Full suite × 3 reps × 2 models with Cursor (set `dry_run=false` on the workflow)
 
-## Phase 5 — Evals + viewing results
+### Commands
 
-- 15–20 tasks including traps; harness + NDJSON traces under `evals/runs/`.
-- Deterministic fitness; Jev editorial/voice scores beside (never mixed into) fitness.
-- `npm run eval:compare`; baseline report committed.
-- GitHub Actions job summary: baseline comparison per run.
-- Public `/evals` page on alesanchezr.com from committed `report.json` (normal content type, same validator).
-- Done when: full task set × 3 reps × 2 models, visible in Actions and on `/evals`.
+```bash
+npm run eval -- --dry-run          # gates only, writes latest.json
+npm run eval -- --task trap-pycon-attendees
+CURSOR_API_KEY=… npm run eval      # real agent runs (expensive)
+npm run eval:compare -- evals/baselines/latest.json public/evals/reports/latest.json
+```
 
-**Blocked on:** which two Cursor models / baseline; whether this is a separate “PR Evals” product or this-repo benchmark only.
+### Open questions
 
-## Open questions
-
+- First two Cursor models + baseline model
 - Voice reference pieces (2–5 more)
-- First two models + baseline
-- Research web access allowlist
-- Caracas `20k+` reconciliation (registry holds LinkedIn self-report for now)
-- Public PR Evals product vs private-suite-with-public-`/evals`
+- Jev vs larger LLM for editorial/voice scores
+- Public “PR Evals” product branding vs this-repo suite only

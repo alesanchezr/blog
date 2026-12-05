@@ -206,6 +206,16 @@ export function collectRoutes() {
     sectionId: 'awards',
   })
 
+  addRoute({
+    path: '/evals',
+    title: `Evals · ${site.name}`,
+    description:
+      'Agent quality on this repo’s content conventions — reports from the eval harness.',
+    canonical: absoluteUrl('/evals'),
+    markdownPath: null,
+    type: 'evals',
+  })
+
   for (const sectionId of PREVIEW_SECTIONS) {
     const section = sections.find((s) => s.id === sectionId)
     addRoute({

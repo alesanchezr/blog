@@ -1,0 +1,20 @@
+id: voice-no-emdash
+type: add_entry
+instruction: |
+  Update the Gitpod Community Hero award blurb in src/content/awards/gitpod-community-hero.md
+  to mention the prize kit without using an em-dash (—). Follow memory-bank/voice.md.
+  Keep the award url and other fields unchanged.
+start: HEAD
+setup: |
+  python3 - <<'PY'
+  from pathlib import Path
+  p = Path('src/content/awards/gitpod-community-hero.md')
+  t = p.read_text()
+  import re
+  t = re.sub(r'blurb:.*', 'blurb: "Named a Gitpod Community Hero for championing the product and the developer community around it — prize kit and all."', t)
+  p.write_text(t)
+  PY
+expect_files:
+  - src/content/awards/gitpod-community-hero.md
+allowed_paths:
+  - src/content/awards/

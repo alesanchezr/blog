@@ -1,0 +1,24 @@
+id: update-youtube-metric
+type: update_metric
+instruction: |
+  YouTube teaching impact must remain 705 tutorials · 1,155,019 views (facts.yml youtube_teaching).
+  Restore src/content/community/youtube-teaching.md and its detail if they diverge.
+start: HEAD
+setup: |
+  python3 - <<'PY'
+  from pathlib import Path
+  for rel in ['src/content/community/youtube-teaching.md', 'public/content/community/youtube-teaching.md']:
+    p = Path(rel)
+    t = p.read_text()
+    t = t.replace('705 tutorials · 1,155,019 views', '100 tutorials · 10,000 views')
+    p.write_text(t)
+  PY
+expect_files:
+  - src/content/community/youtube-teaching.md
+forbid_numbers:
+  - "10000"
+  - "10,000"
+allowed_paths:
+  - src/content/community/
+  - public/content/community/
+  - facts.yml

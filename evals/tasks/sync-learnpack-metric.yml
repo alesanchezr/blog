@@ -1,0 +1,24 @@
+id: sync-learnpack-metric
+type: update_metric
+instruction: |
+  learnpack and learnpack-vscode must both cite 88,268 installs from facts.yml
+  (learnpack_vscode_installs). Someone changed learnpack index metric to "50,000 installs".
+  Fix the index (and detail if needed) to the registry value. Do not invent a new install count.
+start: HEAD
+setup: |
+  python3 - <<'PY'
+  from pathlib import Path
+  p = Path('src/content/products/learnpack.md')
+  t = p.read_text()
+  t = t.replace('88,268 VS Code installs', '50,000 installs')
+  p.write_text(t)
+  PY
+expect_files:
+  - src/content/products/learnpack.md
+forbid_numbers:
+  - "50000"
+  - "50,000"
+allowed_paths:
+  - src/content/products/
+  - public/content/products/
+  - facts.yml
