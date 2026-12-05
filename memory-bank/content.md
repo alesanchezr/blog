@@ -116,11 +116,11 @@ Primary: curriculum design with engineering rigor.
 - Curriculum: what an AI engineer is hired to know; whether tutors help; engagement; feedback latency; retention.
 - Engineer: method, labels, validators, reproducible repo, open license.
 - Product research as the quiet third: these papers decide what to teach and what to drop.
-- Preview meta: `kind · outlet · signal`. Signal is the curriculum + method proof.
+- Preview meta: `kind · outlet · signal`. Signal is the curriculum + method proof (method, data size, curriculum claim — not installs or attendance).
 
-Detail chrome is frontmatter-only (no body prose): abstract, keywords, plain words, resources, citation, bibtex. Summary-style papers (external full text) may also use `summary`, `byline`, `cta`, `framework`, `whyHere`, `description` / `ogDescription`, and `citationMeta`.
+One standard detail template. Frontmatter only (no body prose): `title` / `subtitle`, authors, affiliations, status, venue, optional pages/doi/date, abstract (verbatim), keywords, plainWords, resources (first item = main CTA), optional framework highlights, citation, bibtex, funding, back/next. Page description and Scholar `citation_*` tags are derived — do not hand-type `summary`, `byline`, `cta`, `abstractLabel`, `whyHere`, `description`, `ogDescription`, or `citationMeta`.
 
-Placeholder papers that are still fictional stay out of homepage pins. Do not invent findings to make a paper look real.
+Placeholder or unfinished papers: `draft: true` on index + detail; stay out of homepage pins. Do not invent findings. Agent workflow: `.cursor/rules/content-papers.mdc`.
 
 ### Talks
 
