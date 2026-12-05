@@ -163,6 +163,11 @@ type TalkFrontmatter = {
   date?: string
   minutes?: number | string
   stage?: string
+  /** Community list KPI — must match src/content/community/{slug}.md */
+  impact?: string
+  /** Talks list KPI parts — must match src/content/talks/{slug}.md */
+  event?: string
+  reach?: string
   video?: string
   videoCaption?: string
   image?: string
@@ -243,6 +248,9 @@ type ProductLinkFrontmatter = {
 type ProductFrontmatter = {
   title?: string
   tagline?: string
+  /** List KPI parts — must match src/content/products/{slug}.md */
+  kind?: string
+  metric?: string
   since?: string | number
   version?: string
   license?: string
@@ -309,6 +317,9 @@ function toTalkMeta(data: TalkFrontmatter, fallbackTitle: string): TalkMeta {
   const videoCaption =
     data.videoCaption ??
     ([venue.split(',')[0]?.trim(), stage].filter(Boolean).join(' · ') || undefined)
+  const impact = data.impact?.trim()
+  // Community: full impact. Talks: reach only (event lives in title/venue).
+  const kpi = impact || data.reach?.trim() || data.event?.trim() || undefined
 
   return {
     title: data.title ?? fallbackTitle,
@@ -316,6 +327,7 @@ function toTalkMeta(data: TalkFrontmatter, fallbackTitle: string): TalkMeta {
     date: data.date ?? '',
     minutes: Number(data.minutes) || 0,
     stage,
+    kpi,
     video: data.video,
     videoCaption,
     image: data.image?.trim() || undefined,
@@ -459,9 +471,13 @@ function toProductMeta(data: ProductFrontmatter, fallbackTitle: string): Product
         }))
     : []
 
+  // Detail header: metric only (list still shows kind · metric).
+  const kpi = data.metric?.trim() || undefined
+
   return {
     title: data.title ?? fallbackTitle,
     tagline: data.tagline,
+    kpi,
     since: data.since != null ? String(data.since) : undefined,
     version: data.version,
     license: data.license,

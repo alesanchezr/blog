@@ -1,5 +1,7 @@
 ---
 title: How To Make Your Site Fast For Your Users And SEO
+reach: 13 min
+event: WordCamp Miami 2018
 venue: WordCamp Miami 2018 · FIU School of Business
 date: March 17, 2018
 minutes: 13

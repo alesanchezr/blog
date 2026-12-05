@@ -1,5 +1,7 @@
 ---
 title: React.js workshop
+reach: 700+ attendees
+event: ShellHacks 2018
 venue: ShellHacks 2018 · FIU PG-6 Tech Station, Miami
 date: September 2018
 minutes: 0

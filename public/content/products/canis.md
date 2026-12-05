@@ -1,5 +1,7 @@
 ---
 title: Canis and Slim Canis
+metric: discontinued 2010–2017
+kind: framework
 tagline: A PHP MVC framework from 2010 — historical, discontinued
 since: 2010
 license: discontinued

@@ -1,5 +1,7 @@
 ---
 title: Workshop | Intro to Python
+reach: 42 min
+event: South Florida Tech Hub Lunch & Learn
 venue: South Florida Tech Hub Lunch & Learn
 date: March 2021
 minutes: 42

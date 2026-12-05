@@ -1,5 +1,7 @@
 ---
 title: LearnPack for VS Code
+metric: 88,268 installs
+kind: vscode
 tagline: Interactive tutorials inside the editor students already use
 license: free
 downloads: 88,268 installs

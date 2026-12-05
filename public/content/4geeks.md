@@ -1,9 +1,12 @@
 # 4Geeks
 
-[4Geeks](https://4geeks.com) is an **AI residency**. You come in. You rebuild yourself. You leave AI-first and ready to win in the world.
+[4geeks.com](https://4geeks.com) is a **SaaS learning platform** in production — programs, live classes, and an LMS that institutions and enterprises actually run on. Product write-up: [4geeks.com Learning Management System](/products/4geeks-lms).
 
-Award-winning programs and top-tier partnerships back the residency; graduates and companies keep coming back with strong testimonials.
-Trusted by leading employers and institutions worldwide.
+**Scale (inventory):** **60,000 learners** · **2,000** monthly active enterprise seats · used by **6 universities** · official training platform for the **Bahamas government** (citizens).
+
+It is also an **AI residency**. You come in. You rebuild yourself. You leave AI-first and ready to win in the world.
+
+Award-winning programs and top-tier partnerships back the residency; graduates and companies keep coming back with strong testimonials. Trusted by leading employers and institutions worldwide.
 
 - **You come:** From any background—you don’t need to already be technical. You show up with the intention to change how you work and think.
 

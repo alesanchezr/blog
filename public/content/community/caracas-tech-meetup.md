@@ -1,5 +1,6 @@
 ---
 title: Caracas Tech Meetup
+impact: "12×526 Caracas · Mexico · Santiago · 20k+ series"
 venue: Caracas → LATAM chapters
 date: 2013–2014 · twelve monthly editions in Caracas
 minutes: 1
@@ -39,4 +40,4 @@ I don’t have clean per-city attendance tables published for those chapters —
 
 ## The series number
 
-On LinkedIn I’ve called the whole thing **The Tech Meeting**: a major LATAM tech event with **20,000+ attendees**. That figure is the aggregate across the series (Caracas flagship plus the chapters), not a single night. For later academy-era meetups and workshops under my supervision — a broader program than Tech Meetup alone — see [4Geeks community events](/community/4geeks-community-events) (**21,000+ RSVPs**, **3,400 attendees**).
+On LinkedIn I’ve called the whole thing **The Tech Meeting**: a major LATAM tech event with **20,000+ attendees**. That figure is the aggregate across the series (Caracas flagship plus the chapters), not a single night. For later academy-era meetups and workshops under my supervision — a broader program than Tech Meetup alone — see [4Geeks community events](/community/4geeks-community-events) (**277 events**, **18,530+ RSVPs**, **4,134+ check-ins**).

@@ -426,7 +426,7 @@ footer a { color: var(--muted); padding: 14px 0; }
     </p>
   </div>
   <h1 class="awards-heading">Awards</h1>
-  <p class="awards-intro">Six times a jury agreed with me. I keep the list short so it stays believable.</p>
+  <p class="awards-intro">Seven recognitions that track curriculum, product, and the developer rooms I helped build.</p>
   <section class="awards-grid" id="awards-list" aria-label="Awards"></section>
   <footer class="awards-footer">
     <a href="mailto:[YOUR EMAIL]">email</a>
@@ -469,11 +469,11 @@ const DATA = {
     ['2024', 'Your enemies while learning to code', 'Code sets you free · Episode 1', '/podcasts/your-enemies-while-learning-to-code']
   ],
   talks: [
-    ['2025', 'AI Unleashed: Build, Design, and Ship in Half an Hour with Vibe Coding', 'SoFlo DevCon 2025 · NSU Davie · Room 3032', '/talks/soflo-devcon-2025-vibe-coding'],
+    ['2025', 'AI Unleashed: Build, Design, and Ship in Half an Hour with Vibe Coding', 'SoFlo DevCon 2025 · 1,000+ attendees', '/talks/soflo-devcon-2025-vibe-coding'],
     ['2025', 'Vibe Coding with AI Warm-up Party', '4Geeks + Windsurf · 567 attendees', '/talks/vibe-coding-warm-up-party'],
     ['2024', 'Co-founder Explains Philosophy & Approach', '4Geeks Academy', '/talks/4geeks-philosophy-interview'],
     ['2024', 'Skills de un programador para los próximos 10 años', 'Blindma1den Hack & Code, Spain', '/talks/blindma1den-hack-and-code-2024'],
-    ['2022', 'From Junior to Senior', 'SoFloDevCon, Fort Lauderdale', '/talks/soflo-devcon-2022-junior-to-senior'],
+    ['2022', 'From Junior to Senior', 'SoFloDevCon · 1,000+ attendees', '/talks/soflo-devcon-2022-junior-to-senior'],
     ['2021', 'Data Science Salon panel', 'Miami ML/AI Meetup Week', '/talks/data-science-salon-panel-2021'],
     ['2021', 'Las 10 cosas que quisiera que me hubieran dicho cuando estaba aprendiendo', 'GeekCon 2021', '/talks/geekcon-2021'],
     ['2021', 'Tips para una buena entrevista', 'GeekCon 2021 · online', '/talks/geekcon-2021-entrevista'],
@@ -484,11 +484,13 @@ const DATA = {
     ['2013', 'Ser developer', 'JOINCIC 2013 · UCAB, Caracas', '/talks/joincic-2013-ser-developer']
   ],
   community: [
-    ['2026', 'eMerge Miami hackathon', 'Co-organizing next edition', '/community/emerge-miami-hackathon'],
-    ['', '4Geeks community events', '21,000+ RSVPs · 3,400 attendees', '/community/4geeks-community-events'],
+    ['2026', 'eMerge Miami hackathon', 'Volunteer every edition · co-organizing next', '/community/emerge-miami-hackathon'],
+    ['', '4Geeks community events', '277 events · 18,530+ RSVPs · 4,134+ check-ins', '/community/4geeks-community-events'],
     ['2013', 'Caracas Tech Meetup', 'Caracas → LATAM · 12×526 · 20k+ series', '/community/caracas-tech-meetup'],
-    ['', 'Windsurf Miami meetup', 'Windsurf community representative', '/community/windsurf-miami-meetup'],
-    ['', 'YouTube teaching', 'Some tutorials · including a few of the top ones', '/community/youtube-teaching']
+    ['2025', 'Windsurf Miami meetup', '567 attendees · 576+ RSVPs', '/community/windsurf-miami-meetup'],
+    ['', 'YouTube teaching', '705 tutorials · 1,155,019 views', '/community/youtube-teaching'],
+    ['2020', 'Starter repos to increase tech adoption', '16 templates · 2,768 stars · 14,766 forks', '/community/templates-boilerplates'],
+    ['2020', 'Free interactive coding tutorials', '35 tutorials · 4,773 stars · 17,412 forks', '/community/interactive-coding-tutorials']
   ],
   // Awards row shape: [year, title, venue, url, blurb]
   awards: [
@@ -516,9 +518,9 @@ const HOVER = {};
 Object.keys(DATA).forEach((id) => {
   HOVER[id] = id + ' · [n] · [one candid line about my ' + id + ']';
 });
-HOVER.awards = 'awards · 6 · Six times a jury agreed with me. I keep the list short so it stays believable.';
+HOVER.awards = 'awards · 7 · Seven recognitions that track curriculum, product, and the developer rooms I helped build.';
 HOVER.talks = 'talks · 13 · Stages, panels, and workshops — recorded when we can.';
-HOVER.community = 'community · 5 · Meetups, hackathons, and the rooms I filled.';
+HOVER.community = 'community · 7 · Meetups, hackathons, open tutorials, and the rooms I filled.';
 
 const buttons = document.querySelectorAll('.ico');
 const list = document.getElementById('list');

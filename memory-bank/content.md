@@ -94,7 +94,9 @@ Primary: engineer + product. Curriculum only when the product is a learning syst
 - Curriculum: practice runtime (lessons, quizzes, auto-grade, tutor) on LearnPack-class products.
 - Preview meta: `kind · metric`. Kind is engineering shape; metric is the product brag. Cite only brief-backed numbers from [product.md](product.md).
 
-Detail keys: `title`, `tagline`, optional `since` / `version` / `license` / `downloads`, `why`, `install` when relevant, `links[]`, `back`, `next`.
+**Dual-file KPI:** when `metric` exists, put the same `kind` and `metric` on the detail frontmatter (`public/content/products/{slug}.md`). List preview is `kind · metric`; detail header shows **`metric` only** as badge(s) (split on ` · `). Keep `downloads` aligned with `metric` when they express the same install figure.
+
+Detail keys: `title`, `tagline`, `kind`, `metric` (when available), optional `since` / `version` / `license` / `downloads`, `why`, `install` when relevant, `links[]`, `back`, `next`.
 
 ### Writing
 
@@ -131,6 +133,8 @@ Primary: DevRel. A room invited him; he held it; he taught a hard idea live. The
 
 Preview meta: `event · reach`. Event is the DevRel proof. Reach should be audience when known (`567 attendees`), not duration alone. Duration is logistics.
 
+**Dual-file KPI:** put the same `event` and `reach` on the detail frontmatter (`public/content/talks/{slug}.md`). List preview is `event · reach`; detail header shows **`reach` only** as badge(s) (split on ` · `). Strings must match the index character-for-character.
+
 Workshops stay in talks when he is the instructor on a stage. Recurring organizing stays in Community.
 
 Talks and community facts must match the appearances inventory in [product.md](product.md).
@@ -144,6 +148,8 @@ Primary: DevRel, unapologetic about people.
 - Series scale with honest bounds. Do not conflate Caracas Tech Meetup / The Tech Meeting with today’s unrelated `ccstechmeetup.com`.
 - YouTube teaching lives here as a public classroom (distribution), not a keynote.
 - Preview meta: `impact` only. Prefer people + ritual (`12×526 Caracas · Mexico · Santiago · 20k+ series`) over generic labels.
+
+**Dual-file KPI:** copy the same `impact` onto the detail frontmatter (`public/content/community/{slug}.md`). The detail header shows that string as badge(s) (split on ` · `). Do not invent a separate `kpis:` schema.
 
 Curriculum design of tutorial series is argued on Products and Writing, then linked.
 
@@ -183,15 +189,15 @@ Primary: third-party check, mostly curriculum and product.
 
 Shared: `year`, `title`, `venue`, `url`.
 
-| Type | Extra preview keys |
-|------|--------------------|
-| Products | `kind`, `metric` |
-| Writing | `topics`, `minutes`, `date` |
-| Papers | `kind`, `outlet`, `signal` |
-| Talks | `event`, `reach` |
-| Podcasts | `role`, `show`, `episode`, `minutes` |
-| Community | `impact` |
-| Awards | `blurb` (and announcement `url`) |
+| Type | Extra preview keys | Also on detail (must match) |
+|------|--------------------|-----------------------------|
+| Products | `kind`, `metric` | `kind`, `metric` (header when metric set) |
+| Writing | `topics`, `minutes`, `date` | — |
+| Papers | `kind`, `outlet`, `signal` | — |
+| Talks | `event`, `reach` | `event`, `reach` |
+| Podcasts | `role`, `show`, `episode`, `minutes` | — |
+| Community | `impact` | `impact` |
+| Awards | `blurb` (and announcement `url`) | — |
 
 Section chrome in `_meta.md`: `label`, `hover`, optional `intro`, optional `order: [slug…]`.
 

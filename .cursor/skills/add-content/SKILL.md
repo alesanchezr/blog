@@ -14,9 +14,11 @@ Read [memory-bank/content.md](../../../memory-bank/content.md) and the matching 
 - [ ] Index card in src/content/{type}/{slug}.md
 - [ ] Detail page in the paired public folder (skip for awards, Me, link-only writing)
 - [ ] Required index preview keys for that type
+- [ ] KPI sync on detail (same strings as index — see below)
 - [ ] _meta.md order if the item should pin on the homepage
 - [ ] Assets under public/ (talks decks/photos, product PDFs, Me photo)
 - [ ] Talks/community: update appearances inventory in memory-bank/product.md
+- [ ] Product metrics: update product.md when inventing or changing a brief-backed number
 - [ ] Metrics match product.md; no invented facts
 - [ ] npm run build
 ```
@@ -51,6 +53,18 @@ Shared: `year`, `title`, `venue`, `url`.
 - awards: `blurb`
 
 `url` is the in-site path (`/posts/{slug}`, `/talks/{slug}`, …) unless the row is link-only.
+
+## Detail KPI sync (list meta on the entry header)
+
+Copy the list KPI fields onto the detail frontmatter. Detail pages render them as **badges** (split on ` · `). Strings must match the index character-for-character. No separate `kpis:` schema.
+
+| Type | Detail fields | Header badges |
+|------|---------------|---------------|
+| community | `impact` | full `impact`, split on ` · ` |
+| talks | `event`, `reach` | `reach` only |
+| products | `kind`, `metric` (when metric exists) | `metric` only |
+
+Products without a real metric omit the header KPI. Cite only brief-backed numbers from `memory-bank/product.md`.
 
 ## After adding
 

@@ -1,6 +1,6 @@
 ---
 title: YouTube teaching
-venue: Some tutorials · including a few of the top ones
+venue: 705 tutorials · 1,155,019 views
 url: /community/youtube-teaching
-impact: tutorials · teaching library
+impact: 705 tutorials · 1,155,019 views
 ---

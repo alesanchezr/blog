@@ -1,5 +1,7 @@
 ---
 title: Data Science Salon panel
+reach: 145 min
+event: Miami ML/AI Meetup Week
 venue: Miami ML/AI Meetup Week
 date: September 2021
 minutes: 145

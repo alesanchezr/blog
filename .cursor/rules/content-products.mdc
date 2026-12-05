@@ -12,11 +12,12 @@ Primary sell: engineer + product. Curriculum only when the product is a learning
 
 Index `src/content/products/`: `year`, `title`, `venue`, `url`, `kind`, `metric`. Preview: `kind · metric`. Kind is engineering shape; metric is the product brag.
 
-Detail `public/content/products/`: `title`, `tagline`, optional `since` / `version` / `license` / `downloads`, `why`, `install` when it ships, `links[]`, `back`, `next`.
+Detail `public/content/products/`: `title`, `tagline`, `kind`, `metric` when available, optional `since` / `version` / `license` / `downloads`, `why`, `install` when it ships, `links[]`, `back`, `next`.
+
+**KPI sync (required when `metric` exists):** copy the same `kind` and `metric` onto the detail frontmatter. List preview is `kind · metric`; detail header shows **`metric` only** as badge(s), splitting on ` · `. Index and detail must match character-for-character. Keep `downloads` aligned with `metric` when they express the same install figure. Cite only brief-backed metrics from `memory-bank/product.md`.
 
 - Say who it is for, the tradeoff, lifecycle (active / discontinued / in design / personal use)
 - Architecture, source, and where it runs belong here
 - Meetup attendance and stage invitations belong on community / talks — link them
-- Cite only brief-backed metrics from `memory-bank/product.md`
 - New product files go here, not in `tools/`
 - `url` is `/products/{slug}`

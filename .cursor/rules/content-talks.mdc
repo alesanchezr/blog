@@ -12,7 +12,9 @@ Primary sell: DevRel. A room invited him, he held it, he taught a hard idea live
 
 Index `src/content/talks/`: `year`, `title`, `venue`, `url`, `event`, `reach`. Preview: `event · reach`. Reach is audience when known (`567 attendees`), not minutes alone.
 
-Detail `public/content/talks/`: `title`, `venue`, `date`, `minutes`, `stage`, `video` or image/deck, `tldr`, optional `tutorials[]`, `resources`, `back`, `next`.
+Detail `public/content/talks/`: `title`, `venue`, `date`, `minutes`, `stage`, `event`, `reach`, `video` or image/deck, `tldr`, optional `tutorials[]`, `resources`, `back`, `next`.
+
+**KPI sync (required):** copy the same `event` and `reach` onto the detail frontmatter. List preview is `event · reach`; detail header shows **`reach` only** as badge(s), splitting on ` · `. Strings must match the index character-for-character. Do not invent attendance.
 
 - Stage, panel, and workshop appearances only
 - Recurring organizing belongs in `community/`

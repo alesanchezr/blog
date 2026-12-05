@@ -13,6 +13,8 @@ export type ProductLink = {
 export type ProductMeta = {
   title: string
   tagline?: string
+  /** Detail header: product `metric`, split on · into badges. */
+  kpi?: string
   since?: string
   version?: string
   license?: string
@@ -34,6 +36,13 @@ type ProductPageProps = {
   meta: ProductMeta
   html: string
   onNavigate: (path: string) => void
+}
+
+function kpiBadges(kpi: string): string[] {
+  return kpi
+    .split(/\s*·\s*/)
+    .map((part) => part.trim())
+    .filter(Boolean)
 }
 
 export function ProductPage({ meta, html, onNavigate }: ProductPageProps) {
@@ -74,6 +83,16 @@ export function ProductPage({ meta, html, onNavigate }: ProductPageProps) {
       </a>
 
       <h1 class="product__title">{meta.title}</h1>
+
+      {meta.kpi ? (
+        <ul class="kpi-badges" aria-label="Key metrics">
+          {kpiBadges(meta.kpi).map((part) => (
+            <li key={part} class="kpi-badge">
+              {part}
+            </li>
+          ))}
+        </ul>
+      ) : null}
 
       {meta.tagline ? <p class="product__tagline">{meta.tagline}</p> : null}
 

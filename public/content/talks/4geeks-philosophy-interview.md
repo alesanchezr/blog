@@ -1,5 +1,7 @@
 ---
 title: Co-founder Explains Philosophy & Approach
+reach: 33 min
+event: 4Geeks Academy
 venue: 4Geeks Academy
 date: April 2024
 minutes: 33

@@ -4,5 +4,5 @@ title: LearnPack for VS Code
 venue: vs code
 url: /products/learnpack-vscode
 kind: vscode
-metric: LearnPack extension
+metric: 88,268 installs
 ---

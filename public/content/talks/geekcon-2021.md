@@ -1,5 +1,7 @@
 ---
 title: Las 10 cosas que quisiera que me hubieran dicho cuando estaba aprendiendo
+reach: talk
+event: GeekCon 2021
 venue: GeekCon 2021
 date: May 2021
 minutes: 0

@@ -1,5 +1,7 @@
 ---
 title: LearnPack
+metric: 88,268 VS Code installs
+kind: cli
 tagline: Turn any topic into interactive learning packages with AI — lessons, quizzes, tutor, export
 license: open source
 downloads: 88,268 VS Code installs
@@ -11,12 +13,20 @@ back:
 links:
   - kind: web
     label: learnpack.co
-    meta: create a course from a short brief
+    meta: live product
     url: https://learnpack.co
-  - kind: web
-    label: Product page
-    meta: 4Geeks Academy
-    url: https://4geeksacademy.com/en/learnpack
+  - kind: docs
+    label: Documentation
+    meta: docs.learnpack.co
+    url: https://docs.learnpack.co/
+  - kind: video
+    label: What is LearnPack
+    meta: product walkthrough
+    url: https://www.youtube.com/watch?v=noKAD-d_z3c&t=91s
+  - kind: video
+    label: Create courses with LearnPack
+    meta: authoring walkthrough
+    url: https://www.youtube.com/watch?v=dBjKIashs4Y
   - kind: github
     label: Source code
     meta: learnpack/learnpack
@@ -34,7 +44,7 @@ LearnPack turns a topic, brief, or document into an interactive learning package
 
 It started as an open-source runtime for interactive, auto-graded exercises (a repo with `learn.json`, step folders, instant tests) and still runs in the browser, VS Code, Gitpod, and Codespaces. Coding tutorials are one strong use case, not the ceiling: the same engine serves corporate training, multilingual courses, and any subject you can describe.
 
-Today the product surface is [learnpack.co](https://learnpack.co): generate a course from a short brief, then chat with Rigobot to add examples, exercises, translations, or last-mile edits before publishing. Rigobot also mentors learners in context without handing over the answer.
+Today the product lives at [learnpack.co](https://learnpack.co) with docs at [docs.learnpack.co](https://docs.learnpack.co/): generate a course from a short brief, then chat with Rigobot to add examples, exercises, translations, or last-mile edits before publishing. Rigobot also mentors learners in context without handing over the answer. Two short walkthroughs cover [what LearnPack is](https://www.youtube.com/watch?v=noKAD-d_z3c&t=91s) and [how to create courses](https://www.youtube.com/watch?v=dBjKIashs4Y).
 
 **Who it is for.** Teams and teachers who need interactive training without a months-long authoring cycle. Learners who want practice and a tutor, not a video dump. Companies that already use it behind 4Geeks training (and the upcoming LearnPack v2).
 

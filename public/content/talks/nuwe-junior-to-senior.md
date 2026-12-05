@@ -1,5 +1,7 @@
 ---
 title: De programador junior a senior
+reach: 41 min
+event: Nuwe
 venue: Nuwe
 date: June 2021
 minutes: 41

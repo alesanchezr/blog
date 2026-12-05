@@ -1,6 +1,7 @@
 ---
+year: 2025
 title: Windsurf Miami meetup
-venue: Windsurf community representative
+venue: Vibe Coding warm-up · Windsurf community
 url: /community/windsurf-miami-meetup
-impact: Windsurf community representative
+impact: 567 attendees · 576+ RSVPs
 ---

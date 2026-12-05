@@ -12,7 +12,7 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
   const items = section?.items ?? []
   const intro =
     section?.intro ??
-    'Six times a jury agreed with me. I keep the list short so it stays believable.'
+    'Seven recognitions that track curriculum, product, and the developer rooms I helped build.'
 
   useEffect(() => {
     setPageMeta({

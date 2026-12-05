@@ -1,5 +1,7 @@
 ---
 title: Caxton
+metric: 3× organic growth · 990 agent edits · 100% automated
+kind: cms
 tagline: A CMS designed to be operated by AI agents
 since: 2026
 why: A small team should run a large bilingual site around the clock without losing control.
@@ -33,4 +35,4 @@ Caxton manages full sites — pages, blog, landings, products, SEO, translations
 
 **Who it is for.** Teams that want agents to do repetitive site work while humans set rules and judge outcomes. Any MCP client (Claude, Grok, and similar) can operate the site without `AGENT.md` files or custom orchestration frameworks.
 
-**Impact.** In five days, agents on its MCP server closed 229 verified production fixes, with activity in 23 of 24 hours and a 4.4% reopen rate. It runs [4geeks.com](https://4geeks.com) and [learning.mdc.edu](https://learning.mdc.edu) (Miami Dade College Continuing Education).
+**Impact.** **100%** of production CMS edits ship through agents — no one clicking around the CMS. From mid-September through December 1, 2026 they filed **1,891** proposals and landed **990** page edits (1,425 approvals; 468 validation issues resolved in the last 60 days; 63 reopens). Organic traffic **tripled**; PageSpeed went **35→96**. The September five-day cold-start run closed **229** verified fixes at a **4.4%** reopen rate. It runs [4geeks.com](https://4geeks.com) and [learning.mdc.edu](https://learning.mdc.edu) (Miami Dade College Continuing Education). Case study: [How AI agents shipped 990 edits](/posts/how-ai-agents-shipped-990-edits-through-one-mcp-server).

@@ -1,5 +1,7 @@
 ---
 title: Vibe Coding with AI Warm-up Party
+reach: "567 attendees · 62 min"
+event: 4Geeks + Windsurf
 venue: 4Geeks Academy · bilingual livestream
 date: May 2025
 minutes: 62

@@ -1,6 +1,6 @@
 ---
 title: 4Geeks community events
-venue: 21,000+ RSVPs · 3,400 attendees
+venue: 277 events · 18,530+ RSVPs · 4,134+ check-ins
 url: /community/4geeks-community-events
-impact: 21k+ RSVPs · 3.4k attendees
+impact: 277 events · 18,530+ RSVPs · 4,134+ check-ins
 ---

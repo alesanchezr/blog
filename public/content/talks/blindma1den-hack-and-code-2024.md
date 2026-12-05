@@ -1,5 +1,7 @@
 ---
 title: Skills de un programador para los próximos 10 años
+reach: 69 min
+event: Blindma1den Hack & Code 2024, Spain
 venue: Blindma1den Hack & Code 2024, Spain
 date: October 2024
 minutes: 69

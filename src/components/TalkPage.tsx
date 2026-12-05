@@ -25,6 +25,8 @@ export type TalkMeta = {
   date: string
   minutes: number
   stage?: string
+  /** Detail header: community `impact` or talks `reach`, split on · into badges. */
+  kpi?: string
   video?: string
   videoCaption?: string
   image?: string
@@ -46,6 +48,13 @@ type TalkPageProps = {
   meta: TalkMeta
   html: string
   onNavigate: (path: string) => void
+}
+
+function kpiBadges(kpi: string): string[] {
+  return kpi
+    .split(/\s*·\s*/)
+    .map((part) => part.trim())
+    .filter(Boolean)
 }
 
 export function TalkPage({ meta, html, onNavigate }: TalkPageProps) {
@@ -86,6 +95,16 @@ export function TalkPage({ meta, html, onNavigate }: TalkPageProps) {
       </a>
 
       <h1 class="talk__title">{meta.title}</h1>
+
+      {meta.kpi ? (
+        <ul class="kpi-badges" aria-label="Key metrics">
+          {kpiBadges(meta.kpi).map((part) => (
+            <li key={part} class="kpi-badge">
+              {part}
+            </li>
+          ))}
+        </ul>
+      ) : null}
 
       {meta.venue ? <p class="talk__venue">{meta.venue}</p> : null}
 

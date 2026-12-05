@@ -1,7 +1,7 @@
 ---
 year: 2026
 title: eMerge Miami hackathon
-venue: Co-organizing next edition
+venue: Volunteer every edition · co-organizing next
 url: /community/emerge-miami-hackathon
-impact: co-organizing next edition
+impact: volunteer every edition · co-organizing next
 ---

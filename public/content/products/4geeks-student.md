@@ -1,5 +1,7 @@
 ---
 title: 4Geeks Student
+metric: live for 4Geeks students
+kind: vscode
 tagline: Your 4Geeks account and AI models inside VS Code
 since: 2026
 license: free
@@ -13,8 +15,8 @@ links:
     label: 4Geeks Academy
     url: https://4geeksacademy.com
 next:
-  title: "Caxton: a CMS operated by AI agents"
-  url: "/products/caxton"
+  title: "4geeks.com Learning Management System"
+  url: "/products/4geeks-lms"
 ---
 
 4Geeks Student connects a learner’s 4Geeks (BreatheCode) account to VS Code. It signs in through the browser, stores the personal LLM proxy key in the system keychain (never as plain text), and registers 4Geeks models (for example DeepSeek) inside GitHub Copilot.

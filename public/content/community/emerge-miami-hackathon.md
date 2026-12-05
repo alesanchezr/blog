@@ -1,10 +1,11 @@
 ---
 title: eMerge Miami hackathon
+impact: "volunteer every edition · co-organizing next"
 venue: eMerge Americas, Miami
-date: 2026
+date: ongoing
 minutes: 0
-stage: co-organizer
-tldr: Co-organizing the next eMerge Miami hackathon — builders in the room, not just on the stage.
+stage: volunteer · co-organizer
+tldr: Volunteer on every past eMerge Miami hackathon edition, and co-organizing the upcoming one — builders in the room, not just on the stage.
 back:
   label: community
   url: "/community"
@@ -13,4 +14,6 @@ next:
   url: "/community/4geeks-community-events"
 ---
 
-eMerge brings South Florida tech together each year. I am co-organizing the next Miami hackathon edition: agenda, mentors, and the logistics that turn a badge line into a working floor.
+The eMerge Miami hackathon is the builder floor next to eMerge Americas, South Florida’s flagship tech conference (since 2014; ~20,000+ conference attendees in recent editions). Early hackathon editions were on the order of 100–125+ coders; recent AI editions have drawn 400+ builders in a day.
+
+I volunteered on every past hackathon edition. For the upcoming one I am co-organizing: agenda, mentors, and the logistics that turn a badge line into a working floor.

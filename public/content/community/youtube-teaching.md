@@ -1,5 +1,6 @@
 ---
 title: YouTube teaching
+impact: "705 tutorials · 1,155,019 views"
 venue: YouTube · 4Geeks Academy
 date: ongoing
 minutes: 0
