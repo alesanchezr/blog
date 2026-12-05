@@ -1,25 +1,29 @@
 import { JSON_LD_SCRIPT_ID, serializeJsonLd } from './jsonLd.ts'
+import type { PaperCitationTag } from './paperMeta'
 
 const DEFAULT_TITLE = 'Alejandro Sánchez'
 const DEFAULT_IMAGE = 'https://alesanchezr.com/og.png'
 const SITE_ORIGIN = 'https://alesanchezr.com'
 
-export type CitationMetaInput = {
-  title: string
-  author: string
-  publicationDate: string
-  publisher: string
-  publicUrl: string
-}
+const CITATION_TAG_NAMES = [
+  'citation_title',
+  'citation_author',
+  'citation_publication_date',
+  'citation_publisher',
+  'citation_conference_title',
+  'citation_journal_title',
+  'citation_doi',
+  'citation_pdf_url',
+  'citation_public_url',
+] as const
 
 export type PageMetaInput = {
   title?: string
   description?: string
-  /** When set, used for og:description and twitter:description instead of description. */
-  ogDescription?: string
   canonical?: string | null
   image?: string
-  citationMeta?: CitationMetaInput
+  /** Highwire citation_* tags (papers). */
+  citationTags?: PaperCitationTag[]
   /** Schema.org graph; null removes the script tag. */
   jsonLd?: object | object[] | null
 }
@@ -51,26 +55,23 @@ function setCanonicalLink(href: string | null) {
   if (!existing) document.head.appendChild(link)
 }
 
-function upsertCitationMeta(meta: CitationMetaInput | undefined) {
-  const tags: Array<[string, string | undefined]> = [
-    ['citation_title', meta?.title],
-    ['citation_author', meta?.author],
-    ['citation_publication_date', meta?.publicationDate],
-    ['citation_publisher', meta?.publisher],
-    ['citation_public_url', meta?.publicUrl],
-  ]
-  for (const [name, content] of tags) {
-    const existing = document.head.querySelector<HTMLMetaElement>(
-      `meta[name="${name}"]`
-    )
-    if (!content?.trim()) {
-      existing?.remove()
-      continue
-    }
-    upsertMeta(`meta[name="${name}"]`, {
-      name,
-      content: content.trim(),
-    })
+function clearCitationMeta() {
+  for (const name of CITATION_TAG_NAMES) {
+    document.head
+      .querySelectorAll(`meta[name="${name}"]`)
+      .forEach((el) => el.remove())
+  }
+}
+
+function upsertCitationTags(tags: PaperCitationTag[] | undefined) {
+  clearCitationMeta()
+  if (!tags?.length) return
+  for (const tag of tags) {
+    if (!tag.content?.trim()) continue
+    const el = document.createElement('meta')
+    el.setAttribute('name', tag.name)
+    el.setAttribute('content', tag.content.trim())
+    document.head.appendChild(el)
   }
 }
 
@@ -94,10 +95,9 @@ function setJsonLdScript(jsonLd: object | object[] | null | undefined) {
 export function setPageMeta({
   title,
   description,
-  ogDescription,
   canonical,
   image = DEFAULT_IMAGE,
-  citationMeta,
+  citationTags,
   jsonLd,
 }: PageMetaInput): void {
   const pageTitle = title?.trim()
@@ -113,23 +113,13 @@ export function setPageMeta({
       name: 'description',
       content: description,
     })
-    const socialDescription = ogDescription?.trim() || description
     upsertMeta('meta[property="og:description"]', {
       property: 'og:description',
-      content: socialDescription,
+      content: description,
     })
     upsertMeta('meta[name="twitter:description"]', {
       name: 'twitter:description',
-      content: socialDescription,
-    })
-  } else if (ogDescription != null) {
-    upsertMeta('meta[property="og:description"]', {
-      property: 'og:description',
-      content: ogDescription,
-    })
-    upsertMeta('meta[name="twitter:description"]', {
-      name: 'twitter:description',
-      content: ogDescription,
+      content: description,
     })
   }
 
@@ -167,7 +157,9 @@ export function setPageMeta({
     })
   }
 
-  upsertCitationMeta(citationMeta)
+  if (citationTags !== undefined) {
+    upsertCitationTags(citationTags)
+  }
 
   if (jsonLd !== undefined) {
     setJsonLdScript(jsonLd)
