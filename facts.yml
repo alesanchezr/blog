@@ -94,3 +94,17 @@ canis:
   discontinued_end: 2017
   source: "Product inventory (memory-bank/product.md)"
   as_of: 2017-12
+
+societs_wayra:
+  cohort: 10
+  applications: 664
+  source: "https://www.tecnologiahechapalabra.com/sociedad/miscelanea-sociedad/seleccionados-los-10-ganadores-de-wayra-venezuela/ (archive https://web.archive.org/web/20220808224146/https://www.tecnologiahechapalabra.com/sociedad/miscelanea-sociedad/seleccionados-los-10-ganadores-de-wayra-venezuela/)"
+  as_of: 2011-12
+  notes: "Wayra Venezuela Dec 2011 selection; Societs.com described as residential-communities platform connected to social networks. Announcement said 6 months of mentoring; Jan 2013 recap says the first Caracas cohort spent 8 months after the March 2012 academy opening (https://www.estamosenlinea.com.ve/2013/01/14/wayra-se-consolida-como-referencia-del-emprendimiento-digital-en-venezuela/ · archive https://web.archive.org/web/20130117170441/http://www.estamosenlinea.com.ve/2013/01/14/wayra-se-consolida-como-referencia-del-emprendimiento-digital-en-venezuela/)."
+
+societs:
+  team_size: 6
+  source: "https://www.linkedin.com/in/alesanchezr (Societs.com project: PHP web, Blackberry app, Python API; tested in several neighborhoods; accelerated in Wayra)"
+  as_of: 2012-12
+  notes: "Founder role product/technology (issue #3). Failure mode first-party: installed in several buildings but little day-to-day use; HOA/junta meetings were a weak GTM channel. No verified building or active-user count; do not invent one. LinkedIn company TuCondominio.com/Societs listed surveys, meeting minutes, complaints, events."
+
