@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks'
 import { site } from '../lib/content'
 import { handleAppLinkClick, isBrowserHandledUrl } from '../lib/navigate'
 import { setPageMeta } from '../lib/pageMeta'
+import { SECTION_ICONS } from './SectionIcons'
 
 export type PaperAuthor = {
   name: string
@@ -52,16 +53,6 @@ type PaperPageProps = {
   onNavigate: (path: string) => void
 }
 
-function formatAuthor(author: PaperAuthor): string {
-  const marks = [
-    ...author.affiliations.map(String),
-    author.corresponding ? '*' : '',
-  ]
-    .filter(Boolean)
-    .join('')
-  return marks ? `${author.name}${marks}` : author.name
-}
-
 export function PaperPage({ meta, onNavigate }: PaperPageProps) {
   const [copied, setCopied] = useState(false)
 
@@ -110,37 +101,19 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
         ← back to {back.label}
       </a>
 
-      <h1 class="paper__title">
-        {meta.title}
-        {meta.subtitle ? (
-          <>
-            <br />
-            {meta.subtitle}
-          </>
-        ) : null}
-      </h1>
+      <h1 class="paper__title">{meta.title}</h1>
+      {meta.subtitle ? <p class="paper__subtitle">{meta.subtitle}</p> : null}
 
       {meta.authors.length > 0 ? (
-        <p class="paper__authors">
+        <ul class="paper__authors" aria-label="Authors">
           {meta.authors.map((author, i) => (
-            <span key={`${author.name}-${i}`}>
-              {i > 0 ? ', ' : ''}
-              {formatAuthor(author)}
-            </span>
-          ))}
-        </p>
-      ) : null}
-
-      {meta.affiliations.length > 0 ? (
-        <ul class="paper__affiliations">
-          {meta.affiliations.map((aff) => (
-            <li key={aff.id}>
-              {aff.id} {aff.name}
+            <li key={`${author.name}-${i}`} class="paper__author">
+              <span class="paper__author-icon" aria-hidden="true">
+                {SECTION_ICONS.me}
+              </span>
+              <span class="paper__author-name">{author.name}</span>
             </li>
           ))}
-          {meta.authors.some((a) => a.corresponding) ? (
-            <li class="paper__corresponding">* corresponding author</li>
-          ) : null}
         </ul>
       ) : null}
 
