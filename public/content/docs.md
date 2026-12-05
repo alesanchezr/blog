@@ -21,6 +21,10 @@ How AI agents discover and use **alesanchezr.com** — markdown negotiation, RES
 
 REST errors use RFC 9457 `application/problem+json` with `code`, `detail`, and `resolution`. Example: `GET /api/v1/does-not-exist`.
 
+## Rate limits
+
+Public REST (`/api/v1/*`) allows **60 requests per 60-second window per IP**. Successful and error responses include IETF `RateLimit` / `RateLimit-Policy` headers (plus legacy `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`). A `429` also sets `Retry-After` (seconds).
+
 ## Markdown content negotiation
 
 ```bash

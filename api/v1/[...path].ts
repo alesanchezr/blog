@@ -1,4 +1,5 @@
 import {
+  attachRateLimit,
   catalogExists,
   clientIp,
   jsonOk,
@@ -224,26 +225,34 @@ async function handle(
 }
 
 async function gated(request: Request): Promise<Response> {
-  if (!rateLimit(clientIp(request))) {
+  const rl = rateLimit(clientIp(request))
+  if (!rl.ok) {
     return problem({
       status: 429,
       code: 'rate_limit_exceeded',
       title: 'Rate limit exceeded',
       detail: 'Too many requests from this client in the current window.',
-      resolution: 'Retry after about 60 seconds. Public quota is 60 requests per minute per IP.',
+      resolution:
+        'Retry after the Retry-After / RateLimit t value (seconds). Public quota is 60 requests per 60-second window per IP.',
+      instance: new URL(request.url).href,
+      rateLimit: rl,
     })
   }
   try {
-    return await handle(request, segments(request))
+    return attachRateLimit(await handle(request, segments(request)), rl)
   } catch (err) {
-    return problem({
-      status: 500,
-      code: 'internal_error',
-      title: 'Internal error',
-      detail: err instanceof Error ? err.message : 'Unexpected server error',
-      resolution:
-        'Retry once. If it persists, use https://alesanchezr.com/mcp or email aalejo@gmail.com.',
-    })
+    return attachRateLimit(
+      problem({
+        status: 500,
+        code: 'internal_error',
+        title: 'Internal error',
+        detail: err instanceof Error ? err.message : 'Unexpected server error',
+        resolution:
+          'Retry once. If it persists, use https://alesanchezr.com/mcp or email aalejo@gmail.com.',
+        instance: new URL(request.url).href,
+      }),
+      rl
+    )
   }
 }
 

@@ -27,8 +27,17 @@ export const ORIGIN = 'https://alesanchezr.com'
 export const DOCS_URL = `${ORIGIN}/docs`
 export const OPENAPI_URL = `${ORIGIN}/openapi.json`
 
-const RATE_LIMIT_WINDOW_MS = 60_000
-const RATE_LIMIT_MAX = 60
+export const RATE_LIMIT_WINDOW_MS = 60_000
+export const RATE_LIMIT_MAX = 60
+export const RATE_LIMIT_WINDOW_S = RATE_LIMIT_WINDOW_MS / 1000
+
+export type RateLimitState = {
+  ok: boolean
+  limit: number
+  remaining: number
+  /** Seconds until the current window resets (ceil). */
+  resetSeconds: number
+}
 
 type Catalog = {
   me: {
@@ -132,17 +141,71 @@ export function clientIp(req: Request): string {
   )
 }
 
-/** Returns true when the request is allowed. */
-export function rateLimit(ip: string): boolean {
+function resetSecondsFrom(resetAt: number, now = Date.now()): number {
+  return Math.max(1, Math.ceil((resetAt - now) / 1000))
+}
+
+/** Consume one unit of quota for this IP. */
+export function rateLimit(ip: string): RateLimitState {
   const now = Date.now()
   const row = rateMap.get(ip)
   if (!row || now > row.reset) {
-    rateMap.set(ip, { count: 1, reset: now + RATE_LIMIT_WINDOW_MS })
-    return true
+    const reset = now + RATE_LIMIT_WINDOW_MS
+    rateMap.set(ip, { count: 1, reset })
+    return {
+      ok: true,
+      limit: RATE_LIMIT_MAX,
+      remaining: RATE_LIMIT_MAX - 1,
+      resetSeconds: resetSecondsFrom(reset, now),
+    }
   }
-  if (row.count >= RATE_LIMIT_MAX) return false
+  if (row.count >= RATE_LIMIT_MAX) {
+    return {
+      ok: false,
+      limit: RATE_LIMIT_MAX,
+      remaining: 0,
+      resetSeconds: resetSecondsFrom(row.reset, now),
+    }
+  }
   row.count += 1
-  return true
+  return {
+    ok: true,
+    limit: RATE_LIMIT_MAX,
+    remaining: Math.max(0, RATE_LIMIT_MAX - row.count),
+    resetSeconds: resetSecondsFrom(row.reset, now),
+  }
+}
+
+/** IETF RateLimit (+ legacy X-RateLimit-*) headers; Retry-After only when exhausted. */
+export function rateLimitHeaders(
+  rl: RateLimitState,
+  opts?: { exhausted?: boolean }
+): Record<string, string> {
+  const headers: Record<string, string> = {
+    'RateLimit-Policy': `"default";q=${rl.limit};w=${RATE_LIMIT_WINDOW_S}`,
+    RateLimit: `"default";r=${rl.remaining};t=${rl.resetSeconds}`,
+    'RateLimit-Limit': String(rl.limit),
+    'RateLimit-Remaining': String(rl.remaining),
+    'RateLimit-Reset': String(rl.resetSeconds),
+  }
+  if (opts?.exhausted || !rl.ok) {
+    headers['Retry-After'] = String(rl.resetSeconds)
+  }
+  return headers
+}
+
+export function attachRateLimit(res: Response, rl: RateLimitState): Response {
+  const headers = new Headers(res.headers)
+  for (const [key, value] of Object.entries(
+    rateLimitHeaders(rl, { exhausted: res.status === 429 })
+  )) {
+    headers.set(key, value)
+  }
+  return new Response(res.body, {
+    status: res.status,
+    statusText: res.statusText,
+    headers,
+  })
 }
 
 export function problem(opts: {
@@ -152,6 +215,7 @@ export function problem(opts: {
   detail: string
   resolution: string
   instance?: string
+  rateLimit?: RateLimitState
 }): Response {
   const body = {
     type: `${DOCS_URL}#${opts.code}`,
@@ -164,21 +228,33 @@ export function problem(opts: {
     documentation_url: DOCS_URL,
   }
   assertPublic(body)
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/problem+json; charset=utf-8',
+    'Cache-Control': 'no-store',
+  }
+  if (opts.rateLimit) {
+    Object.assign(
+      headers,
+      rateLimitHeaders(opts.rateLimit, { exhausted: opts.status === 429 })
+    )
+  }
   return Response.json(body, {
     status: opts.status,
-    headers: {
-      'Content-Type': 'application/problem+json; charset=utf-8',
-      'Cache-Control': 'no-store',
-    },
+    headers,
   })
 }
 
-export function jsonOk(data: unknown, status = 200): Response {
+export function jsonOk(
+  data: unknown,
+  status = 200,
+  rl?: RateLimitState
+): Response {
   assertPublic(data)
-  return Response.json(data, {
-    status,
-    headers: { 'Cache-Control': 'public, max-age=60' },
-  })
+  const headers: Record<string, string> = {
+    'Cache-Control': 'public, max-age=60',
+  }
+  if (rl) Object.assign(headers, rateLimitHeaders(rl))
+  return Response.json(data, { status, headers })
 }
 
 function getData() {

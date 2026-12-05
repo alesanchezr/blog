@@ -25,7 +25,7 @@ function jsonRpcError(id: JsonRpcId, code: number, message: string) {
 }
 
 export async function GET(request: Request) {
-  if (!rateLimit(clientIp(request))) {
+  if (!rateLimit(clientIp(request)).ok) {
     return new Response('Rate limit exceeded', { status: 429 })
   }
   const accept = request.headers.get('accept') || ''
@@ -59,7 +59,7 @@ export async function POST(request: Request) {
     }
   }
 
-  if (!rateLimit(clientIp(request))) {
+  if (!rateLimit(clientIp(request)).ok) {
     return new Response('Rate limit exceeded', { status: 429 })
   }
 

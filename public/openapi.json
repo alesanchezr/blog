@@ -3,7 +3,7 @@
   "info": {
     "title": "Alejandro Sánchez public agent API",
     "version": "1.0.0",
-    "description": "Read-only REST twin of the alesanchezr.com recruiter-shaped MCP. Public facts only for screening, networking, and citation. Prefer unknown over invention. Human contact remains email.",
+    "description": "Read-only REST twin of the alesanchezr.com recruiter-shaped MCP. Public facts only for screening, networking, and citation. Prefer unknown over invention. Human contact remains email. Rate limit: 60 requests per 60-second window per IP; responses include RateLimit / RateLimit-Policy (and Retry-After on 429).",
     "contact": {
       "name": "Alejandro Sánchez",
       "url": "https://alesanchezr.com/contact",
@@ -41,13 +41,20 @@
         "responses": {
           "200": {
             "description": "Public candidate snapshot",
+            "headers": {
+              "RateLimit-Policy": { "$ref": "#/components/headers/RateLimitPolicy" },
+              "RateLimit": { "$ref": "#/components/headers/RateLimit" },
+              "RateLimit-Limit": { "$ref": "#/components/headers/RateLimitLimit" },
+              "RateLimit-Remaining": { "$ref": "#/components/headers/RateLimitRemaining" },
+              "RateLimit-Reset": { "$ref": "#/components/headers/RateLimitReset" }
+            },
             "content": {
               "application/json": {
                 "schema": { "$ref": "#/components/schemas/CandidateSnapshot" }
               }
             }
           },
-          "429": { "$ref": "#/components/responses/Problem" },
+          "429": { "$ref": "#/components/responses/TooManyRequests" },
           "500": { "$ref": "#/components/responses/Problem" },
           "503": { "$ref": "#/components/responses/Problem" }
         }
@@ -537,9 +544,58 @@
         }
       }
     },
+    "headers": {
+      "RateLimitPolicy": {
+        "description": "Quota policy in the current IETF RateLimit structured-field format (60 requests / 60s).",
+        "schema": { "type": "string", "example": "\"default\";q=60;w=60" }
+      },
+      "RateLimit": {
+        "description": "Current remaining quota and reset time in the current IETF RateLimit structured-field format.",
+        "schema": { "type": "string", "example": "\"default\";r=59;t=60" }
+      },
+      "RateLimitLimit": {
+        "description": "Compatibility form of the request quota.",
+        "schema": { "type": "integer", "example": 60 }
+      },
+      "RateLimitRemaining": {
+        "description": "Compatibility form of the remaining request quota.",
+        "schema": { "type": "integer", "example": 59 }
+      },
+      "RateLimitReset": {
+        "description": "Seconds until the current quota window resets.",
+        "schema": { "type": "integer", "example": 60 }
+      },
+      "RetryAfter": {
+        "description": "Seconds to wait before retrying after a 429.",
+        "schema": { "type": "integer", "example": 30 }
+      }
+    },
     "responses": {
       "Problem": {
         "description": "RFC 9457 problem details",
+        "headers": {
+          "RateLimit-Policy": { "$ref": "#/components/headers/RateLimitPolicy" },
+          "RateLimit": { "$ref": "#/components/headers/RateLimit" },
+          "RateLimit-Limit": { "$ref": "#/components/headers/RateLimitLimit" },
+          "RateLimit-Remaining": { "$ref": "#/components/headers/RateLimitRemaining" },
+          "RateLimit-Reset": { "$ref": "#/components/headers/RateLimitReset" }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+          }
+        }
+      },
+      "TooManyRequests": {
+        "description": "Rate limit exceeded",
+        "headers": {
+          "RateLimit-Policy": { "$ref": "#/components/headers/RateLimitPolicy" },
+          "RateLimit": { "$ref": "#/components/headers/RateLimit" },
+          "RateLimit-Limit": { "$ref": "#/components/headers/RateLimitLimit" },
+          "RateLimit-Remaining": { "$ref": "#/components/headers/RateLimitRemaining" },
+          "RateLimit-Reset": { "$ref": "#/components/headers/RateLimitReset" },
+          "Retry-After": { "$ref": "#/components/headers/RetryAfter" }
+        },
         "content": {
           "application/problem+json": {
             "schema": { "$ref": "#/components/schemas/ProblemDetails" }
