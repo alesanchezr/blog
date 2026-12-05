@@ -192,6 +192,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Open or update pull request
+        id: pr
         if: steps.commit.outputs.changed == 'true'
         env:
           GATE_STATUS: ${{ steps.agent.outputs.status }}
@@ -199,8 +200,10 @@ jobs:
           ISSUE_TITLE: ${{ github.event.issue.title }}
         run: |
           set -euo pipefail
-          EXISTING="$(gh pr list --head "$BRANCH" --json number --jq '.[0].number // empty')"
+          EXISTING_NUM="$(gh pr list --head "$BRANCH" --json number --jq '.[0].number // empty')"
           TITLE="agent: #${ISSUE_NUMBER} ${ISSUE_TITLE}"
+          # Write title to a file so nested quotes in ISSUE_TITLE never re-break argv parsing.
+          printf '%s' "$TITLE" > /tmp/pr-title.txt
 
           CAL_FILE="agent-traces/calibration.json"
           CAL_RECOMMEND="false"
@@ -217,12 +220,18 @@ jobs:
             fi
           fi
           if [ "$CAL_RECOMMEND" = "true" ]; then
-            CAL_SUMMARY="**recommend** — agent asked for label \`calibrate\`"
+            CAL_SUMMARY="**recommend** - agent asked for label \`calibrate\`"
           else
-            CAL_SUMMARY="**skip** — leave unlabeled unless you override"
+            CAL_SUMMARY="**skip** - leave unlabeled unless you override"
           fi
 
-          BODY="$(cat <<EOF
+          VALIDATOR_LINE="passed"
+          if [ "${GATE_STATUS}" != "0" ]; then
+            VALIDATOR_LINE="still failing - review carefully"
+          fi
+
+          # Dedent body via body-file (avoids --body quoting issues).
+          cat > /tmp/pr-body.md <<EOF
           ## Agent task
 
           Closes #${ISSUE_NUMBER}
@@ -230,7 +239,7 @@ jobs:
           Automated run from the \`agent\` label / \`/agent\` comment.
 
           - Trace artifact: \`agent-trace-${ISSUE_NUMBER}\` on this workflow run
-          - Validator after retries: $([ "${GATE_STATUS}" = "0" ] && echo "passed" || echo "still failing — review carefully")
+          - Validator after retries: ${VALIDATOR_LINE}
 
           ### Jev calibration
           - Agent: ${CAL_SUMMARY}
@@ -245,44 +254,94 @@ jobs:
 
           Comment \`/agent <instructions>\` on this PR to send it back for another pass.
           EOF
-          )"
-          if [ -n "$EXISTING" ]; then
-            gh pr edit "$EXISTING" --body "$BODY"
+          # Strip the common leading indent from the heredoc above.
+          sed -i 's/^          //' /tmp/pr-body.md
+
+          # Ensure labels exist so --label never fails the create.
+          gh label create content --force >/dev/null 2>&1 || true
+          gh label create calibrate --force >/dev/null 2>&1 || true
+
+          if [ -n "$EXISTING_NUM" ]; then
+            gh pr edit "$EXISTING_NUM" --body-file /tmp/pr-body.md
             if [ "$CAL_RECOMMEND" = "true" ]; then
-              gh pr edit "$EXISTING" --add-label calibrate || true
+              gh pr edit "$EXISTING_NUM" --add-label calibrate || true
             else
-              gh pr edit "$EXISTING" --remove-label calibrate 2>/dev/null || true
+              gh pr edit "$EXISTING_NUM" --remove-label calibrate 2>/dev/null || true
             fi
-            echo "Updated PR #$EXISTING (calibrate recommend=${CAL_RECOMMEND})"
+            PR_URL="$(gh pr view "$EXISTING_NUM" --json url --jq .url)"
+            echo "Updated PR #$EXISTING_NUM (calibrate recommend=${CAL_RECOMMEND})"
           else
-            LABEL_ARGS=(--label content)
+            CREATE_ARGS=(--base main --head "$BRANCH" --title "$(cat /tmp/pr-title.txt)" --body-file /tmp/pr-body.md --label content)
             if [ "$CAL_RECOMMEND" = "true" ]; then
-              LABEL_ARGS+=(--label calibrate)
+              CREATE_ARGS+=(--label calibrate)
             fi
-            gh pr create \
-              --base main \
-              --head "$BRANCH" \
-              --title "$TITLE" \
-              --body "$BODY" \
-              "${LABEL_ARGS[@]}" || \
-            gh pr create \
-              --base main \
-              --head "$BRANCH" \
-              --title "$TITLE" \
-              --body "$BODY" \
-              $( [ "$CAL_RECOMMEND" = "true" ] && echo --label calibrate )
+            set +e
+            PR_URL="$(gh pr create "${CREATE_ARGS[@]}" 2>/tmp/pr-create.err)"
+            CREATE_STATUS=$?
+            set -e
+            if [ "$CREATE_STATUS" -ne 0 ] || [ -z "$PR_URL" ]; then
+              echo "::error::gh pr create failed (exit ${CREATE_STATUS}). stderr:"
+              cat /tmp/pr-create.err >&2 || true
+              # Retry once without optional calibrate label (content label is required for scope gate).
+              set +e
+              PR_URL="$(gh pr create --base main --head "$BRANCH" --title "$(cat /tmp/pr-title.txt)" --body-file /tmp/pr-body.md --label content 2>/tmp/pr-create.err)"
+              CREATE_STATUS=$?
+              set -e
+              if [ "$CREATE_STATUS" -ne 0 ] || [ -z "$PR_URL" ]; then
+                echo "::error::gh pr create failed again (exit ${CREATE_STATUS}). stderr:"
+                cat /tmp/pr-create.err >&2 || true
+                echo "pushed=true" >> "$GITHUB_OUTPUT"
+                echo "pr_url=" >> "$GITHUB_OUTPUT"
+                exit 1
+              fi
+            fi
+            echo "Opened PR: $PR_URL"
           fi
+
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          echo "pr_url=$PR_URL" >> "$GITHUB_OUTPUT"
 
       - name: Comment on issue
         if: always()
         env:
           CHANGED: ${{ steps.commit.outputs.changed }}
+          PR_URL: ${{ steps.pr.outputs.pr_url }}
+          PR_STEP_OUTCOME: ${{ steps.pr.outcome }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          if [ "${CHANGED}" = "true" ]; then
-            PR="$(gh pr list --head "$BRANCH" --json url --jq '.[0].url // empty')"
-            gh issue comment "$ISSUE_NUMBER" --body "Agent finished. PR: ${PR:-"(open PRs for \`$BRANCH\`)"}\n\nRun: $RUN_URL"
+          if [ "${CHANGED}" = "true" ] && [ -n "${PR_URL:-}" ]; then
+            gh issue comment "$ISSUE_NUMBER" --body "$(cat <<EOF
+          Agent finished. PR: ${PR_URL}
+
+          Run: ${RUN_URL}
+          EOF
+          )"
+          elif [ "${CHANGED}" = "true" ]; then
+            gh issue comment "$ISSUE_NUMBER" --body "$(cat <<EOF
+          Agent pushed \`${BRANCH}\` but **failed to open a PR** (pr step: ${PR_STEP_OUTCOME:-unknown}). Check the workflow log for \`gh pr create\` errors (often unquoted characters in the issue title).
+
+          Branch: \`${BRANCH}\`
+          Run: ${RUN_URL}
+          EOF
+          )"
+            exit 1
           else
-            gh issue comment "$ISSUE_NUMBER" --body "Agent run completed with no file changes.\n\nRun: $RUN_URL"
+            # Prefer an existing PR URL if a prior run already opened one.
+            EXISTING_URL="$(gh pr list --head "$BRANCH" --json url --jq '.[0].url // empty')"
+            if [ -n "$EXISTING_URL" ]; then
+              gh issue comment "$ISSUE_NUMBER" --body "$(cat <<EOF
+          Agent run completed with no new file changes. Existing PR: ${EXISTING_URL}
+
+          Run: ${RUN_URL}
+          EOF
+          )"
+            else
+              gh issue comment "$ISSUE_NUMBER" --body "$(cat <<EOF
+          Agent run completed with no file changes (and no open PR for \`${BRANCH}\`).
+
+          Run: ${RUN_URL}
+          EOF
+          )"
+            fi
           fi

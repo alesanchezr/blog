@@ -5,10 +5,11 @@ Open a GitHub issue, add the `agent` label, and a Cursor headless run turns it i
 ## One-time setup
 
 1. **Cursor API key** — Cursor dashboard → create an API key → repo **Settings → Secrets and variables → Actions →** `CURSOR_API_KEY`.
-2. **Labels** — create issue label `agent` (and optionally `content` for the scope gate). Create PR label `calibrate` for opt-in Jev calibration imports.
-3. **Optional model** — repo variable `CURSOR_MODEL` (e.g. a specific model id). Empty = CLI default.
-4. **Optional OpenRouter key** — for eval advisory Jev scores: [openrouter.ai/keys](https://openrouter.ai/keys) → secret `OPENROUTER_API_KEY` (optional variable `OPENROUTER_MODEL`, default `typesafe/jev-1.14`).
-5. **Ruleset** — keep `main` protected ([branch-protection.md](branch-protection.md)). Do **not** apply that ruleset to `agent/**`; the Action pushes only there.
+2. **Labels** — create issue label `agent` (and optionally `content` for the scope gate). Create PR label `calibrate` for opt-in Jev calibration imports. The workflow also ensures `content` / `calibrate` exist at PR-create time.
+3. **Workflow permissions** — Settings → Actions → General → Workflow permissions: **Read and write**, and enable **Allow GitHub Actions to create and approve pull requests**.
+4. **Optional model** — repo variable `CURSOR_MODEL` (e.g. a specific model id). Empty = CLI default.
+5. **Optional OpenRouter key** — for eval advisory Jev scores: [openrouter.ai/keys](https://openrouter.ai/keys) → secret `OPENROUTER_API_KEY` (optional variable `OPENROUTER_MODEL`, default `typesafe/jev-1.14`).
+6. **Ruleset** — keep `main` protected ([branch-protection.md](branch-protection.md)). Do **not** apply that ruleset to `agent/**`; the Action pushes only there.
 
 ## File a task
 
@@ -16,7 +17,9 @@ Open a GitHub issue, add the `agent` label, and a Cursor headless run turns it i
    `Research my recent event presentations and talks and update the site with them`
 2. Add label **`agent`**.
 3. The **Agent task** workflow starts. Watch **Actions**.
-4. When it finishes, the issue gets a comment with the PR link. Trace is an Actions artifact `agent-trace-<n>`.
+4. When it finishes, the issue gets a comment with a real PR URL (or an explicit failure if push succeeded but `gh pr create` failed). Trace is an Actions artifact `agent-trace-<n>`.
+
+Issue titles may include quotes; the workflow passes the title via env + `--title` / body-file so nested quotes cannot break `gh pr create`.
 
 ## Review loop
 
