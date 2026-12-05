@@ -2,11 +2,44 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse as parseYaml } from 'yaml'
-import { PRIVACY_DENYLIST } from './lib/privacy-denylist'
+
+/** Inlined so the Vercel function has zero relative ESM imports (Node needs .js extensions). */
+const PRIVACY_DENYLIST = [
+  'Subway',
+  'Banco de Crédito del Perú',
+  'Banco de Credito del Peru',
+  'BCP:',
+  '$220k',
+  '$250k',
+  'Job Hunt Tracker',
+  '15b3YKuSSm5PeBog-hhr8e6AGLe9sEw27O7W_mlvwQO4',
+  'Nestlé',
+  'Nestle',
+  "L'Oréal",
+  'Loreal',
+  'Digitel',
+  'Guanajuato state prison',
+  'TV Azteca',
+  'La Trinidad hospital',
+]
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const DATA_DIR = path.join(__dirname, 'mcp-data')
 const ORIGIN = 'https://alesanchezr.com'
+
+function resolveDataDir(): string {
+  const candidates = [
+    path.join(__dirname, 'mcp-data'),
+    path.join(process.cwd(), 'api/mcp-data'),
+    path.join(process.cwd(), 'mcp-data'),
+    path.join(process.cwd(), 'dist/mcp-data'),
+  ]
+  for (const dir of candidates) {
+    if (fs.existsSync(path.join(dir, 'catalog.json'))) return dir
+  }
+  return candidates[0]
+}
+
+const DATA_DIR = resolveDataDir()
 const RATE_LIMIT_WINDOW_MS = 60_000
 const RATE_LIMIT_MAX = 60
 

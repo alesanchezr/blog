@@ -2,6 +2,11 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "functions": {
+    "api/site-mcp.ts": {
+      "includeFiles": "api/mcp-data/**"
+    }
+  },
   "redirects": [
     { "source": "/tools", "destination": "/products", "permanent": true },
     { "source": "/tools/:path*", "destination": "/products/:path*", "permanent": true },

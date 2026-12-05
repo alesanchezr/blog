@@ -17,6 +17,8 @@ footer:
     url: /contact
   - label: privacy
     url: /privacy
+  - label: docs
+    url: /docs
   - label: mcp
     url: /mcp
 ---
