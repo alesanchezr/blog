@@ -1,4 +1,5 @@
 import { useEffect } from 'preact/hooks'
+import { toEmbedSrc } from '../lib/videoEmbed'
 import { MarkdownViewer } from './MarkdownViewer'
 import { site } from '../lib/content'
 import { handleAppLinkClick, isBrowserHandledUrl } from '../lib/navigate'
@@ -9,6 +10,11 @@ export type ProductLink = {
   kind: string
   label: string
   meta?: string
+  url: string
+}
+
+export type ProductVideo = {
+  title: string
   url: string
 }
 
@@ -27,6 +33,8 @@ export type ProductMeta = {
   /** From `leadership` frontmatter, hidden when `none`. */
   role?: string
   stack?: string
+  /** Videos shown side by side above the body (one column on phones). */
+  videos?: ProductVideo[]
   install?: string
   links?: ProductLink[]
   back?: {
@@ -94,6 +102,10 @@ export function ProductPage({ meta, html, onNavigate }: ProductPageProps) {
     meta.downloads,
   ].filter(Boolean)
 
+  const videos = (meta.videos ?? [])
+    .map((v) => ({ title: v.title, src: toEmbedSrc(v.url) }))
+    .filter((v): v is { title: string; src: string } => Boolean(v.src))
+
   const handleBack = (e: Event) => {
     e.preventDefault()
     onNavigate(back.url)
@@ -154,6 +166,32 @@ export function ProductPage({ meta, html, onNavigate }: ProductPageProps) {
         <pre class="product__install">
           <code>{meta.install}</code>
         </pre>
+      ) : null}
+
+      {videos.length > 0 ? (
+        <div
+          class={
+            videos.length > 1
+              ? 'product__videos product__videos--row'
+              : 'product__videos'
+          }
+        >
+          {videos.map((video) => (
+            <figure key={video.src} class="product__video">
+              <div class="product__video-frame">
+                <iframe
+                  src={video.src}
+                  title={video.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                />
+              </div>
+              <figcaption class="product__video-caption">{video.title}</figcaption>
+            </figure>
+          ))}
+        </div>
       ) : null}
 
       {html ? (

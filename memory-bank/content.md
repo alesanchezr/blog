@@ -97,7 +97,7 @@ Primary: engineer + product. Curriculum only when the product is a learning syst
 
 **Dual-file KPI:** when `metric` exists, put the same `kind` and `metric` on the detail frontmatter (`public/content/products/{slug}.md`). List preview is `kind · metric`; detail header shows **`metric` only** as badge(s) (split on ` · `). Keep `downloads` aligned with `metric` when they express the same install figure.
 
-Detail keys: `title`, `tagline`, `kind`, `metric` (when available), optional `since` / `version` / `license` / `downloads`, `why` (required), `stack` (required, or `none`), `install` when relevant, `links[]`, `back`, `next`.
+Detail keys: `title`, `tagline`, `kind`, `metric` (when available), optional `since` / `version` / `license` / `downloads`, `why` (required), `stack` (required, or `none`), `install` when relevant, optional `videos[]` (`title`, `url`; shown side by side above the body), `links[]`, `back`, `next`.
 
 **Reader shape (enforced by `validate:content`):** every live product detail has `why` (the problem), `stack`, a `**Who it is for.**` block, and an `**Impact.**` or `**Status.**` block. `leadership` renders as the role line on the products list and detail header, hidden when `none`.
 
