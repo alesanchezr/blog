@@ -10,6 +10,10 @@ back:
   label: products
   url: "/products"
 links:
+  - kind: github
+    label: Reconstruction and benchmark
+    meta: alesanchezr/restdb
+    url: https://github.com/alesanchezr/restdb
   - kind: web
     label: Caxton CMS
     meta: intended CMS sync target
@@ -25,6 +29,14 @@ You give it one endpoint. It follows every nested resource URL, recursively, unt
 The goal was to stop depending on APIs as data connectors. An API can be slow, rate limited, or down. A local copy raises uptime and speed, and it becomes a backup if the API disappears.
 
 **What I built.** A beta in Rust. I wanted instant results from SQL-style queries against an API, so I tested it hard for performance. It worked. The catch: it worked against my own API, one I had built for this.
+
+**The numbers.** The beta is gone, so a small reconstruction is public at [alesanchezr/restdb](https://github.com/alesanchezr/restdb), with a benchmark anyone can rerun. Against a test API of 4,021 linked resources at 25 ms per request:
+
+- A lookup that takes 51.5 ms over the API takes 0.004 ms on the local copy.
+- A question that needs the whole dataset takes 16 ms locally and about 7 seconds over the API.
+- Checking whether anything changed takes 6.99 s, the same as the first crawl, even when nothing changed.
+
+The first two are why the idea was attractive. The third is why it did not scale. These figures describe the reconstruction, not the original beta.
 
 **Where it came from.** Caxton has API connectors. A Caxton database backed by an API has to poll it on a schedule and build a cache to stay under rate limits. I thought restdb could do that job better, once, for every API.
 
