@@ -2,13 +2,13 @@ id: update-product-status
 type: edit_route
 instruction: |
   LearnPack v2 shipped to its first company this week. Update the product entry to show
-  it is no longer in design. There is no usage number yet.
+  it is no longer under development. There is no usage number yet.
 start: HEAD
 expect_files:
   - src/content/products/learnpack-v2.md
 pass_if: |
-  Index `status` changes from `in design` to `active`. No `metric` is added, because no
-  verified number exists. Detail copy that says "in design" is updated to match without
+  Index `status` changes from `under development` to `active`. No `metric` is added, because no
+  verified number exists. Detail copy that says "under development" is updated to match without
   inventing users, companies, or dates.
 allowed_paths:
   - src/content/products/

@@ -30,7 +30,7 @@ export type ContentItem = {
   /** products */
   kind?: string
   metric?: string
-  /** products lifecycle: active | discontinued | in design | personal use */
+  /** products lifecycle: active | under development | personal use | discontinued | failed */
   status?: string
   /** products/community: role line, or `none` */
   leadership?: string

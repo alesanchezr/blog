@@ -104,8 +104,9 @@ Not the full institutional awards page.
 | `onhundred` | In personal use |
 | `canis` | Discontinued (2010–2017); PDF guide at `/products/guia-canis.pdf` |
 | `societs` | Discontinued. Societs.com residential-community platform; Wayra Venezuela cohort (selected Dec 2011; accelerated 2012 in Caracas). Founder role: product + technology. Stack: PHP web, Blackberry app, Python API; team of 6. Screenshots at `/products/societs/`. Failed after installs in several buildings: almost no day-to-day use; HOA/junta GTM was a weak priority channel. No verified building/user metric; omit `metric`. |
-| `learnpack-v2` | In design |
-| `restdb` | In design |
+| `learnpack-v2` | Under development |
+| `restdb` | Failed experiment (Alejandro, Dec 5 2026: bad design pattern; full analysis to be added to the page) |
+| `roleplay` | Active, early stage. [roleplay.4geeks.com](https://roleplay.4geeks.com) · repo [breatheco-de/roleplay](https://github.com/breatheco-de/roleplay) · one cohort of 12 learners (Alejandro, Dec 2026) · no metric until a number is in `facts.yml` |
 
 Cite only brief-backed metrics (e.g. LearnPack **88,268** VS Code installs mid-2025); omit pending usage numbers.
 

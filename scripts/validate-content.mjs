@@ -670,9 +670,15 @@ function checkProductSync(factsState) {
 }
 
 /** Product lifecycle lives in `status`. `metric` is numbers only. */
-const PRODUCT_STATUSES = ['active', 'discontinued', 'in design', 'personal use']
+const PRODUCT_STATUSES = [
+  'active',
+  'under development',
+  'personal use',
+  'discontinued',
+  'failed',
+]
 const LIFECYCLE_IN_METRIC_RE =
-  /\b(in design|personal use|discontinued|deprecated|coming soon|in progress|live for|published)\b/i
+  /\b(in design|under development|failed|personal use|discontinued|deprecated|coming soon|in progress|live for|published)\b/i
 
 function checkProductMetricText(filePath, metric) {
   if (metric == null || String(metric).trim() === '') return
