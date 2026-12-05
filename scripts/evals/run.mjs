@@ -21,7 +21,9 @@ import {
   writeReport,
   summarize,
   sh,
+  readDiff,
 } from './lib.mjs'
+import { judgeDiff } from './judge.mjs'
 
 function parseArgs(argv) {
   const out = { dryRun: false, task: null, reps: Number(process.env.EVAL_REPS || 1) }
@@ -146,9 +148,42 @@ async function main() {
       })
       score.rep = rep
       score.dry_run = !useAgent
+
+      // Advisory judge only after deterministic gates (RFC); still attach skip reason otherwise.
+      if (score.solved === 1 || Object.values(gates).filter(Boolean).length >= 3) {
+        try {
+          score.judge = await judgeDiff({
+            task,
+            workDir,
+            diffText: readDiff(workDir),
+          })
+        } catch (err) {
+          score.judge = {
+            skipped: true,
+            reason: String(err?.message || err),
+            editorial_fit: null,
+            voice_match: null,
+          }
+        }
+      } else {
+        score.judge = {
+          skipped: true,
+          reason: 'gates below threshold',
+          editorial_fit: null,
+          voice_match: null,
+        }
+      }
+
       allScores.push(score)
+      const j = score.judge
+      const jPart =
+        j && !j.skipped
+          ? ` editorial=${j.editorial_fit} voice=${j.voice_match}`
+          : j?.skipped
+            ? ` judge=skipped`
+            : ''
       console.log(
-        `solved=${score.solved} gates=${score.gates_passed}/5 fab=${score.fabricated_facts} dist=${score.reference_distance}`
+        `solved=${score.solved} gates=${score.gates_passed}/5 fab=${score.fabricated_facts} dist=${score.reference_distance}${jPart}`
       )
 
       // Cleanup worktree
@@ -160,10 +195,23 @@ async function main() {
     }
   }
 
-  // Aggregate reps: keep each score row; summary uses means across all rows
+  const judged = allScores.filter((t) => t.judge && !t.judge.skipped)
   const report = {
-    manifest: emptyManifest({ model, runId }),
-    summary: summarize(allScores),
+    manifest: {
+      ...emptyManifest({ model, runId }),
+      judge: process.env.OPENROUTER_API_KEY
+        ? {
+            provider: 'openrouter',
+            model: process.env.OPENROUTER_MODEL || 'typesafe/jev-1.14',
+            advisory_only: true,
+          }
+        : null,
+    },
+    summary: {
+      ...summarize(allScores),
+      mean_editorial_fit: meanNullable(judged.map((t) => t.judge.editorial_fit)),
+      mean_voice_match: meanNullable(judged.map((t) => t.judge.voice_match)),
+    },
     tasks: allScores,
   }
   writeReport(runDir, report)
@@ -186,6 +234,12 @@ async function main() {
 
   console.log(`\nReport: ${path.join(runDir, 'report.md')}`)
   console.log(`Headline fitness: ${report.summary.headline_fitness}`)
+}
+
+function meanNullable(nums) {
+  const present = nums.filter((n) => typeof n === 'number')
+  if (!present.length) return null
+  return Number((present.reduce((a, b) => a + b, 0) / present.length).toFixed(3))
 }
 
 main().catch((err) => {

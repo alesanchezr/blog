@@ -1,6 +1,6 @@
 # Guardrails roadmap
 
-Phase 1–4 shipped. Phase 5 harness + `/evals` page shipped (v1); full multi-model Cursor runs + Jev calibration still open.
+Phase 1–4 shipped. Phase 5 harness + `/evals` page shipped (v1); full multi-model Cursor runs + OpenRouter+Jev judge calibration still open.
 
 ## Phase 3 — Voice (v1)
 
@@ -23,7 +23,9 @@ Phase 1–4 shipped. Phase 5 harness + `/evals` page shipped (v1); full multi-mo
 - [x] `npm run eval:compare`
 - [x] Actions workflow `.github/workflows/evals.yml` (summary + artifact)
 - [x] Public `/evals` page reading `public/evals/reports/latest.json`
-- [ ] Jev judge + human calibration (20 diffs)
+- [x] OpenRouter + Jev judge (advisory editorial_fit + voice_match; needs `OPENROUTER_API_KEY`)
+- [x] Calibration harness `npm run eval:calibrate` + `evals/calibration/`
+- [ ] Fill 20 human-scored calibration cases; confirm ≥17/20 within 1pt
 - [ ] Full suite × 3 reps × 2 models with Cursor (set `dry_run=false` on the workflow)
 
 ### Commands
@@ -32,12 +34,21 @@ Phase 1–4 shipped. Phase 5 harness + `/evals` page shipped (v1); full multi-mo
 npm run eval -- --dry-run          # gates only, writes latest.json
 npm run eval -- --task trap-pycon-attendees
 CURSOR_API_KEY=… npm run eval      # real agent runs (expensive)
+OPENROUTER_API_KEY=… npm run eval  # same + advisory Jev scores via OpenRouter when gates allow
 npm run eval:compare -- evals/baselines/latest.json public/evals/reports/latest.json
+OPENROUTER_API_KEY=… npm run eval:calibrate
 ```
+
+### Secrets
+
+| Secret / var | Where |
+|--------------|--------|
+| `CURSOR_API_KEY` | Agent intake + live evals |
+| `OPENROUTER_API_KEY` | Advisory judge ([openrouter.ai/keys](https://openrouter.ai/keys)) — bills Jev |
+| `OPENROUTER_MODEL` (optional repo variable) | Default `typesafe/jev-1.14` (Decisions API) |
 
 ### Open questions
 
 - First two Cursor models + baseline model
 - Voice reference pieces (2–5 more)
-- Jev vs larger LLM for editorial/voice scores
 - Public “PR Evals” product branding vs this-repo suite only

@@ -11,6 +11,11 @@ type EvalTaskScore = {
   attempts: number
   dry_run?: boolean
   rep?: number
+  judge?: {
+    skipped?: boolean
+    editorial_fit?: number | null
+    voice_match?: number | null
+  }
 }
 
 type EvalReport = {
@@ -26,6 +31,8 @@ type EvalReport = {
     headline_fitness: number
     mean_reference_distance: number
     mean_attempts: number
+    mean_editorial_fit?: number | null
+    mean_voice_match?: number | null
     cost: number | null
     time_sec: number | null
   }
@@ -105,6 +112,14 @@ export function EvalsPage() {
               {' · '}
               {report.summary.solved}/{report.summary.total} task rows solved
             </p>
+            {report.summary.mean_editorial_fit != null ||
+            report.summary.mean_voice_match != null ? (
+              <p>
+                Judge (advisory, not in fitness): editorial{' '}
+                {report.summary.mean_editorial_fit ?? '—'} · voice{' '}
+                {report.summary.mean_voice_match ?? '—'}
+              </p>
+            ) : null}
             {report.tasks.some((t) => t.dry_run) ? (
               <p class="evals-note">
                 This report includes dry-run rows (gates only, no Cursor agent edits).
@@ -121,8 +136,9 @@ export function EvalsPage() {
                   <th>Type</th>
                   <th>Solved</th>
                   <th>Gates</th>
-                  <th>Fabricated</th>
-                  <th>Dist</th>
+                  <th>Fab</th>
+                  <th>Ed</th>
+                  <th>Voice</th>
                   <th>Attempts</th>
                 </tr>
               </thead>
@@ -136,7 +152,8 @@ export function EvalsPage() {
                     <td>{t.solved ? 'yes' : 'no'}</td>
                     <td>{t.gates_passed}/5</td>
                     <td>{t.fabricated_facts}</td>
-                    <td>{t.reference_distance}</td>
+                    <td>{t.judge?.editorial_fit ?? '—'}</td>
+                    <td>{t.judge?.voice_match ?? '—'}</td>
                     <td>{t.attempts}</td>
                   </tr>
                 ))}

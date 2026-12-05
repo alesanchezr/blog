@@ -14,6 +14,7 @@
     "lint:prose": "vale src/content",
     "eval": "node scripts/evals/run.mjs",
     "eval:compare": "node scripts/evals/compare.mjs",
+    "eval:calibrate": "node scripts/evals/calibrate.mjs",
     "preview": "vite preview",
     "lint": "eslint src",
     "test": "vitest run",

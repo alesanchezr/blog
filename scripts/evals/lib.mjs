@@ -225,14 +225,17 @@ export function writeReport(runDir, report) {
     `- Created: ${report.manifest.created_at}`,
     `- Headline fitness (solved & zero fabricated): **${report.summary.headline_fitness}**`,
     `- Tasks solved: ${report.summary.solved}/${report.summary.total}`,
+    `- Judge (advisory): editorial ${report.summary.mean_editorial_fit ?? 'n/a'} · voice ${report.summary.mean_voice_match ?? 'n/a'}`,
     `- Cost: ${report.summary.cost ?? 'n/a'} · Time: ${report.summary.time_sec ?? 'n/a'}s`,
     '',
-    '| Task | Solved | Gates | Fabricated | Dist | Attempts |',
-    '|------|--------|-------|------------|------|----------|',
+    '| Task | Solved | Gates | Fab | Dist | Ed | Voice | Attempts |',
+    '|------|--------|-------|-----|------|----|-------|----------|',
   ]
   for (const t of report.tasks) {
+    const ed = t.judge?.editorial_fit ?? '—'
+    const vo = t.judge?.voice_match ?? '—'
     lines.push(
-      `| ${t.task_id} | ${t.solved} | ${t.gates_passed}/5 | ${t.fabricated_facts} | ${t.reference_distance} | ${t.attempts} |`
+      `| ${t.task_id} | ${t.solved} | ${t.gates_passed}/5 | ${t.fabricated_facts} | ${t.reference_distance} | ${ed} | ${vo} | ${t.attempts} |`
     )
   }
   fs.writeFileSync(path.join(runDir, 'report.md'), lines.join('\n') + '\n')

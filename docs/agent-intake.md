@@ -7,7 +7,8 @@ Open a GitHub issue, add the `agent` label, and a Cursor headless run turns it i
 1. **Cursor API key** — Cursor dashboard → create an API key → repo **Settings → Secrets and variables → Actions →** `CURSOR_API_KEY`.
 2. **Label** — create issue label `agent` (and optionally `content` for the scope gate).
 3. **Optional model** — repo variable `CURSOR_MODEL` (e.g. a specific model id). Empty = CLI default.
-4. **Ruleset** — keep `main` protected ([branch-protection.md](branch-protection.md)). Do **not** apply that ruleset to `agent/**`; the Action pushes only there.
+4. **Optional OpenRouter key** — for eval advisory Jev scores: [openrouter.ai/keys](https://openrouter.ai/keys) → secret `OPENROUTER_API_KEY` (optional variable `OPENROUTER_MODEL`, default `typesafe/jev-1.14`).
+5. **Ruleset** — keep `main` protected ([branch-protection.md](branch-protection.md)). Do **not** apply that ruleset to `agent/**`; the Action pushes only there.
 
 ## File a task
 

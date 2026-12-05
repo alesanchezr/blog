@@ -26,6 +26,8 @@ jobs:
     timeout-minutes: 360
     env:
       CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL || 'typesafe/jev-1.14' }}
       CURSOR_MODEL: ${{ vars.CURSOR_MODEL || '' }}
       EVAL_REPS: ${{ inputs.reps }}
     steps:

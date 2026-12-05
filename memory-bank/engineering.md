@@ -88,7 +88,7 @@ The homepage is a client-composed index driven by structured markdown under `src
 - **Facts registry:** [`facts.yml`](../facts.yml) is the machine-readable list of every metric the site may cite (key or exact value). `memory-bank/product.md` remains the human inventory; the validator keeps selected figures in sync.
 - **Voice / prose lint:** [memory-bank/voice.md](voice.md) is the guide. Vale (`.vale.ini`, `.vale/styles/Ale`) lints `src/content/` in CI (`vale src/content` / `npm run lint:prose`). No em-dashes; banned AI filler. Essay bodies under `public/content/` are not in the Vale scope yet.
 - **Agent intake:** Issue label `agent` (or `/agent` comment) → `.github/workflows/agent-task.yml` runs Cursor headless on `agent/<n>`, retries `validate:content` up to 3×, opens a PR. See [docs/agent-intake.md](../docs/agent-intake.md).
-- **Evals:** `evals/tasks/` + `npm run eval` / `eval:compare`; reports under `public/evals/reports/`; public page `/evals`. Actions: `.github/workflows/evals.yml`. See [docs/guardrails-roadmap.md](../docs/guardrails-roadmap.md).
+- **Evals:** `evals/tasks/` + `npm run eval` / `eval:compare` / `eval:calibrate`; reports under `public/evals/reports/`; public page `/evals`. Advisory judge is Jev via OpenRouter Decisions API (`OPENROUTER_API_KEY`, optional `OPENROUTER_MODEL` default `typesafe/jev-1.14`). Actions: `.github/workflows/evals.yml`. See [docs/guardrails-roadmap.md](../docs/guardrails-roadmap.md).
 
 ---
 
