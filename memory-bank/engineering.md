@@ -55,7 +55,7 @@ The homepage is a client-composed index driven by structured markdown under `src
 | `api/site-mcp.ts` | Streamable HTTP MCP (8 recruiter-shaped tools); POST `/mcp` rewritten here from middleware (vercel.json cannot match methods); GET with MCP Accept headers via vercel rewrite; not in the client bundle |
 | `angles.yml` / `experience.yml` | Public positioning angles + career spine for MCP |
 
-**Tooling:** Preact 10, Vite 7, TypeScript 5.9, `marked`, `yaml`, Vercel static `dist` + Routing Middleware + one serverless MCP function (`vercel.json` redirects/rewrites + markdown headers; no SPA catch-all — unknown paths use `404.html`).
+**Tooling:** Preact 10, Vite 7, TypeScript 5.9, `marked`, `yaml`, Vercel static `dist` + Routing Middleware + one serverless MCP function (`vercel.json` `framework: vite`, redirects/rewrites + markdown headers; no SPA catch-all — unknown paths use `404.html`). Project must stay **Vite / Node 20+** on Vercel — Hugo (Go) breaks Node middleware with `proxy_runtime_mismatch`.
 
 **PageSpeed:** Homepage Lighthouse **100** is a ship gate. Middleware must stay tiny (no fetch/catalog/MCP). MCP stays on `/mcp` POST / API only — never imported into client JS. `CiStatus` defers its GitHub fetch off first paint and hides itself on failure so a dead API cannot clutter the chrome.
 
