@@ -1,6 +1,5 @@
 ---
 title: MCP Server Standards
-metric: published design notes
 kind: pattern
 tagline: Design MCP servers so the server — not AGENT.md — guides the agent
 since: 2026

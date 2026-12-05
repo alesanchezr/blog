@@ -14,6 +14,7 @@ Read [memory-bank/content.md](../../../memory-bank/content.md), [memory-bank/voi
 - [ ] Index card in src/content/{type}/{slug}.md
 - [ ] Detail page in the paired public folder (skip for Me, link-only writing; awards only when archive fails — see below)
 - [ ] Required index preview keys for that type
+- [ ] Products: index `status` set; no lifecycle words in `metric`
 - [ ] KPI sync on detail (same strings as index — see below)
 - [ ] Community detail: required schemaType (allowlisted Schema.org type; Event needs a parseable single-day date)
 - [ ] Other details: optional schemaType (section defaults apply — see below)
@@ -56,7 +57,7 @@ Archive.org is the default. Self-host only when archive is impossible.
 
 Shared: `year`, `title`, `venue`, `url`.
 
-- products: `kind`, `metric`, **`leadership`** (line or `none`)
+- products: `kind`, **`status`** (`active` / `discontinued` / `in design` / `personal use`), `metric` (only with a verified number), **`leadership`** (line or `none`)
 - writing: `topics`, `minutes`, `date`
 - papers: `kind`, `outlet`, `signal`
 - talks: `event`, `reach` (audience when known)
@@ -109,7 +110,7 @@ Each badge must be readable alone. Use `{number} {noun}` — never a code a stra
 | `88,268 installs` | `111k` with no unit |
 | `700+ attendees` | `reach: talk` or minutes-only when attendance is known |
 
-**Rules:** no `N×M` shorthand; no city/chapter names as KPIs; no role/status filler (`volunteer`, `in design`, `personal use`, `talk`) in `impact`/`metric`/`reach`. Put places and roles in `venue` / `stage` / body. Talks: audience before duration; omit `reach` when attendance and duration are both unknown. Products: omit `metric` when there is no verified number.
+**Rules:** no `N×M` shorthand; no city/chapter names as KPIs; no role/status filler (`volunteer`, `in design`, `personal use`, `talk`) in `impact`/`metric`/`reach`. Put places and roles in `venue` / `stage` / body. Talks: audience before duration; omit `reach` when attendance and duration are both unknown. Products: lifecycle goes in index `status`; omit `metric` when there is no verified number. The validator rejects a product `metric` badge without a number.
 
 ## After adding
 

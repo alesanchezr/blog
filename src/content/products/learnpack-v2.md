@@ -4,6 +4,6 @@ title: LearnPack v2
 venue: in design
 url: /products/learnpack-v2
 kind: platform
-metric: in design
+status: in design
 leadership: "none"
 ---

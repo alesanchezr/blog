@@ -1,6 +1,5 @@
 ---
 title: restdb
-metric: in design
 kind: api
 tagline: Follow REST links into DuckDB — then sync as CMS content types
 since: 2026

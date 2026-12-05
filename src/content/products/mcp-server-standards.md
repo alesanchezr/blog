@@ -4,6 +4,6 @@ title: MCP Server Standards
 venue: standard
 url: /products/mcp-server-standards
 kind: pattern
-metric: published design notes
+status: active
 leadership: "none"
 ---

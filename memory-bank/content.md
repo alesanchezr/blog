@@ -92,7 +92,8 @@ Primary: engineer + product. Curriculum only when the product is a learning syst
 - Engineer: architecture, constraints, source, where it runs.
 - Product: user, job, tradeoff, adoption, status (active / discontinued / in design / personal use).
 - Curriculum: practice runtime (lessons, quizzes, auto-grade, tutor) on LearnPack-class products.
-- Preview meta: `kind · metric`. Kind is engineering shape; metric is the product brag. Cite only brief-backed numbers from [product.md](product.md).
+- Preview meta: `kind · metric · status`. Kind is engineering shape; metric is the product brag; status is lifecycle and is hidden on the list when `active`. Cite only brief-backed numbers from [product.md](product.md).
+- `status` is required on the index: `active`, `discontinued`, `in design`, or `personal use`. Lifecycle never goes in `metric`. `validate:content` fails a `metric` badge with no number or with lifecycle words.
 
 **Dual-file KPI:** when `metric` exists, put the same `kind` and `metric` on the detail frontmatter (`public/content/products/{slug}.md`). List preview is `kind · metric`; detail header shows **`metric` only** as badge(s) (split on ` · `). Keep `downloads` aligned with `metric` when they express the same install figure.
 
@@ -201,7 +202,7 @@ Badges split on ` · `. **Each badge must make sense alone to a stranger** who n
 **By field:**
 - Community `impact` — people, editions, RSVPs, views, stars. Expansion cities go in venue or body.
 - Talks `reach` — audience first (`700+ attendees`). Duration alone is logistics; use only when attendance is unknown. Omit `reach` when both are unknown. Never `reach: talk`.
-- Products `metric` — adoption or outcome numbers from [product.md](product.md). Lifecycle words are not metrics; omit `metric` when there is no verified number.
+- Products `metric` — adoption or outcome numbers from [product.md](product.md). Lifecycle words are not metrics; put them in `status` and omit `metric` when there is no verified number (enforced by `validate:content`).
 
 ---
 
@@ -211,7 +212,7 @@ Shared: `year`, `title`, `venue`, `url`.
 
 | Type | Extra preview keys | Also on detail (must match) |
 |------|--------------------|-----------------------------|
-| Products | `kind`, `metric`, **`leadership`** | `kind`, `metric` (header when metric set), **`leadership`** |
+| Products | `kind`, **`status`**, `metric`, **`leadership`** | `kind`, `metric` (header when metric set), **`leadership`** |
 | Writing | `topics`, `minutes`, `date` | — |
 | Papers | `kind`, `outlet`, `signal` | — |
 | Talks | `event`, `reach` | `event`, `reach` |
