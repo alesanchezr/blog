@@ -6,11 +6,16 @@ venue: 4Geeks LATAM · Spanish livestream
 date: October 18, 2026
 minutes: 60
 stage: livestream conversation
-tldr: Spanish-language conversation with co-founder Marcelo Ricigliano on AI fears, myths, and real opportunities for work and learning — free online for LATAM.
+video: https://www.youtube.com/live/LWuXAhxtVro
+tldr: Spanish-language conversation with co-founder Marcelo Ricigliano on AI fears, myths, and real opportunities for work and learning. Free online for LATAM.
 back:
   label: talks
   url: "/talks"
 resources:
+  - kind: watch
+    label: Recording on YouTube
+    meta: Spanish livestream
+    url: https://www.youtube.com/live/LWuXAhxtVro
   - kind: link
     label: Workshop / recording page
     meta: free 4Geeks account
@@ -24,4 +29,4 @@ next:
   url: "/talks/build-ai-customer-support-agent-2026"
 ---
 
-Sunday, October 18, 2026, 7:00 p.m. GMT-4. Co-hosted with Marcelo Ricigliano for 4Geeks LATAM: unfiltered talk on what AI actually changes in jobs and education, what is hype, and what people should practice next. Streamed on the 4Geeks platform; no separate public YouTube Live page found.
+Sunday, October 18, 2026, 7:00 p.m. GMT-4. Co-hosted with Marcelo Ricigliano for 4Geeks LATAM: unfiltered talk on what AI actually changes in jobs and education, what is hype, and what people should practice next. Recording is on YouTube Live.
