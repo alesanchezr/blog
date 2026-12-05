@@ -1,10 +1,10 @@
 ---
 title: restdb
 kind: api
-tagline: Follow REST links into DuckDB — then sync as CMS content types
+tagline: Point it at any REST API, get a SQL database that stays fresh
 since: 2026
 license: failed experiment
-why: Turn any REST API into a SQL-queryable store that stays fresh and feeds a CMS without duplicates.
+why: An API is an unreliable data connector. A local SQL copy that refreshes itself would not be.
 stack: "designed for: Rust core · Python and Node bindings · DuckDB"
 back:
   label: products
@@ -18,10 +18,25 @@ next: null
 leadership: "none"
 ---
 
-restdb was an experiment: an open-source library to pull data from any REST API, follow nested links and pagination, store it in DuckDB, and dump it as CMS content types. It failed at the design stage.
+restdb was an experiment. The idea: point it at any REST API and get a SQL database that stays fresh.
 
-The cache was meant to learn TTL per endpoint from server signals, with no hand-written rules. The core was planned in Rust, with Python and Node bindings.
+You give it one endpoint. It follows every nested resource URL, recursively, until there is nothing left to explore, and saves the result as a cache you can query with SQL. Then it watches every URL it fetched and looks for signals to invalidate the cache. A developer could also set an invalidation rate by hand.
 
-**Who it was for.** Developers who wanted a queryable SQL view of a REST API that stays current and syncs into a CMS without duplicating content.
+The goal was to stop depending on APIs as data connectors. An API can be slow, rate limited, or down. A local copy raises uptime and speed, and it becomes a backup if the API disappears.
 
-**Status.** Failed. I ran it as an experiment and concluded the design pattern was wrong. Much of the ingest problem already exists in tools like dlt and Airbyte. No users.
+**Where it came from.** Caxton has API connectors. A Caxton database backed by an API has to poll it on a schedule and build a cache to stay under rate limits. I thought restdb could do that job better, once, for every API.
+
+**Who it was for.** Developers who wanted a queryable SQL view of a REST API that stays current, starting with Caxton's own API-backed databases.
+
+**Why it failed.** Every limitation had a workaround, and every workaround was configuration for one specific API:
+
+- **Discovery.** Most APIs return IDs, not URLs. You can map `students[].cohort.id` to `/cohort/<id>` and restdb remembers it, but someone writes that mapping per API.
+- **Invalidation.** Few APIs send reliable cache headers. The fallbacks are hooks that notify a change, or a fixed interval. Both are set up per path.
+- **Rate limits.** Re-checking every resource costs one request each. That rules out large APIs and needs special rate rules for the rest.
+- **Consistency.** The data changes while the crawl runs. Without help from the API, the copy is only eventually consistent.
+
+Add those up and "point it at any API" becomes "describe your API in a config file." That is a declarative connector with a cache, and tools like dlt and Airbyte already cover most of it.
+
+It was also too big a build for the size of the problem. Caxton's connectors already poll and cache well enough. restdb would have made Caxton better, but not by enough to justify the work.
+
+**Status.** Failed. I deleted the code. What I kept is the conclusion: the zero-config promise was the whole product, and no real API let me keep it.
