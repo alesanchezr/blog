@@ -36,7 +36,11 @@ function formatPreviewMeta(sectionId, item) {
   const data = item.data ?? {}
   switch (sectionId) {
     case 'products':
-      return joinMeta([data.kind, data.metric])
+      return joinMeta([
+        data.kind,
+        data.metric,
+        data.status && data.status !== 'active' ? data.status : undefined,
+      ])
     case 'writing':
       return joinMeta([
         Array.isArray(data.topics) ? data.topics.join(', ') : undefined,
