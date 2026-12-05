@@ -5,5 +5,5 @@ venue: experiment · failed
 url: /products/restdb
 kind: api
 status: failed
-leadership: "none"
+leadership: "Designed and built the Rust beta"
 ---
