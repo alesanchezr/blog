@@ -287,6 +287,7 @@ type ProductFrontmatter = {
   leadership?: string
   /** Tech stack line; `none` hides it */
   stack?: string
+  videos?: { title?: string; url?: string }[]
   install?: string
   links?: ProductLinkFrontmatter[]
   back?: { label?: string; url?: string }
@@ -545,6 +546,13 @@ function toProductMeta(data: ProductFrontmatter, fallbackTitle: string): Product
     why: data.why,
     role: shownOrUndefined(data.leadership),
     stack: shownOrUndefined(data.stack),
+    videos: Array.isArray(data.videos)
+      ? data.videos
+          .filter((v): v is { title: string; url: string } =>
+            Boolean(v?.title && v?.url)
+          )
+          .map((v) => ({ title: v.title, url: v.url }))
+      : undefined,
     install: data.install,
     links: links.length > 0 ? links : undefined,
     back: data.back?.label

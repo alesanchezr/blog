@@ -8,6 +8,11 @@ downloads: 88,268 VS Code installs
 why: Training should ship from an idea or document in minutes, not months of authoring.
 stack: "Node CLI on npm · AWS · Postgres · Redis"
 install: npm install -g @learnpack/learnpack
+videos:
+  - title: What LearnPack is
+    url: https://www.youtube.com/watch?v=noKAD-d_z3c&t=91s
+  - title: How to create courses with LearnPack
+    url: https://www.youtube.com/watch?v=dBjKIashs4Y
 back:
   label: products
   url: "/products"
