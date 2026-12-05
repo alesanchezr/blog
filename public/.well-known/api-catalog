@@ -1,0 +1,19 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://alesanchezr.com/api/v1/candidate",
+      "service-desc": [
+        {
+          "href": "https://alesanchezr.com/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://alesanchezr.com/docs",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

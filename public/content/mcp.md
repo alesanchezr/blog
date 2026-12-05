@@ -4,6 +4,8 @@ Public **Model Context Protocol** server for alesanchezr.com. Read-only. Built f
 
 **Endpoint (Streamable HTTP):** `https://alesanchezr.com/mcp`
 
+HTTP twin (same payloads): [OpenAPI](/openapi.json) · [REST `/api/v1/candidate`](/api/v1/candidate)
+
 Discovery: [AI catalog](/.well-known/ai-catalog.json) · [server card](/.well-known/mcp.json)
 
 ## When to use

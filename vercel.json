@@ -5,6 +5,9 @@
   "functions": {
     "api/site-mcp.ts": {
       "includeFiles": "api/mcp-data/**"
+    },
+    "api/v1/[...path].ts": {
+      "includeFiles": "api/mcp-data/**"
     }
   },
   "redirects": [
@@ -20,6 +23,19 @@
     }
   ],
   "headers": [
+    {
+      "source": "/openapi.json",
+      "headers": [
+        { "key": "Content-Type", "value": "application/vnd.oai.openapi+json; charset=utf-8" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/.well-known/api-catalog",
+      "headers": [
+        { "key": "Content-Type", "value": "application/linkset+json; charset=utf-8" }
+      ]
+    },
     {
       "source": "/content/(.*)\\.md",
       "headers": [

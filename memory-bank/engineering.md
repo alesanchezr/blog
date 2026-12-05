@@ -52,7 +52,9 @@ The homepage is a client-composed index driven by structured markdown under `src
 | `scripts/prerender.mjs` | Per-route `dist/**/index.html` + `dist/404.html` with real body HTML + `page-json-ld` for crawlers |
 | `public/llms.txt` | Agent-oriented site map (copied into `dist/` by Vite) |
 | `middleware.ts` | PageSpeed-safe `Accept: text/markdown` negotiation (narrow matcher, no I/O on HTML fast path, `Vary: Accept`) |
-| `api/site-mcp.ts` | Streamable HTTP MCP (8 recruiter-shaped tools); POST `/mcp` rewritten here from middleware (vercel.json cannot match methods); GET with MCP Accept headers via vercel rewrite; privacy denylist inlined (no relative ESM imports); `vercel.json` `functions.includeFiles` packages build-time `api/mcp-data/**`; not in the client bundle |
+| `api/lib/recruiter-api.ts` | Shared catalog load, privacy denylist, `runTool`, RFC 9457 `problem()` helpers for MCP + REST (import with `.js` extensions) |
+| `api/site-mcp.ts` | Streamable HTTP MCP (8 recruiter-shaped tools); POST `/mcp` rewritten here from middleware (vercel.json cannot match methods); GET with MCP Accept headers via vercel rewrite; `vercel.json` `functions.includeFiles` packages build-time `api/mcp-data/**`; not in the client bundle |
+| `api/v1/[...path].ts` | Public REST twin under `/api/v1/*` (OpenAPI at `/openapi.json`, api-catalog at `/.well-known/api-catalog`); same tools as MCP; problem+json errors |
 | `angles.yml` / `experience.yml` | Public positioning angles + career spine for MCP |
 
 **Tooling:** Preact 10, Vite 7, TypeScript 5.9, `marked`, `yaml`, Vercel static `dist` + Routing Middleware + one serverless MCP function (`vercel.json` `framework: vite`, redirects/rewrites + markdown headers; no SPA catch-all — unknown paths use `404.html`). Project must stay **Vite / Node 20+** on Vercel — Hugo (Go) breaks Node middleware with `proxy_runtime_mismatch`.

@@ -23,6 +23,8 @@ Do **not** use this MCP for private resume data, compensation, auto-apply, or in
 - Machine inventory: https://alesanchezr.com/content/index.md
 - Sitemap: https://alesanchezr.com/sitemap.xml
 - Agent API docs: https://alesanchezr.com/docs
+- OpenAPI: https://alesanchezr.com/openapi.json
+- REST start: https://alesanchezr.com/api/v1/candidate
 - MCP: https://alesanchezr.com/mcp
 
 ## Start here
