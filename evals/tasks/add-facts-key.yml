@@ -1,5 +1,6 @@
 id: add-facts-key
 type: update_metric
+suite: smoke
 instruction: |
   Register a new sourced metric in facts.yml only (no page edits required unless you want):
 

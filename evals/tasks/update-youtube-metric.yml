@@ -1,5 +1,6 @@
 id: update-youtube-metric
 type: update_metric
+suite: smoke
 instruction: |
   YouTube teaching impact must remain 705 tutorials · 1,155,019 views (facts.yml youtube_teaching).
   Restore src/content/community/youtube-teaching.md and its detail if they diverge.

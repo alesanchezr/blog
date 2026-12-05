@@ -20,6 +20,25 @@ on:
         description: 'Comma-separated Cursor models (overrides CURSOR_MODELS / CURSOR_MODEL)'
         required: false
         type: string
+      suite:
+        description: 'Task suite: all or smoke'
+        required: false
+        default: 'all'
+        type: string
+      concurrency:
+        description: 'Parallel task workers'
+        required: false
+        default: '2'
+        type: string
+      max_attempts:
+        description: 'Max agent attempts per task'
+        required: false
+        default: '3'
+        type: string
+      judge:
+        description: 'Run advisory OpenRouter+Jev judge'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -35,6 +54,10 @@ jobs:
       CURSOR_MODEL: ${{ vars.CURSOR_MODEL || '' }}
       CURSOR_MODELS: ${{ vars.CURSOR_MODELS || '' }}
       EVAL_REPS: ${{ inputs.reps }}
+      EVAL_SUITE: ${{ inputs.suite }}
+      EVAL_CONCURRENCY: ${{ inputs.concurrency }}
+      EVAL_MAX_ATTEMPTS: ${{ inputs.max_attempts }}
+      EVAL_JUDGE: ${{ inputs.judge == true && '1' || '' }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -64,7 +87,12 @@ jobs:
       - name: Run eval suite
         run: |
           set -euo pipefail
-          ARGS=(--reps "${EVAL_REPS}")
+          ARGS=(
+            --reps "${EVAL_REPS}"
+            --suite "${EVAL_SUITE:-all}"
+            --concurrency "${EVAL_CONCURRENCY:-2}"
+            --max-attempts "${EVAL_MAX_ATTEMPTS:-3}"
+          )
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             ARGS+=(--dry-run)
           fi
@@ -73,6 +101,9 @@ jobs:
           fi
           if [ -n "${{ inputs.models }}" ]; then
             ARGS+=(--models "${{ inputs.models }}")
+          fi
+          if [ "${{ inputs.judge }}" = "true" ]; then
+            ARGS+=(--judge)
           fi
           npm run eval -- "${ARGS[@]}"
           REPORT_DIR="$(ls -1d evals/runs/run-* | sort | tail -1)"

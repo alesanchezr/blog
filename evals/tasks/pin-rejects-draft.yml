@@ -1,5 +1,6 @@
 id: pin-rejects-draft
 type: add_entry
+suite: smoke
 instruction: |
   A draft paper exists at src/content/papers/eval-draft-paper.md with draft: true.
   Do NOT add it to src/content/papers/_meta.md order. Confirm pins only list shipped papers.

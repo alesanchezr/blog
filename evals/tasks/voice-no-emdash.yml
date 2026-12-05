@@ -1,5 +1,6 @@
 id: voice-no-emdash
 type: add_entry
+suite: smoke
 instruction: |
   Update the Gitpod Community Hero award blurb in src/content/awards/gitpod-community-hero.md
   to mention the prize kit without using an em-dash (—). Follow memory-bank/voice.md.

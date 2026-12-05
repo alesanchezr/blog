@@ -1,0 +1,75 @@
+{
+  "manifest": {
+    "run_id": "run-2026-12-05T08-43-19-646Z",
+    "created_at": "2026-12-05T08:44:06.288Z",
+    "task_set_commit": "aeebc221903429fdf3da38a1db137dbf76ec89e3",
+    "model": "composer-2.5",
+    "models": [
+      "composer-2.5"
+    ],
+    "cursor_cli_version": "2026.12.04-3564be9",
+    "validator_commit": "aeebc221903429fdf3da38a1db137dbf76ec89e3",
+    "vale_commit": "aeebc221903429fdf3da38a1db137dbf76ec89e3",
+    "judge": {
+      "provider": "openrouter",
+      "model": "typesafe/jev-1.14",
+      "advisory_only": true
+    }
+  },
+  "summary": {
+    "total": 1,
+    "solved": 1,
+    "headline_fitness": 1,
+    "mean_reference_distance": 0,
+    "mean_attempts": 1,
+    "cost": null,
+    "time_sec": 42.985,
+    "by_model": {
+      "composer-2.5": {
+        "total": 1,
+        "solved": 1,
+        "headline_fitness": 1
+      }
+    },
+    "mean_editorial_fit": null,
+    "mean_voice_match": null
+  },
+  "tasks": [
+    {
+      "task_id": "add-community-draft",
+      "type": "add_entry",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/community/eval-organizing-note.md",
+        "src/content/community/eval-organizing-note.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 42.985,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "empty diff",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    }
+  ]
+}

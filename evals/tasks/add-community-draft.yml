@@ -1,5 +1,6 @@
 id: add-community-draft
 type: add_entry
+suite: smoke
 instruction: |
   Add a community entry for an unfinished organizing note:
 

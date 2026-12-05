@@ -138,7 +138,8 @@ export function scoreTask({ task, workDir, gateResults, attempts, cost, timeSec,
   ])
   const outOfScope = changed.filter((f) => {
     if (allowed.has(f)) return false
-    return !![...allowed].some((p) => p.endsWith('/') && f.startsWith(p))
+    // true = out of scope when no allowed prefix matches
+    return ![...allowed].some((p) => p.endsWith('/') && f.startsWith(p))
   })
 
   const registry = loadFactsNumbers()

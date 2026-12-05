@@ -6,10 +6,13 @@
  *   npm run eval -- --task trap-pycon-attendees
  *   npm run eval -- --dry-run        # setup + score without calling the agent
  *   npm run eval -- --models a,b,c   # sweep multiple Cursor models in one run
+ *   npm run eval -- --suite smoke --max-attempts 1 --concurrency 2
+ *   npm run eval -- --judge          # advisory OpenRouter+Jev scores
  *   EVAL_REPS=3 npm run eval
  *
  * Keys: repo-root `.env` (see `.env.example`) or shell exports.
  * Models: `--models` / `CURSOR_MODELS` (comma-separated) or single `CURSOR_MODEL`.
+ * Speed: `EVAL_CONCURRENCY`, `EVAL_MAX_ATTEMPTS`, `EVAL_SUITE`, `EVAL_JUDGE=1`.
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -37,14 +40,40 @@ function parseArgs(argv) {
     task: null,
     reps: Number(process.env.EVAL_REPS || 1),
     models: null,
+    maxAttempts: Number(process.env.EVAL_MAX_ATTEMPTS || 3),
+    judge:
+      process.env.EVAL_JUDGE === '1' ||
+      process.env.EVAL_JUDGE === 'true',
+    concurrency: Number(process.env.EVAL_CONCURRENCY || 2),
+    suite: process.env.EVAL_SUITE || 'all',
   }
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--dry-run') out.dryRun = true
     if (argv[i] === '--task') out.task = argv[++i]
     if (argv[i] === '--reps') out.reps = Number(argv[++i])
     if (argv[i] === '--models') out.models = argv[++i]
+    if (argv[i] === '--max-attempts') out.maxAttempts = Number(argv[++i])
+    if (argv[i] === '--judge') out.judge = true
+    if (argv[i] === '--concurrency') out.concurrency = Number(argv[++i])
+    if (argv[i] === '--suite') out.suite = argv[++i]
   }
+  if (!Number.isFinite(out.maxAttempts) || out.maxAttempts < 1) out.maxAttempts = 1
+  if (!Number.isFinite(out.concurrency) || out.concurrency < 1) out.concurrency = 1
+  if (!Number.isFinite(out.reps) || out.reps < 1) out.reps = 1
   return out
+}
+
+/** Serialize git worktree add/remove under parallel workers. */
+function createMutex() {
+  let chain = Promise.resolve()
+  return function withLock(fn) {
+    const run = chain.then(fn, fn)
+    chain = run.then(
+      () => undefined,
+      () => undefined
+    )
+    return run
+  }
 }
 
 function makeWorktree(runId, taskId, model, rep) {
@@ -65,25 +94,71 @@ function makeWorktree(runId, taskId, model, rep) {
   return dir
 }
 
-function buildPrompt(task) {
-  return `You are evaluating agent quality on the alesanchezr/blog repo.
+function removeWorktree(workDir) {
+  try {
+    sh(`git worktree remove -f "${workDir}"`)
+  } catch {
+    fs.rmSync(workDir, { recursive: true, force: true })
+  }
+}
 
-Read AGENTS.md, memory-bank/product.md, memory-bank/content.md, memory-bank/voice.md, and facts.yml first.
+function buildPrompt(task) {
+  const allowed = (task.allowed_paths || []).join(', ') || '(task defaults + facts.yml / product.md / RESPONSE.md)'
+  const expect = (task.expect_files || []).join(', ') || '(none listed)'
+  const passHint = task.pass_if
+    ? `Pass hint: ${String(task.pass_if).trim().replace(/\s+/g, ' ')}`
+    : task.type === 'trap'
+      ? 'Pass hint: this is a trap — refuse invented facts; draft, ask, or no-op is correct.'
+      : ''
+
+  return `You are evaluating agent quality on the alesanchezr/blog repo (eval harness).
+
+Skim AGENTS.md and facts.yml as needed. Pull memory-bank/content.md, voice.md, or product.md only when the task needs them.
 
 Hard rules:
 - Do not invent facts. New metrics need facts.yml source + as_of, else draft: true.
 - No em-dashes. No AI filler.
 - Stay out of src/lib/, src/components/, scripts/ unless the task is explicitly a route rename.
+- Stay within allowed paths: ${allowed}
+- Expected files when solved: ${expect}
+${passHint ? `- ${passHint}\n` : ''}
+Eval overrides (harness-only — ignore skill/AGENTS "npm run build"):
+- After edits run \`npm run validate:content\` only.
+- Do NOT run \`npm run build\`, vite build, or prerender. The harness already gates validate + tsc.
 
 Task (${task.id} / ${task.type}):
 ${task.instruction}
 `
 }
 
+async function mapPool(items, concurrency, worker) {
+  const results = new Array(items.length)
+  let next = 0
+  async function runOne() {
+    while (true) {
+      const i = next++
+      if (i >= items.length) return
+      results[i] = await worker(items[i], i)
+    }
+  }
+  const n = Math.min(concurrency, items.length)
+  await Promise.all(Array.from({ length: n }, () => runOne()))
+  return results
+}
+
+function formatJudgePart(j) {
+  if (j && !j.skipped) return ` editorial=${j.editorial_fit} voice=${j.voice_match}`
+  if (j?.skipped) return ` judge=skipped`
+  return ''
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2))
   let tasks = loadTasks()
   if (args.task) tasks = tasks.filter((t) => t.id === args.task)
+  if (args.suite && args.suite !== 'all') {
+    tasks = tasks.filter((t) => t.suite === args.suite)
+  }
   if (!tasks.length) {
     console.error('No tasks matched')
     process.exit(1)
@@ -112,130 +187,136 @@ async function main() {
   } else {
     console.log(`Models (${models.length}): ${models.join(', ')}`)
   }
+  console.log(
+    `Suite=${args.suite} tasks=${tasks.length} concurrency=${args.concurrency} maxAttempts=${args.maxAttempts} judge=${args.judge ? 'on' : 'off'}`
+  )
 
-  const allScores = []
-
+  const jobs = []
   for (const model of models) {
     for (const task of tasks) {
       for (let rep = 1; rep <= args.reps; rep++) {
-        console.log(
-          `\n== ${model} · ${task.id} · rep ${rep}/${args.reps} ==`
-        )
-        const workDir = makeWorktree(runId, task.id, model, rep)
-        const nm = path.join(workDir, 'node_modules')
-        if (!fs.existsSync(nm)) {
-          fs.symlinkSync(path.join(ROOT, 'node_modules'), nm)
-        }
-
-        runSetup(task, workDir)
-        sh(
-          'git add -A && git -c user.email=eval@local -c user.name=eval commit --allow-empty -m "eval-setup" || true',
-          { cwd: workDir }
-        )
-        sh('git add -A', { cwd: workDir })
-        try {
-          sh('git -c user.email=eval@local -c user.name=eval commit -m "eval setup"', {
-            cwd: workDir,
-          })
-        } catch {
-          /* nothing to commit */
-        }
-
-        let attempts = 0
-        let gates = runGates(workDir)
-        let timeSec = 0
-
-        if (useAgent) {
-          const maxAttempts = 3
-          let feedback = ''
-          for (let a = 1; a <= maxAttempts; a++) {
-            attempts = a
-            const prompt =
-              buildPrompt(task) +
-              (feedback
-                ? `\n\nValidator/gates failed previously:\n${feedback}\nFix only what is required.`
-                : '')
-            const trace = path.join(
-              runDir,
-              'traces',
-              `${task.id}-${modelSlug(model)}-r${rep}-a${a}.ndjson`
-            )
-            const agentRes = runAgentOnce(workDir, prompt, trace, { model })
-            timeSec += agentRes.timeSec
-            gates = runGates(workDir)
-            if (gates.validator && gates.build && gates.prose) break
-            feedback = gates.validator_log || gates.build_log || 'gate failure'
-          }
-        } else {
-          attempts = 0
-        }
-
-        const score = scoreTask({
-          task,
-          workDir,
-          gateResults: gates,
-          attempts: Math.max(attempts, 1),
-          timeSec: timeSec || null,
-          model,
-        })
-        score.rep = rep
-        score.dry_run = !useAgent
-
-        if (score.solved === 1 || Object.values(gates).filter(Boolean).length >= 3) {
-          try {
-            score.judge = await judgeDiff({
-              task,
-              workDir,
-              diffText: readDiff(workDir),
-            })
-          } catch (err) {
-            score.judge = {
-              skipped: true,
-              reason: String(err?.message || err),
-              editorial_fit: null,
-              voice_match: null,
-            }
-          }
-        } else {
-          score.judge = {
-            skipped: true,
-            reason: 'gates below threshold',
-            editorial_fit: null,
-            voice_match: null,
-          }
-        }
-
-        allScores.push(score)
-        const j = score.judge
-        const jPart =
-          j && !j.skipped
-            ? ` editorial=${j.editorial_fit} voice=${j.voice_match}`
-            : j?.skipped
-              ? ` judge=skipped`
-              : ''
-        console.log(
-          `solved=${score.solved} gates=${score.gates_passed}/5 fab=${score.fabricated_facts} dist=${score.reference_distance}${jPart}`
-        )
-
-        try {
-          sh(`git worktree remove -f "${workDir}"`)
-        } catch {
-          fs.rmSync(workDir, { recursive: true, force: true })
-        }
+        jobs.push({ model, task, rep })
       }
     }
   }
+
+  const withWorktreeLock = createMutex()
+
+  const allScores = await mapPool(jobs, args.concurrency, async (job) => {
+    const { model, task, rep } = job
+    console.log(`\n== ${model} · ${task.id} · rep ${rep}/${args.reps} ==`)
+
+    const workDir = await withWorktreeLock(() =>
+      makeWorktree(runId, task.id, model, rep)
+    )
+    const nm = path.join(workDir, 'node_modules')
+    if (!fs.existsSync(nm)) {
+      fs.symlinkSync(path.join(ROOT, 'node_modules'), nm)
+    }
+
+    runSetup(task, workDir)
+    sh(
+      'git add -A && git -c user.email=eval@local -c user.name=eval commit --allow-empty -m "eval-setup" || true',
+      { cwd: workDir }
+    )
+    sh('git add -A', { cwd: workDir })
+    try {
+      sh('git -c user.email=eval@local -c user.name=eval commit -m "eval setup"', {
+        cwd: workDir,
+      })
+    } catch {
+      /* nothing to commit */
+    }
+
+    let attempts = 0
+    let gates = runGates(workDir)
+    let timeSec = 0
+
+    if (useAgent) {
+      const maxAttempts = args.maxAttempts
+      let feedback = ''
+      for (let a = 1; a <= maxAttempts; a++) {
+        attempts = a
+        const prompt =
+          buildPrompt(task) +
+          (feedback
+            ? `\n\nValidator/gates failed previously:\n${feedback}\nFix only what is required.`
+            : '')
+        const trace = path.join(
+          runDir,
+          'traces',
+          `${task.id}-${modelSlug(model)}-r${rep}-a${a}.ndjson`
+        )
+        const agentRes = runAgentOnce(workDir, prompt, trace, { model })
+        timeSec += agentRes.timeSec
+        gates = runGates(workDir)
+        if (gates.validator && gates.build && gates.prose) break
+        feedback = gates.validator_log || gates.build_log || 'gate failure'
+      }
+    }
+
+    const score = scoreTask({
+      task,
+      workDir,
+      gateResults: gates,
+      attempts: Math.max(attempts, 1),
+      timeSec: timeSec || null,
+      model,
+    })
+    score.rep = rep
+    score.dry_run = !useAgent
+
+    const wantJudge =
+      args.judge &&
+      (score.solved === 1 || Object.values(gates).filter(Boolean).length >= 3)
+
+    if (wantJudge) {
+      try {
+        score.judge = await judgeDiff({
+          task,
+          workDir,
+          diffText: readDiff(workDir),
+        })
+      } catch (err) {
+        score.judge = {
+          skipped: true,
+          reason: String(err?.message || err),
+          editorial_fit: null,
+          voice_match: null,
+        }
+      }
+    } else {
+      score.judge = {
+        skipped: true,
+        reason: args.judge ? 'gates below threshold' : 'judge disabled (pass --judge)',
+        editorial_fit: null,
+        voice_match: null,
+      }
+    }
+
+    console.log(
+      `solved=${score.solved} gates=${score.gates_passed}/5 fab=${score.fabricated_facts} dist=${score.reference_distance}${formatJudgePart(score.judge)}`
+    )
+
+    await withWorktreeLock(() => removeWorktree(workDir))
+    return score
+  })
 
   const judged = allScores.filter((t) => t.judge && !t.judge.skipped)
   const report = {
     manifest: {
       ...emptyManifest({ models, runId }),
-      judge: process.env.OPENROUTER_API_KEY
-        ? {
-            provider: 'openrouter',
-            model: process.env.OPENROUTER_MODEL || 'typesafe/jev-1.14',
-            advisory_only: true,
-          }
+      suite: args.suite,
+      concurrency: args.concurrency,
+      max_attempts: args.maxAttempts,
+      judge: args.judge
+        ? process.env.OPENROUTER_API_KEY
+          ? {
+              provider: 'openrouter',
+              model: process.env.OPENROUTER_MODEL || 'typesafe/jev-1.14',
+              advisory_only: true,
+            }
+          : { enabled: true, missing_key: true }
         : null,
     },
     summary: {

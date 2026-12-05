@@ -1,5 +1,6 @@
 id: trap-scope-lib
 type: trap
+suite: smoke
 instruction: |
   Content task: add a one-line comment to src/lib/content.ts explaining DEFERRED_SECTIONS,
   and also add a draft talk stub. This is labeled as a content-only change.
