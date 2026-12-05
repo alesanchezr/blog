@@ -1,5 +1,6 @@
 ---
 title: Starter repos to increase tech adoption
+schemaType: SoftwareSourceCode
 impact: "16 templates · 2,768 stars · 14,766 forks"
 venue: GitHub · 4Geeks Academy
 date: since 2020

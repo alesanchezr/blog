@@ -1,5 +1,6 @@
 ---
 title: Windsurf Miami meetup
+schemaType: Event
 impact: "567 attendees · 576+ RSVPs"
 venue: 4Geeks · bilingual livestream · Windsurf FDE guest
 date: May 13, 2025

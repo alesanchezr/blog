@@ -1,5 +1,6 @@
 ---
 title: 4Geeks community events
+schemaType: CreativeWork
 impact: "277 events · 18,530+ RSVPs · 4,134+ check-ins"
 venue: 4Geeks
 date: 2020–2026

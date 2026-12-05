@@ -1,5 +1,6 @@
 ---
 title: Caracas Tech Meetup
+schemaType: CreativeWork
 impact: "12 monthly editions · 526 seats · 20k+ attendees"
 venue: Caracas → LATAM chapters
 date: 2013–2014 · twelve monthly editions in Caracas

@@ -16,6 +16,11 @@ import {
   PREVIEW_SECTIONS,
   collectRoutes,
 } from './lib/routes.mjs'
+import {
+  isAllowedSchemaType,
+  parseLooseDate,
+  SCHEMA_TYPE_ALLOWLIST,
+} from '../src/lib/jsonLd.ts'
 
 const RULE = {
   schema: '.cursor/rules/content-*.mdc',
@@ -25,6 +30,7 @@ const RULE = {
   links: 'AGENTS.md awards rule; content-integrity.mdc',
   pins: 'content-integrity.mdc — _meta.md order is a brand decision',
   productSync: 'memory-bank/product.md appearances / metrics inventory',
+  schemaType: 'memory-bank/content.md § Schema.org (schemaType)',
 }
 
 const PAIRED_TYPES = {
@@ -267,6 +273,62 @@ function checkSchema() {
             }
           }
         }
+      }
+    }
+  }
+}
+
+function checkSchemaType() {
+  const detailDirs = [
+    ['community', 'public/content/community', true],
+    ['talks', 'public/content/talks', false],
+    ['posts', 'public/content/posts', false],
+    ['podcasts', 'public/content/podcasts', false],
+    ['products', 'public/content/products', false],
+    ['papers', 'public/content/papers', false],
+    ['awards', 'public/content/awards', false],
+  ]
+
+  for (const [sectionId, detailDir, required] of detailDirs) {
+    const dir = path.join(ROOT, detailDir)
+    for (const filePath of listMarkdown(dir)) {
+      const { data } = parseFrontmatter(readFile(filePath))
+      if (isDraft(data)) continue
+
+      const raw = data.schemaType
+      const hasType =
+        raw != null && typeof raw === 'string' && Boolean(raw.trim())
+
+      if (!hasType) {
+        if (required) {
+          fail(
+            'schemaType',
+            rel(filePath),
+            `Missing required schemaType for ${sectionId} detail (allowlist: ${SCHEMA_TYPE_ALLOWLIST.join(', ')})`,
+            RULE.schemaType
+          )
+        }
+        continue
+      }
+
+      const schemaType = String(raw).trim()
+      if (!isAllowedSchemaType(schemaType)) {
+        fail(
+          'schemaType',
+          rel(filePath),
+          `schemaType "${schemaType}" is not allowlisted (${SCHEMA_TYPE_ALLOWLIST.join(', ')})`,
+          RULE.schemaType
+        )
+        continue
+      }
+
+      if (schemaType === 'Event' && !parseLooseDate(data.date)) {
+        fail(
+          'schemaType',
+          rel(filePath),
+          `schemaType Event requires a parseable single-day date (got "${data.date ?? ''}")`,
+          RULE.schemaType
+        )
       }
     }
   }
@@ -630,6 +692,7 @@ function main() {
   const routePaths = new Set(routes.map((r) => r.path))
 
   checkSchema()
+  checkSchemaType()
   checkPairing()
   checkPlaceholders()
   checkPins()

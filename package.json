@@ -8,8 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/validate-content.mjs && tsc -b && vite build && node scripts/generate-seo.mjs && node scripts/prerender.mjs",
-    "validate:content": "node scripts/validate-content.mjs",
+    "build": "node --experimental-strip-types scripts/validate-content.mjs && tsc -b && vite build && node scripts/generate-seo.mjs && node --experimental-strip-types scripts/prerender.mjs",
+    "validate:content": "node --experimental-strip-types scripts/validate-content.mjs",
     "check:content-scope": "node scripts/check-content-scope.mjs",
     "lint:prose": "vale src/content",
     "eval": "node scripts/evals/run.mjs",

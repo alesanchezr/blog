@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks'
 import { site } from '../lib/content'
 import { handleAppLinkClick, isBrowserHandledUrl } from '../lib/navigate'
+import { buildPaperJsonLd, resolveSchemaType } from '../lib/jsonLd.ts'
 import { setPageMeta } from '../lib/pageMeta'
 import { SECTION_ICONS } from './SectionIcons'
 
@@ -58,6 +59,9 @@ export type PaperMeta = {
   framework?: PaperFrameworkItem[]
   whyHere?: string
   cta?: PaperCta
+  /** Index `kind` (dataset vs publication) for Schema.org default. */
+  kind?: string
+  schemaType?: string
   resources?: PaperResource[]
   citation?: string
   bibtex?: string
@@ -96,17 +100,32 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
   const showClassicAuthors = !meta.byline && meta.authors.length > 0
 
   useEffect(() => {
+    const path =
+      typeof window !== 'undefined' ? window.location.pathname : '/papers'
+    const description =
+      meta.description ||
+      meta.summary ||
+      meta.plainWords ||
+      meta.abstract ||
+      meta.subtitle ||
+      undefined
+    const schemaType = resolveSchemaType({
+      sectionId: 'papers',
+      schemaType: meta.schemaType,
+      paperKind: meta.kind,
+    })
     setPageMeta({
       title: meta.title,
-      description:
-        meta.description ||
-        meta.summary ||
-        meta.plainWords ||
-        meta.abstract ||
-        meta.subtitle ||
-        undefined,
+      description,
       ogDescription: meta.ogDescription,
       citationMeta: meta.citationMeta,
+      jsonLd: buildPaperJsonLd({
+        schemaType,
+        title: meta.title,
+        description,
+        path,
+        venue: meta.venue,
+      }),
     })
   }, [
     meta.title,
@@ -117,6 +136,9 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
     meta.abstract,
     meta.subtitle,
     meta.citationMeta,
+    meta.schemaType,
+    meta.kind,
+    meta.venue,
   ])
 
   const back = meta.back ?? {

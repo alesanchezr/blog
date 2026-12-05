@@ -1,5 +1,6 @@
 ---
 title: eMerge Miami hackathon
+schemaType: CreativeWork
 impact: "volunteer every edition · co-organizing next"
 venue: eMerge Americas, Miami
 date: ongoing

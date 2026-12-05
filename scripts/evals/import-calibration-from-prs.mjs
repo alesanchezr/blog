@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Scaffold evals/calibration/cases/*.json from agent/* GitHub PRs.
+ * Scaffold evals/calibration/cases/*.json from agent/* GitHub PRs
+ * that carry the opt-in `calibrate` label.
  * You still fill human.editorial_fit + human.voice_match (1–5).
  *
  * Usage:
@@ -72,13 +73,16 @@ function main() {
       '--limit',
       '100',
       '--json',
-      'number,title,body,state,mergedAt,headRefName,url,closedAt',
+      'number,title,body,state,mergedAt,headRefName,url,closedAt,labels',
     ])
   } catch (err) {
     console.error('Need `gh` authenticated against this repo.')
     console.error(err.message || err)
     process.exit(1)
   }
+
+  const hasCalibrateLabel = (pr) =>
+    (pr.labels || []).some((l) => (l.name || l) === 'calibrate')
 
   const agentPrs = prs
     .filter(
@@ -87,11 +91,15 @@ function main() {
         /^agent:/i.test(pr.title || '')
     )
     .filter((pr) => outcomeOf(pr) !== 'open')
+    .filter(hasCalibrateLabel)
     .slice(0, limit)
 
   if (agentPrs.length === 0) {
     console.error(
-      'No closed/merged agent PRs found (branch agent/<n> or title starting with agent:).'
+      'No closed/merged agent PRs with the `calibrate` label (branch agent/<n> or title starting with agent:).'
+    )
+    console.error(
+      'Add label `calibrate` to PRs that should enter the Jev calibration pool, then re-run.'
     )
     process.exit(1)
   }

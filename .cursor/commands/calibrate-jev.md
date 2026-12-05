@@ -27,7 +27,7 @@ Run the OpenRouter + Jev advisory-judge calibration workflow for this repo.
    ```bash
    npm run eval:calibrate:import
    ```
-   Use `-- --force` only if they ask to refresh diffs.
+   Only closed/merged agent PRs with the **`calibrate`** label are imported. If none match, tell Alejandro to label the PRs he wants in the pool, then re-run. Use `-- --force` only if they ask to refresh diffs.
 
 2. **List unscored cases** under `evals/calibration/cases/*.json` where `human.editorial_fit` or `human.voice_match` is null.
 

@@ -1,3 +1,5 @@
+import { JSON_LD_SCRIPT_ID, serializeJsonLd } from './jsonLd.ts'
+
 const DEFAULT_TITLE = 'Alejandro Sánchez'
 const DEFAULT_IMAGE = 'https://alesanchezr.com/og.png'
 const SITE_ORIGIN = 'https://alesanchezr.com'
@@ -18,6 +20,8 @@ export type PageMetaInput = {
   canonical?: string | null
   image?: string
   citationMeta?: CitationMetaInput
+  /** Schema.org graph; null removes the script tag. */
+  jsonLd?: object | object[] | null
 }
 
 function upsertMeta(
@@ -70,6 +74,22 @@ function upsertCitationMeta(meta: CitationMetaInput | undefined) {
   }
 }
 
+function setJsonLdScript(jsonLd: object | object[] | null | undefined) {
+  const existing = document.getElementById(JSON_LD_SCRIPT_ID)
+  if (jsonLd == null) {
+    existing?.remove()
+    return
+  }
+  const script =
+    existing instanceof HTMLScriptElement
+      ? existing
+      : document.createElement('script')
+  script.id = JSON_LD_SCRIPT_ID
+  script.type = 'application/ld+json'
+  script.textContent = serializeJsonLd(jsonLd)
+  if (!existing) document.head.appendChild(script)
+}
+
 /** Update document head for client-side navigations. Reuses existing tags. */
 export function setPageMeta({
   title,
@@ -78,6 +98,7 @@ export function setPageMeta({
   canonical,
   image = DEFAULT_IMAGE,
   citationMeta,
+  jsonLd,
 }: PageMetaInput): void {
   const pageTitle = title?.trim()
     ? title.includes(DEFAULT_TITLE)
@@ -147,6 +168,10 @@ export function setPageMeta({
   }
 
   upsertCitationMeta(citationMeta)
+
+  if (jsonLd !== undefined) {
+    setJsonLdScript(jsonLd)
+  }
 }
 
 export { DEFAULT_TITLE, DEFAULT_IMAGE, SITE_ORIGIN }
