@@ -80,6 +80,26 @@ caxton:
   reopens: 63
   source: "Caxton case study + post how-ai-agents-shipped-990-edits-through-one-mcp-server"
   as_of: 2026-12
+  notes: "organic_growth_multiplier 3 is July vs November monthly clicks (3,776 vs 11,891). See caxton_search_console for the two-week comparison."
+
+caxton_search_console:
+  organic_clicks_multiplier: 5.9
+  organic_impressions_multiplier: 7.9
+  window_months: 5
+  clicks_baseline_two_weeks: 1019
+  clicks_latest_two_weeks: 6046
+  impressions_baseline_two_weeks: 195215
+  impressions_latest_two_weeks: 1537586
+  clicks_total: 39751
+  impressions_total: 8684611
+  source: "Google Search Console export for 4geeks.com, web search, Jul 1 to Dec 3 2026 (exported Dec 5 2026 by Alejandro). Baseline Jul 1-14, latest Nov 19-Dec 2."
+  as_of: 2026-12
+
+caxton_pagespeed:
+  before: 35
+  after: 96
+  source: "PageSpeed score for 4geeks.com before and after Caxton (Alejandro, Nov 30 2026)"
+  as_of: 2026-11
 
 ai_engineer_interview_questions:
   questions: 1988

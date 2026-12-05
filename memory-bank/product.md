@@ -99,7 +99,7 @@ Not the full institutional awards page.
 | `learnpack` rebuild | First AI version used a layered prompt chain (one prompt per course aspect). Dropped entirely: hard to maintain, impact of changes not measurable. Replaced by agent skills plus an automated eval suite on every skill change, about $1 per package ([learnpack-evals-v2](https://github.com/learnpack/learnpack-evals-v2)). Source: Alejandro, Dec 2026 |
 | `learnpack-vscode` | Active — VS Code extension · metric **88,268 installs** (same Marketplace base as LearnPack) |
 | `4geeks-student` | Active — VS Code extension for 4geeks.com LMS students; ports the learning experience into the AI coding agent (more models, telemetry) (Alejandro, Dec 5 2026) · live for 4Geeks students · no metric (no inventory Marketplace install count yet) |
-| `caxton` | Active — agent-operated CMS · metric **3× organic growth · 990 agent edits · 100% automated** |
+| `caxton` | Active — agent-operated CMS · metric **100% of site edits by agents · 5.9× organic clicks in 5 months · PageSpeed 35 → 96** |
 | `mcp-server-standards` | Published as design pattern / article |
 | `onhundred` | In personal use. A protocol and publication, not a product yet (Alejandro, Dec 5 2026). Draft paper entry at `papers/onhundred`; move it out of products and redirect `/products/onhundred` once the protocol PDF, quick start and consent contracts are in `public/papers/` |
 | `canis` | Discontinued (2010–2017). Sole creator; became the main framework at 4Geeks Developer Community, cut development time by half, standardized development techniques (Alejandro, Dec 5 2026); PDF guide at `/products/guia-canis.pdf` |
@@ -110,7 +110,7 @@ Not the full institutional awards page.
 
 Cite only brief-backed metrics (e.g. LearnPack **88,268** VS Code installs mid-2025); omit pending usage numbers.
 
-**Caxton KPIs** (Alejandro, Dec 4, 2026 + case study mid-Sep → Dec 1, 2026; post `how-ai-agents-shipped-990-edits-through-one-mcp-server`): header metric **`3× organic growth · 990 agent edits · 100% automated`**. **100%** of production CMS writes go through agents (no human CMS clicking). Case study: **1,891** proposals · **1,425** approvals · **990** page edits live · **468** validation issues resolved (last 60 days) · **63** reopens · Sep 5-day **229** verified fixes / **4.4%** reopen. SEO: PageSpeed **35→96** · organic traffic **3×** · GSC **8.2M** impressions / **37.7K** clicks (Jul 1–Nov 29 2026) · Promptwatch AI visibility **4%→15%**. Runs 4geeks.com + learning.mdc.edu.
+**Caxton KPIs** (Alejandro, Dec 4, 2026 + case study mid-Sep → Dec 1, 2026; post `how-ai-agents-shipped-990-edits-through-one-mcp-server`): header metric **`100% of site edits by agents · 5.9× organic clicks in 5 months · PageSpeed 35 → 96`** (990 page edits stays in the body). **100%** of production CMS writes go through agents (no human CMS clicking). Case study: **1,891** proposals · **1,425** approvals · **990** page edits live · **468** validation issues resolved (last 60 days) · **63** reopens · Sep 5-day **229** verified fixes / **4.4%** reopen. SEO: PageSpeed **35→96** · organic clicks **5.9×** and impressions **7.9×** (Jul 1–14 vs Nov 19–Dec 2 2026: 1,019 → 6,046 clicks, 195,215 → 1,537,586 impressions; month over month July vs November is 3.15× clicks, the earlier "tripled" figure) · GSC **8.68M** impressions / **39.8K** clicks (Jul 1–Dec 3 2026, export of Dec 5 2026) · Promptwatch AI visibility **4%→15%**. Runs 4geeks.com + learning.mdc.edu.
 
 ---
 

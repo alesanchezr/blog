@@ -176,7 +176,7 @@ function extractMetricNumbers(text) {
   // Order matters: match 20k+ / 3× / 100% before bare integers.
   // Bare digits must not be part of 4Geeks, CC BY 4.0, etc.
   const re =
-    /(\d+(?:\.\d+)?)\s*[kK]\+?|\d+\s*×|\d+%|\d{1,3}(?:,\d{3})+\+?|(?<![A-Za-z0-9.])\d+\+?(?![A-Za-z0-9.])/g
+    /(\d+(?:\.\d+)?)\s*[kK]\+?|\d+(?:\.\d+)?\s*×|\d+%|\d{1,3}(?:,\d{3})+\+?|(?<![A-Za-z0-9.])\d+\+?(?![A-Za-z0-9.])/g
   let match
   while ((match = re.exec(s)) !== null) {
     const start = match.index
