@@ -38,6 +38,7 @@ import {
 } from './components/ProductPage'
 import { getSection } from './lib/content'
 import { parseFrontmatter } from './lib/parseFrontmatter'
+import { preparePostHtml, type TocEntry } from './lib/toc'
 import './app.css'
 
 function AppShell({
@@ -577,6 +578,7 @@ export function App() {
   const contentUrl = pathToContentUrl(pathname)
   const [html, setHtml] = useState<string>('')
   const [postMeta, setPostMeta] = useState<PostMeta | null>(null)
+  const [postToc, setPostToc] = useState<TocEntry[]>([])
   const [talkMeta, setTalkMeta] = useState<TalkMeta | null>(null)
   const [podcastMeta, setPodcastMeta] = useState<PodcastMeta | null>(null)
   const [paperMeta, setPaperMeta] = useState<PaperMeta | null>(null)
@@ -637,6 +639,7 @@ export function App() {
       setError(null)
       setHtml('')
       setPostMeta(null)
+      setPostToc([])
       setTalkMeta(null)
       setPodcastMeta(null)
       setPaperMeta(null)
@@ -648,6 +651,7 @@ export function App() {
     setLoading(true)
     setError(null)
     setPostMeta(null)
+    setPostToc([])
     setTalkMeta(null)
     setPodcastMeta(null)
     setPaperMeta(null)
@@ -679,8 +683,12 @@ export function App() {
           const result = marked(body)
           const rendered = result instanceof Promise ? await result : result
           if (cancelled) return
+          const prepared = preparePostHtml(
+            externalLinksNewTab(typeof rendered === 'string' ? rendered : ''),
+          )
           setPostMeta(meta)
-          setHtml(externalLinksNewTab(typeof rendered === 'string' ? rendered : ''))
+          setPostToc(prepared.toc)
+          setHtml(prepared.html)
           return
         }
 
@@ -793,7 +801,14 @@ export function App() {
         </div>
       )
     } else if (isPostPath(pathname) && postMeta) {
-      page = <PostPage meta={postMeta} html={html} onNavigate={handleNavigate} />
+      page = (
+        <PostPage
+          meta={postMeta}
+          html={html}
+          toc={postToc}
+          onNavigate={handleNavigate}
+        />
+      )
     } else if (isTalkPath(pathname) && talkMeta) {
       page = <TalkPage meta={talkMeta} html={html} onNavigate={handleNavigate} />
     } else if (isPodcastPath(pathname) && podcastMeta) {

@@ -23,6 +23,8 @@ export type ContentItem = {
   title: string
   venue: string
   url: string
+  /** Awards: Wayback snapshot when url is the live original */
+  archiveUrl?: string
   blurb?: string
   /** Shared preview signals */
   date?: string
@@ -96,6 +98,7 @@ type ItemFrontmatter = {
   title?: string
   venue?: string
   url?: string
+  archiveUrl?: string
   blurb?: string
   date?: string
   minutes?: number | string
@@ -143,6 +146,7 @@ function toContentItem(slug: string, data: ItemFrontmatter): ContentItem {
     title: data.title ?? slug,
     venue: data.venue ?? '',
     url: data.url ?? '#',
+    archiveUrl: optionalString(data.archiveUrl),
     blurb: data.blurb?.trim() ? data.blurb.trim() : undefined,
     date: optionalString(data.date),
     minutes: optionalMinutes(data.minutes),

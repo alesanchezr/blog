@@ -10,7 +10,7 @@ For 20 years I've done three things at once: I build software, I teach people to
 
 Building a learning product taught me that scaling education is mostly a people problem. I got to design the curriculum, grow a team of 150+ people across three continents, and see 8,500 developers go through programs I designed. Some of that work was [recognized along the way](/awards).
 
-Building [Caxton](/products/caxton), a CMS run by AI agents, taught me that [agent guardrails are architecture, not prompts](/posts/agent-guardrails-are-architecture-not-prompts). Building LearnPack, now at 88,268 VS Code installs, taught me how developers actually learn. [Everything else I've built](/products) came from the same itch. I use those lessons to bring AI into organizations that can't afford to get it wrong, from banks to colleges.
+Building [Caxton](/products/caxton), a CMS run by AI agents, taught me that [agent guardrails are architecture, not prompts](/posts/agent-guardrails-are-architecture-not-prompts). Building LearnPack, now at 111,073 VS Code installs, taught me how developers actually learn. [Everything else I've built](/products) came from the same itch. I use those lessons to bring AI into organizations that can't afford to get it wrong, from banks to colleges.
 
 I write things down so I don't have to learn them twice: [research](/papers), [essays](/writing), [talks](/talks) like [building and shipping in half an hour with vibe coding](/talks/soflo-devcon-2025-vibe-coding), and [Code sets you free](/podcasts), my podcast for people fighting their way into tech.
 
