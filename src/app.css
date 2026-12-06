@@ -1,3 +1,91 @@
+/* Persistent section nav (all routes except home) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 8px 56px 8px 24px;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  border-bottom: 1px solid var(--rule);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.site-header__home {
+  flex-shrink: 0;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.site-header__home:hover,
+.site-header__home:focus-visible {
+  color: var(--accent);
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 4px 14px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.site-header__nav::-webkit-scrollbar {
+  display: none;
+}
+
+.site-header__link {
+  flex-shrink: 0;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 0;
+}
+
+.site-header__link:hover,
+.site-header__link:focus-visible,
+.site-header__link.is-active {
+  color: var(--accent);
+}
+
+.site-header__link.is-active {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* Header occupies the old top chrome; tighten page padding */
+.site-header ~ main .page,
+.site-header ~ main .post,
+.site-header ~ main .talk,
+.site-header ~ main .podcast,
+.site-header ~ main .paper,
+.site-header ~ main .product,
+.site-header ~ main .me,
+.site-header ~ main .awards,
+.site-header ~ main .section-index,
+.site-header ~ main .evals-page {
+  padding-top: 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--paper);
+  }
+}
+
 /* Homepage — mirrors personal-page.html */
 
 .home {
@@ -2243,16 +2331,26 @@
   }
 }
 
-/* Mobile: sticky top bar — back + theme toggle */
+/* Mobile: sticky top bar — back + theme toggle (sit under site header) */
 @media (max-width: 720px) {
-  .paper,
-  .post,
-  .talk,
-  .podcast,
-  .product,
-  .me,
-  .awards,
-  .section-index {
+  .site-header {
+    padding-left: 16px;
+    padding-right: 52px;
+    gap: 12px;
+  }
+
+  .site-header__nav {
+    gap: 4px 12px;
+  }
+
+  .site-header ~ main .paper,
+  .site-header ~ main .post,
+  .site-header ~ main .talk,
+  .site-header ~ main .podcast,
+  .site-header ~ main .product,
+  .site-header ~ main .me,
+  .site-header ~ main .awards,
+  .site-header ~ main .section-index {
     padding-top: 0;
   }
 
@@ -2262,7 +2360,7 @@
   .podcast__back,
   .product__back {
     position: sticky;
-    top: 0;
+    top: 2.75rem;
     z-index: 90;
     box-sizing: border-box;
     display: flex;
@@ -2279,7 +2377,7 @@
   .awards__top,
   .section-index__top {
     position: sticky;
-    top: 0;
+    top: 2.75rem;
     z-index: 90;
     box-sizing: border-box;
     width: calc(100% + 48px);

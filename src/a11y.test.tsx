@@ -35,4 +35,39 @@ describe('accessibility', () => {
     expect(skip?.getAttribute('href')).toBe('#main')
     expect(main).toBeTruthy()
   })
+
+  it('hides site header on home and shows section nav on inner pages', async () => {
+    const home = render(<App />)
+    expect(home.container.querySelector('.site-header')).toBeNull()
+    home.unmount()
+
+    window.history.pushState({}, '', '/writing')
+    const writing = render(<App />)
+    await new Promise((r) => setTimeout(r, 20))
+    const header = writing.container.querySelector('header.site-header')
+    const nav = writing.container.querySelector(
+      'header.site-header nav[aria-label="Sections"]',
+    )
+    expect(header).toBeTruthy()
+    expect(nav).toBeTruthy()
+    const labels = Array.from(
+      writing.container.querySelectorAll('.site-header__link'),
+    ).map((el) => el.textContent?.trim())
+    expect(labels).toEqual([
+      'me',
+      'papers',
+      'writing',
+      'products',
+      'podcasts',
+      'talks',
+      'community',
+      'awards',
+    ])
+    const homeLink = writing.container.querySelector('.site-header__home')
+    expect(homeLink?.getAttribute('href')).toBe('/')
+    const active = writing.container.querySelector(
+      '.site-header__link.is-active',
+    )
+    expect(active?.textContent?.trim()).toBe('writing')
+  })
 })

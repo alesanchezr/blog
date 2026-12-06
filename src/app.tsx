@@ -5,6 +5,7 @@ import { MarkdownViewer } from './components/MarkdownViewer'
 import { Breadcrumb } from './components/Breadcrumb'
 import { ThemeToggle } from './components/ThemeToggle'
 import { CiStatus } from './components/CiStatus'
+import { SiteHeader } from './components/SiteHeader'
 import { HomePage } from './components/HomePage'
 import { MePage } from './components/MePage'
 import { AwardsPage } from './components/AwardsPage'
@@ -43,15 +44,20 @@ import './app.css'
 function AppShell({
   children,
   announce,
+  pathname,
+  onNavigate,
 }: {
   children: ComponentChildren
   announce: string
+  pathname: string
+  onNavigate: (path: string) => void
 }) {
   return (
     <>
       <a class="skip-link" href="#main">
         Skip to content
       </a>
+      <SiteHeader pathname={pathname} onNavigate={onNavigate} />
       <ThemeToggle />
       <CiStatus />
       <div class="visually-hidden" aria-live="polite" aria-atomic="true">
@@ -816,5 +822,13 @@ export function App() {
     }
   }
 
-  return <AppShell announce={announce}>{page}</AppShell>
+  return (
+    <AppShell
+      announce={announce}
+      pathname={pathname}
+      onNavigate={handleNavigate}
+    >
+      {page}
+    </AppShell>
+  )
 }
