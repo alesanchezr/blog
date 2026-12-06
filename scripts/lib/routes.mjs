@@ -285,7 +285,7 @@ export function collectRoutes() {
 
     for (const item of section.items) {
       const url = String(item.data.url ?? '').trim()
-      // Awards are usually external archive.org links; only in-site
+      // Awards are usually external announcement links; only in-site
       // `/awards/{slug}` fallbacks get detail routes.
       if (!url.startsWith('/')) continue
       if (section.id === 'awards' && !url.startsWith('/awards/')) continue

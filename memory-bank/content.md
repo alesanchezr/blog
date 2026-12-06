@@ -176,7 +176,7 @@ Primary: third-party check, mostly curriculum and product.
 - Each `blurb` names which identity the honor tracks.
 - Institutional 4Geeks trophies prove the education system he helped design. They prove engineer-him only if the blurb points at a product or system choice.
 - Keep the list short and believable. Do not import the full institutional awards page.
-- **Announcement URLs:** default index `url` to a concrete `https://web.archive.org/web/{timestamp}/…` snapshot. Never invent timestamps. Self-host `/awards/{slug}` (`public/content/awards/` + assets under `public/awards/`) only when archive.org cannot capture usable proof.
+- **Announcement URLs:** prefer the live original as index `url` when that page still works; keep a concrete `https://web.archive.org/web/{timestamp}/…` snapshot in `archiveUrl`. If the original is dead or unusable, set `url` to the Wayback snapshot. Never invent timestamps. Self-host `/awards/{slug}` (`public/content/awards/` + assets under `public/awards/`) only when archive.org cannot capture usable proof.
 
 ---
 
