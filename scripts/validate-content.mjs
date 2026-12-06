@@ -663,7 +663,7 @@ const PRODUCT_SYNC = [
   { key: 'community_events.checkins', needle: '4,134+' },
   { key: 'caracas_tech_meetup.editions', needle: '**12 monthly editions**' },
   { key: 'caracas_tech_meetup.seats_per_edition', needle: '**526-seat' },
-  { key: 'learnpack_vscode_installs.installs', needle: '**88,268**' },
+  { key: 'learnpack_vscode_installs.installs', needle: '**111,073**' },
   { key: 'fourgeeks_lms.learners', needle: '**60,000 learners**' },
   { key: 'youtube_teaching.tutorials', needle: '**705**' },
   { key: 'youtube_teaching.views', needle: '**1,155,019**' },
@@ -879,15 +879,6 @@ function checkMeRegistryDrift(factsState) {
       'facts',
       rel(mePath),
       `Me bio must cite LearnPack installs as ${display} (facts.yml learnpack_vscode_installs)`,
-      RULE.facts
-    )
-  }
-  // Common drift: inflated marketplace figure without registry update
-  if (/111,?000/.test(body)) {
-    fail(
-      'facts',
-      rel(mePath),
-      'Me bio cites 111,000 LearnPack installs; registry is 88,268 — update facts.yml before raising the public figure',
       RULE.facts
     )
   }

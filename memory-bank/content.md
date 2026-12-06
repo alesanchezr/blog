@@ -193,7 +193,7 @@ Primary: third-party check, mostly curriculum and product.
 
 Badges split on ` · `. **Each badge must make sense alone to a stranger** who never opened the page.
 
-**Format:** `{number} {noun}` — what the number counts. Good: `12 monthly editions · 526 seats · 20k+ attendees`, `567 attendees`, `88,268 installs`, `18,530+ RSVPs`.
+**Format:** `{number} {noun}` — what the number counts. Good: `12 monthly editions · 526 seats · 20k+ attendees`, `567 attendees`, `111,073 installs`, `18,530+ RSVPs`.
 
 **Never write:**
 - Multiply / algebraic shorthand that needs a legend (`12×526`, bare `3×` without saying *what* grew)

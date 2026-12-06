@@ -109,7 +109,7 @@ Each badge must be readable alone. Use `{number} {noun}` — never a code a stra
 |------|-------------------|
 | `12 monthly editions · 526 seats · 20k+ attendees` | `12×526 Caracas · Mexico · Santiago` |
 | `567 attendees · 576+ RSVPs` | `567 · Windsurf` |
-| `88,268 installs` | `111k` with no unit |
+| `111,073 installs` | `111k` with no unit |
 | `700+ attendees` | `reach: talk` or minutes-only when attendance is known |
 
 **Rules:** no `N×M` shorthand; no city/chapter names as KPIs; no role/status filler (`volunteer`, `under development`, `failed`, `personal use`, `talk`) in `impact`/`metric`/`reach`. Put places and roles in `venue` / `stage` / body. Talks: audience before duration; omit `reach` when attendance and duration are both unknown. Products: lifecycle goes in index `status`; omit `metric` when there is no verified number. The validator rejects a product `metric` badge without a number.
