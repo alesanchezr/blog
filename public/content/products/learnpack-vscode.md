@@ -1,10 +1,10 @@
 ---
 title: LearnPack for VS Code
-metric: 88,268 installs
+metric: 111,073 installs
 kind: vscode
 tagline: Interactive tutorials inside the editor students already use
 license: free
-downloads: 88,268 installs
+downloads: 111,073 installs
 why: Learn in the same tool you will use at work — no context switching.
 stack: "VS Code extension"
 install: Install "LearnPack" from the VS Code Marketplace, then run learnpack start
@@ -33,4 +33,4 @@ The LearnPack VS Code extension opens a tutorial inside the editor: step instruc
 
 **Who it is for.** Students practicing in a real development environment — locally, in Codespaces, or in Gitpod — without leaving the editor.
 
-**Impact.** The LearnPack product page reports 88,268 VS Code Marketplace installs (mid-2025). This extension is how most of those installs experience LearnPack day to day.
+**Impact.** The LearnPack product page reports 111,073 VS Code Marketplace installs (as of 2026-12-06). This extension is how most of those installs experience LearnPack day to day.

@@ -47,9 +47,16 @@ interactive_coding_tutorials:
   as_of: 2026-12
 
 learnpack_vscode_installs:
-  installs: 88268
-  source: "VS Code Marketplace (mid-2025); shared by learnpack + learnpack-vscode"
-  as_of: 2025-06
+  installs: 111073
+  source: "https://marketplace.visualstudio.com/items?itemName=learn-pack.learnpack-vscode"
+  as_of: 2026-12-06
+  notes: "Shared by learnpack + learnpack-vscode. Do not add Open VSX, npm, deprecated learnpack package, or 4geeks.4geeks-student into this figure."
+
+learnpack_npm_downloads:
+  downloads: 102235
+  source: "https://www.npmjs.com/package/@learnpack/learnpack (all-time downloads)"
+  as_of: 2026-12-06
+  notes: "CLI @learnpack/learnpack only. Keep separate from VS Code Marketplace installs; never sum into the installs headline."
 
 team_led:
   people: 150
