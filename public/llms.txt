@@ -49,6 +49,85 @@ Do **not** use this MCP for private resume data, compensation, auto-apply, or in
 - [LearnPack](https://alesanchezr.com/products/learnpack) — markdown: https://alesanchezr.com/content/products/learnpack.md
 - [Caxton](https://alesanchezr.com/products/caxton) — markdown: https://alesanchezr.com/content/products/caxton.md
 
+## Pages
+
+Complete inventory of public HTML pages and markdown twins (generated at build):
+https://alesanchezr.com/content/index.md
+
+Sitemap (same public URLs): https://alesanchezr.com/sitemap.xml
+
+Section indexes are listed under **Start here** above. In-site detail pages:
+
+### Papers
+
+- [What the Market Expects from AI Engineers](https://alesanchezr.com/papers/ai-engineer-interview-questions)
+- [Mastering Technical Knowledge](https://alesanchezr.com/papers/mastering-technical-knowledge)
+
+### Writing
+
+- [Agent Guardrails Are Architecture, Not Prompts](https://alesanchezr.com/posts/agent-guardrails-are-architecture-not-prompts)
+- [How AI Agents Shipped 990 Edits to Our Website Through One MCP Server](https://alesanchezr.com/posts/how-ai-agents-shipped-990-edits-through-one-mcp-server)
+- [AI Literacy: The Skills Everyone Needs Now](https://alesanchezr.com/posts/ai-literacy)
+- [AI Engineer Interview Questions: 1,988 Analyzed](https://alesanchezr.com/posts/ai-engineer-interview-questions-1988-analyzed)
+- [How to Use ChatGPT: A Step-by-Step Guide for Beginners](https://alesanchezr.com/posts/how-to-use-chatgpt)
+- [How to Use Claude: A Practical Guide for Work](https://alesanchezr.com/posts/how-to-use-claude)
+- [We announce the publication of all our content for free and open source](https://alesanchezr.com/posts/4geeks-open-sources-all-its-content)
+- [R.I.P. Ruby on Rails. Thanks for everything!](https://alesanchezr.com/posts/rip-ruby-on-rails)
+
+### Products
+
+- [4geeks.com Learning Management System](https://alesanchezr.com/products/4geeks-lms)
+- [Caxton](https://alesanchezr.com/products/caxton)
+- [LearnPack](https://alesanchezr.com/products/learnpack)
+- [Roleplay](https://alesanchezr.com/products/roleplay)
+- [4Geeks Student](https://alesanchezr.com/products/4geeks-student)
+- [LearnPack v2](https://alesanchezr.com/products/learnpack-v2)
+- [MCP Server Standards](https://alesanchezr.com/products/mcp-server-standards)
+- [OnHundred](https://alesanchezr.com/products/onhundred)
+- [restdb](https://alesanchezr.com/products/restdb)
+- [LearnPack for VS Code](https://alesanchezr.com/products/learnpack-vscode)
+- [Societs.com](https://alesanchezr.com/products/societs)
+- [Canis and Slim Canis](https://alesanchezr.com/products/canis)
+
+### Podcasts
+
+- [The struggles when learning to code](https://alesanchezr.com/podcasts/the-struggles-when-learning-to-code)
+- [Your enemies while learning to code](https://alesanchezr.com/podcasts/your-enemies-while-learning-to-code)
+
+### Talks
+
+- [Build It: Your Way Into the AI Jobs That Pay 62% More](https://alesanchezr.com/talks/4geeks-ai-jobs-build-it-2026)
+- [Hablemos de IA: Miedos, Mitos y Realidades](https://alesanchezr.com/talks/hablemos-de-ia-mitos-2026)
+- [Build an AI Customer Support Agent](https://alesanchezr.com/talks/build-ai-customer-support-agent-2026)
+- [AI Unleashed: Build, Design, and Ship in Half an Hour with Vibe Coding](https://alesanchezr.com/talks/soflo-devcon-2025-vibe-coding)
+- [Vibe Coding with AI Warm-up Party](https://alesanchezr.com/talks/vibe-coding-warm-up-party)
+- [Co-founder Explains Philosophy & Approach](https://alesanchezr.com/talks/4geeks-philosophy-interview)
+- [Skills de un programador para los próximos 10 años](https://alesanchezr.com/talks/blindma1den-hack-and-code-2024)
+- [From Junior to Senior](https://alesanchezr.com/talks/soflo-devcon-2022-junior-to-senior)
+- [Data Science Salon panel](https://alesanchezr.com/talks/data-science-salon-panel-2021)
+- [Las 10 cosas que quisiera que me hubieran dicho cuando estaba aprendiendo](https://alesanchezr.com/talks/geekcon-2021)
+- [Tips para una buena entrevista](https://alesanchezr.com/talks/geekcon-2021-entrevista)
+- [De programador junior a senior](https://alesanchezr.com/talks/nuwe-junior-to-senior)
+- [Workshop | Intro to Python](https://alesanchezr.com/talks/tech-hub-intro-to-python)
+- [React.js workshop](https://alesanchezr.com/talks/shellhacks-2018-react)
+- [How To Make Your Site Fast For Your Users And SEO](https://alesanchezr.com/talks/wordcamp-miami-2018-site-fast)
+- [Ser developer](https://alesanchezr.com/talks/joincic-2013-ser-developer)
+
+### Community
+
+- [Caracas Tech Meetup](https://alesanchezr.com/community/caracas-tech-meetup)
+- [4Geeks community events](https://alesanchezr.com/community/4geeks-community-events)
+- [YouTube teaching](https://alesanchezr.com/community/youtube-teaching)
+- [eMerge Miami hackathon](https://alesanchezr.com/community/emerge-miami-hackathon)
+- [Windsurf Miami meetup](https://alesanchezr.com/community/windsurf-miami-meetup)
+- [Free interactive coding tutorials](https://alesanchezr.com/community/interactive-coding-tutorials)
+- [Starter repos to increase tech adoption](https://alesanchezr.com/community/templates-boilerplates)
+
+### Awards
+
+- [Awards index](https://alesanchezr.com/awards) (most cards link to archive.org snapshots)
+- [Gitpod Community Hero](https://alesanchezr.com/awards/gitpod-community-hero) (self-hosted proof)
+
 ## Optional
 
 - LinkedIn: https://linkedin.com/in/alesanchezr

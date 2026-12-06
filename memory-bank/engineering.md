@@ -30,7 +30,7 @@ Is Agentic estimates how readily agents can **discover, access, understand, and 
 
 | Modern practice | Why agents need it | What we ship |
 |-----------------|--------------------|--------------|
-| **Agent site map** | Start-here without guessing URLs | `/llms.txt` — when to use, flagship links, MCP/REST entry points |
+| **Agent site map** | Start-here without guessing URLs | `/llms.txt` — when to use, flagship links, pages inventory (plus pointer to `/content/index.md`), MCP/REST entry points |
 | **Markdown negotiation** | Token-cheap reads of the same URL humans browse | Routing Middleware (`middleware.ts`): `Accept: text/markdown` → twin or `/content/{path}.md`; `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`; HTML fast path does zero I/O |
 | **Fetchable sources** | Stable bodies agents can cite | `public/content/**/*.md` + build-time markdown twins (`dist/**/index.md` via `generate-markdown-twins.mjs`) |
 | **Machine inventory** | Enumerate public pages | `/content/index.md` (from `generate-seo.mjs`) + `/sitemap.xml` |
