@@ -7,7 +7,11 @@ import {
 } from '../lib/previewMeta'
 import { buildHomeJsonLd } from '../lib/jsonLd.ts'
 import { setPageMeta } from '../lib/pageMeta'
-import { CONTACT_ICON_LABELS, CONTACT_ICONS } from './ContactIcons'
+import {
+  CONTACT_DISPLAY_LABELS,
+  CONTACT_ICON_LABELS,
+  CONTACT_ICONS,
+} from './ContactIcons'
 import { SECTION_ICONS } from './SectionIcons'
 
 const PAGE_SECTIONS: Partial<Record<SectionId, string>> = {
@@ -121,17 +125,20 @@ export function HomePage({ onNavigate }: HomePageProps) {
             {contactLinks.map((link) => {
               const key = link.label.toLowerCase()
               const icon = CONTACT_ICONS[key]
+              const name = CONTACT_DISPLAY_LABELS[key] ?? link.label
               const external = link.url.startsWith('http')
               return (
                 <a
                   key={link.label}
                   href={link.url}
-                  aria-label={link.label}
+                  aria-label={name}
+                  title={name}
                   {...(external
                     ? { target: '_blank', rel: 'noopener noreferrer' }
                     : {})}
                 >
                   {icon}
+                  <span class="home__contact-label">{name}</span>
                 </a>
               )
             })}
