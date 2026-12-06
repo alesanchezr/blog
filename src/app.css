@@ -656,6 +656,10 @@
   width: fit-content;
 }
 
+.awards__link + .awards__link {
+  margin-top: 6px;
+}
+
 .awards__link:hover {
   color: var(--accent);
 }

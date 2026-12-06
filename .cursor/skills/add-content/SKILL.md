@@ -48,11 +48,12 @@ Off-site essays hosted here: set `canonical` on the post to the original URL. `b
 
 ### Awards announcement URLs
 
-Archive.org is the default. Self-host only when archive is impossible.
+Prefer the live original when it still works. Keep a Wayback snapshot as fallback. Self-host only when archive is impossible.
 
-1. Save or reuse a Wayback snapshot of the announcement (`web.archive.org/save/` or CDX). Never invent timestamps.
-2. Set index `url` to `https://web.archive.org/web/{timestamp}/…`.
-3. Only if archive.org cannot capture usable proof (login walls, failed saves, media missing): add `public/content/awards/{slug}.md`, set `url: /awards/{slug}`, store assets under `public/awards/{slug}/`, and put any partial Wayback links in detail `resources`.
+1. Check whether the original announcement URL still returns a usable page (not a soft 404).
+2. If live: set index `url` to that original URL, and set `archiveUrl` to a concrete `https://web.archive.org/web/{timestamp}/…` snapshot (`web.archive.org/save/` or CDX). Never invent timestamps.
+3. If the original is dead or unusable: set index `url` to the Wayback snapshot (omit `archiveUrl`, or keep it matching).
+4. Only if archive.org cannot capture usable proof (login walls, failed saves, media missing): add `public/content/awards/{slug}.md`, set `url: /awards/{slug}`, store assets under `public/awards/{slug}/`, and put any partial Wayback links in detail `resources`.
 
 ## Index keys
 
@@ -74,7 +75,7 @@ Before opening the PR, decide: does this entry prove leading people or orgs?
 - If no: set `leadership: none` on **index and detail**.
 - Do not stuff leadership into `metric` / `impact`. Do not invent headcount.
 
-`url` is the in-site path (`/posts/{slug}`, `/talks/{slug}`, …) unless the row is link-only. Awards `url` is a timestamped archive.org snapshot, or `/awards/{slug}` only when the archive fallback applies — not a live publisher URL.
+`url` is the in-site path (`/posts/{slug}`, `/talks/{slug}`, …) unless the row is link-only. Awards `url` is the live publisher announcement when it still works (with `archiveUrl` Wayback fallback), else a timestamped archive.org snapshot, or `/awards/{slug}` only when the self-host fallback applies.
 
 ## Detail `schemaType` (Schema.org JSON-LD)
 
