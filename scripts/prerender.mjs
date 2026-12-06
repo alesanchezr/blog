@@ -14,6 +14,7 @@ import {
   JSON_LD_SCRIPT_ID,
   serializeJsonLd,
 } from '../src/lib/jsonLd.ts'
+import { preparePostHtml, shouldShowToc } from '../src/lib/toc.ts'
 
 const distDir = path.join(ROOT, 'dist')
 
@@ -198,18 +199,41 @@ function renderSection({ site, sections, route }) {
 </article>`
 }
 
+function renderPostToc(toc) {
+  if (!toc.length) return ''
+  const items = toc
+    .map((entry) => {
+      const depthClass =
+        entry.depth === 3 ? ' class="post__toc-item post__toc-item--h3"' : ' class="post__toc-item"'
+      return `<li${depthClass}><a href="#${escapeHtml(entry.id)}">${escapeHtml(entry.text)}</a></li>`
+    })
+    .join('\n')
+  return `<nav class="post__toc" aria-label="Table of contents">
+  <p class="post__toc-label">contents</p>
+  <ol class="post__toc-list">
+${items}
+  </ol>
+</nav>`
+}
+
 function renderPost(route, detail, site) {
   const data = detail?.data ?? {}
+  const minutes = Number(data.minutes) || 0
   const metaLine = joinMeta([
     data.date,
     data.minutes != null && data.minutes !== '' ? `${data.minutes} min read` : '',
   ])
+  const prepared = preparePostHtml(mdToHtml(detail?.body ?? ''))
+  const tocHtml = shouldShowToc(minutes, prepared.toc)
+    ? renderPostToc(prepared.toc)
+    : ''
   return `<article class="prerender post">
   <p><a href="/writing">← back to writing</a></p>
   <h1>${escapeHtml(route.title)}</h1>
   ${metaLine ? `<p>${escapeHtml(metaLine)}</p>` : ''}
-  ${data.deck ? `<p>${escapeHtml(data.deck)}</p>` : ''}
-  <div>${mdToHtml(detail?.body ?? '')}</div>
+  ${data.deck ? `<p class="post__deck">${escapeHtml(data.deck)}</p>` : ''}
+  ${tocHtml}
+  <div class="post__body markdown-body">${prepared.html}</div>
   ${footerHtml(site)}
 </article>`
 }
