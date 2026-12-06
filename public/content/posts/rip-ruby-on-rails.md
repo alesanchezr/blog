@@ -8,7 +8,7 @@ back:
   label: writing
   url: "/writing"
 ---
-I’ve been a developer since I was 13 years old.  I’ve used almost every web framework out there, from PHP 3.1 to Node.js, React, etc.  People around me know that I’m not one of those people that starts endless fights like: Mac vs PC, Metallica vs Megadeth, etc.
+I’ve used almost every web framework out there, from PHP 3.1 to Node.js, React, etc.  People around me know that I’m not one of those people that starts endless fights like: Mac vs PC, Metallica vs Megadeth, etc.
 
 I don’t mean to troll Ruby fans, but let’s be objective here: Rails framework gave us a lot, it changed the way web products were made, but now the most used languages have copycats, so who needs Ruby?  Ruby is so 2007...
 

@@ -8,8 +8,6 @@ back:
   label: writing
   url: "/writing"
 ---
-Every AGENT.md you have ever written is a bug report against the server it describes.
-
 ![MCP server](https://breathecode.herokuapp.com/v1/media/file/229-production-fixes-no-agent-md-portada)
 
 At 4Geeks, AI agents run our website. Since mid-September they have filed 1,891 proposals against our production site, and 990 of their page edits are live. Every one went through one MCP server. None came from a person clicking around a CMS.
