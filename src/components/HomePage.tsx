@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks'
 import { me, sections, site, getSection, type SectionId } from '../lib/content'
 import {
   PREVIEW_LIMIT,
+  PREVIEW_SECTIONS,
   formatPreviewMeta,
   isPreviewSection,
 } from '../lib/previewMeta'
@@ -14,6 +15,9 @@ const PAGE_SECTIONS: Partial<Record<SectionId, string>> = {
   me: '/me',
   awards: '/awards',
 }
+
+/** First accordion section shown when `/` has no hash. */
+const DEFAULT_OPEN: SectionId = PREVIEW_SECTIONS[0]
 
 function navigateInternal(
   e: Event,
@@ -34,8 +38,14 @@ function navigateInternal(
 function readHash(): SectionId | null {
   if (typeof window === 'undefined') return null
   const id = window.location.hash.slice(1)
+  if (!id) return null
   if (id in PAGE_SECTIONS) return null
   return getSection(id) ? (id as SectionId) : null
+}
+
+/** Hash wins; otherwise open the default preview so `/` is never blank. */
+function initialOpen(): SectionId {
+  return readHash() ?? DEFAULT_OPEN
 }
 
 type HomePageProps = {
@@ -43,7 +53,7 @@ type HomePageProps = {
 }
 
 export function HomePage({ onNavigate }: HomePageProps) {
-  const [open, setOpen] = useState<SectionId | null>(readHash)
+  const [open, setOpen] = useState<SectionId | null>(initialOpen)
   const [hoverId, setHoverId] = useState<SectionId | null>(null)
   const listRef = useRef<HTMLElement>(null)
 
@@ -63,19 +73,24 @@ export function HomePage({ onNavigate }: HomePageProps) {
       onNavigate(pagePath)
       return
     }
-    const onHash = () => setOpen(readHash())
+    const onHash = () => setOpen(readHash() ?? DEFAULT_OPEN)
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [onNavigate])
 
   useEffect(() => {
     if (!open || !isPreviewSection(open)) return
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduceMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const frame = requestAnimationFrame(() => {
-      listRef.current?.scrollIntoView({
-        behavior: reduceMotion ? 'auto' : 'smooth',
-        block: 'nearest',
-      })
+      const el = listRef.current
+      if (el && typeof el.scrollIntoView === 'function') {
+        el.scrollIntoView({
+          behavior: reduceMotion ? 'auto' : 'smooth',
+          block: 'nearest',
+        })
+      }
     })
     return () => cancelAnimationFrame(frame)
   }, [open])
