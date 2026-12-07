@@ -112,6 +112,21 @@ Primary: how he thinks. Engineer architecture claims with a real system as evide
 
 Keep at least one literacy or community essay eligible for the first three when pinning, so writing does not read as a pure infrastructure blog.
 
+#### Visual rhythm (hosted posts)
+
+Long posts (`minutes >= 8`) must not ship as a wall of plain paragraphs. Break the scan with markdown devices that already render on this site. Do not invent facts, metrics, or quotes just to decorate.
+
+| Device | Markdown | Use for |
+|--------|----------|---------|
+| Highlight | `<mark>key phrase</mark>` | One short stake phrase (a few words), sparingly |
+| Lesson | `> [!lesson]` then the line | The takeaway after a failure story |
+| Note | `> [!note]` then the line | A definition or aside the reader should scan |
+| Warn | `> [!warn]` then the line | A risk or “do this before you ship” |
+| Quote | plain `>` | Real quotations only |
+| Structure | lists, tables, figures with captions, short bold lead-ins | Evidence the eye can grab |
+
+Allowlisted callout tags only: `lesson`, `note`, `warn`. Reference craft: `public/content/posts/what-broke-when-18-agents-ran-our-website.md`.
+
 ### Papers
 
 Primary: curriculum design with engineering rigor.

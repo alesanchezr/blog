@@ -18,3 +18,13 @@ Detail `public/content/posts/`: `title`, `date`, `minutes`, `deck`, optional `ca
 - Link-only rows (no hosted body) point `url` at the external essay and skip `public/content/posts/`
 - Do not recap talks or paste attendance numbers
 - Event facts belong on talks/community; learning datasets belong on papers
+
+### Hosted body (visual rhythm)
+
+Long posts (`minutes >= 8`) must break plain prose. Use only the allowlisted markdown devices from [content.md](../../memory-bank/content.md) § Writing → Visual rhythm:
+
+- `<mark>short phrase</mark>` for a stake phrase (sparingly)
+- `> [!lesson]` / `> [!note]` / `> [!warn]` for takeaways, definitions, risks
+- lists, tables, figures, short bold lead-ins when they help scan
+
+Do not invent facts to decorate. Reference: `public/content/posts/what-broke-when-18-agents-ran-our-website.md`.

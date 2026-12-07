@@ -12,6 +12,7 @@ Start set (add 2–5 more when Alejandro picks them):
 | Mastering Technical Knowledge | `public/content/papers/mastering-technical-knowledge.md` (full essay on 4geeks.com) | Curriculum rigor; abstract names four metrics, then the framework essay shows formulas and classroom consequence |
 | 4Geeks open-sources its content | `public/content/posts/4geeks-open-sources-all-its-content.md` | Operator announcement: promise, catalog, why, cost of the real product |
 | Candidate | `public/content/posts/agent-guardrails-are-architecture-not-prompts.md` | Recent thesis voice — “a rule only in prose is a wish” |
+| What Broke When 18 Agents Ran Our Website | `public/content/posts/what-broke-when-18-agents-ran-our-website.md` | Visual craft for long posts: `<mark>`, `[!lesson]` / `[!note]` callouts, lists, tables, figures |
 
 Older essays can break today’s Vale rules (e.g. academic “leverages”). New and edited copy must follow this guide.
 
@@ -23,6 +24,7 @@ Older essays can break today’s Vale rules (e.g. academic “leverages”). New
 - **Sentence length.** Prefer under ~30 words. Stack short sentences when arguing. One longer sentence is fine when listing proof.
 - **Punctuation.** No em-dashes (`—`). Use a period, comma, colon, or parentheses.
 - **Humor is dry, rare, and aimed at the idea** (Rails is “so 2007”), never at the reader.
+- **Punchlines and lessons are visible.** Prefer a short `<mark>…</mark>` or a `> [!lesson]` callout over burying the takeaway in a longer paragraph. Syntax and when to use each device: [content.md](content.md) § Writing → Visual rhythm.
 
 ## Words
 

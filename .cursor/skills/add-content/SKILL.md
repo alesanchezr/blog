@@ -26,6 +26,7 @@ Read [memory-bank/content.md](../../../memory-bank/content.md), [memory-bank/voi
 - [ ] Awards: sync announcement URLs into memory-bank/product.md
 - [ ] Product metrics: update product.md + facts.yml when inventing or changing a brief-backed number
 - [ ] Metrics match facts.yml / product.md; no invented facts
+- [ ] Writing hosted body (`minutes >= 8`): visual rhythm pass (`<mark>`, `[!lesson|note|warn]`, lists/tables/figures) per content.md § Writing
 - [ ] npm run build
 ```
 

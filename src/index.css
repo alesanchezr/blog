@@ -221,6 +221,18 @@ main#main:focus-visible {
   margin-bottom: 0.35em;
 }
 
+.markdown-body strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.markdown-body mark {
+  padding: 0.05em 0.2em;
+  border-radius: 0.15em;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: inherit;
+}
+
 .markdown-body code {
   font-family: var(--mono);
   font-size: 0.85em;
@@ -260,6 +272,53 @@ main#main:focus-visible {
   padding-left: 1em;
   border-left: 2px solid var(--rule);
   color: var(--muted);
+}
+
+.markdown-body .md-callout {
+  margin: 1.35em 0;
+  padding: 0.85em 0 0.85em 1em;
+  border-left: 2px solid var(--rule);
+  color: var(--ink);
+}
+
+.markdown-body .md-callout__label {
+  margin: 0 0 0.35em;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.markdown-body .md-callout p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.markdown-body .md-callout p + p {
+  margin-top: 0.55em;
+}
+
+.markdown-body .md-callout--lesson {
+  border-left-color: var(--accent);
+}
+
+.markdown-body .md-callout--lesson .md-callout__label {
+  color: var(--accent);
+}
+
+.markdown-body .md-callout--note {
+  border-left-color: color-mix(in srgb, var(--muted) 65%, var(--rule));
+}
+
+.markdown-body .md-callout--warn {
+  border-left-color: color-mix(in srgb, var(--accent) 55%, var(--ink));
+}
+
+.markdown-body .md-callout--warn .md-callout__label {
+  color: color-mix(in srgb, var(--accent) 70%, var(--ink));
 }
 
 .markdown-body table {

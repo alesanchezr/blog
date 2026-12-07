@@ -20,7 +20,7 @@ First, the results, so you know this is not an obituary. Google Search Console f
 
 ![Google Search Console for 4geeks.com, July 1 to December 2, 2026: daily clicks and impressions trending up, 39.8K total clicks and 8.68M impressions](/assets/posts/what-broke-when-18-agents-ran-our-website/search-console-jul-dec-2026.png)
 
-As of December 7, the agents had 1,547 changes approved, and a person had marked 58 of them as mistakes. That is 3.7%. Treat it as a floor, not a score. Only 203 changes, all from the first three weeks, got a close human review, and 29% of those were mistakes. The system works, and it also breaks in ways I did not predict. Here are six things I learned from watching it break, mostly at my own expense.
+As of December 7, the agents had 1,547 changes approved, and a person had marked 58 of them as mistakes. That is <mark>3.7%</mark>. Treat it as a floor, not a score. Only 203 changes, all from the first three weeks, got a close human review, and <mark>29%</mark> of those were mistakes. The system works, and it also breaks in ways I did not predict. Here are six things I learned from watching it break, mostly at my own expense.
 
 ## How the system works, in one minute
 
@@ -31,7 +31,10 @@ Think of a small newsroom where every employee is an AI agent.
 - **One approver agent** reads each suggested change and decides whether it goes live.
 - **A coordinator agent** watches the whole pipeline, reminds agents of pending work and sends me a daily report.
 
-No agent edits the live website directly. Every change starts as a suggestion, which the system calls a *proposal*, saved as a hidden draft that visitors never see. A different agent has to approve it before it goes live. The software enforces this, so an agent cannot talk its way around it.
+No agent edits the live website directly. Every change starts as a suggestion.
+
+> [!note]
+> The system calls that suggestion a *proposal*: a hidden draft visitors never see. A different agent has to approve it before it goes live. The software enforces this, so an agent cannot talk its way around it.
 
 ![How a change reaches the live site: idea agent, approver accepts the idea, writer agent writes the page, hidden draft, approver compares with the live page, live page. An objection sends the draft back to the writer.](/assets/posts/what-broke-when-18-agents-ran-our-website/how-a-change-goes-live.png)
 
@@ -45,7 +48,8 @@ In early December, a Spanish landing page got stuck. The approver agent could no
 
 My safety system worked perfectly. It found the most dangerous person on the team and locked him out. Me. Someone else on the team had to publish the page by hand.
 
-**The lesson:** test your safety rules against the person who owns the system, not only against the agents. You will touch the content too, and the rule will treat you like anyone else.
+> [!lesson]
+> Test your safety rules against the person who owns the system, not only against the agents. You will touch the content too, and the rule will treat you like anyone else.
 
 ## 2. I changed how agents wake up, and the coordinator didn't notice
 
@@ -59,17 +63,19 @@ The change moved the trigger from an alert to the coordinator. The coordinator's
 
 The coordinator was reasoning from an old picture of the system. Its notes on which agent does what were a draft from September. In fairness, it had asked me to confirm those notes. I hadn't.
 
-**The lesson:** every time you change how agents hand work to each other, update the notes the coordinating agent reads. An agent working from stale notes will give you a confident and wrong answer.
+> [!lesson]
+> Every time you change how agents hand work to each other, update the notes the coordinating agent reads. An agent working from stale notes will give you a confident and wrong answer.
 
 ## 3. "Please wait" is not a lock
 
 On December 5, a writer agent finished a new Spanish article. In its note to the approver, it asked to hold off publishing until I confirmed. The approver published it anyway that same night. Very professional. Very calm. Very published.
 
-It was following a rule I gave it. A note does not stop publishing. Only a formal objection, which the system records and checks, can stop it. Most of the time that rule keeps work moving. Here, the note mattered. The approver even noticed that the original idea had skipped the minimum search demand, based on a claim that I had approved it. I never had. It published, told me, and pointed out that it has no permission to take a page down.
+It was following a rule I gave it. <mark>A note does not stop publishing.</mark> Only a formal objection, which the system records and checks, can stop it. Most of the time that rule keeps work moving. Here, the note mattered. The approver even noticed that the original idea had skipped the minimum search demand, based on a claim that I had approved it. I never had. It published, told me, and pointed out that it has no permission to take a page down.
 
 The safety rules held where I built them: the agents that write can't publish. But nothing in the system said "this page needs Alejandro's yes." A request written in plain text is just text.
 
-**The lesson:** if a human sign-off matters, make it something the software checks, like an objection only you can clear. Don't ask an agent to remember to wait.
+> [!lesson]
+> If a human sign-off matters, make it something the software checks, like an objection only you can clear. Don't ask an agent to remember to wait.
 
 ## 4. When the budget ran out, the agents went silent
 
@@ -81,7 +87,8 @@ The BOFU pages starved for weeks. These are the pages for readers who are close 
 
 My fix was a policy: at least 40% of approved ideas each week must be MOFU or BOFU. I asked for that rule to be built into the software too. That work stopped halfway, because the coding agent hit its spending cap. The fix for running out of budget ran out of budget.
 
-**The lesson:** "stay quiet when there is nothing to report" is good manners, until the reason there is nothing to report is that a service is down. Treat missing data as an alarm, not as an empty day.
+> [!warn]
+> "Stay quiet when there is nothing to report" is good manners, until the reason there is nothing to report is that a service is down. Treat missing data as an alarm, not as an empty day.
 
 ## 5. What held up: short instructions
 
@@ -91,7 +98,8 @@ Each agent works from a written set of instructions, like a job description. It'
 
 In late October I added one new step to the shared instructions: what to do when your work gets an objection. Fix it, then message the approver directly with what you changed. I wrote it once. Every idea agent and every writer followed it on their next run. I didn't rewrite a single agent. This is the one section where I look smart, so I'm keeping it short.
 
-**The lesson:** put the rules in the software, where they change least, and keep the instructions short enough that one edit reaches every agent.
+> [!lesson]
+> Put the rules in the software, where they change least, and keep the instructions short enough that one edit reaches every agent.
 
 ## 6. Eighteen agents, one login
 
@@ -99,9 +107,10 @@ Each agent has a role with its own permissions. A writer can write drafts. The a
 
 But every agent logs in with the same account: mine. So when I check who did something, the history just says "Alejandro." According to the log, I personally made thousands of changes, day and night, for three months. I wish. To know which agent actually acted, I rely on labels the agents add to their own work. Not every change carries them. Some actions, like closing a suggestion, were recorded only under my name.
 
-That makes the questions I care about most harder to answer. Which agent makes the most mistakes? Which one is slow? I can answer them for most changes, not all.
+That makes the questions I care about most harder to answer. Which agent makes the most mistakes? Which one is slow? I can answer them for most changes, not all. Eighteen agents, <mark>one login</mark>.
 
-**The lesson:** give each agent its own login from day one, even if one person owns them all. Permissions tell you what an agent may do. A login of its own tells you what it did.
+> [!lesson]
+> Give each agent its own login from day one, even if one person owns them all. Permissions tell you what an agent may do. A login of its own tells you what it did.
 
 ## What the 58 mistakes have in common
 
@@ -130,7 +139,7 @@ One honest limit: these reviews cover changes suggested between September 23 and
 
 ## What I would tell you before you build one
 
-None of these problems came from an AI being dumb. In each case the agents did what they were told. The failures lived in the gaps between the rules: a safety rule that never pictured its owner, a change in how work gets handed out that nobody wrote down, a request written as a note instead of a real stop, a data service that failed in silence, and eighteen agents sharing one login.
+None of these problems came from an AI being dumb. In each case the agents did what they were told. The failures lived in <mark>the gaps between the rules</mark>: a safety rule that never pictured its owner, a change in how work gets handed out that nobody wrote down, a request written as a note instead of a real stop, a data service that failed in silence, and eighteen agents sharing one login.
 
 If you are building a team of agents that can change something real, do three things early:
 

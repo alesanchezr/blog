@@ -40,6 +40,7 @@ import {
 import { getSection } from './lib/content'
 import { parseFrontmatter } from './lib/parseFrontmatter'
 import { preparePostHtml, type TocEntry } from './lib/toc'
+import { enhanceMarkdownHtml } from './lib/markdownEnhance'
 import './app.css'
 
 function AppShell({
@@ -150,6 +151,14 @@ function externalLinksNewTab(html: string): string {
   return html.replace(
     /<a href="(https?:\/\/[^"]*)"/gi,
     '<a href="$1" target="_blank" rel="noopener noreferrer"'
+  )
+}
+
+async function renderMarkdownBody(markdown: string): Promise<string> {
+  const result = marked(markdown)
+  const rendered = result instanceof Promise ? await result : result
+  return enhanceMarkdownHtml(
+    externalLinksNewTab(typeof rendered === 'string' ? rendered : ''),
   )
 }
 
@@ -686,12 +695,9 @@ export function App() {
           const { data, body } = parseFrontmatter<PostFrontmatter>(text)
           const slug = pathname.split('/').filter(Boolean).pop() ?? 'post'
           const meta = toPostMeta(data, slug)
-          const result = marked(body)
-          const rendered = result instanceof Promise ? await result : result
+          const bodyHtml = await renderMarkdownBody(body)
           if (cancelled) return
-          const prepared = preparePostHtml(
-            externalLinksNewTab(typeof rendered === 'string' ? rendered : ''),
-          )
+          const prepared = preparePostHtml(bodyHtml)
           setPostMeta(meta)
           setPostToc(prepared.toc)
           setHtml(prepared.html)
@@ -702,11 +708,10 @@ export function App() {
           const { data, body } = parseFrontmatter<TalkFrontmatter>(text)
           const slug = pathname.split('/').filter(Boolean).pop() ?? 'talk'
           const meta = toTalkMeta(data, slug)
-          const result = marked(body)
-          const rendered = result instanceof Promise ? await result : result
+          const bodyHtml = await renderMarkdownBody(body)
           if (cancelled) return
           setTalkMeta(meta)
-          setHtml(externalLinksNewTab(typeof rendered === 'string' ? rendered : ''))
+          setHtml(bodyHtml)
           return
         }
 
@@ -714,11 +719,10 @@ export function App() {
           const { data, body } = parseFrontmatter<PodcastFrontmatter>(text)
           const slug = pathname.split('/').filter(Boolean).pop() ?? 'podcast'
           const meta = toPodcastMeta(data, slug)
-          const result = marked(body)
-          const rendered = result instanceof Promise ? await result : result
+          const bodyHtml = await renderMarkdownBody(body)
           if (cancelled) return
           setPodcastMeta(meta)
-          setHtml(externalLinksNewTab(typeof rendered === 'string' ? rendered : ''))
+          setHtml(bodyHtml)
           return
         }
 
@@ -744,18 +748,16 @@ export function App() {
           const { data, body } = parseFrontmatter<ProductFrontmatter>(text)
           const slug = pathname.split('/').filter(Boolean).pop() ?? 'product'
           const meta = toProductMeta(data, slug)
-          const result = marked(body)
-          const rendered = result instanceof Promise ? await result : result
+          const bodyHtml = await renderMarkdownBody(body)
           if (cancelled) return
           setProductMeta(meta)
-          setHtml(externalLinksNewTab(typeof rendered === 'string' ? rendered : ''))
+          setHtml(bodyHtml)
           return
         }
 
-        const result = marked(text)
-        const rendered = result instanceof Promise ? await result : result
+        const bodyHtml = await renderMarkdownBody(text)
         if (cancelled) return
-        setHtml(externalLinksNewTab(typeof rendered === 'string' ? rendered : ''))
+        setHtml(bodyHtml)
       })
       .catch((err) => {
         if (!cancelled) setError(err instanceof Error ? err.message : String(err))
