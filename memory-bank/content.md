@@ -150,7 +150,7 @@ Primary: DevRel, unapologetic about people.
 - Expansion as community craft: chapters, local hosts, same format in a new city.
 - Series scale with honest bounds. Do not conflate Caracas Tech Meetup / The Tech Meeting with today’s unrelated `ccstechmeetup.com`.
 - YouTube teaching lives here as a public classroom (distribution), not a keynote.
-- Preview meta: `impact` only. Quantified people proof (`12 monthly editions · 526 seats · 20k+ attendees`), never cryptic codes. City/chapter names belong in venue or body, not as fake KPIs.
+- Preview meta: `impact` only. Quantified people proof (`12 Caracas editions · 526 seats · 20k+ attendees across cities`), never cryptic codes. Bare city lists as fake KPIs (`Mexico · Santiago`) stay banned; a city may qualify which editions a number counts.
 
 **Dual-file KPI:** copy the same `impact` onto the detail frontmatter (`public/content/community/{slug}.md`). The detail header shows that string as badge(s) (split on ` · `). Do not invent a separate `kpis:` schema.
 
@@ -193,7 +193,7 @@ Primary: third-party check, mostly curriculum and product.
 
 Badges split on ` · `. **Each badge must make sense alone to a stranger** who never opened the page.
 
-**Format:** `{number} {noun}` — what the number counts. Good: `12 monthly editions · 526 seats · 20k+ attendees`, `567 attendees`, `111,073 installs`, `18,530+ RSVPs`.
+**Format:** `{number} {noun}` — what the number counts. Good: `12 Caracas editions · 526 seats · 20k+ attendees across cities`, `567 attendees`, `111,073 installs`, `18,530+ RSVPs`.
 
 **Never write:**
 - Multiply / algebraic shorthand that needs a legend (`12×526`, bare `3×` without saying *what* grew)
