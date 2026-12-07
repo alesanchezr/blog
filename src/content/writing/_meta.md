@@ -1,7 +1,10 @@
 ---
 label: writing
 hover: "Quotidian writing about my findings on tech and architecture"
+# Full list by publication date, newest first. Homepage preview uses the first three.
+# Same-day ties: literacy before tool guides. Year-only DEV posts (no verified day) last.
 order:
+  - what-broke-when-18-agents-ran-our-website
   - agent-guardrails-are-architecture-not-prompts
   - ai-literacy
   - how-to-use-chatgpt
