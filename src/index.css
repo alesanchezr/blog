@@ -59,7 +59,8 @@ a:hover {
 /* Row / chrome links that already have other affordances */
 a.home__preview-item,
 a.home__ico,
-a.ci-status {
+a.ci-status,
+.home__contacts a {
   text-decoration: none;
 }
 

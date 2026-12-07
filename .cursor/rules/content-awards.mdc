@@ -10,12 +10,14 @@ Policy: [memory-bank/content.md](../../memory-bank/content.md).
 
 Primary sell: third-party check on curriculum and product. Community when the honor is ecosystem (for example Education Champion).
 
-## Announcement URLs (archive.org default)
+## Announcement URLs (live original preferred)
 
-1. **Default:** index `url` is a concrete `https://web.archive.org/web/{timestamp}/...` snapshot of the announcement.
-2. **Fallback only:** self-hosted `/awards/{slug}` when archive.org cannot capture usable proof (login walls, X deletions, failed saves, media missing from the snapshot).
+1. **Prefer live:** when the publisher page still returns a usable page, set index `url` to the original announcement URL.
+2. **Keep archive fallback:** when `url` is live, also set `archiveUrl` to a concrete `https://web.archive.org/web/{timestamp}/...` snapshot. Never invent timestamps.
+3. **Archive as primary:** if the original is dead, soft-404, or unusable, set `url` to the Wayback snapshot (omit `archiveUrl`, or keep it matching).
+4. **Self-host last:** `/awards/{slug}` only when archive.org cannot capture usable proof (login walls, X deletions, failed saves, media missing from the snapshot).
 
-Do not self-host just because a link looks fragile. Try Wayback first; host locally only after archive fails. Never invent timestamps — use CDX lookup or a successful save page.
+Do not self-host just because a link looks fragile. Try the live page, then Wayback; host locally only after archive fails. Never invent timestamps — use CDX lookup or a successful save page.
 
 ## Files
 
@@ -23,7 +25,7 @@ Do not self-host just because a link looks fragile. Try Wayback first; host loca
 - `/awards` is the list/grid.
 - Detail pages are optional: only when the archive fallback applies, add `public/content/awards/{slug}.md` and assets under `public/awards/{slug}/`, and set index `url` to `/awards/{slug}`.
 
-Frontmatter: `year`, `title`, `venue`, `url` (archived announcement, or in-site fallback path), `blurb`.
+Frontmatter: `year`, `title`, `venue`, `url` (live original, archived announcement, or in-site fallback path), optional `archiveUrl` (required when `url` is live), `blurb`.
 
 - Each blurb names which identity the honor tracks
 - Institutional 4Geeks trophies prove the education system he helped design

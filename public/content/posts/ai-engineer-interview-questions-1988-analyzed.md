@@ -8,7 +8,7 @@ back:
   label: writing
   url: "/writing"
 ---
-We sorted 1,988 AI engineer interview questions from four public sources and found two rankings, not one. In the questions people reported from real interviews, the repeats are defending a project you shipped, keeping an AI agent from failing in production, and choosing a vector index.
+In the questions people reported from real interviews, the repeats are defending a project you shipped, keeping an AI agent from failing in production, and choosing a vector index.
 
 ![Preparing for an AI engineer job interview](https://storage.googleapis.com/4geeks-academy-website/site_4geeks-com/media/blog-ai-engineer-interview-questions.jpg)
 

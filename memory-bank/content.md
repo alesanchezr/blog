@@ -150,7 +150,7 @@ Primary: DevRel, unapologetic about people.
 - Expansion as community craft: chapters, local hosts, same format in a new city.
 - Series scale with honest bounds. Do not conflate Caracas Tech Meetup / The Tech Meeting with today’s unrelated `ccstechmeetup.com`.
 - YouTube teaching lives here as a public classroom (distribution), not a keynote.
-- Preview meta: `impact` only. Quantified people proof (`12 monthly editions · 526 seats · 20k+ attendees`), never cryptic codes. City/chapter names belong in venue or body, not as fake KPIs.
+- Preview meta: `impact` only. Quantified people proof (`12 Caracas editions · 526 seats · 20k+ attendees across cities`), never cryptic codes. Bare city lists as fake KPIs (`Mexico · Santiago`) stay banned; a city may qualify which editions a number counts.
 
 **Dual-file KPI:** copy the same `impact` onto the detail frontmatter (`public/content/community/{slug}.md`). The detail header shows that string as badge(s) (split on ` · `). Do not invent a separate `kpis:` schema.
 
@@ -176,7 +176,7 @@ Primary: third-party check, mostly curriculum and product.
 - Each `blurb` names which identity the honor tracks.
 - Institutional 4Geeks trophies prove the education system he helped design. They prove engineer-him only if the blurb points at a product or system choice.
 - Keep the list short and believable. Do not import the full institutional awards page.
-- **Announcement URLs:** default index `url` to a concrete `https://web.archive.org/web/{timestamp}/…` snapshot. Never invent timestamps. Self-host `/awards/{slug}` (`public/content/awards/` + assets under `public/awards/`) only when archive.org cannot capture usable proof.
+- **Announcement URLs:** prefer the live original as index `url` when that page still works; keep a concrete `https://web.archive.org/web/{timestamp}/…` snapshot in `archiveUrl`. If the original is dead or unusable, set `url` to the Wayback snapshot. Never invent timestamps. Self-host `/awards/{slug}` (`public/content/awards/` + assets under `public/awards/`) only when archive.org cannot capture usable proof.
 
 ---
 
@@ -193,7 +193,7 @@ Primary: third-party check, mostly curriculum and product.
 
 Badges split on ` · `. **Each badge must make sense alone to a stranger** who never opened the page.
 
-**Format:** `{number} {noun}` — what the number counts. Good: `12 monthly editions · 526 seats · 20k+ attendees`, `567 attendees`, `88,268 installs`, `18,530+ RSVPs`.
+**Format:** `{number} {noun}` — what the number counts. Good: `12 Caracas editions · 526 seats · 20k+ attendees across cities`, `567 attendees`, `111,073 installs`, `18,530+ RSVPs`.
 
 **Never write:**
 - Multiply / algebraic shorthand that needs a legend (`12×526`, bare `3×` without saying *what* grew)

@@ -3,6 +3,7 @@ import { MarkdownViewer } from './MarkdownViewer'
 import { site } from '../lib/content'
 import { buildPostJsonLd } from '../lib/jsonLd.ts'
 import { setPageMeta } from '../lib/pageMeta'
+import { shouldShowToc, type TocEntry } from '../lib/toc'
 
 function hostLabel(url: string): string {
   try {
@@ -32,10 +33,11 @@ export type PostMeta = {
 type PostPageProps = {
   meta: PostMeta
   html: string
+  toc?: TocEntry[]
   onNavigate: (path: string) => void
 }
 
-export function PostPage({ meta, html, onNavigate }: PostPageProps) {
+export function PostPage({ meta, html, toc = [], onNavigate }: PostPageProps) {
   const back = meta.back ?? {
     label: 'writing',
     url: '/writing',
@@ -44,6 +46,7 @@ export function PostPage({ meta, html, onNavigate }: PostPageProps) {
   const isExternalCanonical =
     Boolean(canonical) && /^https?:\/\//i.test(canonical!) &&
     !/^https?:\/\/(www\.)?alesanchezr\.com\b/i.test(canonical!)
+  const showToc = shouldShowToc(meta.minutes, toc)
 
   useEffect(() => {
     const path =
@@ -96,6 +99,26 @@ export function PostPage({ meta, html, onNavigate }: PostPageProps) {
       ) : null}
 
       {meta.deck ? <p class="post__deck">{meta.deck}</p> : null}
+
+      {showToc ? (
+        <nav class="post__toc" aria-label="Table of contents">
+          <p class="post__toc-label">contents</p>
+          <ol class="post__toc-list">
+            {toc.map((entry) => (
+              <li
+                key={entry.id}
+                class={
+                  entry.depth === 3
+                    ? 'post__toc-item post__toc-item--h3'
+                    : 'post__toc-item'
+                }
+              >
+                <a href={`#${entry.id}`}>{entry.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      ) : null}
 
       <div class="post__body">
         <MarkdownViewer html={html} />

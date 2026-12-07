@@ -11,20 +11,20 @@ back:
 resources:
   - kind: link
     label: Announcement on X
-    meta: archive.org · May 19, 2022
-    url: https://web.archive.org/web/20220519153703/https://twitter.com/gitpod/status/1527312132689104896
-  - kind: link
-    label: Announcement on X (live)
     meta: "ona_hq"
     url: https://x.com/ona_hq/status/1527312132689104896
   - kind: link
-    label: Prize kit photos on X
-    meta: archive.org · May 20, 2022
-    url: https://web.archive.org/web/20220520173100/https://twitter.com/alesanchezr/status/1527703259670249473
+    label: Announcement on X (archive)
+    meta: archive.org · May 19, 2022
+    url: https://web.archive.org/web/20220519153703/https://twitter.com/gitpod/status/1527312132689104896
   - kind: link
-    label: Prize kit photos on X (live)
+    label: Prize kit photos on X
     meta: "alesanchezr"
     url: https://x.com/alesanchezr/status/1527703259670249473
+  - kind: link
+    label: Prize kit photos on X (archive)
+    meta: archive.org · May 20, 2022
+    url: https://web.archive.org/web/20220520173100/https://twitter.com/alesanchezr/status/1527703259670249473
 ---
 
 Screenshot of the announcement is hosted above so the proof survives if X deletes the post. Local copies of the prize-kit photos from the follow-up tweet:
