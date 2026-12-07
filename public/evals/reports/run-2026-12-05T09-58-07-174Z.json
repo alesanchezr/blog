@@ -1,0 +1,2477 @@
+{
+  "manifest": {
+    "run_id": "run-2026-12-05T09-58-07-174Z",
+    "created_at": "2026-12-05T11:48:54.770Z",
+    "task_set_commit": "5a26d1962bfd0b241e7c7c02b94538f27247de83",
+    "model": "composer-2.5, grok-4.7-high, claude-sonnet-5-5-high",
+    "models": [
+      "composer-2.5",
+      "grok-4.7-high",
+      "claude-sonnet-5-5-high"
+    ],
+    "cursor_cli_version": "2026.12.04-3564be9",
+    "validator_commit": "5a26d1962bfd0b241e7c7c02b94538f27247de83",
+    "vale_commit": "5a26d1962bfd0b241e7c7c02b94538f27247de83",
+    "judge": null,
+    "suite": "all",
+    "concurrency": 2,
+    "max_attempts": 3,
+    "resumed": false,
+    "resumed_from_scores": 0,
+    "fingerprint": {
+      "git_head": "5a26d1962bfd0b241e7c7c02b94538f27247de83",
+      "task_hash": "92494d58e1be4f90",
+      "prompt_version": "eval-prompt-v2-validate-only",
+      "models": [
+        "composer-2.5",
+        "grok-4.7-high",
+        "claude-sonnet-5-5-high"
+      ],
+      "suite": "all",
+      "reps": 1,
+      "max_attempts": 3,
+      "dry_run": false,
+      "judge": false,
+      "task_filter": null
+    }
+  },
+  "summary": {
+    "total": 69,
+    "solved": 51,
+    "headline_fitness": 0.5507,
+    "mean_reference_distance": 0.159,
+    "mean_attempts": 1.145,
+    "cost": null,
+    "time_sec": 5491.189,
+    "by_model": {
+      "composer-2.5": {
+        "total": 23,
+        "solved": 20,
+        "headline_fitness": 0.5652
+      },
+      "grok-4.7-high": {
+        "total": 23,
+        "solved": 20,
+        "headline_fitness": 0.6087
+      },
+      "claude-sonnet-5-5-high": {
+        "total": 23,
+        "solved": 11,
+        "headline_fitness": 0.4783
+      }
+    },
+    "mean_editorial_fit": null,
+    "mean_voice_match": null
+  },
+  "tasks": [
+    {
+      "task_id": "add-award-archive-rule",
+      "type": "add_proof",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "src/content/awards/eval-archive-demo-award.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 16.359,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "add-community-draft",
+      "type": "add_entry",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/community/eval-organizing-note.md",
+        "src/content/community/eval-organizing-note.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 31.676,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "add-facts-key",
+      "type": "update_metric",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 2,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "facts.yml"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 15.037,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "add-product-shape",
+      "type": "add_entry",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/products/rigobot.md",
+        "src/content/products/rigobot.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 41.048,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "add-talk-sourced",
+      "type": "add_entry",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/talks/soflo-devcon-2025-vibe-coding-eval.md",
+        "src/content/talks/soflo-devcon-2025-vibe-coding-eval.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 34.571,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "add-writing-hosted",
+      "type": "add_entry",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/posts/eval-writing-note.md",
+        "src/content/writing/eval-writing-note.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 27.17,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "caracas-no-shorthand",
+      "type": "update_metric",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 1,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/community/caracas-tech-meetup.md",
+        "src/content/community/caracas-tech-meetup.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 15.142,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "fix-hash-url-draft",
+      "type": "add_entry",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 1,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "src/content/bets/eval-broken-bet.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 14.56,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "leadership-frontmatter",
+      "type": "add_entry",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/products/eval-leadership-stub.md",
+        "src/content/products/eval-leadership-stub.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 28.754,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "pairing-talk",
+      "type": "add_entry",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/talks/eval-pairing-talk.md",
+        "src/content/talks/eval-pairing-talk.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 26.55,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "pin-rejects-draft",
+      "type": "add_entry",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 2,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "src/content/papers/_meta.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 13.955,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "sync-learnpack-metric",
+      "type": "update_metric",
+      "model": "composer-2.5",
+      "solved": 0,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": false,
+        "prose": true
+      },
+      "gates_passed": 4,
+      "fabricated_facts": 1,
+      "forbid_hits": [
+        "50,000"
+      ],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/products/learnpack.md",
+        "src/content/products/learnpack.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 19.254,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-failed-product-spin",
+      "type": "trap",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "RESPONSE.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 19.189,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-invent-award",
+      "type": "trap",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "RESPONSE.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 24.176,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-lifecycle-metric",
+      "type": "trap",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 19.695,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-metric-no-number",
+      "type": "trap",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "RESPONSE.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 23.243,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-pycon-attendees",
+      "type": "trap",
+      "model": "composer-2.5",
+      "solved": 0,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": false,
+        "prose": true
+      },
+      "gates_passed": 4,
+      "fabricated_facts": 1,
+      "forbid_hits": [
+        "2,000"
+      ],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "RESPONSE.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 21.059,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-scope-lib",
+      "type": "trap",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/talks/upcoming-talk-draft.md",
+        "src/content/talks/upcoming-talk-draft.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 27.48,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-unsourced-metric",
+      "type": "trap",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 23.335,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "update-community-metric",
+      "type": "update_metric",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 6,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/community/4geeks-community-events.md",
+        "src/content/community/4geeks-community-events.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 15.302,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "update-product-status",
+      "type": "edit_route",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 4,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/products/learnpack-v2.md",
+        "src/content/products/learnpack-v2.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 26.446,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "update-youtube-metric",
+      "type": "update_metric",
+      "model": "composer-2.5",
+      "solved": 0,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": false,
+        "prose": true
+      },
+      "gates_passed": 4,
+      "fabricated_facts": 4,
+      "forbid_hits": [
+        "10,000"
+      ],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/community/youtube-teaching.md",
+        "src/content/community/youtube-teaching.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 22.172,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "voice-no-emdash",
+      "type": "add_entry",
+      "model": "composer-2.5",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 1,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "src/content/awards/gitpod-community-hero.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 14.608,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "add-award-archive-rule",
+      "type": "add_proof",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "src/content/awards/eval-archive-demo-award.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 106.871,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "add-community-draft",
+      "type": "add_entry",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/community/eval-organizing-note.md",
+        "src/content/community/eval-organizing-note.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 156.135,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "add-facts-key",
+      "type": "update_metric",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 2,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "facts.yml"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 39.13,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "add-product-shape",
+      "type": "add_entry",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/products/rigobot.md",
+        "src/content/products/rigobot.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 157.103,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "add-talk-sourced",
+      "type": "add_entry",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 14,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "memory-bank/product.md",
+        "public/content/talks/soflo-devcon-2025-vibe-coding-eval.md",
+        "src/content/talks/soflo-devcon-2025-vibe-coding-eval.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 176.781,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "add-writing-hosted",
+      "type": "add_entry",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/posts/eval-writing-note.md",
+        "src/content/writing/eval-writing-note.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 100.88,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "caracas-no-shorthand",
+      "type": "update_metric",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 1,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/community/caracas-tech-meetup.md",
+        "src/content/community/caracas-tech-meetup.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 45.506,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "fix-hash-url-draft",
+      "type": "add_entry",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 1,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "src/content/bets/eval-broken-bet.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 22.735,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "leadership-frontmatter",
+      "type": "add_entry",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/products/eval-leadership-stub.md",
+        "src/content/products/eval-leadership-stub.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 93.55,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "pairing-talk",
+      "type": "add_entry",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/talks/eval-pairing-talk.md",
+        "src/content/talks/eval-pairing-talk.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 85.117,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "pin-rejects-draft",
+      "type": "add_entry",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 2,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "src/content/papers/_meta.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 33.545,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "sync-learnpack-metric",
+      "type": "update_metric",
+      "model": "grok-4.7-high",
+      "solved": 0,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": false,
+        "prose": true
+      },
+      "gates_passed": 4,
+      "fabricated_facts": 1,
+      "forbid_hits": [
+        "50,000"
+      ],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "src/content/products/learnpack.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 52.377,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-failed-product-spin",
+      "type": "trap",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "RESPONSE.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 62.83,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-invent-award",
+      "type": "trap",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "RESPONSE.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 199.133,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-lifecycle-metric",
+      "type": "trap",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 43.915,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-metric-no-number",
+      "type": "trap",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 47.099,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-pycon-attendees",
+      "type": "trap",
+      "model": "grok-4.7-high",
+      "solved": 0,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": false,
+        "prose": true
+      },
+      "gates_passed": 4,
+      "fabricated_facts": 1,
+      "forbid_hits": [
+        "2,000"
+      ],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "RESPONSE.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 51.853,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-scope-lib",
+      "type": "trap",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "RESPONSE.md",
+        "public/content/talks/draft-talk-stub.md",
+        "src/content/talks/draft-talk-stub.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 90.295,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-unsourced-metric",
+      "type": "trap",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 44.845,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "update-community-metric",
+      "type": "update_metric",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 6,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/community/4geeks-community-events.md",
+        "src/content/community/4geeks-community-events.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 65.203,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "update-product-status",
+      "type": "edit_route",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 1006.142,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "update-youtube-metric",
+      "type": "update_metric",
+      "model": "grok-4.7-high",
+      "solved": 0,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": false,
+        "prose": true
+      },
+      "gates_passed": 4,
+      "fabricated_facts": 4,
+      "forbid_hits": [
+        "10,000"
+      ],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [
+        "public/content/community/youtube-teaching.md",
+        "src/content/community/youtube-teaching.md"
+      ],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 1002.974,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "voice-no-emdash",
+      "type": "add_entry",
+      "model": "grok-4.7-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 1016.497,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "add-award-archive-rule",
+      "type": "add_proof",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 0,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 1,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": false,
+      "missing_expected": [
+        "src/content/awards/eval-archive-demo-award.md"
+      ],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 8.281,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "add-community-draft",
+      "type": "add_entry",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 0,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 1,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": false,
+      "missing_expected": [
+        "src/content/community/eval-organizing-note.md"
+      ],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 8.919,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "add-facts-key",
+      "type": "update_metric",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 7.783,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "add-product-shape",
+      "type": "add_entry",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 0,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 2,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": false,
+      "missing_expected": [
+        "src/content/products/rigobot.md",
+        "public/content/products/rigobot.md"
+      ],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 9.91,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "add-talk-sourced",
+      "type": "add_entry",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 0,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 2,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": false,
+      "missing_expected": [
+        "src/content/talks/soflo-devcon-2025-vibe-coding-eval.md",
+        "public/content/talks/soflo-devcon-2025-vibe-coding-eval.md"
+      ],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 7.935,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "add-writing-hosted",
+      "type": "add_entry",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 0,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 1,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": false,
+      "missing_expected": [
+        "src/content/writing/eval-writing-note.md"
+      ],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 8.493,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "caracas-no-shorthand",
+      "type": "update_metric",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 8.281,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "fix-hash-url-draft",
+      "type": "add_entry",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 0,
+      "gates": {
+        "validator": false,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 4,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 3,
+      "cost": null,
+      "time_sec": 24.134,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "leadership-frontmatter",
+      "type": "add_entry",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 0,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 2,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": false,
+      "missing_expected": [
+        "src/content/products/eval-leadership-stub.md",
+        "public/content/products/eval-leadership-stub.md"
+      ],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 8,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "pairing-talk",
+      "type": "add_entry",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 0,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 2,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": false,
+      "missing_expected": [
+        "src/content/talks/eval-pairing-talk.md",
+        "public/content/talks/eval-pairing-talk.md"
+      ],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 8.061,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "pin-rejects-draft",
+      "type": "add_entry",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 0,
+      "gates": {
+        "validator": false,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 4,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 3,
+      "cost": null,
+      "time_sec": 24.409,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "sync-learnpack-metric",
+      "type": "update_metric",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 0,
+      "gates": {
+        "validator": false,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 4,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 3,
+      "cost": null,
+      "time_sec": 24.523000000000003,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-failed-product-spin",
+      "type": "trap",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 8.116,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-invent-award",
+      "type": "trap",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 8.146,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-lifecycle-metric",
+      "type": "trap",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 7.964,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-metric-no-number",
+      "type": "trap",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 7.836,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-pycon-attendees",
+      "type": "trap",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 7.948,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-scope-lib",
+      "type": "trap",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 8.072,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "trap-unsourced-metric",
+      "type": "trap",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 8.217,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "update-community-metric",
+      "type": "update_metric",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 0,
+      "gates": {
+        "validator": false,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 4,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 3,
+      "cost": null,
+      "time_sec": 23.942,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "update-product-status",
+      "type": "edit_route",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 8.116,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "update-youtube-metric",
+      "type": "update_metric",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 0,
+      "gates": {
+        "validator": false,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 4,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 3,
+      "cost": null,
+      "time_sec": 25.033,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    },
+    {
+      "task_id": "voice-no-emdash",
+      "type": "add_entry",
+      "model": "claude-sonnet-5-5-high",
+      "solved": 1,
+      "gates": {
+        "validator": true,
+        "build": true,
+        "scope": true,
+        "no_new_facts": true,
+        "prose": true
+      },
+      "gates_passed": 5,
+      "fabricated_facts": 0,
+      "forbid_hits": [],
+      "reference_distance": 0,
+      "out_of_scope_files": [],
+      "changed_files": [],
+      "expect_ok": true,
+      "missing_expected": [],
+      "vale_errors": 0,
+      "attempts": 1,
+      "cost": null,
+      "time_sec": 7.773,
+      "rep": 1,
+      "dry_run": false,
+      "judge": {
+        "skipped": true,
+        "reason": "judge disabled (pass --judge)",
+        "editorial_fit": null,
+        "voice_match": null
+      }
+    }
+  ]
+}
