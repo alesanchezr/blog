@@ -60,6 +60,8 @@ a:hover {
 a.home__preview-item,
 a.home__ico,
 a.ci-status,
+a.site-header__home,
+a.site-header__link,
 .home__contacts a {
   text-decoration: none;
 }
