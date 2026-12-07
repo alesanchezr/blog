@@ -70,4 +70,19 @@ describe('accessibility', () => {
     )
     expect(active?.textContent?.trim()).toBe('writing')
   })
+
+  it('labels header contact icons with name and tooltip', () => {
+    const { container } = render(<App />)
+    const nav = container.querySelector('nav.home__contacts')
+    expect(nav).toBeTruthy()
+    const links = Array.from(nav!.querySelectorAll('a'))
+    expect(links.length).toBeGreaterThanOrEqual(4)
+    for (const link of links) {
+      const name = link.getAttribute('aria-label')
+      expect(name).toBeTruthy()
+      expect(link.getAttribute('title')).toBe(name)
+      expect(link.querySelector('.home__contact-label')?.textContent).toBe(name)
+      expect(link.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true')
+    }
+  })
 })

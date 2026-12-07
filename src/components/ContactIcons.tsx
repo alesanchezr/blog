@@ -8,6 +8,14 @@ export const CONTACT_ICON_LABELS = new Set([
   'x',
 ])
 
+/** Visible / tooltip names for header contact icons. */
+export const CONTACT_DISPLAY_LABELS: Record<string, string> = {
+  email: 'Email',
+  linkedin: 'LinkedIn',
+  github: 'GitHub',
+  x: 'X',
+}
+
 function Svg({ children }: { children: ComponentChildren }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24">

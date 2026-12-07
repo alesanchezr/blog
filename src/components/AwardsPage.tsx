@@ -77,6 +77,17 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
             >
               announcement →
             </a>
+            {item.archiveUrl ? (
+              <a
+                class="awards__link"
+                href={item.archiveUrl}
+                aria-label={`Archived copy for ${item.title}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                archived copy →
+              </a>
+            ) : null}
           </article>
         ))}
       </section>

@@ -1,10 +1,10 @@
 ---
 title: LearnPack
-metric: 88,268 VS Code installs
+metric: 111,073 VS Code installs
 kind: cli
 tagline: Turn any topic into interactive learning packages with AI — lessons, quizzes, tutor, export
 license: open source
-downloads: 88,268 VS Code installs
+downloads: 111,073 VS Code installs
 why: Training should ship from an idea or document in minutes, not months of authoring.
 stack: "Node CLI on npm · AWS · Postgres · Redis"
 install: npm install -g @learnpack/learnpack
@@ -43,7 +43,7 @@ links:
     url: https://github.com/learnpack/learnpack-evals-v2
   - kind: vs code
     label: LearnPack for VS Code
-    meta: included in the 88,268 installs
+    meta: included in the 111,073 installs
     url: /products/learnpack-vscode
 next:
   title: "LearnPack for VS Code"
@@ -61,4 +61,4 @@ Today the product lives at [learnpack.co](https://learnpack.co) with docs at [do
 
 **Who it is for.** Teams and teachers who need interactive training without a months-long authoring cycle. Learners who want practice and a tutor, not a video dump. Companies that already use it behind 4Geeks training (and the upcoming LearnPack v2).
 
-**Impact.** Mid-2025 product figures: 88,268 VS Code Marketplace installs, 4,000+ students across 6 countries, and 1,000+ open-source tutorials — plus the broader learnpack.co course-generation platform.
+**Impact.** As of December 2026: 111,073 VS Code Marketplace installs for learn-pack.learnpack-vscode, 102,235 npm downloads of the `@learnpack/learnpack` CLI (kept separate from installs), 4,000+ students across 6 countries, and 1,000+ open-source tutorials, plus the broader learnpack.co course-generation platform.

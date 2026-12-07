@@ -5,6 +5,6 @@ venue: vs code
 url: /products/learnpack-vscode
 kind: vscode
 status: active
-metric: 88,268 installs
+metric: 111,073 installs
 leadership: "Built and ships the LearnPack extension for VS Code"
 ---
