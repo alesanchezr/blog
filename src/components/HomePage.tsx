@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'preact/hooks'
 import { me, sections, site, getSection, type SectionId } from '../lib/content'
 import {
   PREVIEW_LIMIT,
-  PREVIEW_SECTIONS,
   formatPreviewMeta,
   isPreviewSection,
 } from '../lib/previewMeta'
@@ -19,9 +18,6 @@ const PAGE_SECTIONS: Partial<Record<SectionId, string>> = {
   me: '/me',
   awards: '/awards',
 }
-
-/** First accordion section shown when `/` has no hash. */
-const DEFAULT_OPEN: SectionId = PREVIEW_SECTIONS[0]
 
 function navigateInternal(
   e: Event,
@@ -47,17 +43,12 @@ function readHash(): SectionId | null {
   return getSection(id) ? (id as SectionId) : null
 }
 
-/** Hash wins; otherwise open the default preview so `/` is never blank. */
-function initialOpen(): SectionId {
-  return readHash() ?? DEFAULT_OPEN
-}
-
 type HomePageProps = {
   onNavigate: (path: string) => void
 }
 
 export function HomePage({ onNavigate }: HomePageProps) {
-  const [open, setOpen] = useState<SectionId | null>(initialOpen)
+  const [open, setOpen] = useState<SectionId | null>(readHash)
   const [hoverId, setHoverId] = useState<SectionId | null>(null)
   const listRef = useRef<HTMLElement>(null)
 
@@ -77,7 +68,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       onNavigate(pagePath)
       return
     }
-    const onHash = () => setOpen(readHash() ?? DEFAULT_OPEN)
+    const onHash = () => setOpen(readHash())
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [onNavigate])
