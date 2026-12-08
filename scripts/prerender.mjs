@@ -15,7 +15,7 @@ import {
   serializeJsonLd,
 } from '../src/lib/jsonLd.ts'
 import { preparePostHtml, shouldShowToc } from '../src/lib/toc.ts'
-import { enhanceMarkdownHtml } from '../src/lib/markdownEnhance.ts'
+import { enhanceMarkdownHtml, relativizeSiteLinks } from '../src/lib/markdownEnhance.ts'
 
 const distDir = path.join(ROOT, 'dist')
 
@@ -69,7 +69,7 @@ function formatPreviewMeta(sectionId, item) {
 
 function mdToHtml(markdown) {
   if (!markdown?.trim()) return ''
-  return enhanceMarkdownHtml(marked.parse(markdown, { async: false }))
+  return enhanceMarkdownHtml(relativizeSiteLinks(marked.parse(markdown, { async: false })))
 }
 
 function footerHtml(site) {

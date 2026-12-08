@@ -40,7 +40,7 @@ import {
 import { getSection } from './lib/content'
 import { parseFrontmatter } from './lib/parseFrontmatter'
 import { preparePostHtml, type TocEntry } from './lib/toc'
-import { enhanceMarkdownHtml } from './lib/markdownEnhance'
+import { enhanceMarkdownHtml, relativizeSiteLinks } from './lib/markdownEnhance'
 import './app.css'
 
 function AppShell({
@@ -158,7 +158,7 @@ async function renderMarkdownBody(markdown: string): Promise<string> {
   const result = marked(markdown)
   const rendered = result instanceof Promise ? await result : result
   return enhanceMarkdownHtml(
-    externalLinksNewTab(typeof rendered === 'string' ? rendered : ''),
+    externalLinksNewTab(relativizeSiteLinks(typeof rendered === 'string' ? rendered : '')),
   )
 }
 

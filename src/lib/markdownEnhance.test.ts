@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { marked } from 'marked'
-import { enhanceMarkdownHtml } from './markdownEnhance'
+import { enhanceMarkdownHtml, relativizeSiteLinks } from './markdownEnhance'
 
 async function fromMarkdown(md: string): Promise<string> {
   const result = marked(md)
@@ -55,5 +55,27 @@ describe('enhanceMarkdownHtml', () => {
   it('is a no-op when there is no callout marker', () => {
     const input = '<p>Hello</p><blockquote><p>quote</p></blockquote>'
     expect(enhanceMarkdownHtml(input)).toBe(input)
+  })
+})
+
+describe('relativizeSiteLinks', () => {
+  it('makes alesanchezr.com links root-relative', () => {
+    expect(relativizeSiteLinks('<a href="https://alesanchezr.com/posts/x#y">a</a>')).toBe(
+      '<a href="/posts/x#y">a</a>',
+    )
+    expect(relativizeSiteLinks('<a href="https://www.alesanchezr.com/">a</a>')).toBe(
+      '<a href="/">a</a>',
+    )
+    expect(relativizeSiteLinks('<a href="https://alesanchezr.com">a</a>')).toBe('<a href="/">a</a>')
+  })
+
+  it('leaves other hosts and lookalike domains alone', () => {
+    const input =
+      '<a href="https://4geeks.com/x">a</a><a href="https://alesanchezr.com.evil.io/x">b</a>'
+    expect(relativizeSiteLinks(input)).toBe(input)
+  })
+
+  it('leaves link text mentioning the domain alone', () => {
+    expect(relativizeSiteLinks('<p>Visit alesanchezr.com</p>')).toBe('<p>Visit alesanchezr.com</p>')
   })
 })

@@ -6,6 +6,18 @@ const CALLOUT_LABELS = {
   warn: 'Warn',
 } as const
 
+const SITE_LINK_RE =
+  /(<a\s[^>]*?href=")https?:\/\/(?:www\.)?alesanchezr\.com(?=[/?#"])\/?([^"]*)"/gi
+
+/**
+ * Make links to alesanchezr.com root-relative so they stay on whatever host
+ * serves the page (Vercel previews, localhost, production).
+ */
+export function relativizeSiteLinks(html: string): string {
+  if (!/alesanchezr\.com/i.test(html)) return html
+  return html.replace(SITE_LINK_RE, (_m, prefix: string, rest: string) => `${prefix}/${rest}"`)
+}
+
 export type CalloutType = keyof typeof CALLOUT_LABELS
 
 const CALLOUT_RE =
