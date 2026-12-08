@@ -101,7 +101,16 @@ In late October I added one step to the shared instructions: what to do when you
 > [!lesson]
 > Put the rules in the software, where they change least, and keep the instructions short enough that one edit reaches every agent.
 
-## 6. I got blamed for everything my agents did
+## 6. Skill maintenance is a real nightmare
+
+Short shared instructions have a flip side. One edit reaches every agent, but when something changes in how they behave, you have to figure out which edit did it.
+
+There are no tools, frameworks or known protocols focused on managing skills. We now have so many skills, because we want to encourage reusability, that <mark>it's hard to know what is causing what</mark>.
+
+> [!note]
+> This is a huge area of opportunity.
+
+## 7. I got blamed for everything my agents did
 
 Each agent has a role with its own permissions. A writer can write drafts. The approver can approve. Neither can do the other's job. That part works.
 
