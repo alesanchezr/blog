@@ -6,6 +6,9 @@ tagline: SaaS LMS in production — programs, live classes, and the platform ins
 since: 2016
 why: Institutions and enterprises need a real learning system, not a brochure site with video embeds.
 stack: "Python · Django · Postgres · Redis · Celery · BigQuery · Heroku"
+videos:
+  - title: Introduction to 4Geeks.com
+    url: https://www.youtube.com/watch?v=dcPPugbnbog
 back:
   label: products
   url: "/products"
@@ -14,6 +17,10 @@ links:
     label: 4geeks.com
     meta: live platform
     url: https://4geeks.com
+  - kind: video
+    label: Introduction to 4Geeks.com
+    meta: platform walkthrough
+    url: https://www.youtube.com/watch?v=dcPPugbnbog
   - kind: web
     label: About 4Geeks
     meta: residency + platform
@@ -32,7 +39,7 @@ next:
 leadership: "Former CPTO; owned product and technology for the learning platform"
 ---
 
-[4geeks.com](https://4geeks.com) is a **SaaS learning platform** in production: curriculum delivery, live classes, and the LMS that learners, universities, governments, and enterprise seats use every day. On public surfaces call it **4geeks.com** — an online learning platform — not a “coding school.”
+[4geeks.com](https://4geeks.com) is a **SaaS learning platform** in production: curriculum delivery, live classes, and the LMS that learners, universities, governments, and enterprise seats use every day. On public surfaces call it **4geeks.com** — an online learning platform — not a “coding school.” The [platform walkthrough](https://www.youtube.com/watch?v=dcPPugbnbog) shows the learner room: live classes, mentorship booking, cohort progress, lessons, practices, projects, and quizzes.
 
 **Who it is for.** Self-paced and cohort learners, university partners, government training programs, and companies buying seats for internal talent.
 
