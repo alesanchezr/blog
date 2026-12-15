@@ -45,6 +45,8 @@ The first two columns aren't useless. They are just answering a different questi
 
 Education already has a name for this. Kirkpatrick's model, the standard way to evaluate training since the late 1950s, has four levels: how people felt about the training, what they learned, whether their behavior changed on the job, and what it did for the business. Most AI programs stop at level one, the survey. <mark>Adoption lives at level three.</mark>
 
+![Kirkpatrick's four levels of training evaluation: reaction, learning, behavior and results. Most AI programs stop at level one, the survey. Adoption lives at level three, behavior.](/assets/posts/a-proposal-for-an-effective-path-to-ai-adoption/kirkpatrick-levels.png)
+
 We also know which behaviors to look at. The 4D AI Fluency Framework, created by professors Rick Dakan and Joseph Feller with Anthropic, groups working well with AI into four areas:
 
 - **Delegation:** deciding what work to do with AI, and how.
@@ -70,6 +72,8 @@ The framework defines 24 behaviors across those four areas. In February 2026, An
 
 Two findings stand out. Iteration is the gateway: conversations where people refine the output show twice as many other fluency behaviors. And polished output lowers our guard: when the AI produced code or documents, people gave clearer instructions but checked the result less.
 
+![Polished output lowers our guard: when the AI produced code or documents, clarifying the goal rose 14.7 points, specifying format 14.5 and giving examples 13.4, while noticing missing context fell 5.2, checking facts 3.7 and questioning reasoning 3.1. Source: Anthropic AI Fluency Index.](/assets/posts/a-proposal-for-an-effective-path-to-ai-adoption/polished-output-lowers-our-guard.png)
+
 This is the method this proposal needs, already tested at scale. It has limits: one week of Claude.ai users, who lean toward early adopters, measured by the company that makes Claude. But it gives every company a public baseline to compare its own teams against.
 
 > [!note]
@@ -88,6 +92,8 @@ Until the scoring exists, a pilot can do it by hand: someone trained on the 11 b
 ## What a finding looks like
 
 A finding is short, specific and tied to the sessions that prove it. The examples below are illustrative, grouped by the four areas. They show the kind of sentence a leader should expect from this approach, not results from a specific company. Beacon already produces findings like the Diligence ones. The others need the scoring described above.
+
+![The four areas of AI fluency: Delegation, deciding what work to do with AI; Description, explaining the task clearly; Discernment, judging what the AI produces; Diligence, taking responsibility for what you and the AI do. Each with an illustrative finding.](/assets/posts/a-proposal-for-an-effective-path-to-ai-adoption/four-d-fluency-map.png)
 
 **Delegation**
 
@@ -169,6 +175,12 @@ This doesn't require replacing anything. Keep the licenses, the workshops, the p
 3. **Measure level three.** Record four weeks of AI activity from their coding agents and browser AI tools, after telling them exactly what is recorded. Score a sample of sessions against the 11 fluency behaviors, and read Beacon's findings for Diligence risks.
 4. **Put the two side by side.** Where the survey and the behavior agree, you saved a month. Where they disagree, you found what your program was missing.
 5. **Change one thing and measure level three again.** A new training session, coaching, a new policy, a different tool. Then check whether the behaviors moved.
+
+```mermaid
+flowchart LR
+    a["Pick one team"] --> b["Level 1: run the survey"] --> c["Level 3: record and score behavior"] --> d["Compare the two"] --> e["Change one thing"]
+    e -- "measure again" --> c
+```
 
 That last step is the point. A survey tells you how people feel about AI. Behavior tells you whether what you did changed how they work.
 
