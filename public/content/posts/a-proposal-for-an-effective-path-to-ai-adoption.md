@@ -12,7 +12,10 @@ back:
 
 The first wave of any technology adoption in the enterprise looks the same everywhere:
 
-buy licenses → run a workshop → publish a policy → watch the dashboards → run a survey
+```mermaid
+flowchart LR
+    a["Buy licenses"] --> b["Run a workshop"] --> c["Publish a policy"] --> d["Watch the dashboards"] --> e["Run a survey"]
+```
 
 The dashboards are real signals, but each one sees a single slice: one vendor, one result, one risk. The survey fills the gaps with what employees think you want to hear. And 88% of employees with an enterprise AI tool also use personal ones for work, where the dashboards see a visit, not the work (Gartner).
 
