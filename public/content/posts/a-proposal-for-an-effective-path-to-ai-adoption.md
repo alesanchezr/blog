@@ -1,5 +1,5 @@
 ---
-title: "A Proposal for an Effective Path to AI Adoption"
+title: "Beacon: A Proposal for an Effective Path to Enterprise AI Adoption"
 date: "December 15, 2026"
 minutes: 8
 deck: "Licenses, workshops and surveys tell you who has AI. They don't tell you who is good at it. Behavior is the only way to measure competence, and AI agents finally make the behavior visible."
