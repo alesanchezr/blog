@@ -33,7 +33,7 @@ Then it turns that activity into findings. A session is a pile of events. A find
 
 Every company running an AI program asks the same handful of questions. Here is what each method can honestly answer.
 
-| The question | What the survey says | What the dashboards say | What behavior shows |
+| The question | What the survey says | What the dashboards say | What behavior shows with Beacon |
 |---|---|---|---|
 | Are people using AI? | "Most of us, often." | Logins went up. | Who uses it, for which tasks, and how often it finishes the job. |
 | Are they good at it? | Self-rated, usually high. | Nothing. | Whether they give context, check the output, and recover when it goes wrong. |
