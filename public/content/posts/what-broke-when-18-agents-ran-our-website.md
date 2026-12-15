@@ -1,5 +1,6 @@
 ---
 title: "What Broke When 18 Agents Ran Our Website for Three Months"
+author: Alejandro Sánchez
 date: "December 7, 2026"
 minutes: 10
 deck: "I ran 4geeks.com with a team of 18 AI agents for three months. Here is what broke, mostly at my own expense, and what the 58 mistakes a human caught have in common, so you don't have to make the same mistakes."
@@ -8,6 +9,8 @@ back:
   label: writing
   url: "/writing"
 ---
+*By [Alejandro Sánchez](/me)*
+
 I've been running 4geeks.com about 95% with AI agents. Between mid-September and December 1, 2026, a team of 18 agents proposed 1,891 changes to the site and published 990 of them. No person typed those edits.
 
 This is the whole team as of December 7, grouped by what each agent does:

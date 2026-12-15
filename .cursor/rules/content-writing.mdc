@@ -12,10 +12,11 @@ Primary sell: how he thinks. Engineer architecture claims with a real system as 
 
 Index `src/content/writing/`: `year`, `title`, `venue`, `url`, `date`, `minutes`, `topics`. Preview: topics, then minutes, then date.
 
-Detail `public/content/posts/`: `title`, `date`, `minutes`, `deck`, optional `canonical`, `back`, `next`. Off-site mirrors set `canonical` to the original URL.
+Detail `public/content/posts/`: `title`, `author`, `date`, `minutes`, `deck`, optional `canonical`, `back`, `next`. Off-site mirrors set `canonical` to the original URL.
 
 - `url` on a hosted post is `/posts/{slug}`
 - Link-only rows (no hosted body) point `url` at the external essay and skip `public/content/posts/`
+- Hosted posts: `author: Alejandro Sánchez` in frontmatter, and body opens with `*By [Alejandro Sánchez](/me)*`
 - Do not recap talks or paste attendance numbers
 - Event facts belong on talks/community; learning datasets belong on papers
 
@@ -26,5 +27,6 @@ Long posts (`minutes >= 8`) must break plain prose. Use only the allowlisted mar
 - `<mark>short phrase</mark>` for a stake phrase (sparingly)
 - `> [!lesson]` / `> [!note]` / `> [!warn]` for takeaways, definitions, risks
 - lists, tables, figures, short bold lead-ins when they help scan
+- After the opening paragraph (byline does not count), prefer an image, graph, diagram, illustration, mermaid, or short evidence table before more long prose. Skip only when no honest visual exists; do not invent one.
 
 Do not invent facts to decorate. Reference: `public/content/posts/what-broke-when-18-agents-ran-our-website.md`.

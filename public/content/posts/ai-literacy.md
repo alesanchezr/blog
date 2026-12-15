@@ -1,5 +1,6 @@
 ---
 title: "AI Literacy: The Skills Everyone Needs Now"
+author: Alejandro Sánchez
 date: "September 30, 2026"
 minutes: 11
 deck: "AI literacy is the ability to understand what AI tools can and cannot do, use them to get real work done, judge whether their output is correct, and apply them responsibly."
@@ -8,6 +9,8 @@ back:
   label: writing
   url: "/writing"
 ---
+*By [Alejandro Sánchez](/me)*
+
 It is not a technical specialty. It is the baseline set of skills in AI that any worker, student or manager now needs, much like everyone once had to learn search engines and spreadsheets.
 
 ![Three coworkers checking an AI-generated report against their own notes at a shared office table](https://storage.googleapis.com/4geeks-academy-website/site_4geeks-com/media/blog-ai-literacy.jpg)
