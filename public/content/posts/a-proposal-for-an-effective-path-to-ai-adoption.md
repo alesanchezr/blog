@@ -100,11 +100,11 @@ Observing behavior is powerful, and that is exactly why it can backfire. Educati
 
 **2. The recording becomes sensitive data.** Prompts contain customer names, contracts, code and sometimes passwords. A system that records them needs the same care as your most private database.
 
-*How to handle it:* record the least you need. Beacon keeps data on the employee's machine unless you choose to forward it, can scrub emails and API keys before anything leaves the browser, and has a metadata-only mode that records what happened without the text. Its browser default is to keep the full text, so a company should choose these settings on purpose instead of accepting the default.
+*How to handle it:* record the least you need. Beacon keeps data on the employee's machine unless you choose to forward it, can scrub emails and API keys before anything leaves the browser, and has a metadata-only mode that records what happened without the text. Its browser default is to keep the full text, so a company should choose these settings on purpose instead of accepting the default. What it doesn't do yet is de-identify the content itself: replace names, customers and amounts with placeholders while keeping the conversation readable enough for findings. GDPR already names that technique, pseudonymization, as a safeguard. It is the feature I would ask for first.
 
 **3. Measures turn into targets.** Rank teams by AI sessions and you will get more sessions, not better work.
 
-*How to handle it:* no leaderboards, and no findings in performance reviews. Findings about teams and tasks decide training and policy. Individual sessions are for coaching, not ranking. This is a company rule, not a product feature, and it is the one that matters most.
+*How to handle it:* no leaderboards, and no findings in performance reviews. Findings about teams and tasks decide training and policy. Individual sessions are for coaching, not ranking. This is a company rule, not a product feature, and it is the one that matters most. The law is moving the same way: California will ban firing or disciplining someone based only on an automated system from 2027.
 
 **4. Findings can be wrong.** A finding is a reading of the work, often written by an AI. A short session can mean an expert or someone who gave up.
 
@@ -114,7 +114,7 @@ Observing behavior is powerful, and that is exactly why it can backfire. Educati
 
 *How to handle it:* check coverage before reading findings. This is where Beacon still needs work: a simple report per team showing which tools are being seen and which are silent would prevent the most common misreading.
 
-**6. The law may require more than a memo.** In some countries and states, recording employee activity requires notice, consent or an agreement with worker representatives.
+**6. The law may require more than a memo.** Recording employee activity is already regulated in many places. In the EU, GDPR requires collecting only what you need, telling people, and assessing the privacy impact of systematic monitoring. In Germany, the works council must agree before any system that can monitor employee behavior goes live. New York and [Connecticut](https://www.workplaceprivacyreport.com/2026/09/articles/monitoring-2/deadline-imminent-for-connecticuts-expanded-electronic-monitoring-law/) require written notice before electronic monitoring. And the EU AI Act will treat AI that evaluates workers' behavior as high-risk from [December 2027](https://www.pinsentmasons.com/out-law/news/rules-high-risk-ai-delayed-under-eu-omnibus-deal).
 
 *How to handle it:* involve legal and, where they exist, worker representatives before the pilot. Local storage and metadata-only recording make that conversation easier. They don't replace it.
 
