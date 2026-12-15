@@ -22,7 +22,7 @@ Education settled this a long time ago. You don't know someone can do a thing be
 
 The hard part has always been seeing the work itself, across every tool, without asking people to report on it.
 
-That is what Beacon does. It records the activity of the AI agents people work with: coding agents like Cursor and Claude Code, and browser agents like claude.ai, ChatGPT and Copilot. It doesn't ask anyone anything. It watches the work.
+That is what Beacon does. It records how people work with their AI agents: what they ask, how they steer and correct the agent, what they approve, and every action the agent takes. This covers coding agents like Cursor and Claude Code, and browser agents like claude.ai, ChatGPT and Copilot. It doesn't ask anyone anything. It watches the work.
 
 Then it turns that activity into findings. A session is a pile of events. A finding is a sentence a leader can act on.
 
@@ -54,10 +54,14 @@ A finding is short, specific and tied to the sessions that prove it. The example
 - *Three weeks after the prompt-writing workshop, the sessions of people who attended look the same as before it.*
 - *The marketing team that got weekly coaching now starts most sessions with a clear goal and examples. The team that only got the workshop does not.*
 
+That second finding matches the research. Only a third of employees say they've been properly trained, and regular use is sharply higher with five or more hours of training plus coaching ([BCG](https://www.bcg.com/publications/2025/ai-at-work-momentum-builds-but-gaps-remain)).
+
 **Risk**
 
 - *A coding agent read a cloud access key from a config file and used it to connect to a live server. Nobody approved that step on purpose. It happened in the flow of work.*
 - *Customer names and contract amounts were pasted into a personal AI account from a company laptop.*
+
+This isn't hypothetical. Browser data shows 18% of employees paste information into AI tools, and more than half of those pastes include company data ([LayerX](https://www.techrepublic.com/article/news-employees-share-company-secrets-on-chatgpt/)).
 
 **Where the work happens**
 
@@ -90,7 +94,7 @@ Any proposal to observe behavior raises a fair question: is this surveillance?
 It doesn't have to be, and how you run it decides whether people trust it. Education has an answer here too. A good instructor watches practice to coach, not to grade the person in front of them. The same rules apply:
 
 - **Say it out loud.** People should know what is recorded and why before anything is recorded.
-- **Look at the agent's actions, not the person's day.** The subject is what the AI did and how the work went, not keystrokes or screen time.
+- **Look at the work, not the person's day.** The subject is how people and their agents get the task done, not keystrokes or screen time.
 - **Report patterns to leaders.** Findings about teams and tasks drive training and policy. Individual sessions are for coaching, not ranking.
 - **Show people their own findings first.** The fastest way to improve is to see your own habits.
 
@@ -112,7 +116,7 @@ That last step is the point. A survey tells you how people feel about AI. Behavi
 
 ## Closing
 
-Companies have spent the last few years buying access to AI. The next step is knowing whether people are getting good at it, and that question has one honest answer: look at the work.
+Companies have spent the last few years buying access to AI, and only 37% see any profit impact from it yet ([McKinsey](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)). The next step is knowing whether people are getting good at it, and that question has one honest answer: look at the work.
 
 I build education products for a living. Behavior is the only way to measure if someone learned, and it always has been. Until recently, watching the work of thousands of people was impossible. Their AI agents now record it for us. Beacon is one way to read that record, and I recently opened a [pull request to add grok.com](https://github.com/Asymptote-Labs/agent-beacon/pull/1759) to the browser tools it can see.
 
@@ -122,3 +126,6 @@ Start with one team. Compare what they say with what they do.
 
 - Gartner, survey of 12,004 employees, Q1 2026: [press release](https://www.gartner.com/en/newsroom/press-releases/2026-05-13-gartner-predicts-by-2027-50-percent-of-enterprises-without-a-people-centric-ai-strategy-will-lose-their-top-ai-talent) (19% save no time; 88% also use personal AI tools).
 - Microsoft, [Work Trend Index 2026](https://microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization), 20,000 AI users (19% Frontier, about half Emergent).
+- BCG, [AI at Work 2025](https://www.bcg.com/publications/2025/ai-at-work-momentum-builds-but-gaps-remain), 10,600 people (a third properly trained; regular use sharply higher with 5+ hours of training plus coaching).
+- LayerX 2025, via [TechRepublic](https://www.techrepublic.com/article/news-employees-share-company-secrets-on-chatgpt/) (18% paste data into GenAI tools; over half of those pastes include corporate information).
+- McKinsey, [The State of AI 2026](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai) (37% of companies see any EBIT impact from AI).
