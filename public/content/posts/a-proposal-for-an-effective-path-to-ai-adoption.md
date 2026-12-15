@@ -1,7 +1,7 @@
 ---
 title: "Beacon: A Proposal for an Effective Path to Enterprise AI Adoption"
 date: "December 15, 2026"
-minutes: 10
+minutes: 12
 deck: "Licenses, workshops and surveys tell you who has AI. They don't tell you who is good at it. Behavior is the only way to measure competence, and AI agents finally make the behavior visible."
 canonical: "https://alesanchezr.com/posts/a-proposal-for-an-effective-path-to-ai-adoption"
 back:
@@ -139,7 +139,7 @@ This doesn't require replacing anything. Keep the licenses, the workshops, the p
 1. **Pick one team of 20 to 50 people** that mixes technical and non-technical roles. The gap between the two is where most surprises live.
 2. **Run your usual survey first.** Write down what you believe about that team's AI use before you look.
 3. **Record four weeks of AI activity** from their coding agents and browser AI tools, after telling them exactly what is recorded.
-4. **Read the findings, not the events.** Look for fluency, training gaps, risk and where the real work happens.
+4. **Read the findings, not the events.** Use Beacon's findings for risk and where the real work happens. For fluency and training gaps, score a sample of sessions against a simple rubric.
 5. **Put the two views side by side.** Where the survey and the behavior agree, you saved a month. Where they disagree, you found what your program was missing.
 6. **Change one thing and measure again.** A new training session, a new policy, a different tool. Then check whether behavior moved.
 
