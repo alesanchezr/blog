@@ -90,16 +90,33 @@ Seeing everything has its own trap. A company with a thousand AI users produces 
 
 That is why the unit that matters is the finding, not the event. The value is not in collecting more data than the dashboards. It is in reading across tools and turning thousands of sessions into a few sentences a manager can act on this week.
 
-## Watching the work, not the people
+## The risks, and how to handle them
 
-Any proposal to observe behavior raises a fair question: is this surveillance?
+Observing behavior is powerful, and that is exactly why it can backfire. Education learned this too: a good instructor watches practice to coach, not to grade, and students can tell the difference. Here are the risks I see, and how I would handle each one, with Beacon as it works today or with what it would still need.
 
-It doesn't have to be, and how you run it decides whether people trust it. Education has an answer here too. A good instructor watches practice to coach, not to grade the person in front of them. The same rules apply:
+**1. People hide the work.** If employees feel watched, they move their AI use to a personal phone or a home laptop. You end up seeing less than before, and the shadow AI you wanted to understand grows.
 
-- **Say it out loud.** People should know what is recorded and why before anything is recorded.
-- **Look at the work, not the person's day.** The subject is how people and their agents get the task done, not keystrokes or screen time.
-- **Report patterns to leaders.** Findings about teams and tasks drive training and policy. Individual sessions are for coaching, not ranking.
-- **Show people their own findings first.** The fastest way to improve is to see your own habits.
+*How to handle it:* tell people what is recorded and why before anything is recorded, and show each person their own sessions and findings before any leader sees them. Beacon already gives each person a view of their own sessions. A team rollout should make "you see it first" the default, not an option.
+
+**2. The recording becomes sensitive data.** Prompts contain customer names, contracts, code and sometimes passwords. A system that records them needs the same care as your most private database.
+
+*How to handle it:* record the least you need. Beacon keeps data on the employee's machine unless you choose to forward it, can scrub emails and API keys before anything leaves the browser, and has a metadata-only mode that records what happened without the text. Its browser default is to keep the full text, so a company should choose these settings on purpose instead of accepting the default.
+
+**3. Measures turn into targets.** Rank teams by AI sessions and you will get more sessions, not better work.
+
+*How to handle it:* no leaderboards, and no findings in performance reviews. Findings about teams and tasks decide training and policy. Individual sessions are for coaching, not ranking. This is a company rule, not a product feature, and it is the one that matters most.
+
+**4. Findings can be wrong.** A finding is a reading of the work, often written by an AI. A short session can mean an expert or someone who gave up.
+
+*How to handle it:* treat a finding as a question to ask, not a verdict, and always open the sessions behind it. Beacon ties each finding to the sessions it rests on and lets people mark it as helpful or not, which the next analysis takes into account.
+
+**5. Gaps look like answers.** It only sees the tools and devices it is set up on. A team with no recorded browser use may not be avoiding AI. It may be using it somewhere you aren't looking.
+
+*How to handle it:* check coverage before reading findings. This is where Beacon still needs work: a simple report per team showing which tools are being seen and which are silent would prevent the most common misreading.
+
+**6. The law may require more than a memo.** In some countries and states, recording employee activity requires notice, consent or an agreement with worker representatives.
+
+*How to handle it:* involve legal and, where they exist, worker representatives before the pilot. Local storage and metadata-only recording make that conversation easier. They don't replace it.
 
 > [!warn]
 > If people find out after the fact, the program is over. Announce it before the pilot, not after.
