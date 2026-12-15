@@ -45,7 +45,7 @@ The first two columns aren't useless. They are just answering a different questi
 
 ## What a finding looks like
 
-A finding is short, specific and tied to the sessions that prove it. The examples below are illustrative. They show the kind of sentence a leader should expect from this approach, not results from a specific company.
+A finding is short, specific and tied to the sessions that prove it. The examples below are illustrative. They show the kind of sentence a leader should expect from this approach, not results from a specific company. Beacon already produces findings like the risk ones. The fluency and training ones need something it doesn't have yet, which I cover in the risks below.
 
 **Fluency**
 
@@ -117,6 +117,17 @@ Observing behavior is powerful, and that is exactly why it can backfire. Educati
 **6. The law may require more than a memo.** Recording employee activity is already regulated in many places. In the EU, GDPR requires collecting only what you need, telling people, and assessing the privacy impact of systematic monitoring. In Germany, the works council must agree before any system that can monitor employee behavior goes live. New York and [Connecticut](https://www.workplaceprivacyreport.com/2026/09/articles/monitoring-2/deadline-imminent-for-connecticuts-expanded-electronic-monitoring-law/) require written notice before electronic monitoring. And the EU AI Act will treat AI that evaluates workers' behavior as high-risk from [December 2027](https://www.pinsentmasons.com/out-law/news/rules-high-risk-ai-delayed-under-eu-omnibus-deal).
 
 *How to handle it:* involve legal and, where they exist, worker representatives before the pilot. Local storage and metadata-only recording make that conversation easier. They don't replace it.
+
+**7. The tool wasn't built for this yet.** Beacon's engine is designed for shared context between agents, security, skill improvement for agents, and blocking risky changes in CI. It has no education features, and as of today there is no published use case for measuring how people learn. Recording the work is the hard part, and Beacon does it. Judging whether a person got better at it is a different job.
+
+*How to handle it:* build an evaluation layer on top of the recordings. This is the part I know best, because it is how education measures skill:
+
+- **Define what good looks like, per role.** A short rubric of observable behaviors: gives context, breaks the task into steps, checks the output, recovers when the agent goes wrong, knows when not to use AI.
+- **Score sessions against the rubric.** Not every session, a sample, the way an instructor reviews practice.
+- **Set a baseline before any training.** Then measure the same behaviors after it, so a workshop is judged by what changed in the work, not by attendance.
+- **Report at the team level.** Individuals see their own scores for coaching. Leaders see patterns.
+
+Until that layer exists, a pilot should treat fluency and training findings as manual work: someone who knows the rubric reading a sample of sessions.
 
 > [!warn]
 > If people find out after the fact, the program is over. Announce it before the pilot, not after.
