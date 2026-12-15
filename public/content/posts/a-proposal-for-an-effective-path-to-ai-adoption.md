@@ -1,7 +1,7 @@
 ---
 title: "Beacon: A Proposal for an Effective Path to Enterprise AI Adoption"
 date: "December 15, 2026"
-minutes: 12
+minutes: 14
 deck: "Licenses, workshops and surveys tell you who has AI. They don't tell you who is good at it. Behavior is the only way to measure competence, and AI agents finally make the behavior visible."
 canonical: "https://alesanchezr.com/posts/a-proposal-for-an-effective-path-to-ai-adoption"
 back:
@@ -42,6 +42,41 @@ Every company running an AI program asks the same handful of questions. Here is 
 | Where are we stuck? | Whatever people remember. | Nothing. | The tasks where sessions stall, loop or get abandoned. |
 
 The first two columns aren't useless. They are just answering a different question: <mark>who has AI, not who is good at it</mark>.
+
+## What to measure
+
+Education already has a name for this. Kirkpatrick's model, the standard way to evaluate training since the late 1950s, has four levels: how people felt about the training, what they learned, whether their behavior changed on the job, and what it did for the business. Most AI programs stop at level one, the survey. <mark>Adoption lives at level three.</mark>
+
+We also know which behaviors to look at. The 4D AI Fluency Framework, created by professors Rick Dakan and Joseph Feller with Anthropic, defines 24 behaviors for working well with AI. In February 2026, Anthropic published the [AI Fluency Index](https://academy.claude.com/tutorials/the-ai-fluency-index). It measured the 11 behaviors that are visible inside a conversation, across 9,830 real Claude.ai conversations, using AI classifiers and a privacy-preserving analysis with no personal data.
+
+| Fluency behavior | Share of conversations |
+|---|---|
+| Iterates and refines | 85.7% |
+| Clarifies the goal before asking for help | 51.1% |
+| Gives examples of what good looks like | 41.1% |
+| Specifies format and structure | 30.0% |
+| Sets the interaction mode | 30.0% |
+| Communicates tone and style | 22.7% |
+| Notices when the AI might be missing context | 20.3% |
+| Defines the audience | 17.6% |
+| Questions reasoning that doesn't hold up | 15.8% |
+| Consults the AI on the approach before executing | 10.1% |
+| Checks facts and claims that matter | 8.7% |
+
+Two findings stand out. Iteration is the gateway: conversations where people refine the output show twice as many other fluency behaviors. And polished output lowers our guard: when the AI produced code or documents, people gave clearer instructions but checked the result less.
+
+This is the method this proposal needs, already tested at scale. It has limits: one week of Claude.ai users, who lean toward early adopters, measured by the company that makes Claude. But it gives every company a public baseline to compare its own teams against.
+
+> [!note]
+> Kirkpatrick tells you which level to measure. The 4D framework tells you which behaviors. The index shows it can be done from the conversations themselves.
+
+Beacon records the raw material for all 11: every prompt, every reply, and the order they came in, for coding agents and for browser AI. Three conditions apply:
+
+- **The text has to be kept.** In metadata-only mode, only iteration can be estimated, from the number of turns.
+- **The scoring has to be built.** Beacon stores conversations but doesn't score them yet. Someone has to rebuild one check per behavior.
+- **Coverage has to be verified.** It only measures the tools it is set up on.
+
+Beacon also sees something a chat log can't: the tests and commands an agent runs. For coding work, checking facts and questioning reasoning show up in actions, not just in words.
 
 ## What a finding looks like
 
@@ -120,14 +155,7 @@ Observing behavior is powerful, and that is exactly why it can backfire. Educati
 
 **7. The tool wasn't built for this yet.** Beacon was built to make AI agents better and safer, not to measure AI adoption and mastery on teams. It has no education features yet. Recording the work is the hard part, and Beacon does it. Judging whether a person got better at it is a different job.
 
-*How to handle it:* build an evaluation layer on top of the recordings. This is the part I know best, because it is how education measures skill:
-
-- **Define what good looks like, per role.** A short rubric of observable behaviors: gives context, breaks the task into steps, checks the output, recovers when the agent goes wrong, knows when not to use AI.
-- **Score sessions against the rubric.** Not every session, a sample, the way an instructor reviews practice.
-- **Set a baseline before any training.** Then measure the same behaviors after it, so a workshop is judged by what changed in the work, not by attendance.
-- **Report at the team level.** Individuals see their own scores for coaching. Leaders see patterns.
-
-Until that layer exists, a pilot should treat fluency and training findings as manual work: someone who knows the rubric reading a sample of sessions.
+*How to handle it:* build the scoring layer described in "What to measure": one check per fluency behavior, run on a sample of sessions, with a baseline before any training and the same measure after it, reported at the team level. Individuals see their own scores for coaching. Leaders see patterns. Until that layer exists, a pilot can do it by hand: someone trained on the 11 behaviors reads a sample of sessions, the way an instructor reviews practice.
 
 > [!warn]
 > If people find out after the fact, the program is over. Announce it before the pilot, not after.
@@ -139,7 +167,7 @@ This doesn't require replacing anything. Keep the licenses, the workshops, the p
 1. **Pick one team of 20 to 50 people** that mixes technical and non-technical roles. The gap between the two is where most surprises live.
 2. **Run your usual survey first.** Write down what you believe about that team's AI use before you look.
 3. **Record four weeks of AI activity** from their coding agents and browser AI tools, after telling them exactly what is recorded.
-4. **Read the findings, not the events.** Use Beacon's findings for risk and where the real work happens. For fluency and training gaps, score a sample of sessions against a simple rubric.
+4. **Read the findings, not the events.** Use Beacon's findings for risk and where the real work happens. For fluency and training gaps, score a sample of sessions against the 11 fluency behaviors.
 5. **Put the two views side by side.** Where the survey and the behavior agree, you saved a month. Where they disagree, you found what your program was missing.
 6. **Change one thing and measure again.** A new training session, a new policy, a different tool. Then check whether behavior moved.
 
@@ -159,4 +187,5 @@ Start with one team. Compare what they say with what they do.
 - Microsoft, [Work Trend Index 2026](https://microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization), 20,000 AI users (19% Frontier, about half Emergent).
 - BCG, [AI at Work 2025](https://www.bcg.com/publications/2025/ai-at-work-momentum-builds-but-gaps-remain), 10,600 people (a third properly trained; regular use sharply higher with 5+ hours of training plus coaching).
 - LayerX 2025, via [TechRepublic](https://www.techrepublic.com/article/news-employees-share-company-secrets-on-chatgpt/) (18% paste data into GenAI tools; over half of those pastes include corporate information).
+- Anthropic, [AI Fluency Index](https://academy.claude.com/tutorials/the-ai-fluency-index), February 2026, 9,830 Claude.ai conversations (the 11 fluency behaviors and their rates).
 - McKinsey, [The State of AI 2026](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai) (37% of companies see any EBIT impact from AI).
