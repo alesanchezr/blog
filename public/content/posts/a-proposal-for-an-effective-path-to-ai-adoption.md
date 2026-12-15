@@ -118,7 +118,7 @@ Observing behavior is powerful, and that is exactly why it can backfire. Educati
 
 *How to handle it:* involve legal and, where they exist, worker representatives before the pilot. Local storage and metadata-only recording make that conversation easier. They don't replace it.
 
-**7. The tool wasn't built for this yet.** Beacon was built to make AI agents better and safer, not people. It gives agents a shared memory, so a lesson one agent learns is reused by the next. It flags risky actions, like the one in my example. And it can stop an unsafe change before it ships. It has no education features, and as of today there is no published use case for measuring how people learn. Recording the work is the hard part, and Beacon does it. Judging whether a person got better at it is a different job.
+**7. The tool wasn't built for this yet.** Beacon was built to make AI agents better and safer, not to measure how people learn. It has no education features yet. Recording the work is the hard part, and Beacon does it. Judging whether a person got better at it is a different job.
 
 *How to handle it:* build an evaluation layer on top of the recordings. This is the part I know best, because it is how education measures skill:
 
