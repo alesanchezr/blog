@@ -13,7 +13,10 @@
   "redirects": [
     { "source": "/tools", "destination": "/products", "permanent": true },
     { "source": "/tools/:path*", "destination": "/products/:path*", "permanent": true },
-    { "source": "/posts/mastering-technical-knowledge", "destination": "/papers/mastering-technical-knowledge", "permanent": true }
+    { "source": "/posts/mastering-technical-knowledge", "destination": "/papers/mastering-technical-knowledge", "permanent": true },
+    { "source": "/posts/a-proposal-for-an-effective-path-to-ai-adoption", "destination": "/posts/finally-we-can-measure-enterprise-ai-adoption", "permanent": true },
+    { "source": "/posts/a-proposal-for-an-effective-path-to-ai-adoption/:path*", "destination": "/posts/finally-we-can-measure-enterprise-ai-adoption/:path*", "permanent": true },
+    { "source": "/assets/posts/a-proposal-for-an-effective-path-to-ai-adoption/:path*", "destination": "/assets/posts/finally-we-can-measure-enterprise-ai-adoption/:path*", "permanent": true }
   ],
   "rewrites": [
     {
