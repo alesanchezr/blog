@@ -107,14 +107,17 @@ Primary: how he thinks. Engineer architecture claims with a real system as evide
 
 - Topics on the preview name the *idea*. Minutes and date are chrome.
 - Off-site essays hosted here set `canonical` to the original URL so this site does not steal SEO.
-- Detail keys: `title`, `date`, `minutes`, `deck`, optional `canonical`, `back`, `next`.
+- Detail keys: `title`, `author`, `date`, `minutes`, `deck`, optional `canonical`, `back`, `next`.
 - Index keys: `year`, `title`, `venue`, `url`, `date`, `minutes`, `topics`.
+- **Author:** every hosted post sets `author: Alejandro Sánchez` and opens the body with `*By [Alejandro Sánchez](/me)*` so organic landers see who wrote it (JSON-LD already points at `/me#person`; this is the visible byline until post chrome reads frontmatter).
 
 Keep at least one literacy or community essay eligible for the first three when pinning, so writing does not read as a pure infrastructure blog.
 
 #### Visual rhythm (hosted posts)
 
 Long posts (`minutes >= 8`) must not ship as a wall of plain paragraphs. Break the scan with markdown devices that already render on this site. Do not invent facts, metrics, or quotes just to decorate.
+
+**Early visual:** after the opening paragraph (the byline does not count), prefer a real visual before the next long prose block: image, graph, diagram, illustration, mermaid figure, or a short evidence table. Skip only when no honest visual exists; do not invent screenshots or fake charts. Hero-image-first posts already satisfy this. Reference: `public/content/posts/what-broke-when-18-agents-ran-our-website.md`, `public/content/posts/ai-literacy.md`.
 
 | Device | Markdown | Use for |
 |--------|----------|---------|

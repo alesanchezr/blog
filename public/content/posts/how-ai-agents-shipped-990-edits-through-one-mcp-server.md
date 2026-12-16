@@ -1,5 +1,6 @@
 ---
 title: "How AI Agents Shipped 990 Edits to Our Website Through One MCP Server"
+author: Alejandro Sánchez
 date: "September 6, 2026"
 minutes: 9
 deck: "Every AGENT.md you have ever written is a bug report against the server it describes."
@@ -8,6 +9,8 @@ back:
   label: writing
   url: "/writing"
 ---
+*By [Alejandro Sánchez](/me)*
+
 ![MCP server](https://breathecode.herokuapp.com/v1/media/file/229-production-fixes-no-agent-md-portada)
 
 At 4Geeks, AI agents run our website. Since mid-September they have filed 1,891 proposals against our production site, and 990 of their page edits are live. Every one went through one MCP server. None came from a person clicking around a CMS.

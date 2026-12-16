@@ -1,5 +1,6 @@
 ---
 title: "How to Use Claude: A Practical Guide for Work"
+author: Alejandro Sánchez
 date: "September 30, 2026"
 minutes: 16
 deck: "Short answer: To use Claude, Anthropic's AI assistant, open it at claude.ai or in the desktop or mobile app, pick a model and give it a real task with a full brief: goal, background, source material and desired format."
@@ -8,6 +9,8 @@ back:
   label: writing
   url: "/writing"
 ---
+*By [Alejandro Sánchez](/me)*
+
 **Short answer:** To use Claude, Anthropic's AI assistant, open it at claude.ai or in the desktop or mobile app, pick a model and give it a real task with a full brief: goal, background, source material and desired format. It works best when you attach the actual files, say who the output is for and ask for revisions.
 
 To use Claude, open it at [claude.ai](https://claude.ai) or in the desktop or mobile app, pick a model, and give it a real task from your week with the briefing you would give a new colleague: the goal, the background, the source material and the format you want back. Claude is Anthropic's AI assistant, and at work it performs best when you attach the actual files, say who the output is for, and ask for revisions instead of starting over.

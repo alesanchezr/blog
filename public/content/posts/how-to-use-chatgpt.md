@@ -1,5 +1,6 @@
 ---
 title: "How to Use ChatGPT: A Step-by-Step Guide for Beginners"
+author: Alejandro Sánchez
 date: "September 30, 2026"
 minutes: 12
 deck: "To use ChatGPT, go to chatgpt.com or download the app, sign up for a free account, type what you need in the message box, and refine the answer with follow-up instructions until it fits."
@@ -8,6 +9,8 @@ back:
   label: writing
   url: "/writing"
 ---
+*By [Alejandro Sánchez](/me)*
+
 To use ChatGPT, go to [chatgpt.com](https://chatgpt.com/) or download the app, sign up for a free account, type what you need in the message box, and refine the answer with follow-up instructions until it fits. You don't have to pay to start: the [official ChatGPT pricing page](https://chatgpt.com/pricing/) lists unlimited text chats with GPT-5.6 Luna on the Free plan (subject to abuse guardrails), plus limited file uploads, image creation, voice chats and deep research.
 
 ![Person at a desk using a laptop and phone to work with an AI assistant, with a notebook beside them](https://storage.googleapis.com/4geeks-academy-website/site_4geeks-com/media/blog-how-to-use-chatgpt.jpg)

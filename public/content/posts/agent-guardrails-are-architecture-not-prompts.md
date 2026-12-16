@@ -1,5 +1,6 @@
 ---
 title: "Agent Guardrails Are Architecture, Not Prompts"
+author: Alejandro Sánchez
 date: "December 1, 2026"
 minutes: 18
 deck: "Give an agent write tools on anything other people will see and the failure mode is rarely \"it couldn't call the API.\" The failure mode is confident invention — and if a rule only lives in prose, it is a wish, not a guardrail."
@@ -8,6 +9,8 @@ back:
   label: writing
   url: "/writing"
 ---
+*By [Alejandro Sánchez](/me)*
+
 A hire rate that never lived in the catalog, a category nobody approved, a "confirm" flag the model set for itself, a publish that left the Spanish version stale while the English one went public: that is confident invention in the wild.
 
 Most teams answer that with a longer system prompt. We tried the opposite bet: **guardrails are a layered permission surface**. Auth, catalogs, write policy, hard gates, curated facts, and four-eyes proposals do the containing. Conversation conventions only teach the agent how to *read* that surface. If a rule only lives in prose, it is a wish, not a guardrail.

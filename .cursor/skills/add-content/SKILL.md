@@ -26,7 +26,9 @@ Read [memory-bank/content.md](../../../memory-bank/content.md), [memory-bank/voi
 - [ ] Awards: sync announcement URLs into memory-bank/product.md
 - [ ] Product metrics: update product.md + facts.yml when inventing or changing a brief-backed number
 - [ ] Metrics match facts.yml / product.md; no invented facts
+- [ ] Writing hosted detail: `author: Alejandro Sánchez` + body opens with `*By [Alejandro Sánchez](/me)*`
 - [ ] Writing hosted body (`minutes >= 8`): visual rhythm pass (`<mark>`, `[!lesson|note|warn]`, lists/tables/figures) per content.md § Writing
+- [ ] Writing hosted body: prefer a real visual (image, graph, diagram, illustration, mermaid, or short evidence table) after the opening paragraph; skip only when none exists honestly
 - [ ] npm run build
 ```
 
@@ -47,6 +49,8 @@ Link-only writing (no hosted body): index `url` is the external essay; do not ad
 
 Off-site essays hosted here: set `canonical` on the post to the original URL. `back.url` is `/{section}` except writing, which uses `/writing`.
 
+Hosted writing details always name the author: frontmatter `author: Alejandro Sánchez`, and the first body line `*By [Alejandro Sánchez](/me)*` (organic landers may not know whose site this is). After that byline and the opening paragraph, prefer a real visual before the next long prose block.
+
 ### Awards announcement URLs
 
 Prefer the live original when it still works. Keep a Wayback snapshot as fallback. Self-host only when archive is impossible.
@@ -61,7 +65,7 @@ Prefer the live original when it still works. Keep a Wayback snapshot as fallbac
 Shared: `year`, `title`, `venue`, `url`.
 
 - products: `kind`, **`status`** (`active` / `under development` / `personal use` / `discontinued` / `failed`), `metric` (only with a verified number), **`leadership`** (line or `none`)
-- writing: `topics`, `minutes`, `date`
+- writing: `topics`, `minutes`, `date` (hosted detail also needs `author`)
 - papers: `kind`, `outlet`, `signal`
 - talks: `event`, `reach` (audience when known)
 - podcasts: `role`, `show`, `episode`, `minutes`
