@@ -1,7 +1,7 @@
 ---
 title: "Finally, we can measure enterprise AI adoption (and it isn't a survey)"
 date: "December 15, 2026"
-minutes: 12
+minutes: 13
 deck: "Licenses, workshops and surveys tell you who has AI. They don't tell you who is good at it. Behavior is the only way to measure competence, and AI agents finally make the behavior visible."
 canonical: "https://alesanchezr.com/posts/finally-we-can-measure-enterprise-ai-adoption"
 back:
@@ -111,7 +111,7 @@ Adoption and skill are two different questions, so measure them with two differe
 | *(one row per behavior)* | | |
 
 > [!note]
-> A team can score high on adoption and low on fluency. That is the most common result, and the one a survey will never show you.
+> A team can score high on adoption and low on fluency. A survey will never show you the difference.
 
 ## What a finding looks like
 
