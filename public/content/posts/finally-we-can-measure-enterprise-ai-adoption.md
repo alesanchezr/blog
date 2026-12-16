@@ -95,9 +95,9 @@ The fastest way to start, before the checks exist, is by hand: someone trained o
 
 Adoption and skill are two different questions, so measure them with two different numbers.
 
-**1. Adoption rate: are they using it?** A person has adopted AI when they use it on real work every week. A team's adoption rate is the share of people who did that in each of the last four weeks. Beacon's session history answers this on its own, even in metadata-only mode. Leave out empty or trivial sessions, the way Anthropic screened out greetings.
+**📈 1. Adoption rate: are they using it?** A person has adopted AI when they use it on real work every week. A team's adoption rate is the share of people who did that in each of the last four weeks. Beacon's session history answers this on its own, even in metadata-only mode. Leave out empty or trivial sessions, the way Anthropic screened out greetings.
 
-**2. Fluency: are they good at it?**
+**🎯 2. Fluency: are they good at it?**
 
 1. Take a sample of about 50 real work sessions per team.
 2. Mark each of the 11 behaviors as present or absent in each session.
@@ -119,24 +119,24 @@ A finding is short, specific and tied to the sessions that prove it. The example
 
 ![The four areas of AI fluency: Delegation, deciding what work to do with AI; Description, explaining the task clearly; Discernment, judging what the AI produces; Diligence, taking responsibility for what you and the AI do. Each with an illustrative finding.](/assets/posts/finally-we-can-measure-enterprise-ai-adoption/four-d-fluency-map.png)
 
-**Delegation**
+**🧭 Delegation**
 
 - *Most of the support team uses AI only to rewrite emails. Nobody on the team has tried it for the ticket research that takes most of their day.*
 - *Most real AI work in legal happens in a personal browser account, not in the licensed tool. The license dashboard shows almost no use.*
 
-**Description**
+**💬 Description**
 
 - *Three weeks after the prompt-writing workshop, attendees describe their tasks to the AI no better than before it.*
 - *The marketing team that got weekly coaching now starts most sessions with a clear goal and examples. The team that only got the workshop does not.*
 
 That second finding matches the research. Only a third of employees say they've been properly trained, and regular use is sharply higher with five or more hours of training plus coaching ([BCG](https://www.bcg.com/publications/2025/ai-at-work-momentum-builds-but-gaps-remain)).
 
-**Discernment**
+**🔍 Discernment**
 
 - *Finance analysts accept the first "insight" the AI gives them on a spreadsheet. Two of them check each number against the source, and their reports rarely get redone.*
 - *When the AI returns a finished-looking proposal, the sales team sends it with no edits.*
 
-**Diligence**
+**🛡️ Diligence**
 
 - *A coding agent read a cloud access key from a config file and used it to connect to a live server. Nobody approved that step on purpose. It happened in the flow of work.*
 - *Customer names and contract amounts were pasted into a personal AI account from a company laptop.*
