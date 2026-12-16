@@ -8,6 +8,8 @@ back:
   label: writing
   url: "/writing"
 ---
+By the end of this article you will know exactly how to measure two things: whether your employees have really adopted AI, and how good they are at using it. The best part is that you won't survey them or interrupt their work. Properly implemented, it happens automatically, and it is possible today.
+
 19% of employees with access to AI save no time with it ([Gartner](https://www.gartner.com/en/newsroom/press-releases/2026-05-13-gartner-predicts-by-2027-50-percent-of-enterprises-without-a-people-centric-ai-strategy-will-lose-their-top-ai-talent)). Only 19% of AI users have reached what Microsoft calls the "Frontier" level, and half are still at the beginning ([Work Trend Index 2026](https://microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization)). Here is a proposal based on hard facts, gathered over 15 years in tech education training thousands of employees on the technologies that changed how they work.
 
 The first wave of any technology adoption in the enterprise looks the same everywhere:
