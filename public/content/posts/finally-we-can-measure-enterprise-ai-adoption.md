@@ -83,13 +83,35 @@ This is the method this proposal needs, already tested at scale. It has limits: 
 
 Beacon records the raw material for all 11: every prompt, every reply, and the order they came in, for coding agents and for browser AI. It also sees something a chat log can't: the tests and commands an agent runs, so for coding work, checking facts and questioning reasoning show up in actions, not just in words.
 
-But Beacon was built to make AI agents better and safer, not to measure AI adoption and mastery on teams. It has no education features yet. Recording the work is the hard part, and Beacon does it. Scoring it takes three more things:
+But Beacon was built to make AI agents better and safer, not to measure AI adoption and mastery on teams. It has no education features yet. Recording the work is the hard part, and Beacon already does it automatically. Scoring can be automated too, with one AI check per behavior, the same way Anthropic built the index. Three things make that work:
 
 - **The text has to be kept.** In metadata-only mode, only iteration can be estimated, from the number of turns.
-- **The scoring has to be built.** One check per behavior, run on a sample of sessions, reported at the team level.
+- **The checks have to be set up.** One per behavior, run on every session or on a sample, reported at the team level.
 - **Coverage has to be verified.** It only measures the tools it is set up on.
 
-Until the scoring exists, a pilot can do it by hand: someone trained on the 11 behaviors reads a sample of sessions, the way an instructor reviews practice.
+The fastest way to start, before the checks exist, is by hand: someone trained on the 11 behaviors reads a sample of sessions, the way an instructor reviews practice.
+
+## How to turn it into a number
+
+Adoption and skill are two different questions, so measure them with two different numbers.
+
+**1. Adoption rate: are they using it?** A person has adopted AI when they use it on real work every week. A team's adoption rate is the share of people who did that in each of the last four weeks. Beacon's session history answers this on its own, even in metadata-only mode. Leave out empty or trivial sessions, the way Anthropic screened out greetings.
+
+**2. Fluency: are they good at it?**
+
+1. Take a sample of about 50 real work sessions per team.
+2. Mark each of the 11 behaviors as present or absent in each session.
+3. Report the percentage of sessions that show each behavior, next to Anthropic's baseline.
+4. Add one summary number: the average count of fluency behaviors per session.
+
+| | Team | Anthropic baseline |
+|---|---|---|
+| Clarifies the goal | ? | 51.1% |
+| Checks facts that matter | ? | 8.7% |
+| *(one row per behavior)* | | |
+
+> [!note]
+> A team can score high on adoption and low on fluency. That is the most common result, and the one a survey will never show you.
 
 ## What a finding looks like
 
@@ -173,14 +195,14 @@ Observing behavior is powerful, and that is exactly why it can backfire. A good 
 This doesn't require replacing anything. Keep the licenses, the workshops, the policy and the dashboards. Add the missing level for one month and compare.
 
 1. **Pick one team of 20 to 50 people** that mixes technical and non-technical roles. The gap between the two is where most surprises live.
-2. **Measure level one.** Run your usual survey and write down what you believe about that team's AI use before you look.
-3. **Measure level three.** Record four weeks of AI activity from their coding agents and browser AI tools, after telling them exactly what is recorded. Score a sample of sessions against the 11 fluency behaviors, and read Beacon's findings for Diligence risks.
-4. **Put the two side by side.** Where the survey and the behavior agree, you saved a month. Where they disagree, you found what your program was missing.
+2. **Write down what you expect.** Before you look, note what leaders believe about that team's AI use. If you already have survey results, use those. There's no need to run a new one.
+3. **Measure level three.** Record four weeks of AI activity from their coding agents and browser AI tools, after telling them exactly what is recorded. Calculate the adoption rate and the fluency numbers, and read Beacon's findings for Diligence risks.
+4. **Put the two side by side.** Where expectations and behavior agree, you saved a month. Where they disagree, you found what your program was missing.
 5. **Change one thing and measure level three again.** A new training session, coaching, a new policy, a different tool. Then check whether the behaviors moved.
 
 ```mermaid
 flowchart LR
-    a["Pick one team"] --> b["Level 1: run the survey"] --> c["Level 3: record and score behavior"] --> d["Compare the two"] --> e["Change one thing"]
+    a["Pick one team"] --> b["Write down what you expect"] --> c["Level 3: record and score behavior"] --> d["Compare the two"] --> e["Change one thing"]
     e -- "measure again" --> c
 ```
 
