@@ -27,7 +27,7 @@ Education settled this a long time ago. You don't know someone can do a thing be
 
 The hard part has always been seeing the work itself, across every tool, without asking people to report on it.
 
-That is what Beacon does. It records how people work with their AI agents: what they ask, how they steer and correct the agent, what they approve, and every action the agent takes. This covers coding agents like Cursor and Claude Code, and browser agents like claude.ai, ChatGPT and Copilot. It doesn't ask anyone anything. It watches the work.
+That is what [Beacon](https://beacon.sh), built by [Asymptote Labs](https://asymptotelabs.ai), does. It records how people work with their AI agents: what they ask, how they steer and correct the agent, what they approve, and every action the agent takes. This covers coding agents like Cursor and Claude Code, and browser agents like claude.ai, ChatGPT and Copilot. It doesn't ask anyone anything. It watches the work.
 
 Then it turns that activity into findings. A session is a pile of events. A finding is a sentence a leader can act on.
 
