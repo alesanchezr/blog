@@ -1,5 +1,5 @@
 ---
-title: "Finally, we can measure enterprise AI adoption (and it isn't a survey)"
+title: "Finally, we can measure employee AI adoption (and it isn't a survey)"
 date: "December 15, 2026"
 minutes: 13
 deck: "Licenses, workshops and surveys tell you who has AI. They don't tell you who is good at it. Behavior is the only way to measure competence, and AI agents finally make the behavior visible."
