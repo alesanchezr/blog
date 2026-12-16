@@ -1,28 +1,23 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { render, fireEvent } from '@testing-library/preact'
 import { HomePage } from './HomePage'
-import { PREVIEW_SECTIONS } from '../lib/previewMeta'
-
-const DEFAULT_OPEN = PREVIEW_SECTIONS[0]
 
 describe('HomePage default section', () => {
   beforeEach(() => {
     window.history.pushState({}, '', '/')
   })
 
-  it('opens the default preview when `/` has no hash', () => {
+  it('opens no preview when `/` has no hash', () => {
     const { container } = render(<HomePage onNavigate={() => {}} />)
     const preview = container.querySelector('#home-list')
     expect(preview).toBeTruthy()
-    expect(preview?.hasAttribute('hidden')).toBe(false)
-    expect(preview?.querySelectorAll('.home__preview-item').length).toBeGreaterThan(
-      0
-    )
+    expect(preview?.hasAttribute('hidden')).toBe(true)
+    expect(preview?.querySelectorAll('.home__preview-item').length).toBe(0)
 
-    const defaultBtn = container.querySelector(
-      `button.home__ico[data-id="${DEFAULT_OPEN}"]`
+    const expanded = container.querySelectorAll(
+      'button.home__ico[aria-expanded="true"]'
     )
-    expect(defaultBtn?.getAttribute('aria-expanded')).toBe('true')
+    expect(expanded.length).toBe(0)
   })
 
   it('opens the section from the URL hash', () => {
@@ -37,14 +32,22 @@ describe('HomePage default section', () => {
     ).toBe(false)
   })
 
-  it('still toggles the open section closed on click', () => {
+  it('opens a section on click and closes it on second click', () => {
     const { container } = render(<HomePage onNavigate={() => {}} />)
-    const defaultBtn = container.querySelector(
-      `button.home__ico[data-id="${DEFAULT_OPEN}"]`
+    const papersBtn = container.querySelector(
+      'button.home__ico[data-id="papers"]'
     )
-    expect(defaultBtn).toBeTruthy()
-    fireEvent.click(defaultBtn!)
-    expect(defaultBtn?.getAttribute('aria-expanded')).toBe('false')
+    expect(papersBtn).toBeTruthy()
+    expect(papersBtn?.getAttribute('aria-expanded')).toBe('false')
+
+    fireEvent.click(papersBtn!)
+    expect(papersBtn?.getAttribute('aria-expanded')).toBe('true')
+    expect(
+      container.querySelector('#home-list')?.hasAttribute('hidden')
+    ).toBe(false)
+
+    fireEvent.click(papersBtn!)
+    expect(papersBtn?.getAttribute('aria-expanded')).toBe('false')
     expect(
       container.querySelector('#home-list')?.hasAttribute('hidden')
     ).toBe(true)
