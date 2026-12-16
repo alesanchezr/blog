@@ -159,38 +159,38 @@ If you had asked me that evening whether I did anything risky that day, I would 
 > [!lesson]
 > The most important things an AI agent does are often the ones its user didn't notice approving.
 
-## The risks, and how to handle them
+## ⚠️ The risks, and how to handle them
 
 Observing behavior is powerful, and that is exactly why it can backfire. A good instructor watches practice to coach, not to grade, and students can tell the difference. Here are the risks I see, and how to handle each one.
 
-**1. People hide the work.** If employees feel watched, they move their AI use to a personal phone or a home laptop, and the shadow AI you wanted to understand grows.
+**🙈 1. People hide the work.** If employees feel watched, they move their AI use to a personal phone or a home laptop, and the shadow AI you wanted to understand grows.
 
 *How to handle it:* tell people what is recorded and why before anything is recorded, and show each person their own sessions before any leader sees them. Beacon already gives each person that view. A team rollout should make "you see it first" the default.
 
-**2. The recording becomes sensitive data.** Prompts contain customer names, contracts, code and sometimes passwords.
+**🔐 2. The recording becomes sensitive data.** Prompts contain customer names, contracts, code and sometimes passwords.
 
 *How to handle it:* record the least you need. Beacon keeps data on the employee's machine unless you forward it, scrubs emails and API keys, and has a metadata-only mode that drops the text. Its browser default keeps the full text, so choose these settings on purpose. What it doesn't do yet is de-identify the content itself: replace names, customers and amounts with placeholders while keeping the conversation readable enough to score. GDPR already names that technique, pseudonymization, as a safeguard. It is the feature I would ask for first, so I [opened a feature request](https://github.com/Asymptote-Labs/agent-beacon/issues/1833) for it.
 
-**3. Measures turn into targets.** Rank teams by AI sessions and you will get more sessions, not better work.
+**📊 3. Measures turn into targets.** Rank teams by AI sessions and you will get more sessions, not better work.
 
 *How to handle it:* no leaderboards, and no findings in performance reviews. Team patterns decide training and policy. Individual sessions are for coaching. This is a company rule, not a product feature, and it matters most. The law is moving the same way: California will ban firing or disciplining someone based only on an automated system from 2027.
 
-**4. Findings can be wrong.** A finding is a reading of the work, often written by an AI. A short session can mean an expert or someone who gave up.
+**❓ 4. Findings can be wrong.** A finding is a reading of the work, often written by an AI. A short session can mean an expert or someone who gave up.
 
 *How to handle it:* treat a finding as a question, not a verdict, and open the sessions behind it. Beacon ties each finding to its sessions and lets people mark it as helpful or not.
 
-**5. Gaps look like answers.** A team with no recorded browser use may not be avoiding AI. It may be using it somewhere you aren't looking.
+**🕳️ 5. Gaps look like answers.** A team with no recorded browser use may not be avoiding AI. It may be using it somewhere you aren't looking.
 
 *How to handle it:* check coverage before reading findings. Beacon still needs a simple report per team showing which tools are seen and which are silent.
 
-**6. The law may require more than a memo.** In the EU, GDPR requires collecting only what you need, telling people, and assessing the privacy impact of systematic monitoring. In Germany, the works council must agree before any system that can monitor employee behavior goes live. New York and [Connecticut](https://www.workplaceprivacyreport.com/2026/09/articles/monitoring-2/deadline-imminent-for-connecticuts-expanded-electronic-monitoring-law/) require written notice. And the EU AI Act will treat AI that evaluates workers as high-risk from [December 2027](https://www.pinsentmasons.com/out-law/news/rules-high-risk-ai-delayed-under-eu-omnibus-deal).
+**⚖️ 6. The law may require more than a memo.** In the EU, GDPR requires collecting only what you need, telling people, and assessing the privacy impact of systematic monitoring. In Germany, the works council must agree before any system that can monitor employee behavior goes live. New York and [Connecticut](https://www.workplaceprivacyreport.com/2026/09/articles/monitoring-2/deadline-imminent-for-connecticuts-expanded-electronic-monitoring-law/) require written notice. And the EU AI Act will treat AI that evaluates workers as high-risk from [December 2027](https://www.pinsentmasons.com/out-law/news/rules-high-risk-ai-delayed-under-eu-omnibus-deal).
 
 *How to handle it:* involve legal and, where they exist, worker representatives before the pilot.
 
 > [!warn]
 > If people find out after the fact, the program is over. Announce it before the pilot, not after.
 
-## How a company can try this
+## 🧪 How a company can try this
 
 This doesn't require replacing anything. Keep the licenses, the workshops, the policy and the dashboards. Add the missing level for one month and compare.
 
