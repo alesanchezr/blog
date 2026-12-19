@@ -48,6 +48,6 @@ back:
   label: papers
   url: "/papers"
 next:
-  title: Do AI tutors help novices finish?
-  url: "/papers/do-ai-tutors-help"
+  title: Trust-less Knowledge Verification
+  url: "/papers/trustless-knowledge-verification"
 ---
