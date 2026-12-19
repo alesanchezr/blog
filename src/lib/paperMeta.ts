@@ -206,3 +206,107 @@ export function buildPaperCitationTags(
 
   return tags
 }
+
+/* ------------------------------------------------------------------ */
+/* Revisions: latest at /papers/{slug}, older at /papers/{slug}/v{n}   */
+/* ------------------------------------------------------------------ */
+
+export type PaperRevisionSource = {
+  version?: string | number
+  date?: string | number
+  summary?: string
+}
+
+export type PaperRevision = {
+  version: number
+  date?: string
+  summary?: string
+  url: string
+  current: boolean
+}
+
+const MONTHS = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+]
+
+/** URL path for a revision. The latest version always lives at the bare slug. */
+export function paperRevisionPath(slug: string, version: number): string {
+  return `/papers/${slug}/v${version}`
+}
+
+/**
+ * `/papers/foo` → { slug: 'foo' }
+ * `/papers/foo/v1` → { slug: 'foo', version: 1 }
+ */
+export function parsePaperPath(
+  pathname: string
+): { slug: string; version?: number } | null {
+  const m = pathname
+    .replace(/^\//, '')
+    .replace(/\/$/, '')
+    .match(/^papers\/([^/]+)(?:\/v(\d+))?$/)
+  if (!m) return null
+  return m[2] ? { slug: m[1], version: Number(m[2]) } : { slug: m[1] }
+}
+
+/** "2026-12-18" → "Dec 18, 2026"; "2026-12" → "Dec 2026"; "2021" → "2021". */
+export function formatRevisionDate(date?: string | number): string | undefined {
+  if (date == null) return undefined
+  const raw = String(date).trim()
+  if (!raw) return undefined
+  const full = raw.match(/^(\d{4})-(\d{2})-(\d{2})/)
+  if (full) return `${MONTHS[Number(full[2]) - 1]} ${Number(full[3])}, ${full[1]}`
+  const month = raw.match(/^(\d{4})-(\d{2})$/)
+  if (month) return `${MONTHS[Number(month[2]) - 1]} ${month[1]}`
+  return raw
+}
+
+function toVersion(value: unknown): number | undefined {
+  const n = Number(String(value ?? '').replace(/^v/i, '').trim())
+  return Number.isInteger(n) && n > 0 ? n : undefined
+}
+
+/**
+ * Full revision list for the latest page, newest first: the current version
+ * (from the latest page's own `version` / `date` / `changes`) plus every
+ * entry in `revisions`. Empty when the paper has no earlier versions.
+ */
+export function buildPaperRevisions(
+  slug: string,
+  data: {
+    version?: string | number
+    date?: string | number
+    changes?: string
+    revisions?: PaperRevisionSource[]
+  }
+): PaperRevision[] {
+  const past: PaperRevision[] = []
+  for (const r of Array.isArray(data.revisions) ? data.revisions : []) {
+    const version = toVersion(r?.version)
+    if (!version) continue
+    past.push({
+      version,
+      date: r.date != null ? String(r.date).trim() || undefined : undefined,
+      summary: r.summary?.trim() || undefined,
+      url: paperRevisionPath(slug, version),
+      current: false,
+    })
+  }
+
+  if (past.length === 0) return []
+
+  const currentVersion =
+    toVersion(data.version) ?? Math.max(...past.map((r) => r.version)) + 1
+  const current: PaperRevision = {
+    version: currentVersion,
+    date: data.date != null ? String(data.date).trim() || undefined : undefined,
+    summary: data.changes?.trim() || undefined,
+    url: `/papers/${slug}`,
+    current: true,
+  }
+
+  return [current, ...past.filter((r) => r.version !== currentVersion)].sort(
+    (a, b) => b.version - a.version
+  )
+}

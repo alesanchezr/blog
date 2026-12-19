@@ -6,6 +6,9 @@ import {
   abstractParagraphs,
   buildPaperCitationTags,
   derivePaperDescription,
+  formatRevisionDate,
+  SITE_ORIGIN,
+  type PaperRevision,
 } from '../lib/paperMeta'
 import { setPageMeta } from '../lib/pageMeta'
 import { SECTION_ICONS } from './SectionIcons'
@@ -64,6 +67,16 @@ export type PaperMeta = {
     title: string
     url: string
   } | null
+  /** Version number of this page, when the paper has revisions. */
+  version?: number
+  /** Latest page only: every version, newest first (empty when none). */
+  revisions?: PaperRevision[]
+  /** Older version pages only: where the latest version lives. */
+  latest?: {
+    url: string
+    version?: number
+    date?: string
+  }
 }
 
 type PaperPageProps = {
@@ -88,10 +101,15 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
       schemaType: meta.schemaType,
       paperKind: meta.kind,
     })
+    const archived = Boolean(meta.latest)
     setPageMeta({
-      title: meta.title,
+      title: archived ? `${meta.title} (v${meta.version})` : meta.title,
       description,
-      citationTags: buildPaperCitationTags(meta),
+      // Older versions point search engines and Scholar at the latest one.
+      ...(archived
+        ? { canonical: `${SITE_ORIGIN}${meta.latest!.url}` }
+        : {}),
+      citationTags: archived ? [] : buildPaperCitationTags(meta),
       jsonLd: buildPaperJsonLd({
         schemaType,
         title: meta.title,
@@ -115,6 +133,8 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
     meta.resources,
     meta.schemaType,
     meta.kind,
+    meta.version,
+    meta.latest,
   ])
 
   const back = meta.back ?? {
@@ -161,6 +181,11 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
   }
 
   const paragraphs = meta.abstract ? abstractParagraphs(meta.abstract) : []
+  const revisions = meta.revisions ?? []
+  const versionDate = formatRevisionDate(meta.date)
+  const versionLine = meta.version
+    ? [`version ${meta.version}`, versionDate].filter(Boolean).join(' · ')
+    : ''
   const resources = meta.resources ?? []
   const primary = resources[0]
   const remaining = resources.slice(1)
@@ -218,6 +243,25 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
 
       {venueParts.length > 0 ? (
         <p class="paper__venue">{venueParts.join(' · ')}</p>
+      ) : null}
+
+      {versionLine ? <p class="paper__version">{versionLine}</p> : null}
+
+      {meta.latest ? (
+        <p class="paper__archived" role="note">
+          You're reading an earlier version of this paper.{' '}
+          <a
+            href={meta.latest.url}
+            onClick={(e) => handleInternal(e, meta.latest!.url)}
+          >
+            Read the latest version
+            {meta.latest.version ? ` (v${meta.latest.version}` : ''}
+            {meta.latest.version && meta.latest.date
+              ? `, ${formatRevisionDate(meta.latest.date)}`
+              : ''}
+            {meta.latest.version ? ')' : ''} →
+          </a>
+        </p>
       ) : null}
 
       {primary ? (
@@ -326,6 +370,34 @@ export function PaperPage({ meta, onNavigate }: PaperPageProps) {
           <pre class="paper__bibtex-block">
             <code>{meta.bibtex.trim()}</code>
           </pre>
+        </section>
+      ) : null}
+
+      {revisions.length > 0 ? (
+        <section class="paper__revisions">
+          <h2 class="paper__label">revisions</h2>
+          <ol class="paper__revisions-list">
+            {revisions.map((rev) => {
+              const date = formatRevisionDate(rev.date)
+              return (
+                <li key={rev.version} class="paper__revision">
+                  <span class="paper__revision-version">v{rev.version}</span>
+                  {rev.current ? (
+                    <span class="paper__revision-current">
+                      {date ? `${date} · ` : ''}current
+                    </span>
+                  ) : (
+                    <a href={rev.url} onClick={(e) => handleInternal(e, rev.url)}>
+                      {date ?? `version ${rev.version}`}
+                    </a>
+                  )}
+                  {rev.summary ? (
+                    <span class="paper__revision-summary">{rev.summary}</span>
+                  ) : null}
+                </li>
+              )
+            })}
+          </ol>
         </section>
       ) : null}
 

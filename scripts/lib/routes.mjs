@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { firstNonEmpty, parseFrontmatter } from './frontmatter.mjs'
 import {
   buildPaperCitationTags,
+  buildPaperRevisions,
   derivePaperDescription,
 } from '../../src/lib/paperMeta.ts'
 
@@ -337,6 +338,41 @@ export function collectRoutes() {
         sectionId: section.id,
         slug: item.slug,
       })
+
+      // Older paper versions: /papers/{slug}/v{n}, canonical → latest.
+      if (type === 'paper') {
+        for (const rev of buildPaperRevisions(item.slug, detailData)) {
+          if (rev.current) continue
+          const revMarkdown = markdownPathForUrl(rev.url)
+          if (!revMarkdown) {
+            throw new Error(
+              `Paper ${item.slug} lists revision v${rev.version} but public/content${rev.url}.md is missing`
+            )
+          }
+          const abs = path.join(ROOT, 'public', revMarkdown.replace(/^\//, ''))
+          const { data: revData } = parseFrontmatter(readFile(abs))
+          const revDetail = { ...item.data, ...revData }
+          addRoute({
+            path: rev.url,
+            title: `${firstNonEmpty(revDetail.title, title)} (v${rev.version})`,
+            description: firstNonEmpty(
+              derivePaperDescription(revDetail),
+              description
+            ),
+            canonical,
+            markdownPath: revMarkdown,
+            type: 'paper',
+            sectionId: section.id,
+            slug: item.slug,
+            paperVersion: rev.version,
+            latestPaper: {
+              url: pathname,
+              version: detailData.version,
+              date: detailData.date,
+            },
+          })
+        }
+      }
     }
   }
 

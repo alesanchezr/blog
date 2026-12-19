@@ -16,6 +16,10 @@ import {
 } from '../src/lib/jsonLd.ts'
 import { preparePostHtml, shouldShowToc } from '../src/lib/toc.ts'
 import { enhanceMarkdownHtml } from '../src/lib/markdownEnhance.ts'
+import {
+  buildPaperRevisions,
+  formatRevisionDate,
+} from '../src/lib/paperMeta.ts'
 
 const distDir = path.join(ROOT, 'dist')
 
@@ -414,6 +418,47 @@ function renderPaper(route, detail, site) {
         )} →</a></p>`
       : ''
 
+    const revisions = route.latestPaper
+    ? []
+    : buildPaperRevisions(route.slug, data)
+  const versionLine = data.version
+    ? [`version ${data.version}`, formatRevisionDate(data.date)]
+        .filter(Boolean)
+        .join(' · ')
+    : ''
+  const versionHtml = versionLine ? `<p>${escapeHtml(versionLine)}</p>` : ''
+  const latest = route.latestPaper
+  const archivedHtml = latest
+    ? `<p>You're reading an earlier version of this paper. <a href="${escapeHtml(
+        latest.url
+      )}">Read the latest version${
+        latest.version
+          ? ` (v${escapeHtml(String(latest.version))}${
+              latest.date ? `, ${escapeHtml(formatRevisionDate(latest.date))}` : ''
+            })`
+          : ''
+      } →</a></p>`
+    : ''
+  const revisionsHtml = revisions.length
+    ? `<section>
+  <h2>revisions</h2>
+  <ol>
+    ${revisions
+      .map((rev) => {
+        const date = formatRevisionDate(rev.date)
+        const head = rev.current
+          ? `v${rev.version} ${date ? `${escapeHtml(date)} · ` : ''}current`
+          : `v${rev.version} <a href="${escapeHtml(rev.url)}">${escapeHtml(
+              date ?? `version ${rev.version}`
+            )}</a>`
+        const summary = rev.summary ? ` <span>${escapeHtml(rev.summary)}</span>` : ''
+        return `<li>${head}${summary}</li>`
+      })
+      .join('\n    ')}
+  </ol>
+</section>`
+    : ''
+
   return `<article class="prerender paper">
   <p><a href="/papers">← back to papers</a></p>
   <h1>${escapeHtml(route.title)}</h1>
@@ -421,6 +466,8 @@ function renderPaper(route, detail, site) {
   ${authorsHtml}
   ${affiliationsHtml}
   ${venueParts.length ? `<p>${escapeHtml(venueParts.join(' · '))}</p>` : ''}
+  ${versionHtml}
+  ${archivedHtml}
   ${primaryHtml}
   ${abstractHtml}
   ${keywordsHtml}
@@ -430,6 +477,7 @@ function renderPaper(route, detail, site) {
   ${remainingHtml}
   ${citationHtml}
   ${bibtexHtml}
+  ${revisionsHtml}
   ${fundingHtml}
   ${nextHtml}
   ${footerHtml(site)}

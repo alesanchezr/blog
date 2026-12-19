@@ -1,9 +1,9 @@
 ---
-year: 2021
+year: 2026
 title: Trust-less Knowledge Verification
-venue: alesanchezr.com · working draft
+venue: alesanchezr.com
 url: /papers/trustless-knowledge-verification
 kind: publication
 outlet: alesanchezr.com
-signal: knowledge DAOs · challenge smart contracts · on-chain knowledge tokens
+signal: rubric-governed AI grading · live roleplay · on-chain settlement
 ---

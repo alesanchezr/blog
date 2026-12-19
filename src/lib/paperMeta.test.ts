@@ -114,3 +114,41 @@ describe('buildPaperCitationTags', () => {
     expect(names).not.toContain('citation_public_url')
   })
 })
+
+describe('paper revisions', () => {
+  it('parses latest and archived paths', async () => {
+    const { parsePaperPath } = await import('./paperMeta')
+    expect(parsePaperPath('/papers/foo')).toEqual({ slug: 'foo' })
+    expect(parsePaperPath('/papers/foo/v1')).toEqual({ slug: 'foo', version: 1 })
+    expect(parsePaperPath('/papers/foo/')).toEqual({ slug: 'foo' })
+    expect(parsePaperPath('/posts/foo')).toBeNull()
+  })
+
+  it('formats revision dates', async () => {
+    const { formatRevisionDate } = await import('./paperMeta')
+    expect(formatRevisionDate('2026-12-18')).toBe('Dec 18, 2026')
+    expect(formatRevisionDate('2026-03')).toBe('Mar 2026')
+    expect(formatRevisionDate(2021)).toBe('2021')
+    expect(formatRevisionDate(undefined)).toBeUndefined()
+  })
+
+  it('lists the current version first, then older ones', async () => {
+    const { buildPaperRevisions } = await import('./paperMeta')
+    const list = buildPaperRevisions('foo', {
+      version: 2,
+      date: '2026-12-18',
+      changes: 'Rewrite.',
+      revisions: [{ version: 1, date: 2021, summary: 'Draft.' }],
+    })
+    expect(list.map((r) => [r.version, r.url, r.current])).toEqual([
+      [2, '/papers/foo', true],
+      [1, '/papers/foo/v1', false],
+    ])
+    expect(list[1].date).toBe('2021')
+  })
+
+  it('is empty when there are no earlier versions', async () => {
+    const { buildPaperRevisions } = await import('./paperMeta')
+    expect(buildPaperRevisions('foo', { version: 1 })).toEqual([])
+  })
+})

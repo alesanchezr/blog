@@ -65,6 +65,17 @@ Required / usual fields:
 
 `draft: true` on **both** files when anything is still a placeholder. Drafts stay off lists/routes and never go in homepage `order:`.
 
+## Revisions
+
+A paper can have versions. The latest always lives at `/papers/{slug}`; older ones at `/papers/{slug}/v{n}`.
+
+- Latest detail (`public/content/papers/{slug}.md`): `version` (number), `date` (ISO, date of this version), optional `changes` (one line: what changed), and `revisions[]` listing every older version as `{version, date, summary}`. `date` may be a year (`"2021"`) when the exact day is unknown.
+- Each older version: `public/content/papers/{slug}/v{n}.md`, same template and fields as any paper, plus `version: n` and `date`. Omit `next`. Its own files keep a `-v{n}` suffix (`/papers/{slug}-v1.pdf`) so the latest can take the plain name.
+- Citation and bibtex on an older version point to its own `/v{n}` URL.
+- The template renders a `version n · date` line, a banner on older versions linking to the latest, and a `revisions` list at the bottom of the latest. Do not hand-write these.
+- Older versions canonicalize to the latest, carry no `citation_*` tags, and stay out of the sitemap. The build fails if `revisions` lists a version whose file is missing.
+- To publish a new version: move the current detail file to `{slug}/v{n}.md` (add `version`/`date`, drop `next`, suffix its assets), then write the new detail with `version: n+1` and add the old one to `revisions`.
+
 ## Do not add
 
 `summary`, `byline`, `cta`, `abstractLabel`, `whyHere`, `description`, `ogDescription`, or `citationMeta`. Legacy; the template and prerender derive description / Scholar tags from the fields above. Do not add paper-specific code to `PaperPage.tsx` or `scripts/prerender.mjs`.

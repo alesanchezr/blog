@@ -1,52 +1,60 @@
 ---
 title: Trust-less Knowledge Verification
-subtitle: A working draft for proving knowledge without a trusted third party
+subtitle: Proving what you know with AI-graded assessments, community-governed rubrics, and on-chain settlement
 authors:
   - name: Alejandro Sánchez
     corresponding: true
 status: preprint
-venue: alesanchezr.com · working draft
+version: 2
+date: 2026-12-18
+changes: Rewritten around AI graders, live roleplay assessments, KYC-bound identity, on-chain settlement, and cross-DAO audits.
+revisions:
+  - version: 1
+    date: "2021"
+    summary: Original working draft. Knowledge tokens minted by DAOs through on-chain quiz challenges.
+venue: alesanchezr.com
 abstract: |
-  Verifying knowledge has come to rely almost exclusively on educational institutions serving as trusted third parties to issue diplomas or certifications. The system works to a certain degree, but it still suffers from the inherent weaknesses of centralized, trust-based models. Tests don't always measure real mastery, since they can be passed by guessing, memorization, or copying during the exam. The cost of a diploma rises with the credibility of the issuing institution, so the system can't scale without sacrificing trust. It is possible to obtain a diploma without mastering the skills or knowledge, and a certain percentage of fraud is considered unavoidable. The cost of mediation makes some kinds of knowledge too expensive to verify at all. Credibility belongs to the institution instead of the diploma, opening the door to post-verification credibility reversal. And diploma-based validation is binary, making it hard to tell people with good knowledge apart from people with superb knowledge.
+  Verifying knowledge relies almost exclusively on educational institutions acting as trusted third parties that issue diplomas and certifications. The system works to a certain degree, but it suffers from the weaknesses of every centralized, trust-based model: tests can be passed by guessing, memorizing, or copying; credibility gets more expensive the more you need it; fraud is accepted as a cost of doing business; and the result is binary, a diploma you either have or don't.
 
-  What is needed is a trust-less knowledge verification system based on cryptographic proof instead of trust. It should allow any expert to get verified without a trusted third party, and use economic incentives, bonding curves, and statistical models to drive a reliable curation market for knowledge grading.
+  AI made this worse. Any static test can now be answered by a model in seconds, and a diploma says less every year about what its holder can actually do. Previous attempts to decentralize credentials moved the diploma onto a blockchain, but they kept the same assessment underneath. A tamper-proof record of a weak test is still a weak test.
 
-  In this paper, we propose a system where knowledge is proven by solving challenges stored as smart contracts. Each knowledge area is governed by its own DAO that curates and grades the challenges, and every successful attempt mints a knowledge token that anyone can verify on-chain, with no institution in the middle.
+  What's needed is a verification system where credibility lives in the evidence, not in the institution that issued it. It should grade on a scale instead of pass or fail, cost little enough to verify any kind of knowledge, and hold up against people who use AI to fake their answers.
+
+  In this paper, we propose a system built on four pieces. Knowledge DAOs, communities of verified experts, govern the rubrics and evals that define mastery in their field. AI graders, run by independent staked operators, score every attempt against those rubrics and must pass the DAO's evals to keep grading. Live roleplay assessments, where an AI plays a counterpart in a real-time scenario, verify the highest levels, where faking is hardest. A smart contract settles every result and mints a non-transferable knowledge token, bound to a verified person, that anyone can check without trusting the grader or a school.
 keywords:
   - knowledge verification
   - credentials
+  - AI grading
+  - rubrics
+  - roleplay assessment
   - DAO
   - smart contracts
-  - tokenomics
-  - assessment
-plainWords: "A proposal to prove what you know by solving on-chain challenges curated by expert communities, instead of trusting a diploma from an institution."
+plainWords: "A design for proving what you know: experts write the rubrics, AI grades every attempt, a live roleplay proves the person, and a smart contract records the result."
 resources:
   - kind: pdf
     label: Read the paper
-    meta: PDF · 5 pages · working draft
+    meta: PDF · 9 pages · version 2
     url: /papers/trustless-knowledge-verification.pdf
-  - kind: web
-    label: System overview
-    meta: video · diagram walkthrough
-    url: /papers/trustless-knowledge-verification.mp4
 highlights:
-  - name: Knowledge tokens
-    body: Any real-life knowledge, from Logical Thinking to Python Programming, gets its own token, created through a public Knowledge Factory registry.
-  - name: Knowledge DAO
-    body: Each knowledge area is governed by a DAO that curates challenges by vote, assigns difficulty points, and mints its token.
-  - name: Challenges as smart contracts
-    body: Each challenge is a contract with its metadata, a time window, and counts of attempts and successes that set its difficulty.
-  - name: Fraud resistance
-    body: Very low challenge repetition and a timed answer window make it hard to know or look up answers in advance.
+  - name: Rubrics and evals, governed by experts
+    body: Each knowledge area has a DAO whose members define mastery as rubrics and keep a golden set of expert-graded submissions that every AI grader must match.
+  - name: Three assessment tiers
+    body: Challenges generated per attempt, projects with process evidence, and live roleplay calls for the top levels, where faking is hardest.
+  - name: Independent AI graders
+    body: Staked operators running different models score each rubric criterion, commit their scores before revealing them, and lose stake when hidden evals catch them.
+  - name: On-chain settlement
+    body: The model judges off-chain and a smart contract decides, checking stake, consensus and thresholds before it mints a non-transferable token.
+  - name: Cross-DAO audits
+    body: Graders from other DAOs regrade a random sample of each DAO's attempts, and repeated mismatch suspends its minting.
 citation: |
-  Sánchez, A. (2021). Trust-less Knowledge Verification: A working draft for proving knowledge without a trusted third party. https://alesanchezr.com/papers/trustless-knowledge-verification
+  Sánchez, A. (2026). Trust-less Knowledge Verification: Proving what you know with AI-graded assessments, community-governed rubrics, and on-chain settlement (Version 2). https://alesanchezr.com/papers/trustless-knowledge-verification
 bibtex: |
-  @misc{sanchez2021trustless,
+  @misc{sanchez2026trustless,
     author = {Sánchez, Alejandro},
-    title = {Trust-less Knowledge Verification: A working draft for proving knowledge without a trusted third party},
-    year = {2021},
+    title = {Trust-less Knowledge Verification: Proving what you know with AI-graded assessments, community-governed rubrics, and on-chain settlement},
+    year = {2026},
     howpublished = {alesanchezr.com},
-    note = {Working draft},
+    note = {Version 2. Version 1: 2021 working draft},
     url = {https://alesanchezr.com/papers/trustless-knowledge-verification}
   }
 back:
