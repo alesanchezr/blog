@@ -175,4 +175,4 @@ dataflow:
   production_end: 2025-07
   source: "github.com/breatheco-de/dataflow memory-bank/engineering.md and product.md (pipeline catalog, archive notice)"
   as_of: 2025-07
-  notes: "Designed and handwritten by Alejandro (initial commit Sep 5 2022, v0.1 Sep 8 2022, before ChatGPT's Nov 30 2022 launch). Charly Chacón maintained and extended it 2023 to 2025. Throughput only documented as 'thousands of records per day'; do not invent a number."
+  notes: "Designed and handwritten by Alejandro (initial commit Sep 5 2022, v0.1 Sep 8 2022, before ChatGPT's Nov 30 2022 launch). Charly Chacón maintained and extended it 2023 to 2025. Throughput only documented as 'thousands of records per day'; do not invent a number. Replaced internally by Prefect after archiving (Alejandro, Dec 20 2026)."
