@@ -166,3 +166,13 @@ restdb_rebuild_benchmark:
   source: "github.com/alesanchezr/restdb README and results/2026-12-05-raw.txt (median of 3 runs). A reconstruction written Dec 5 2026, not the original deleted beta."
   as_of: 2026-12
   notes: "Always label as a rebuild. Local test API with a simulated 25 ms delay; in-memory SQLite."
+
+dataflow:
+  production_pipelines: 15
+  pipeline_projects: 6
+  months_in_production: 34
+  production_start: 2022-09
+  production_end: 2025-07
+  source: "github.com/breatheco-de/dataflow memory-bank/engineering.md and product.md (pipeline catalog, archive notice)"
+  as_of: 2025-07
+  notes: "Designed and handwritten by Alejandro (initial commit Sep 5 2022, v0.1 Sep 8 2022, before ChatGPT's Nov 30 2022 launch). Charly Chacón maintained and extended it 2023 to 2025. Throughput only documented as 'thousands of records per day'; do not invent a number."
