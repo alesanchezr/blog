@@ -329,7 +329,7 @@ function renderPaper(route, detail, site) {
 
   const primaryHtml = primary
     ? resourceAvailable(primary.url)
-      ? `<p><a href="${escapeHtml(primary.url)}">${escapeHtml(primary.label || primary.kind || 'Resource')}</a></p>`
+      ? `<p><a href="${escapeHtml(primary.url)}">${escapeHtml(primary.label || primary.kind || 'Resource')}</a>${primary.meta ? ` <span>${escapeHtml(primary.meta)}</span>` : ''}</p>`
       : `<p>${escapeHtml(primary.label || primary.kind || 'Resource')}</p>`
     : ''
 
