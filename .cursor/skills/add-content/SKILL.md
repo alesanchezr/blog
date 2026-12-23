@@ -16,6 +16,7 @@ Read [memory-bank/content.md](../../../memory-bank/content.md), [memory-bank/voi
 - [ ] Required index preview keys for that type
 - [ ] Products: index `status` set; no lifecycle words in `metric`
 - [ ] Products detail: `why`, `stack` (sourced, or `none`), `**Who it is for.**`, and `**Impact.**` or `**Status.**`
+- [ ] Products detail, software: `**Architecture.**` and `**Technical achievements.**` blocks, every claim checked in the repo (see below); if skipped, the PR says why
 - [ ] KPI sync on detail (same strings as index — see below)
 - [ ] Community detail: required schemaType (allowlisted Schema.org type; Event needs a parseable single-day date)
 - [ ] Other details: optional schemaType (section defaults apply — see below)
@@ -81,6 +82,20 @@ Before opening the PR, decide: does this entry prove leading people or orgs?
 - Do not stuff leadership into `metric` / `impact`. Do not invent headcount.
 
 `url` is the in-site path (`/posts/{slug}`, `/talks/{slug}`, …) unless the row is link-only. Awards `url` is the live publisher announcement when it still works (with `archiveUrl` Wayback fallback), else a timestamped archive.org snapshot, or `/awards/{slug}` only when the self-host fallback applies.
+
+## Product technical section
+
+Every software product page explains how it is built and what was hard about it. This is the engineer proof, so it applies when adding a product and when making a substantial update to one.
+
+1. **Read the source first.** In the product's repo, read `memory-bank/engineering.md`, any `docs/*ENGINEERING*.md` and the `docs/` folder, then open the code behind each claim you plan to make. Docs can be out of date; the code wins. Ask for the repo when you do not know it.
+2. **`**Architecture.**`** Open with one or two sentences on what the system is and the role it plays. Add a small mermaid diagram when there are three or more moving parts. Then list the parts that matter and why each one is there.
+3. **`**Technical achievements.**`** Three to seven bullets. Each names a problem and what was built to solve it, in words a non-specialist can follow. A list of tools is not an achievement; tools go in `stack`.
+4. **Trade-offs.** Name what the design costs, in the body or in `**The trade-offs.**`.
+5. **Credit.** Check `git shortlog -sne` (one person can have several identities). Say what Alejandro did, use "we" for team work, and name whoever built a major part. Never imply he built it alone when he did not.
+6. **Numbers.** Any count (events, tests, commits) goes in `facts.yml` with its source and commit before it goes on the page.
+7. **Keep out:** secrets, internal hostnames, known vulnerabilities and security debt, even when a public doc mentions them.
+
+Skip the section only when the product has no software or no source you can read, and say which in the PR. Reference: `public/content/products/4geeks-lms.md`.
 
 ## Detail `schemaType` (Schema.org JSON-LD)
 

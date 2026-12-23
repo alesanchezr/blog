@@ -45,7 +45,7 @@ Every resume is tailored to one posting. Never send a generic version.
 
 **Scale and leadership**
 - 150+ people led (teachers, TAs, program managers, content creators, engineers); 20+ promoted into management; 500+ people personally interviewed.
-- 8,500 learners through his syllabi in long-term programs; 60,000+ including short courses. 4geeks.com SaaS LMS in production: **60,000 learners**; **2,000** monthly active enterprise seat users; official training platform for the **Bahamas government** (citizens). When a paid/short split is useful: 60,000+ users ≈ 10,000+ long-form paid + 50,000+ short-form. Never tie these users to Stripe.
+- 8,500 learners through his syllabi in long-term programs; 60,000+ including short courses. 4geeks.com SaaS learning platform in production: **60,000 learners**; **2,000** monthly active enterprise seat users; official training platform for the **Bahamas government** (citizens). When a paid/short split is useful: 60,000+ users ≈ 10,000+ long-form paid + 50,000+ short-form. Never tie these users to Stripe.
 - Revenue $4M (2021) to $9M (2024) while owning the sales playbook, coaching and onboarding. Lost-lead re-engagement: +14% sales. Mentorship-for-life offer: +20% sales.
 - Technology budget about $700k/year for 500 active developers.
 - $20M in approved grants (wrote curriculum/delivery parts); IDB multimillion-dollar bids won against Harvard and General Assembly.
@@ -57,7 +57,7 @@ Every resume is tailored to one posting. Never send a generic version.
 - Programs up to 400 hours over 4 to 6 months (AI Engineering: 214 live + 186 auto-graded).
 - NPS 85 (from a 9.7 average across thousands of surveys).
 - Rigobot AI tutor: -15% frustration, +9% engagement (before-and-after test, two cohorts, 24 learners). Micro-credentials: +8% engagement.
-- Content unification of 5 country teams into one: -60% cost, NPS stable. LMS: -46% maintenance cost, -75% maintenance time; used at 6 universities (same platform count as above).
+- Content unification of 5 country teams into one: -60% cost, NPS stable. Learning platform: -46% maintenance cost, -75% maintenance time; used at 6 universities (same platform count as above).
 - AI cut program development from 6 months to 3; curriculum creation cost -80%.
 - Do not cite the hiring/placement rate on resumes (fluctuates, not attributable to him).
 
