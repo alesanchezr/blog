@@ -624,3 +624,10 @@ main#main:focus-visible {
   max-width: 100%;
   height: auto;
 }
+
+/* Mermaid sizes labels outside the article, so prose paragraph styles must not reach them. */
+.markdown-body .markdown-mermaid :is(.nodeLabel, .edgeLabel) p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
