@@ -609,3 +609,18 @@ main#main:focus-visible {
   color: var(--muted);
   font-weight: 500;
 }
+
+.markdown-body .markdown-mermaid {
+  margin: 1.5em 0;
+  overflow-x: auto;
+}
+
+.markdown-body .markdown-mermaid[data-rendered] {
+  display: flex;
+  justify-content: center;
+}
+
+.markdown-body .markdown-mermaid svg {
+  max-width: 100%;
+  height: auto;
+}

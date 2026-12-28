@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
+import { bindMermaid } from '../lib/mermaid'
 
 type MarkdownViewerProps = {
   html: string
@@ -187,6 +188,7 @@ export function MarkdownViewer({ html }: MarkdownViewerProps) {
     if (!root) return
     const galleries = enhanceImageRuns(root)
     const cleanups = galleries.map(bindMasonry)
+    cleanups.push(bindMermaid(root))
     return () => {
       for (const cleanup of cleanups) cleanup()
     }

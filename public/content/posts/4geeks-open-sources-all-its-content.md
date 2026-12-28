@@ -1,5 +1,6 @@
 ---
 title: "We announce the publication of all our content for free and open source"
+author: Alejandro Sánchez
 date: "April 12, 2024"
 minutes: 3
 deck: "We are a programming school founded by programmers, we have a lot of dedication and we know the importance of the role we play."
@@ -8,6 +9,8 @@ back:
   label: writing
   url: "/writing"
 ---
+*By [Alejandro Sánchez](/me)*
+
 That is why many governments, universities, and key ecosystem players [consider us an unconditional ally](https://4geeks.com/es/alianzas).
 
 To ensure our promise of turning you into a professional who quickly finds a job without prior knowledge, building content and technology is a priority. Having our own content and technology allows us to control the entire student experience. Each interactive tutorial is built incrementally, interactively, self-correcting, and aligned with our objectives of [memory retention and instant feedback](https://4geeks.com/en/blog/ai-powered-learning/mastering-technical-knowledge).

@@ -38,6 +38,11 @@ import {
   type ProductLink,
 } from './components/ProductPage'
 import { getSection } from './lib/content'
+import {
+  buildPaperRevisions,
+  parsePaperPath,
+  type PaperRevisionSource,
+} from './lib/paperMeta'
 import { parseFrontmatter } from './lib/parseFrontmatter'
 import { preparePostHtml, type TocEntry } from './lib/toc'
 import { enhanceMarkdownHtml } from './lib/markdownEnhance'
@@ -278,6 +283,12 @@ type PaperFrontmatter = {
   funding?: string
   back?: { label?: string; url?: string }
   next?: { title?: string; url?: string } | null
+  /** Version of this page (revisions). */
+  version?: string | number
+  /** Latest page only: what changed in this version. */
+  changes?: string
+  /** Latest page only: earlier versions, served at /papers/{slug}/v{n}. */
+  revisions?: PaperRevisionSource[]
 }
 
 type ProductLinkFrontmatter = {
@@ -524,6 +535,11 @@ function toPaperMeta(data: PaperFrontmatter, fallbackTitle: string): PaperMeta {
           url: data.next.url ?? '#',
         }
       : null,
+    version: (() => {
+      const n = Number(String(data.version ?? '').replace(/^v/i, ''))
+      return Number.isInteger(n) && n > 0 ? n : undefined
+    })(),
+    revisions: buildPaperRevisions(fallbackTitle, data),
   }
 }
 
@@ -728,7 +744,9 @@ export function App() {
 
         if (isPaperPath(pathname)) {
           const { data } = parseFrontmatter<PaperFrontmatter>(text)
-          const slug = pathname.split('/').filter(Boolean).pop() ?? 'paper'
+          const parsed = parsePaperPath(pathname)
+          const slug =
+            parsed?.slug ?? pathname.split('/').filter(Boolean).pop() ?? 'paper'
           const indexItem = getSection('papers')?.items.find((i) => i.slug === slug)
           const meta = toPaperMeta(
             {
@@ -738,6 +756,26 @@ export function App() {
             },
             slug
           )
+          if (parsed?.version) {
+            // Older version: link back to the latest one, with its version and date.
+            meta.version = meta.version ?? parsed.version
+            meta.revisions = []
+            meta.latest = { url: `/papers/${slug}` }
+            try {
+              const res = await fetch(pathToContentUrl(`/papers/${slug}`))
+              if (res.ok) {
+                const latest = parseFrontmatter<PaperFrontmatter>(await res.text()).data
+                const latestVersion = Number(latest.version)
+                meta.latest = {
+                  url: `/papers/${slug}`,
+                  version: Number.isInteger(latestVersion) ? latestVersion : undefined,
+                  date: latest.date != null ? String(latest.date) : undefined,
+                }
+              }
+            } catch {
+              /* banner still links to the latest version */
+            }
+          }
           if (cancelled) return
           setPaperMeta(meta)
           setHtml('')

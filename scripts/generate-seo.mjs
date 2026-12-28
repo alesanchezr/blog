@@ -19,7 +19,9 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
 }
 
 function writeSitemap(routes) {
+  // Older paper versions canonicalize to the latest; keep them out of the sitemap.
   const urls = routes
+    .filter((route) => !route.paperVersion)
     .map((route) => {
       const loc = route.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${route.path}`
       return `  <url>\n    <loc>${escapeHtml(loc)}</loc>\n  </url>`

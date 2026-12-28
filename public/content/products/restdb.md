@@ -19,7 +19,9 @@ links:
     label: Caxton CMS
     meta: intended CMS sync target
     url: /products/caxton
-next: null
+next:
+  title: "Dataflow: data pipelines as tested Python in git"
+  url: "/products/dataflow"
 leadership: "Designed and built the Rust beta"
 ---
 
