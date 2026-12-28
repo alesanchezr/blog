@@ -23,6 +23,8 @@ Detail `public/content/products/`: `title`, `tagline`, `kind`, `metric` when ava
 **KPI labels:** `{number} {noun}` a stranger can read alone (`60,000 learners · 2,000 enterprise MAU`). Every badge needs a number. Lifecycle words in `metric` fail `validate:content`; omit `metric` when there is no verified number. No multiply shorthand without naming what grew.
 
 - **Detail body (required, enforced by `validate:content`):** a `**Who it is for.**` (or `**Who it was for.**`) block and an `**Impact.**` or `**Status.**` block. Only cite a stack you can source; never guess languages or frameworks
+- **Technical section (required for software whenever a source exists):** an `**Architecture.**` block and a `**Technical achievements.**` block in the detail body. Follow the steps in [add-content](../skills/add-content/SKILL.md) § Product technical section. If there is no source to read, leave it out and say so in the PR; never fill it with guesses
+- Call 4geeks.com a **Learning Platform**, never a "Learning Management System" or "LMS". "LMS" stays fine for other people's systems (SCORM export, embed hosts)
 - Say who it is for and the tradeoff; state lifecycle in the detail body and set index `status`
 - Architecture, source, and where it runs belong here
 - Meetup attendance and stage invitations belong on community / talks — link them

@@ -77,6 +77,16 @@ fourgeeks_lms:
   source: "Alejandro, Dec 4 2026"
   as_of: 2026-12
 
+breathecode_api:
+  hook_events: 26
+  supervisors: 14
+  test_functions: 6103
+  alejandro_commits: 3422
+  first_commit: 2020-06
+  source: "github.com/breatheco-de/apiv2, development branch at 057282555 (Dec 22 2026): HOOK_EVENTS_METADATA entries, @supervisor functions, def test_ count, git shortlog"
+  as_of: 2026-12
+  notes: "Display tests as 6,000+ and commits as 3,400+. Not the largest contributor: Jeferson De Freitas has more commits across his git identities and built most of the caching, locking and background-task code. Do not write that Alejandro built API v2 alone."
+
 caxton:
   organic_growth_multiplier: 3
   agent_edits: 990
