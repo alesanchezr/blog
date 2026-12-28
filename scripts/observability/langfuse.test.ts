@@ -554,6 +554,36 @@ describe('later outcomes', () => {
 describe('workflows and runner equivalence', () => {
   const workflow = (name: string) => parseYaml(fs.readFileSync(path.join(ROOT, '.github/workflows', name), 'utf8'))
 
+  it('passes Langfuse switches to both runners', () => {
+    for (const [name, job, step, specific] of [
+      ['evals.yml', 'eval', 'Run eval suite', 'LANGFUSE_EVALS_ENABLED'],
+      ['agent-task.yml', 'run', 'Run agent with validator retries', 'LANGFUSE_AGENT_ENABLED'],
+    ]) {
+      const runner = workflow(name).jobs[job].steps.find((s: { name?: string }) => s.name === step)
+      expect(runner.env.LANGFUSE_ENABLED).toBe('${{ vars.LANGFUSE_ENABLED }}')
+      expect(runner.env[specific]).toBe(`\${{ vars.${specific} }}`)
+    }
+  })
+
+  it('writes the eval summary in the same step that finds the report', () => {
+    const step = workflow('evals.yml').jobs.eval.steps.find((s: { name?: string }) => s.name === 'Run eval suite')
+    const run = path.join(repo, 'evals', 'runs', 'run-test')
+    writeJson(path.join(run, 'report.json'), {
+      manifest: { run_id: 'run-test', model: 'default' },
+      summary: { headline_fitness: 1, solved: 1, total: 1 },
+    })
+    write(path.join(run, 'report.md'), 'Eval report content')
+    const summary = path.join(tmp, 'eval-summary.md')
+    const script = step.run.slice(step.run.indexOf('REPORT_DIR='))
+    const result = spawnSync('bash', ['-c', `set -euo pipefail\n${script}`], {
+      cwd: repo,
+      env: { ...env, REPORT_DIR: '', GITHUB_ENV: path.join(tmp, 'github-env'), GITHUB_STEP_SUMMARY: summary },
+      encoding: 'utf8',
+    })
+    expect(result.status, result.stderr).toBe(0)
+    expect(fs.readFileSync(summary, 'utf8')).toContain('Eval report content')
+  })
+
   it('exports only non-cancelled runs and keeps credentials in final steps', () => {
     for (const [name, job] of [
       ['agent-task.yml', 'run'],

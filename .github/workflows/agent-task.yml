@@ -168,6 +168,8 @@ jobs:
         id: agent
         env:
           CURSOR_MODEL: ${{ vars.CURSOR_MODEL || '' }}
+          LANGFUSE_ENABLED: ${{ vars.LANGFUSE_ENABLED }}
+          LANGFUSE_AGENT_ENABLED: ${{ vars.LANGFUSE_AGENT_ENABLED }}
         run: |
           set -euo pipefail
           export PATH="$HOME/.local/bin:$HOME/.cursor/bin:$PATH"

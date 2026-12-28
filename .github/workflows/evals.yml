@@ -104,6 +104,9 @@ jobs:
           echo "$HOME/.cursor/bin" >> "$GITHUB_PATH"
 
       - name: Run eval suite
+        env:
+          LANGFUSE_ENABLED: ${{ vars.LANGFUSE_ENABLED }}
+          LANGFUSE_EVALS_ENABLED: ${{ vars.LANGFUSE_EVALS_ENABLED }}
         run: |
           set -euo pipefail
           ARGS=(
@@ -126,6 +129,7 @@ jobs:
           fi
           npm run eval -- "${ARGS[@]}"
           REPORT_DIR="$(ls -1d evals/runs/run-* | sort | tail -1)"
+          export REPORT_DIR
           echo "REPORT_DIR=$REPORT_DIR" >> "$GITHUB_ENV"
           node <<'NODE'
           const fs = require('fs');
