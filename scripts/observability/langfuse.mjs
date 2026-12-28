@@ -1,5 +1,6 @@
 import crypto from 'node:crypto'
 import { hash } from './common.mjs'
+import { evaluationContext } from './evaluation-context.mjs'
 
 const MAX_BATCH_BYTES = 3 * 1024 * 1024
 const MAX_BATCH_SPANS = 100
@@ -247,6 +248,7 @@ export async function createLangfuseTransport(creds) {
         rootMetadata.content_rules = Object.fromEntries(
           documents.filter((doc) => doc.category === 'rule').map((doc) => [doc.name, doc.content]),
         )
+        Object.assign(rootMetadata, evaluationContext(trace))
       }
     }
 

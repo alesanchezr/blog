@@ -69,12 +69,30 @@ Before Cursor starts, both workflows save `memory-bank/content.md`, `memory-bank
 - The two guides are published as Langfuse text prompts named `content-guide` and `voice-guide`.
 - Each content rule is published as a text prompt, such as `content-rule-writing`, with its original frontmatter.
 - The skill is published to Langfuse skill management as `add-content`.
+- `facts.yml` is published as the text prompt `facts-registry`. The root metadata stores the initial registry in `facts_registry` and its version in `facts_registry_version`. Changes Cursor makes to the registry are recorded separately in `facts_registry_changes` and remain in the final diff. Those changes become production only after they reach `main`.
 
 `.github/workflows/langfuse-instructions.yml` publishes these files when they change on `main`. Run it manually from `main` to publish the initial versions. The post-run exporter also publishes captured files, reusing an existing version when the content is identical. Only content from `main` receives the `production` label.
 
 New traces from both workflows are named `run-cursor-agent`. The root input is the prompt sent to Cursor, and the root output is Cursor's final response. Environments and tags distinguish evals from real agent tasks. Root metadata records the instruction versions and the exact captured text. The trace also records successful reads through Cursor's read tool or shell commands. Cursor can load rules automatically without reporting it, so an available rule is not necessarily an observed read.
 
 `Additional context` contains the final diff and task expectations. `Workflow validation` contains validation results. Jev and validation scores are still uploaded, but Jev is no longer an observation in the Cursor trace. If publishing instructions fails, the exporter uploads the trace with the captured text and leaves the corresponding Langfuse version unset.
+
+## Langfuse evaluators
+
+`scripts/observability/evaluators.mjs` defines four Jev decision-model evaluators: task completion, editorial fit, voice match, and factual support. They apply to traces from all eval tasks and real agent tasks. Each one reads selected fields from the `run-cursor-agent` root observation.
+
+Langfuse needs a Jev decision-model connection under **Settings → LLM Connections**. Create the evaluators with the manual **Create Langfuse evaluators** workflow on `main`, which uses the existing GitHub secrets, or run:
+
+```bash
+node scripts/observability/evaluators.mjs --preview
+npm run langfuse:evaluators
+```
+
+Use `--provider` and `--model` to select a connection and model explicitly. Existing evaluators with the same names are kept. Creating evaluators does not create evaluation rules, so automatic evaluation remains disabled.
+
+Test the evaluators manually on `run-cursor-agent` root observations from new traces that contain the facts registry. Include a writing task, a metric update, and a trap task. The Langfuse scores have a `langfuse_` prefix. Editorial fit and voice match use 0 to 4, while the repository's existing Jev scores display 1 to 5. The voice evaluator also records whether the diff contains prose.
+
+To compare editorial scoring with the relevant content rules and the `add-content` skill, run the workflow with `extended_editorial`, or add `--extended-editorial` to the local command. This creates a separate comparison evaluator.
 
 ## Manual export and recovery
 

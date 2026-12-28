@@ -1,0 +1,62 @@
+name: Create Langfuse evaluators
+
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: Langfuse Jev connection name (empty detects it automatically)
+        required: false
+        type: string
+      model:
+        description: Jev model (empty uses the connection's Jev model or jev-latest)
+        required: false
+        type: string
+      extended_editorial:
+        description: Create only the editorial comparison evaluator with relevant rules and the skill
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: langfuse-create-evaluators
+  cancel-in-progress: false
+
+jobs:
+  create:
+    if: github.ref == 'refs/heads/main' && vars.LANGFUSE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      - name: Create evaluators without automatic evaluation rules
+        env:
+          LANGFUSE_ENABLED: ${{ vars.LANGFUSE_ENABLED }}
+          LANGFUSE_EVALS_ENABLED: ${{ vars.LANGFUSE_EVALS_ENABLED }}
+          LANGFUSE_AGENT_ENABLED: ${{ vars.LANGFUSE_AGENT_ENABLED }}
+          LANGFUSE_BASE_URL: ${{ vars.LANGFUSE_BASE_URL }}
+          LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+          LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+          LANGFUSE_CONFIG_TOKEN: ${{ secrets.LANGFUSE_CONFIG_TOKEN }}
+          EVALUATOR_PROVIDER: ${{ inputs.provider }}
+          EVALUATOR_MODEL: ${{ inputs.model }}
+          EXTENDED_EDITORIAL: ${{ inputs.extended_editorial }}
+        run: |
+          set -euo pipefail
+          ARGS=()
+          if [ -n "$EVALUATOR_PROVIDER" ]; then ARGS+=(--provider "$EVALUATOR_PROVIDER"); fi
+          if [ -n "$EVALUATOR_MODEL" ]; then ARGS+=(--model "$EVALUATOR_MODEL"); fi
+          if [ "$EXTENDED_EDITORIAL" = "true" ]; then ARGS+=(--extended-editorial); fi
+          node scripts/observability/evaluators.mjs "${ARGS[@]}"

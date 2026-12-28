@@ -1,0 +1,101 @@
+// @vitest-environment node
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { createEvaluators, evaluatorDefinitions } from './evaluators.mjs'
+
+let tmp: string
+let env: NodeJS.ProcessEnv
+
+beforeEach(() => {
+  tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'langfuse-evaluators-'))
+  env = {
+    LANGFUSE_WORKSPACE: tmp,
+    LANGFUSE_ENABLED: 'true',
+    LANGFUSE_PUBLIC_KEY: 'public',
+    LANGFUSE_SECRET_KEY: 'secret',
+    LANGFUSE_BASE_URL: 'http://langfuse.test',
+  }
+})
+
+afterEach(() => fs.rmSync(tmp, { recursive: true, force: true }))
+
+function server(connected = true) {
+  const evaluators: any[] = []
+  const calls: string[] = []
+  const fetchImpl = (async (input: any, init: any = {}) => {
+    const url = new URL(String(input))
+    const method = init.method || 'GET'
+    calls.push(`${method} ${url.pathname}`)
+    const json = (data: unknown) => new Response(JSON.stringify(data), { status: 200 })
+    if (url.pathname === '/api/public/llm-connections') {
+      return json({
+        data: connected ? [{ provider: 'typesafe', adapter: 'typesafe', customModels: [] }] : [],
+        meta: { totalPages: 1 },
+      })
+    }
+    if (url.pathname === '/api/public/v2/evaluators' && method === 'GET') return json({ data: evaluators, meta: {} })
+    if (url.pathname === '/api/public/v2/evaluators' && method === 'POST') {
+      const item = { ...JSON.parse(init.body), id: String(evaluators.length + 1) }
+      evaluators.push(item)
+      return json(item)
+    }
+    throw new Error(`Unexpected request: ${method} ${url.pathname}`)
+  }) as typeof fetch
+  return { evaluators, calls, fetchImpl }
+}
+
+describe('Langfuse evaluators', () => {
+  it('creates four evaluators without automatic rules and reuses them', async () => {
+    const api = server()
+    const first = await createEvaluators({ env, fetchImpl: api.fetchImpl })
+    expect(first.evaluators).toHaveLength(4)
+    expect(api.evaluators.map((e) => e.questions[0].scoreName)).toEqual([
+      'langfuse_task_completion',
+      'langfuse_editorial_fit',
+      'langfuse_voice_match',
+      'langfuse_factual_support',
+    ])
+    expect(api.evaluators.every((e) => e.type === 'decision_model' && e.modelConfig.provider === 'typesafe')).toBe(true)
+    expect(api.calls.some((c) => c.includes('evaluation-rules'))).toBe(false)
+
+    const second = await createEvaluators({ env, fetchImpl: api.fetchImpl })
+    expect(second.evaluators.every((e) => !e.created)).toBe(true)
+    expect(api.evaluators).toHaveLength(4)
+
+    await createEvaluators({ env, fetchImpl: api.fetchImpl, extendedEditorial: true })
+    expect(api.evaluators).toHaveLength(5)
+    expect(api.evaluators[4].variableMapping.map((m: any) => m.variable)).toContain('relevant_content_rules')
+  })
+
+  it('respects the switch and reports a missing Jev connection', async () => {
+    const api = server(false)
+    expect((await createEvaluators({ env: { ...env, LANGFUSE_ENABLED: 'false' }, fetchImpl: api.fetchImpl })).status).toBe('disabled')
+    expect(api.calls).toEqual([])
+    await expect(createEvaluators({ env, fetchImpl: api.fetchImpl })).rejects.toThrow('No Jev decision-model connection')
+    expect(api.evaluators).toEqual([])
+  })
+
+  it('stops creating evaluators when Langfuse is disabled during the run', async () => {
+    const api = server()
+    let checks = 0
+    await expect(
+      createEvaluators({ env, fetchImpl: api.fetchImpl, check: async () => ++checks < 3 }),
+    ).rejects.toThrow('disabled')
+    expect(api.evaluators).toHaveLength(1)
+  })
+
+  it('sends each evaluator only its required context', () => {
+    const definitions = evaluatorDefinitions({ provider: 'typesafe', model: 'jev-latest' })
+    for (const definition of definitions) {
+      const variables = definition.variableMapping.map((m) => m.variable)
+      expect(new Set(variables).size).toBe(variables.length)
+      for (const question of definition.questions) {
+        for (const match of String(question.instructions).matchAll(/`([a-z_]+)`/g)) {
+          if (match[1] !== 'pass_if' && match[1] !== 'as_of') expect(variables).toContain(match[1])
+        }
+      }
+    }
+  })
+})

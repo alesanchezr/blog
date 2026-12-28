@@ -21,6 +21,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "langfuse": "node scripts/observability/cli.mjs",
+    "langfuse:evaluators": "node scripts/observability/evaluators.mjs",
     "langfuse:calibration": "node scripts/observability/outcomes.mjs calibration"
   },
   "dependencies": {

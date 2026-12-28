@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { agentEnv, captureDiff, markerLine, parseMarkers, readJson, traceIdFor, writeJson } from './common.mjs'
 import { captureEnabled, checkEnabled } from './config.mjs'
 import { agentDir, beginAgent, beginEvalTask, evalDir, finishEvalTask } from './capture.mjs'
-import { captureInstructions, contentHash } from './instructions.mjs'
+import { captureInstructions, contentHash, instructionHashes } from './instructions.mjs'
 import { createInstructionPublisher } from './publish-instructions.mjs'
 import { syncMainInstructions } from './sync-instructions.mjs'
 import { traceForVersion } from './export.mjs'
@@ -1325,6 +1325,130 @@ describe('versioned instructions and unified traces', () => {
     } finally {
       await transport.close()
     }
+  }, 20000)
+
+  it('versions the facts registry and records changes made during both workflows', async () => {
+    instructionFiles()
+    const original = 'community_events:\n  events: 277\n'
+    const changed = 'community_events:\n  events: 278\n'
+    write(path.join(repo, 'facts.yml'), original)
+    git('add', '-A')
+    git('commit', '-qm', 'facts')
+
+    const mock = await mockServer()
+    const fake = fakeApi()
+    const mainEnv = {
+      ...env,
+      GITHUB_ACTIONS: 'true',
+      GITHUB_REF: 'refs/heads/main',
+      GITHUB_SHA: git('rev-parse', 'HEAD'),
+      GITHUB_REPOSITORY: 'owner/repo',
+      GITHUB_API_URL: mock.url,
+      LANGFUSE_CONFIG_TOKEN: 'test-config',
+    }
+    const sync = async () => {
+      mainEnv.GITHUB_SHA = git('rev-parse', 'HEAD')
+      expect((await syncMainInstructions({ env: mainEnv, client: { api: fake.api }, retryDelayMs: 0 })).status).toBe('ok')
+    }
+    await sync()
+    await sync()
+    expect(fake.prompts.get('facts-registry')).toHaveLength(1)
+    expect(fake.prompts.get('facts-registry')![0]).toMatchObject({
+      prompt: original,
+      labels: ['production'],
+      config: { path: 'facts.yml', commit: git('rev-parse', 'HEAD'), hash: contentHash(original) },
+    })
+
+    const edit = { path: path.join(repo, 'facts.yml'), streamContent: changed }
+    const captured = captureAgent([
+      { type: 'tool_call', subtype: 'started', call_id: 'facts-edit', model_call_id: 'm1', tool_call: { editToolCall: { args: edit } } },
+      { type: 'tool_call', subtype: 'completed', call_id: 'facts-edit', model_call_id: 'm1', tool_call: { editToolCall: { args: edit, result: { success: { path: edit.path } } } } },
+    ])
+    const runId = 'run-facts'
+    const run = path.join(repo, 'evals', 'runs', runId)
+    write(path.join(run, 'traces', 'metric-test-model-r1-a1.ndjson'), fs.readFileSync(captured.file, 'utf8'))
+    const task = { id: 'metric', type: 'update_metric', instruction: 'Update the metric', expect_files: ['src/content/writing/note.md'] }
+    const captureFile = beginEvalTask({ runId, key: 'metric', task, workDir: repo, model: 'test-model', rep: 1, env })!
+
+    write(path.join(repo, 'facts.yml'), changed)
+    write(path.join(repo, 'src/content/writing/note.md'), 'A note.\n')
+    finishEvalTask(captureFile, repo, null)
+    const data = readJson(path.join(captured.dir, 'run.json'))
+    data.finalInstructionHashes = instructionHashes(repo)
+    data.changes = captureDiff(repo, data.base)
+    writeJson(path.join(captured.dir, 'run.json'), data)
+
+    const [agent] = readAgentRun({ dir: captured.dir, env: captured.env })
+    const [evaluation] = readEvalRun(run, { env })
+    const prepared: any[] = []
+    const { transport } = fakeTransport({
+      instructionClient: { api: fake.api },
+      prepareTrace: async (t: any) => {
+        prepared.push(t)
+        return ['batch-0']
+      },
+    })
+    await exportTraces({
+      traces: [agent], ledgerFile: path.join(captured.dir, 'ledger.json'), source: 'agent-task', env, transport, retryDelayMs: 0,
+    })
+    expect(prepared[0].instructions.versions['prompt:facts-registry']).toBe(1)
+    expect(fake.prompts.get('facts-registry')).toHaveLength(1)
+
+    const sdk = await createLangfuseTransport({ publicKey: 'test-public', secretKey: 'test-secret', baseUrl: 'http://127.0.0.1:1' })
+    try {
+      for (const trace of [prepared[0], evaluation]) {
+        const spans: any[] = (await sdk.prepareTrace(trace)).flat()
+        const attrs = spans.find((s) => s.name === 'run-cursor-agent').attributes
+        const read = (key: string) => {
+          const value = attrs[`langfuse.observation.metadata.${key}`]
+          try { return JSON.parse(value) } catch { return value }
+        }
+        expect(read('facts_registry')).toBe(original)
+        expect(read('facts_registry_changes')).toMatchObject({
+          changed: true,
+          finalChange: { path: 'facts.yml', change: 'modified', before: contentHash(original), after: contentHash(changed) },
+        })
+        expect(read('facts_registry_changes').diff).toContain('+  events: 278')
+        expect(read('final_diff')).toContain('diff --git a/facts.yml b/facts.yml')
+        expect(Object.keys(read('relevant_content_rules'))).toEqual(['content-rule-writing'])
+        if (trace === prepared[0]) {
+          expect(read('facts_registry_version')).toBe(1)
+          expect(read('facts_registry_changes').modifications).toHaveLength(1)
+        } else {
+          expect(read('evaluation_task')).toBe('Update the metric')
+        }
+      }
+      const old = structuredClone(evaluation)
+      old.instructions.documents = old.instructions.documents.filter((d: any) => d.category !== 'facts')
+      const oldSpans: any[] = (await sdk.prepareTrace(old)).flat()
+      expect(oldSpans.find((s) => s.name === 'run-cursor-agent').attributes).not.toHaveProperty('langfuse.observation.metadata.facts_registry')
+    } finally {
+      await sdk.close()
+    }
+
+    git('add', '-A')
+    git('commit', '-qm', 'change facts')
+    await sync()
+    expect(fake.prompts.get('facts-registry')).toHaveLength(2)
+    expect(fake.prompts.get('facts-registry')![1].labels).toContain('production')
+
+    write(path.join(repo, 'facts.yml'), original)
+    git('add', '-A')
+    git('commit', '-qm', 'revert facts')
+    await sync()
+    expect(fake.prompts.get('facts-registry')).toHaveLength(2)
+    expect(fake.prompts.get('facts-registry')![0].labels).toContain('production')
+    expect(fake.prompts.get('facts-registry')![1].labels).not.toContain('production')
+
+    mock.state.enabled = 'false'
+    write(path.join(repo, 'facts.yml'), changed)
+    git('add', '-A')
+    git('commit', '-qm', 'change while disabled')
+    expect((await syncMainInstructions({ env: { ...mainEnv, GITHUB_SHA: git('rev-parse', 'HEAD') }, client: { api: fake.api } })).status).toBe('disabled')
+    expect(fake.prompts.get('facts-registry')).toHaveLength(2)
+
+    const workflow = parseYaml(fs.readFileSync(path.join(ROOT, '.github/workflows/langfuse-instructions.yml'), 'utf8'))
+    expect(workflow.on.push.paths).toContain('facts.yml')
   }, 20000)
 
   it('uploads the trace and scores when publishing instructions fails', async () => {

@@ -355,6 +355,7 @@ export function analyzeInstructions(snapshot, attempts, { finalHashes = null, ch
   for (const file of changes?.changedFiles || []) {
     const tracked =
       files.has(file) ||
+      (file === 'facts.yml' && snapshot.documents.some((doc) => doc.category === 'facts')) ||
       file.startsWith('.cursor/skills/add-content/') ||
       /^\.cursor\/rules\/content-.+\.mdc$/.test(file)
     if (tracked && !finalChanges.some((change) => change.path === file) && !finalHashes) {

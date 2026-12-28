@@ -51,7 +51,7 @@ function readFile(root, relative) {
 }
 
 function instructionPaths(root) {
-  const paths = ['memory-bank/content.md', 'memory-bank/voice.md']
+  const paths = ['memory-bank/content.md', 'memory-bank/voice.md', 'facts.yml']
   for (const entry of list(path.join(root, '.cursor/rules'))) {
     if (entry.isFile() && /^content-.+\.mdc$/.test(entry.name)) paths.push(`.cursor/rules/${entry.name}`)
   }
@@ -116,6 +116,7 @@ export function captureInstructions(root, env = process.env, { production = fals
 
   prompt('content-guide', 'guide', 'memory-bank/content.md')
   prompt('voice-guide', 'guide', 'memory-bank/voice.md')
+  prompt('facts-registry', 'facts', 'facts.yml')
   for (const entry of list(path.join(root, '.cursor/rules'))) {
     const match = entry.name.match(/^content-(.+)\.mdc$/)
     if (entry.isFile() && match) prompt(`content-rule-${match[1]}`, 'rule', `.cursor/rules/${entry.name}`)

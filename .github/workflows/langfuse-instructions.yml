@@ -6,6 +6,7 @@ on:
     paths:
       - memory-bank/content.md
       - memory-bank/voice.md
+      - facts.yml
       - .cursor/skills/add-content/**
       - .cursor/rules/content-*.mdc
       - .github/workflows/langfuse-instructions.yml
