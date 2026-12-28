@@ -128,7 +128,7 @@ export async function createLangfuseTransport(creds) {
     const environment = trace.source === 'eval' ? 'evals' : 'agent-task'
     const observations = []
 
-    function create(parent, key, name, type, attrs, start, end) {
+    function create(parent, key, name, type, attrs, start, end, extraAttributes = null) {
       nextId = hash(`${traceId}:${key}`, 16)
       const startDate = new Date(start || trace.startedAt)
       const endDate = new Date(Math.max(startDate.getTime(), new Date(end || start || trace.endedAt).getTime()))
@@ -144,7 +144,8 @@ export async function createLangfuseTransport(creds) {
       }
       clean.environment = environment
 
-      const options = { asType: type, startTime: startDate }
+      // Langfuse events end during construction, before common trace attributes are added.
+      const options = { asType: type === 'event' ? 'span' : type, startTime: startDate }
       let obs
       if (parent) {
         obs = parent.startObservation(name, clean, options)
@@ -168,6 +169,8 @@ export async function createLangfuseTransport(creds) {
           obs.otelSpan.setAttribute(`langfuse.trace.metadata.${field}`, String(value))
         }
       }
+      if (type === 'event') obs.otelSpan.setAttribute('langfuse.observation.type', 'event')
+      if (extraAttributes) obs.otelSpan.setAttributes(extraAttributes)
       obs.end(endDate)
       observations.push(obs)
 
@@ -185,6 +188,68 @@ export async function createLangfuseTransport(creds) {
       return obs
     }
 
+    const unified = trace.timelineVersion === 2
+    const instructions = unified ? trace.instructions : null
+    const documents = instructions?.documents || []
+    const versionOf = (doc) => instructions?.versions?.[`${doc.kind}:${doc.name}`] ?? null
+    const skill = documents.find((doc) => doc.kind === 'skill')
+    const skillAttributes = skill
+      ? {
+          'langfuse.observation.skills_available': JSON.stringify([
+            {
+              name: skill.name,
+              ...(versionOf(skill) != null ? { version: versionOf(skill) } : {}),
+            },
+          ]),
+        }
+      : null
+
+    let rootMetadata = {
+      schemaVersion: trace.schemaVersion,
+      ...(trace.timelineVersion ? { timelineVersion: trace.timelineVersion } : {}),
+      ...trace.metadata,
+      changedFiles: trace.changes?.changedFiles || [],
+    }
+    if (unified) {
+      const { task, evaluation, ...metadata } = trace.metadata || {}
+      rootMetadata = {
+        schemaVersion: trace.schemaVersion,
+        timelineVersion: trace.timelineVersion,
+        ...metadata,
+        workflow: trace.source,
+        changedFiles: trace.changes?.changedFiles || [],
+        final_diff: trace.changes?.diff ?? null,
+        task_expectations: task ?? null,
+      }
+      if (instructions) {
+        const usage = instructions.usage || { documents: [], reads: [], failedReads: [], modifications: [], finalChanges: [] }
+        const listed = documents.map((doc) => ({
+          ...(usage.documents.find((item) => item.name === doc.name) || {}),
+          name: doc.name,
+          version: versionOf(doc),
+          path: doc.path,
+          hash: doc.hash,
+        }))
+        rootMetadata.prompts = listed.filter((_, i) => documents[i].kind === 'prompt')
+        rootMetadata.skills = listed.filter((_, i) => documents[i].kind === 'skill')
+        for (const doc of documents.filter((item) => item.category === 'guide')) {
+          rootMetadata[doc.name.replace(/-/g, '_')] = doc.content
+        }
+        rootMetadata.instruction_usage = {
+          reads: usage.reads,
+          failedReads: usage.failedReads,
+          modifications: usage.modifications,
+          finalChanges: usage.finalChanges,
+        }
+        if (skill) {
+          rootMetadata.add_content_skill = Object.fromEntries(skill.files.map((file) => [file.path, file.content]))
+        }
+        rootMetadata.content_rules = Object.fromEntries(
+          documents.filter((doc) => doc.category === 'rule').map((doc) => [doc.name, doc.content]),
+        )
+      }
+    }
+
     const root = create(
       null,
       'root',
@@ -193,22 +258,21 @@ export async function createLangfuseTransport(creds) {
       {
         input: trace.input,
         output: trace.output,
-        metadata: {
-          schemaVersion: trace.schemaVersion,
-          ...trace.metadata,
-          changedFiles: trace.changes?.changedFiles || [],
-        },
+        metadata: rootMetadata,
       },
       trace.startedAt,
       trace.endedAt,
     )
 
+    const workflowEvents = []
     for (const attempt of trace.attempts) {
       const key = `attempt:${attempt.number}`
-      const attemptEnd = Math.max(
-        Date.parse(attempt.endedAt),
-        ...attempt.validations.map((v) => Date.parse(v.endedAt || v.startedAt || attempt.endedAt)),
-      )
+      const attemptEnd = unified
+        ? Date.parse(attempt.endedAt)
+        : Math.max(
+            Date.parse(attempt.endedAt),
+            ...attempt.validations.map((v) => Date.parse(v.endedAt || v.startedAt || attempt.endedAt)),
+          )
       const parent = create(
         root,
         key,
@@ -220,7 +284,7 @@ export async function createLangfuseTransport(creds) {
           metadata: {
             status: attempt.status,
             exitCode: attempt.exitCode,
-            validation: attempt.validation,
+            ...(unified ? {} : { validation: attempt.validation }),
             timingEstimated: attempt.timingEstimated,
             sessionId: attempt.sessionId,
           },
@@ -247,70 +311,307 @@ export async function createLangfuseTransport(creds) {
           if (typeof usage[from] === 'number') usageDetails[to] = usage[from]
         }
       }
+      if ((trace.timelineVersion === 1 || unified) && Array.isArray(attempt.timeline)) {
+        let usageExported = false
+        const exportUsage = (result = null) => {
+          if (usageExported || !usage) return
+          usageExported = true
+          create(
+            parent,
+            `${key}:usage`,
+            'Cursor agent usage',
+            'generation',
+            {
+              model: attempt.model || undefined,
+              usageDetails,
+              metadata: {
+                reportedUsage: usage,
+                usageScope: 'attempt',
+                ...(attempt.durationMs != null ? { durationMs: attempt.durationMs } : {}),
+                ...(result ? { sequence: result.sequence } : {}),
+              },
+            },
+            result?.startedAt || attempt.endedAt,
+            result?.endedAt || attempt.endedAt,
+          )
+        }
+
+        const lastResult = [...attempt.timeline]
+          .reverse()
+          .find((item) => item.kind === 'event' && item.metadata?.eventType === 'result')
+
+        const exportItem = (item, owner) => {
+          if (item === lastResult) exportUsage(item)
+          if (
+            unified &&
+            item.source === 'workflow' &&
+            ['gates_passed', 'gate_failed'].includes(item.output?.event)
+          ) {
+            workflowEvents.push({ attempt: attempt.number, item })
+            return
+          }
+          const failed =
+            item.kind === 'tool' &&
+            item.output &&
+            typeof item.output === 'object' &&
+            (item.output.error || item.output.failure || item.output.rejected)
+          const type =
+            item.kind === 'model_call' ? 'generation' : item.kind === 'tool' ? 'tool' : item.kind === 'event' ? 'event' : 'span'
+          let itemAttributes = null
+          const itemReads =
+            instructions && item.kind === 'tool'
+              ? (instructions.usage?.reads || []).filter(
+                  (read) => read.attempt === attempt.number && read.sequence === item.sequence,
+                )
+              : []
+          if (skill && (item.kind === 'model_call' || itemReads.some((read) => read.kind === 'skill'))) {
+            const changedBefore = (instructions.usage?.modifications || []).some(
+              (change) =>
+                change.path.startsWith(`${skill.path}/`) &&
+                (change.attempt < attempt.number ||
+                  (change.attempt === attempt.number && change.sequence < item.sequence)),
+            )
+            const startChanged =
+              attempt.instructionHashes &&
+              skill.files.some(
+                (file) => attempt.instructionHashes[`${skill.path}/${file.path}`] !== file.hash,
+              )
+            if (!changedBefore && !startChanged) itemAttributes = skillAttributes
+          }
+
+          const observation = create(
+            owner,
+            `${key}:timeline:${item.id}`,
+            item.name,
+            type,
+            {
+              ...(item.input !== undefined ? { input: item.input } : {}),
+              ...(item.output !== undefined ? { output: item.output } : {}),
+              ...(item.kind === 'model_call' ? { model: attempt.model || undefined } : {}),
+              metadata: {
+                ...item.metadata,
+                source: item.source,
+                sequence: item.sequence,
+                sequences: item.sequences,
+                lines: item.lines,
+                startTiming: item.startTiming,
+                endTiming: item.endTiming,
+                timingEstimated: item.timingEstimated,
+                ...(item.kind === 'tool' || item.kind === 'thinking' ? { completed: item.completed } : {}),
+              },
+              ...(failed
+                ? { level: 'ERROR' }
+                : item.kind === 'tool' && !item.completed
+                  ? { level: 'WARNING', statusMessage: 'Tool call did not complete' }
+                  : item.level
+                    ? { level: item.level }
+                    : {}),
+            },
+            item.startedAt,
+            item.endedAt,
+            itemAttributes,
+          )
+          for (const [index, read] of itemReads.entries()) {
+            if (read.kind !== 'skill' || !read.initialVersion || !skill) continue
+            const success = item.output?.success
+            const content =
+              typeof item.output === 'string'
+                ? item.output
+                : typeof success?.content === 'string'
+                  ? success.content
+                  : typeof success?.stdout === 'string'
+                    ? success.stdout
+                    : item.output
+            // Langfuse recognizes skill_read, while Cursor reports file reads as "read".
+            create(
+              observation,
+              `${key}:timeline:${item.id}:skill:${index}`,
+              'skill_read',
+              'tool',
+              {
+                input: { skillName: skill.name, path: read.skillFile },
+                output: content,
+                metadata: {
+                  source: 'exporter',
+                  derivedFrom: item.metadata?.callId ?? null,
+                  sequence: item.sequence,
+                  skillVersion: versionOf(skill),
+                },
+              },
+              item.startedAt,
+              item.endedAt,
+              skillAttributes,
+            )
+          }
+          for (const child of item.children || []) exportItem(child, observation)
+        }
+        for (const item of attempt.timeline) exportItem(item, parent)
+        exportUsage()
+      } else {
       create(
         parent,
         `${key}:usage`,
-        'Cursor agent usage',
-        'generation',
-        {
-          model: attempt.model || undefined,
-          input: attempt.input,
-          output: attempt.output,
-          ...(usage ? { usageDetails } : {}),
-          metadata: {
-            ...(usage ? { reportedUsage: usage } : {}),
-            ...(attempt.durationMs != null ? { durationMs: attempt.durationMs } : {}),
-          },
-        },
-        attempt.startedAt,
-        attempt.endedAt,
-      )
-
-      attempt.thinking.forEach((t, i) => {
-        create(parent, `${key}:thinking:${i}`, 'Thinking', 'span', { output: t.text }, t.startedAt, t.endedAt)
-      })
-
-      attempt.tools.forEach((tool, i) => {
-        const failed =
-          tool.output &&
-          typeof tool.output === 'object' &&
-          (tool.output.error || tool.output.failure || tool.output.rejected)
-        create(
-          parent,
-          `${key}:tool:${i}:${tool.id}`,
-          tool.name,
-          'tool',
+          'Cursor agent usage',
+          'generation',
           {
-            input: tool.input,
-            output: tool.output,
-            ...(failed
-              ? { level: 'ERROR' }
-              : !tool.completed
-                ? { level: 'WARNING', statusMessage: 'Tool call did not complete' }
-                : {}),
+            model: attempt.model || undefined,
+            input: attempt.input,
+            output: attempt.output,
+            ...(usage ? { usageDetails } : {}),
+            metadata: {
+              ...(usage ? { reportedUsage: usage } : {}),
+              ...(attempt.durationMs != null ? { durationMs: attempt.durationMs } : {}),
+            },
           },
-          tool.startedAt,
-          tool.endedAt,
+          attempt.startedAt,
+          attempt.endedAt,
         )
-      })
 
-      attempt.validations.forEach((v, i) => {
-        create(
-          parent,
-          `${key}:validation:${i}`,
-          v.name,
-          'guardrail',
-          {
-            output: { passed: v.passed, log: v.log ?? null },
-            ...(v.passed === false ? { level: 'ERROR', statusMessage: `${v.name} failed` } : {}),
-          },
-          v.startedAt || attempt.endedAt,
-          v.endedAt || v.startedAt || attempt.endedAt,
-        )
-      })
+        attempt.thinking.forEach((t, i) => {
+          create(parent, `${key}:thinking:${i}`, 'Thinking', 'span', { output: t.text }, t.startedAt, t.endedAt)
+        })
+
+        attempt.tools.forEach((tool, i) => {
+          const failed =
+            tool.output &&
+            typeof tool.output === 'object' &&
+            (tool.output.error || tool.output.failure || tool.output.rejected)
+          create(
+            parent,
+            `${key}:tool:${i}:${tool.id}`,
+            tool.name,
+            'tool',
+            {
+              input: tool.input,
+              output: tool.output,
+              ...(failed
+                ? { level: 'ERROR' }
+                : !tool.completed
+                  ? { level: 'WARNING', statusMessage: 'Tool call did not complete' }
+                  : {}),
+            },
+            tool.startedAt,
+            tool.endedAt,
+          )
+        })
+      }
+
+      if (!unified) {
+        attempt.validations.forEach((v, i) => {
+          create(
+            parent,
+            `${key}:validation:${i}`,
+            v.name,
+            'guardrail',
+            {
+              output: { passed: v.passed, log: v.log ?? null },
+              ...(v.passed === false ? { level: 'ERROR', statusMessage: `${v.name} failed` } : {}),
+            },
+            v.startedAt || attempt.endedAt,
+            v.endedAt || v.startedAt || attempt.endedAt,
+          )
+        })
+      }
     }
 
-    if (trace.changes) {
+    if (unified) {
+      create(
+        root,
+        'additional-context',
+        'Additional context',
+        'span',
+        {
+          input: {
+            taskExpectations: trace.metadata?.task ?? null,
+            ...(trace.source === 'eval' && trace.originalRoot?.input?.instruction
+              ? { taskInstruction: trace.originalRoot.input.instruction }
+              : {}),
+          },
+          output: {
+            changedFiles: trace.changes?.changedFiles || [],
+            diff: trace.changes?.diff ?? null,
+          },
+          metadata: { source: 'workflow' },
+        },
+        trace.endedAt,
+        trace.endedAt,
+      )
+
+      const validated = trace.attempts.filter((attempt) => attempt.validations?.length)
+      if (validated.length || workflowEvents.length || trace.metadata?.evaluation) {
+        const times = []
+        for (const attempt of validated) {
+          for (const v of attempt.validations) {
+            for (const value of [v.startedAt, v.endedAt]) {
+              const time = Date.parse(value || '')
+              if (Number.isFinite(time)) times.push(time)
+            }
+          }
+        }
+        const start = times.length ? new Date(Math.min(...times)).toISOString() : trace.endedAt
+        const end = times.length ? new Date(Math.max(...times)).toISOString() : trace.endedAt
+        const section = create(
+          root,
+          'workflow-validation',
+          'Workflow validation',
+          'span',
+          {
+            output: {
+              attempts: trace.attempts.map((attempt) => ({
+                attempt: attempt.number,
+                validation: attempt.validation,
+              })),
+              ...(trace.metadata?.evaluation ? { evaluation: trace.metadata.evaluation } : {}),
+            },
+            metadata: { source: 'workflow' },
+          },
+          start,
+          end,
+        )
+        for (const attempt of validated) {
+          attempt.validations.forEach((v, i) => {
+            create(
+              section,
+              `attempt:${attempt.number}:validation:${i}`,
+              v.name,
+              'guardrail',
+              {
+                output: { passed: v.passed, log: v.log ?? null },
+                metadata: { source: 'workflow', attempt: attempt.number },
+                ...(v.passed === false ? { level: 'ERROR', statusMessage: `${v.name} failed` } : {}),
+              },
+              v.startedAt || attempt.endedAt,
+              v.endedAt || v.startedAt || attempt.endedAt,
+            )
+          })
+        }
+        for (const { attempt, item } of workflowEvents) {
+          create(
+            section,
+            `attempt:${attempt}:timeline:${item.id}`,
+            item.name,
+            'event',
+            {
+              output: item.output,
+              metadata: {
+                source: 'workflow',
+                attempt,
+                sequence: item.sequence,
+                sequences: item.sequences,
+                lines: item.lines,
+                startTiming: item.startTiming,
+                endTiming: item.endTiming,
+                timingEstimated: item.timingEstimated,
+              },
+            },
+            item.startedAt,
+            item.endedAt,
+          )
+        }
+      }
+    }
+
+    if (!unified && trace.changes) {
       create(
         root,
         'diff',
@@ -321,7 +622,7 @@ export async function createLangfuseTransport(creds) {
         trace.endedAt,
       )
     }
-    if (trace.judge) {
+    if (!unified && trace.judge) {
       create(
         root,
         'judge',
@@ -364,6 +665,7 @@ export async function createLangfuseTransport(creds) {
 
   return {
     prepareTrace,
+    instructionClient: client,
     async sendSpans(spans) {
       await new Promise((resolve, reject) => {
         remote.export(spans, (result) => {

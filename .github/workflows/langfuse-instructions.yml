@@ -1,0 +1,54 @@
+name: Sync Langfuse instructions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - memory-bank/content.md
+      - memory-bank/voice.md
+      - .cursor/skills/add-content/**
+      - .cursor/rules/content-*.mdc
+      - .github/workflows/langfuse-instructions.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: langfuse-sync-instructions
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      vars.LANGFUSE_ENABLED == 'true' &&
+      (
+        vars.LANGFUSE_EVALS_ENABLED == '' || vars.LANGFUSE_EVALS_ENABLED == 'true' ||
+        vars.LANGFUSE_AGENT_ENABLED == '' || vars.LANGFUSE_AGENT_ENABLED == 'true'
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      - name: Publish instructions to Langfuse
+        env:
+          LANGFUSE_ENABLED: ${{ vars.LANGFUSE_ENABLED }}
+          LANGFUSE_EVALS_ENABLED: ${{ vars.LANGFUSE_EVALS_ENABLED }}
+          LANGFUSE_AGENT_ENABLED: ${{ vars.LANGFUSE_AGENT_ENABLED }}
+          LANGFUSE_BASE_URL: ${{ vars.LANGFUSE_BASE_URL }}
+          LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+          LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+          LANGFUSE_CONFIG_TOKEN: ${{ secrets.LANGFUSE_CONFIG_TOKEN }}
+        run: node scripts/observability/sync-instructions.mjs

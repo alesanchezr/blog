@@ -9,9 +9,15 @@ import { parse as parseYaml } from 'yaml'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { agentEnv, captureDiff, markerLine, parseMarkers, readJson, traceIdFor, writeJson } from './common.mjs'
 import { captureEnabled, checkEnabled } from './config.mjs'
-import { agentDir, beginAgent, evalDir } from './capture.mjs'
+import { agentDir, beginAgent, beginEvalTask, evalDir, finishEvalTask } from './capture.mjs'
+import { captureInstructions, contentHash } from './instructions.mjs'
+import { createInstructionPublisher } from './publish-instructions.mjs'
+import { syncMainInstructions } from './sync-instructions.mjs'
+import { traceForVersion } from './export.mjs'
 import { parseNdjson, readAgentRun, readEvalRun, splitAgentEvents } from './read.mjs'
 import { exportTraces } from './export.mjs'
+import { createLangfuseTransport } from './langfuse.mjs'
+import { withoutTimeline } from './timeline.mjs'
 import { runCli } from './cli.mjs'
 import { collectCalibration, collectOutcomes, sendOutcomes } from './outcomes.mjs'
 
@@ -754,4 +760,592 @@ for (const e of ${JSON.stringify(events)}) console.log(JSON.stringify(e));
       expect(traces[1]).toBe(traces[0])
     }
   }, 60000)
+})
+
+describe('ordered Cursor timeline', () => {
+  const base = Date.parse('2026-12-05T08:00:00.000Z')
+  const at = (n: number) => base + n * 1000
+  const timelineEvents = [
+    { type: 'system', subtype: 'init', model: 'test-model', session_id: 's' },
+    { type: 'user', message: { content: [{ type: 'text', text: 'Write a post' }] } },
+    { type: 'thinking', subtype: 'delta', text: 'First ', timestamp_ms: at(1) },
+    { type: 'thinking', subtype: 'delta', text: 'thought.\n', timestamp_ms: at(2) },
+    { type: 'thinking', subtype: 'completed', timestamp_ms: at(3) },
+    { type: 'assistant', model_call_id: 'm1', message: { content: [{ type: 'text', text: 'Reading files.' }] }, timestamp_ms: at(4) },
+    {
+      type: 'tool_call', subtype: 'started', call_id: 'a', model_call_id: 'm1', timestamp_ms: at(5),
+      tool_call: { readToolCall: { args: { path: 'a.md' } }, hookAdditionalContexts: ['extra context'] },
+    },
+    {
+      type: 'tool_call', subtype: 'started', call_id: 'b', model_call_id: 'm1', timestamp_ms: at(6),
+      tool_call: { readToolCall: { args: { path: 'b.md' } } },
+    },
+    {
+      type: 'tool_call', subtype: 'completed', call_id: 'b', model_call_id: 'm1', timestamp_ms: at(7),
+      tool_call: { readToolCall: { args: { path: 'b.md' }, result: { success: { content: 'B content' } } } },
+    },
+    {
+      type: 'tool_call', subtype: 'completed', call_id: 'a', model_call_id: 'm1', timestamp_ms: at(8),
+      tool_call: { readToolCall: { args: { path: 'a.md' }, result: { success: { content: 'A content' } } } },
+    },
+    { type: 'connection', subtype: 'reconnecting', attempt: 1, timestamp_ms: at(9) },
+    { type: 'retry', subtype: 'starting', attempt: 1, timestamp_ms: at(10) },
+    { type: 'interaction_query', subtype: 'request', query: { id: 0 }, timestamp_ms: at(11) },
+    { type: 'system', subtype: 'task_notification', title: 'Background task', timestamp_ms: at(12) },
+    { type: 'future_event', payload: { value: 42 }, timestamp_ms: at(13) },
+    'plain stderr output',
+    { type: 'thinking', subtype: 'delta', text: 'Final thought', timestamp_ms: at(14) },
+    { type: 'thinking', subtype: 'completed', timestamp_ms: at(15) },
+    { type: 'assistant', message: { content: [{ type: 'text', text: 'Done writing.' }] }, timestamp_ms: at(16) },
+    {
+      type: 'result', result: 'Done writing.',
+      usage: { inputTokens: 10, outputTokens: 5, cacheReadTokens: 3, cacheWriteTokens: 2 },
+    },
+    { type: 'harness', event: 'attempt_end', attempt: 1, exit: 0 },
+  ]
+
+  function readBoth(data: unknown[]) {
+    const file = path.join(tmp, 'timeline.ndjson')
+    write(file, ndjson(data))
+    const agent = readAgentRun({ dir: null, trace: file, env })[0]
+    const run = path.join(repo, 'evals', 'runs', 'run-timeline')
+    write(path.join(run, 'traces', 'write-test-model-r1-a1.ndjson'), ndjson(data))
+    write(path.join(repo, 'evals', 'tasks', 'write.yml'), 'id: write\ntype: add_entry\ninstruction: Write\n')
+    const evaluation = readEvalRun(run, { env })[0]
+    return { agent, evaluation, file, run }
+  }
+
+  function flatten(items: any[]): any[] {
+    return items.flatMap((item) => [item, ...flatten(item.children || [])])
+  }
+
+  it('groups reported model calls and preserves every event in both workflows', () => {
+    const { agent, evaluation } = readBoth(timelineEvents)
+    expect(evaluation.attempts[0].timeline.map((x: any) => x.name)).toEqual(agent.attempts[0].timeline.map((x: any) => x.name))
+    for (const trace of [agent, evaluation]) {
+      const attempt = trace.attempts[0]
+      const all = flatten(attempt.timeline)
+      expect(all.flatMap((x) => x.sequences).sort((a: number, b: number) => a - b)).toEqual(
+        timelineEvents.map((_, i) => i + 1),
+      )
+      const calls = attempt.timeline.filter((x: any) => x.kind === 'model_call')
+      expect(calls).toHaveLength(2)
+      expect(calls[0].input).toBe('Write a post')
+      expect(calls[1].input).toBeUndefined()
+      expect(calls[0].metadata.modelCallId).toBe('m1')
+      expect(calls[0].children.map((x: any) => x.kind)).toEqual(['thinking', 'assistant', 'tool', 'tool'])
+      expect(calls[0].children[0]).toMatchObject({
+        output: 'First thought.\n',
+        startedAt: new Date(at(1)).toISOString(),
+        endedAt: new Date(at(3)).toISOString(),
+        timingEstimated: false,
+        metadata: { association: 'inferred' },
+      })
+      const tools = calls[0].children.filter((x: any) => x.kind === 'tool')
+      expect(tools[0]).toMatchObject({
+        input: { path: 'a.md' },
+        output: { success: { content: 'A content' } },
+        completed: true,
+      })
+      expect(tools[1].output).toEqual({ success: { content: 'B content' } })
+      expect(tools[0].metadata.cursorEvents[0].tool_call.hookAdditionalContexts).toEqual(['extra context'])
+      expect(calls[1].children.map((x: any) => x.output)).toEqual(['Final thought', 'Done writing.'])
+      expect(calls[1].metadata.modelCallId).toBeNull()
+      expect(attempt.timeline.filter((x: any) => x.kind === 'event').map((x: any) => x.metadata.eventType)).toEqual([
+        'system', 'user', 'connection', 'retry', 'interaction_query', 'system', 'future_event', 'plain_text', 'result', 'harness',
+      ])
+      expect(all.find((x) => x.metadata.eventType === 'harness').source).toBe('workflow')
+      expect(all.find((x) => x.metadata.eventType === 'plain_text')).toMatchObject({
+        output: 'plain stderr output',
+        timingEstimated: true,
+        startedAt: new Date(at(13)).toISOString(),
+      })
+    }
+  })
+
+  it('retains interrupted thinking, incomplete tools, and separate agent attempts', () => {
+    const interrupted = [
+      ...timelineEvents.slice(0, 7),
+      { type: 'thinking', subtype: 'delta', text: 'Unfinished', timestamp_ms: at(6) },
+      '{"type":"assistant"',
+    ]
+    const { agent } = readBoth(interrupted)
+    const attempt = agent.attempts[0]
+    expect(attempt.status).toBe('incomplete')
+    const all = flatten(attempt.timeline)
+    expect(all.find((x) => x.kind === 'tool')).toMatchObject({ completed: false, endTiming: 'estimated' })
+    expect(attempt.timeline.slice(-2).map((x: any) => x.output)).toEqual(['Unfinished', '{"type":"assistant"'])
+    expect(attempt.timeline.at(-2).metadata.association).toBe('none')
+
+    const file = path.join(tmp, 'multiple.ndjson')
+    write(file, ndjson([
+      'first stderr', ...events,
+      { type: 'harness', event: 'attempt_end', attempt: 1, exit: 1 },
+      'second stderr', ...events,
+      { type: 'harness', event: 'attempt_end', attempt: 2, exit: 0 },
+    ]))
+    const multiple = readAgentRun({ dir: null, trace: file, env })[0]
+    expect(multiple.attempts).toHaveLength(2)
+    expect(multiple.attempts[0].timeline[0].output).toBe('first stderr')
+    expect(multiple.attempts[1].timeline[0].output).toBe('second stderr')
+  })
+
+  it('exports the hierarchy with unique IDs and records usage once per attempt', async () => {
+    const { agent } = readBoth(timelineEvents)
+    const transport = await createLangfuseTransport({ publicKey: 'test-public', secretKey: 'test-secret', baseUrl: 'http://127.0.0.1:1' })
+    try {
+      const spans: any[] = (await transport.prepareTrace(agent)).flat()
+      const id = (s: any) => s.spanContext().spanId
+      expect(new Set(spans.map(id)).size).toBe(spans.length)
+      const calls = spans.filter((s) => s.name === 'Cursor model call')
+      expect(calls).toHaveLength(2)
+      for (const s of spans.filter((s) => ['Thinking', 'Assistant message', 'read'].includes(s.name))) {
+        expect(calls.map(id)).toContain(s.parentSpanContext.spanId)
+      }
+      for (const call of calls) expect(call.attributes['langfuse.observation.usage_details']).toBeUndefined()
+      const usage = spans.filter((s) => s.attributes['langfuse.observation.usage_details'])
+      expect(usage).toHaveLength(1)
+      expect(JSON.parse(usage[0].attributes['langfuse.observation.usage_details'])).toEqual({
+        input: 10, output: 5, cache_read_input_tokens: 3, cache_creation_input_tokens: 2,
+      })
+      const cursorEvents = spans.filter((s) => s.attributes['langfuse.observation.type'] === 'event')
+      expect(cursorEvents).toHaveLength(10)
+      for (const s of cursorEvents) expect(s.attributes['langfuse.trace.name']).toBe(agent.name)
+
+      const legacy: any[] = (await transport.prepareTrace(withoutTimeline(agent))).flat()
+      expect(legacy.some((s) => s.name === 'Cursor model call')).toBe(false)
+      expect(legacy.filter((s) => s.name === 'read')).toHaveLength(2)
+      expect(legacy.filter((s) => s.name === 'Cursor agent usage')).toHaveLength(1)
+    } finally {
+      await transport.close()
+    }
+  }, 20000)
+
+  it.each(['bundle', 'original', 'ledger-only'])('resumes a legacy partial upload from %s', async (mode) => {
+    const trace = sampleTrace()
+    const dir = agentDir(env)
+    const legacy = withoutTimeline(trace)
+    const file = path.join(tmp, 'sample.ndjson')
+    writeJson(path.join(dir, 'run.json'), {
+      schemaVersion: 1, source: 'agent-task', id: trace.id, trace: file, attempts: [],
+    })
+    if (mode !== 'ledger-only') writeJson(path.join(dir, 'bundle.json'), { schemaVersion: 1, source: 'agent-task', traces: [legacy] })
+    writeJson(path.join(dir, 'ledger.json'), {
+      schemaVersion: 1,
+      traces: { [trace.traceId]: { id: trace.id, batches: [0], scores: [], complete: false } },
+    })
+
+    const preview = await runCli(
+      mode === 'bundle' ? ['--recovery', dir, '--preview'] : ['--recovery', dir, '--original', file, '--preview'],
+      env,
+    )
+    expect(preview.traces![0].timelineVersion).toBeUndefined()
+    expect(preview.traces![0].attempts[0].timeline).toBeUndefined()
+
+    const prepared: any[] = []
+    const { transport, sent } = fakeTransport({
+      prepareTrace: async (t: any) => {
+        prepared.push(t)
+        return ['batch-0', 'batch-1']
+      },
+    })
+    const result = await exportTraces({
+      traces: [trace], ledgerFile: path.join(dir, 'ledger.json'), source: 'agent-task', env, transport,
+    })
+    expect(result.status).toBe('ok')
+    expect(prepared[0].timelineVersion).toBeUndefined()
+    expect(sent.filter((s) => s.startsWith('batch'))).toEqual(['batch-1'])
+  })
+
+  it('saves new timelines and resumes them in the same format', async () => {
+    const trace = sampleTrace()
+    const ledgerFile = path.join(tmp, 'new-ledger.json')
+    let fail = true
+    const prepared: any[] = []
+    const { transport, sent } = fakeTransport({
+      prepareTrace: async (t: any) => {
+        prepared.push(t.timelineVersion)
+        return ['batch-0', 'batch-1']
+      },
+      sendSpans: async (batch: string) => {
+        if (batch === 'batch-1' && fail) throw Object.assign(new Error('failed'), { status: 401 })
+        sent.push(batch)
+      },
+    })
+    const options = { traces: [trace], ledgerFile, source: 'agent-task', env, transport, retryDelayMs: 0 }
+    expect((await exportTraces(options)).status).toBe('failed')
+    expect(readJson(ledgerFile).traces[trace.traceId].timelineVersion).toBe(2)
+    fail = false
+    expect((await exportTraces(options)).status).toBe('ok')
+    expect(prepared).toEqual([2, 2])
+    expect(sent.filter((s) => s.startsWith('batch'))).toEqual(['batch-0', 'batch-1'])
+
+    const mock = await mockServer({ failTraces: 1 })
+    const dir = agentDir(env)
+    const file = path.join(tmp, 'saved.ndjson')
+    write(file, ndjson(timelineEvents))
+    await runCli(['agent', '--dir', dir, '--trace', file], env)
+    expect(mock.requests.length).toBeGreaterThan(0)
+    expect(readJson(path.join(dir, 'bundle.json')).traces[0].attempts[0].timeline.length).toBeGreaterThan(0)
+  }, 20000)
+})
+
+describe('versioned instructions and unified traces', () => {
+  const skillText = '---\nname: add-content\ndescription: Add content\n---\n\nFollow the content guides.\n'
+  const ruleText = '---\ndescription: Writing rules\nglobs: src/content/writing/**\nalwaysApply: false\n---\n\nWrite clearly.\n'
+
+  function instructionFiles() {
+    write(path.join(repo, 'memory-bank/content.md'), '# Content\nOriginal content guide.\n')
+    write(path.join(repo, 'memory-bank/voice.md'), '# Voice\nOriginal voice guide.\n')
+    write(path.join(repo, '.cursor/rules/content-writing.mdc'), ruleText)
+    write(path.join(repo, '.cursor/skills/add-content/SKILL.md'), skillText)
+    write(path.join(repo, '.cursor/skills/add-content/references/extra.md'), 'Supporting instructions.\n')
+    git('add', '-A')
+    git('commit', '-qm', 'instructions')
+  }
+
+  function fakeApi() {
+    const prompts = new Map<string, any[]>()
+    const skills = new Map<string, any[]>()
+    const writes: string[] = []
+    const missing = () => Object.assign(new Error('Not found'), { statusCode: 404 })
+    const get = (store: Map<string, any[]>, name: string, request: any = {}) => {
+      const list = store.get(name) || []
+      const found = request.version != null
+        ? list.find((v) => v.version === request.version)
+        : list.find((v) => v.labels.includes(request.label || 'production'))
+      if (!found) throw missing()
+      return structuredClone(found)
+    }
+    const label = (store: Map<string, any[]>, name: string, version: number, labels: string[]) => {
+      const list = store.get(name) || []
+      for (const item of list) item.labels = item.labels.filter((l: string) => !labels.includes(l))
+      const item = list.find((v) => v.version === version)
+      item.labels = [...new Set([...item.labels, ...labels])]
+      return structuredClone(item)
+    }
+    const api = {
+      prompts: {
+        list: async (request: any) => {
+          const name = JSON.parse(request.filter)[0].value
+          const list = prompts.get(name) || []
+          return {
+            data: list.length ? [{
+              name,
+              versions: list.map((v) => v.version),
+              labels: [...new Set(list.flatMap((v) => v.labels))],
+            }] : [],
+          }
+        },
+        get: async (name: string, request: any) => get(prompts, name, request),
+        create: async (request: any) => {
+          writes.push(`prompt:${request.name}`)
+          const list = prompts.get(request.name) || []
+          for (const item of list) item.labels = item.labels.filter((l: string) => !(request.labels || []).includes(l))
+          const item = { ...request, version: list.length + 1, labels: request.labels || [] }
+          list.push(item)
+          prompts.set(request.name, list)
+          return structuredClone(item)
+        },
+      },
+      promptVersion: {
+        update: async (name: string, version: number, request: any) => {
+          writes.push(`label:${name}`)
+          return label(prompts, name, version, request.newLabels)
+        },
+      },
+      skills: {
+        list: async (request: any) => {
+          const list = skills.get(request.name) || []
+          return {
+            data: list.length ? [{
+              name: request.name,
+              latestVersion: list.length,
+              productionVersion: list.find((v) => v.labels.includes('production'))?.version ?? null,
+            }] : [],
+          }
+        },
+        get: async (name: string, request: any) => get(skills, name, request),
+        createVersion: async (request: any) => {
+          writes.push('skill:add-content')
+          const list = skills.get('add-content') || []
+          const item = {
+            name: 'add-content',
+            version: list.length + 1,
+            labels: [],
+            commitMessage: request.commitMessage,
+            files: request.files.map((f: any) => ({
+              path: f.path,
+              sha256Hash: Buffer.from(contentHash(f.content), 'hex').toString('base64'),
+            })),
+          }
+          list.push(item)
+          skills.set('add-content', list)
+          return structuredClone(item)
+        },
+        setLabels: async (name: string, version: number, request: any) => {
+          writes.push(`label:${name}`)
+          return label(skills, name, version, request.labels)
+        },
+      },
+    }
+    return { api, prompts, skills, writes }
+  }
+
+  const readTool = (id: string, file: string, content: string | null, model = 'm1') => [
+    {
+      type: 'tool_call', subtype: 'started', call_id: id, model_call_id: model,
+      tool_call: { readToolCall: { args: { path: path.join(repo, file) } } },
+    },
+    {
+      type: 'tool_call', subtype: 'completed', call_id: id, model_call_id: model,
+      tool_call: {
+        readToolCall: {
+          args: { path: path.join(repo, file) },
+          result: content == null ? { error: 'File not found' } : { success: { content } },
+        },
+      },
+    },
+  ]
+
+  function captureAgent(activity: unknown[], id = 'instructions') {
+    const file = path.join(tmp, `${id}.ndjson`)
+    const prompt = path.join(tmp, 'prompt.txt')
+    write(file, ndjson([events[0], events[1], ...activity, events.at(-1)]))
+    write(prompt, 'Write a post')
+    const runEnv = { ...env, GITHUB_RUN_ID: id }
+    beginAgent({ trace: file, promptFile: prompt, cwd: repo, env: runEnv })
+    return { dir: agentDir(runEnv), file, env: runEnv }
+  }
+
+  it('captures instructions before the run and reuses identical published versions', async () => {
+    instructionFiles()
+    const captured = captureAgent(readTool('r1', '.cursor/skills/add-content/SKILL.md', skillText))
+    write(path.join(repo, 'memory-bank/content.md'), '# Content\nChanged after the run started.\n')
+    const [trace] = readAgentRun({ dir: captured.dir, env: captured.env })
+    expect(trace.instructions.documents.find((d: any) => d.name === 'content-guide').content).toContain('Original content guide')
+
+    const fake = fakeApi()
+    const prepared: any[] = []
+    const { transport } = fakeTransport({
+      instructionClient: { api: fake.api },
+      prepareTrace: async (t: any) => {
+        prepared.push(t)
+        return ['batch-0']
+      },
+    })
+    const result = await exportTraces({
+      traces: [trace], ledgerFile: path.join(captured.dir, 'ledger.json'), source: 'agent-task', env, transport, retryDelayMs: 0,
+    })
+    expect(result.status).toBe('ok')
+    expect(fake.prompts.get('content-rule-writing')![0].prompt).toBe(ruleText)
+    expect(fake.prompts.get('content-guide')![0]).toMatchObject({
+      type: 'text',
+      labels: [],
+      config: { commit: git('rev-parse', 'HEAD'), hash: contentHash('# Content\nOriginal content guide.\n') },
+    })
+    expect(fake.skills.get('add-content')![0].files.map((f: any) => f.path).sort()).toEqual(['SKILL.md', 'references/extra.md'])
+    expect(prepared[0].instructions.versions['prompt:content-guide']).toBe(1)
+
+    const publisher = createInstructionPublisher({ client: { api: fake.api }, guard: async (fn: any) => fn() })
+    const original = trace.instructions.documents.find((d: any) => d.name === 'content-guide')
+    const count = fake.writes.length
+    expect(await publisher.publish(original)).toMatchObject({ version: 1, created: false })
+    expect(fake.writes).toHaveLength(count)
+
+    const changed = captureInstructions(repo, env).documents.find((d: any) => d.name === 'content-guide')!
+    expect(await publisher.publish(changed)).toMatchObject({ version: 2, created: true })
+    const fresh = createInstructionPublisher({ client: { api: fake.api }, guard: async (fn: any) => fn() })
+    expect(await fresh.publish(original, { production: true })).toMatchObject({ version: 1, created: false })
+    expect(fake.prompts.get('content-guide')![0].labels).toContain('production')
+    expect(fake.prompts.get('content-guide')![1].labels).not.toContain('production')
+  })
+
+  it('publishes main instructions through the sync workflow and respects disabled switches', async () => {
+    instructionFiles()
+    const mock = await mockServer()
+    const fake = fakeApi()
+    const mainEnv = {
+      ...env,
+      GITHUB_ACTIONS: 'true',
+      GITHUB_REF: 'refs/heads/main',
+      GITHUB_SHA: git('rev-parse', 'HEAD'),
+      GITHUB_REPOSITORY: 'owner/repo',
+      GITHUB_API_URL: mock.url,
+      LANGFUSE_CONFIG_TOKEN: 'test-config',
+    }
+    const result = await syncMainInstructions({ env: mainEnv, client: { api: fake.api }, retryDelayMs: 0 })
+    expect(result.status).toBe('ok')
+    expect(fake.prompts.get('voice-guide')![0].labels).toContain('production')
+    expect(fake.skills.get('add-content')![0].labels).toContain('production')
+
+    const captured = captureInstructions(repo, mainEnv)
+    expect(captured.documents.every((d: any) => d.fromMain)).toBe(true)
+    write(path.join(repo, 'memory-bank/voice.md'), 'Local change')
+    expect(captureInstructions(repo, mainEnv).documents.find((d: any) => d.name === 'voice-guide')!.fromMain).toBe(false)
+
+    mock.state.enabled = 'false'
+    const before = fake.writes.length
+    expect((await syncMainInstructions({ env: mainEnv, client: { api: fake.api } })).status).toBe('disabled')
+    expect(fake.writes).toHaveLength(before)
+
+    const workflow = parseYaml(fs.readFileSync(path.join(ROOT, '.github/workflows/langfuse-instructions.yml'), 'utf8'))
+    expect(workflow.on.push.branches).toEqual(['main'])
+    expect(workflow.on.push.paths).toEqual(expect.arrayContaining([
+      'memory-bank/content.md', 'memory-bank/voice.md', '.cursor/skills/add-content/**', '.cursor/rules/content-*.mdc',
+    ]))
+  })
+
+  it.each([
+    ['direct', true],
+    ['shell', true],
+    ['failed', false],
+    ['none', false],
+  ])('records skill usage for %s access', async (mode, loaded) => {
+    instructionFiles()
+    let activity: unknown[] = []
+    if (mode === 'direct') activity = readTool('r1', '.cursor/skills/add-content/SKILL.md', skillText)
+    if (mode === 'failed') activity = readTool('r1', '.cursor/skills/add-content/SKILL.md', null)
+    if (mode === 'shell') {
+      const args = { command: `cd ${repo} && sed -n '1,20p' .cursor/skills/add-content/SKILL.md && cat .cursor/rules/content-writing.mdc` }
+      activity = [
+        { type: 'tool_call', subtype: 'started', call_id: 's1', model_call_id: 'm1', tool_call: { shellToolCall: { args } } },
+        {
+          type: 'tool_call', subtype: 'completed', call_id: 's1', model_call_id: 'm1',
+          tool_call: { shellToolCall: { args, result: { success: { exitCode: 0, stdout: skillText + ruleText } } } },
+        },
+      ]
+    }
+    if (mode === 'none') {
+      const args = { command: 'ls .cursor/skills/add-content/SKILL.md' }
+      activity = [
+        { type: 'tool_call', subtype: 'started', call_id: 's1', model_call_id: 'm1', tool_call: { shellToolCall: { args } } },
+        {
+          type: 'tool_call', subtype: 'completed', call_id: 's1', model_call_id: 'm1',
+          tool_call: { shellToolCall: { args, result: { success: { exitCode: 0, stdout: 'file' } } } },
+        },
+      ]
+    }
+    const captured = captureAgent(activity)
+    const [trace] = readAgentRun({ dir: captured.dir, env: captured.env })
+    const usage = trace.instructions.usage
+    expect(usage.documents.find((d: any) => d.name === 'add-content').observedRead).toBe(loaded)
+    const rule = usage.documents.find((d: any) => d.name === 'content-rule-writing')
+    expect(rule).toMatchObject({ available: true, observedRead: mode === 'shell', automaticLoading: 'not reported' })
+    if (mode === 'failed') expect(usage.failedReads).toHaveLength(1)
+
+    trace.instructions.versions = { 'skill:add-content': 3 }
+    const transport = await createLangfuseTransport({ publicKey: 'test-public', secretKey: 'test-secret', baseUrl: 'http://127.0.0.1:1' })
+    try {
+      const spans: any[] = (await transport.prepareTrace(trace)).flat()
+      const linked = spans.filter((s) => s.name === 'skill_read')
+      expect(linked).toHaveLength(mode === 'shell' ? 1 : loaded ? 1 : 0)
+      if (loaded) {
+        const parent = spans.find((s) => s.spanContext().spanId === linked[0].parentSpanContext.spanId)
+        expect(parent.name).toBe(mode === 'shell' ? 'shell' : 'read')
+        expect(JSON.parse(linked[0].attributes['langfuse.observation.skills_available'])).toEqual([{ name: 'add-content', version: 3 }])
+      }
+      const generation = spans.find((s) => s.name === 'Cursor model call')
+      expect(JSON.parse(generation.attributes['langfuse.observation.skills_available'])).toEqual([{ name: 'add-content', version: 3 }])
+    } finally {
+      await transport.close()
+    }
+  }, 20000)
+
+  it('does not attribute reads of a modified skill to its initial version', () => {
+    instructionFiles()
+    const edit = { path: path.join(repo, '.cursor/skills/add-content/SKILL.md'), streamContent: 'Changed skill' }
+    const captured = captureAgent([
+      ...readTool('before', '.cursor/skills/add-content/SKILL.md', skillText),
+      { type: 'tool_call', subtype: 'started', call_id: 'edit', model_call_id: 'm2', tool_call: { editToolCall: { args: edit } } },
+      {
+        type: 'tool_call', subtype: 'completed', call_id: 'edit', model_call_id: 'm2',
+        tool_call: { editToolCall: { args: edit, result: { success: { path: edit.path } } } },
+      },
+      ...readTool('after', '.cursor/skills/add-content/SKILL.md', 'Changed skill', 'm3'),
+      ...readTool('restored', '.cursor/skills/add-content/SKILL.md', skillText, 'm4'),
+    ])
+    const [trace] = readAgentRun({ dir: captured.dir, env: captured.env })
+    expect(trace.instructions.usage.modifications).toHaveLength(1)
+    expect(trace.instructions.usage.reads.map((r: any) => [r.callId, r.initialVersion])).toEqual([
+      ['before', true], ['after', false], ['restored', true],
+    ])
+  })
+
+  it('exports both workflows with the same root and separates workflow context', async () => {
+    instructionFiles()
+    const captured = captureAgent([])
+    const data = readJson(path.join(captured.dir, 'run.json'))
+    data.attempts = [{
+      number: 1,
+      validations: [{ name: 'validate-content', passed: true, log: 'ok', startedAt: data.startedAt, endedAt: data.startedAt }],
+    }]
+    data.changes = { changedFiles: ['file.md'], diff: 'Final diff content' }
+    writeJson(path.join(captured.dir, 'run.json'), data)
+    const [agent] = readAgentRun({ dir: captured.dir, env: captured.env })
+
+    const runId = 'run-unified'
+    const run = path.join(repo, 'evals', 'runs', runId)
+    write(path.join(run, 'traces', 'write-test-model-r1-a1.ndjson'), fs.readFileSync(captured.file, 'utf8'))
+    const task = { id: 'write', type: 'add_entry', instruction: 'Write', expect_files: ['file.md'] }
+    const captureFile = beginEvalTask({ runId, key: 'write', task, workDir: repo, model: 'test-model', rep: 1, env })!
+    finishEvalTask(captureFile, repo, null)
+    const [evaluation] = readEvalRun(run, { env })
+    evaluation.judge = { editorial_fit: 4, voice_match: 5 }
+
+    expect(agent.name).toBe('run-cursor-agent')
+    expect(evaluation.name).toBe('run-cursor-agent')
+    expect(agent.input).toBe('Write a post')
+    expect(evaluation.input).toBe('Original prompt')
+    expect(agent.output).toBe('Final response')
+    expect(evaluation.output).toBe('Final response')
+    expect(agent.tags).toContain('agent-task')
+    expect(evaluation.tags).toContain('eval')
+
+    const transport = await createLangfuseTransport({ publicKey: 'test-public', secretKey: 'test-secret', baseUrl: 'http://127.0.0.1:1' })
+    try {
+      for (const trace of [agent, evaluation]) {
+        const spans: any[] = (await transport.prepareTrace(trace)).flat()
+        const root = spans.find((s) => s.name === 'run-cursor-agent')
+        expect(JSON.parse(root.attributes['langfuse.observation.metadata.content_guide'])).toContain('Original content guide')
+        expect(spans.some((s) => s.name === 'Jev advisory judge')).toBe(false)
+        const context = spans.find((s) => s.name === 'Additional context')
+        expect(context.parentSpanContext.spanId).toBe(root.spanContext().spanId)
+        if (trace === agent) {
+          const validation = spans.find((s) => s.name === 'Workflow validation')
+          expect(validation.parentSpanContext.spanId).toBe(root.spanContext().spanId)
+          expect(spans.find((s) => s.name === 'validate-content').parentSpanContext.spanId).toBe(validation.spanContext().spanId)
+          expect(context.attributes['langfuse.observation.output']).toContain('Final diff content')
+        }
+      }
+      const previous: any[] = (await transport.prepareTrace(traceForVersion(agent, 1))).flat()
+      expect(previous[0].name).toBe('agent task')
+      expect(previous.some((s) => s.name === 'Final changes')).toBe(true)
+      expect(previous.some((s) => s.name === 'Additional context')).toBe(false)
+    } finally {
+      await transport.close()
+    }
+  }, 20000)
+
+  it('uploads the trace and scores when publishing instructions fails', async () => {
+    instructionFiles()
+    const captured = captureAgent([])
+    const [trace] = readAgentRun({ dir: captured.dir, env: captured.env })
+    trace.scores.push({ name: 'editorial_fit', value: 4, dataType: 'NUMERIC', source: 'jev' })
+    const fail = async () => { throw Object.assign(new Error('Unavailable'), { statusCode: 403 }) }
+    const prepared: any[] = []
+    const { transport, sent } = fakeTransport({
+      instructionClient: { api: { prompts: { list: fail }, skills: { list: fail } } },
+      prepareTrace: async (t: any) => {
+        prepared.push(t)
+        return ['batch-0']
+      },
+    })
+    const result = await exportTraces({
+      traces: [trace], ledgerFile: path.join(tmp, 'failed-publish.json'), source: 'agent-task', env, transport, retryDelayMs: 0,
+    })
+    expect(result.status).toBe('ok')
+    expect(prepared[0].instructions.versions['prompt:content-guide']).toBeNull()
+    expect(sent).toContain('score:editorial_fit')
+  })
 })

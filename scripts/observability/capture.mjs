@@ -14,6 +14,7 @@ import {
   writeJson,
 } from './common.mjs'
 import { captureEnabled } from './config.mjs'
+import { captureInstructions, instructionHashes } from './instructions.mjs'
 
 /**
  * @typedef {Object} AgentTraceExport
@@ -103,6 +104,7 @@ export function beginEvalTask({ runId, key, task, workDir, model, rep, env = pro
       base,
       startedAt: now(),
       context: ctx,
+      instructions: safely(() => captureInstructions(workDir, env)),
       attempts: [],
     })
     return file
@@ -120,10 +122,22 @@ export function updateFile(file, fn) {
   })
 }
 
+export function recordEvalInstructions(file, workDir, attempt, phase) {
+  return updateFile(file, (data) => {
+    if (!data.instructions) return
+    const current = data.attempts.find((a) => a.number === attempt)
+    if (!current) return
+    const hashes = instructionHashes(workDir)
+    if (phase === 'start') current.instructionHashes = hashes
+    else current.finalInstructionHashes = hashes
+  })
+}
+
 export function finishEvalTask(file, workDir, score) {
   return updateFile(file, (data) => {
     data.endedAt = now()
     data.score = score
+    if (data.instructions) data.finalInstructionHashes = safely(() => instructionHashes(workDir))
     data.changes = captureDiff(workDir, data.base)
   })
 }
@@ -149,6 +163,7 @@ export function beginAgent({ trace, promptFile, cwd = workspaceRoot(), env = pro
       prompt,
       base: ctx.commit,
       startedAt: now(),
+      instructions: safely(() => captureInstructions(cwd, env)),
       context: {
         ...ctx,
         issue,
@@ -188,6 +203,7 @@ function cli() {
     switch (command) {
       case 'attempt-start': {
         current.startedAt = now()
+        if (data.instructions) current.instructionHashes = safely(() => instructionHashes(workspaceRoot(env)))
         const promptFile = argValue(args, '--prompt')
         if (promptFile) current.prompt = fs.readFileSync(promptFile, 'utf8')
         break
@@ -195,6 +211,7 @@ function cli() {
       case 'attempt-end':
         current.endedAt = now()
         current.exitCode = Number(argValue(args, '--exit'))
+        if (data.instructions) current.finalInstructionHashes = safely(() => instructionHashes(workspaceRoot(env)))
         break
       case 'validation-start':
         current.validations.push({ name: 'validate-content', startedAt: now(), passed: null })
@@ -211,6 +228,7 @@ function cli() {
       case 'finish-agent': {
         data.endedAt ||= now()
         const cwd = workspaceRoot(env)
+        if (data.instructions) data.finalInstructionHashes = safely(() => instructionHashes(cwd))
         if (!data.changes) data.changes = captureDiff(cwd, data.base)
         break
       }

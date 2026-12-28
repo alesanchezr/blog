@@ -51,6 +51,9 @@ The shared format uses `schemaVersion: 1`.
 - **Evals:** one trace per task, model, and repetition, grouped by eval run. Dry runs are skipped.
 - **Agent tasks:** one trace per GitHub run and run attempt, grouped by issue. Each retry is a separate attempt.
 - **Content:** full prompts, responses, thinking events, tool inputs and outputs, model, durations, and token usage. Content is uploaded without redaction.
+- **Timeline:** both workflows export an ordered timeline, currently with `timelineVersion: 2`. Each `Cursor model call` groups the assistant messages and tool calls that share Cursor's `model_call_id`. A final assistant message without an ID gets its own generation. Thinking fragments are joined and attached to the next model output; this association is marked as inferred because Cursor does not report a model call ID for thinking.
+- **Other events:** connection changes, retries, interaction queries, task notifications, unknown events, and plain-text output remain in their original position. Markers added by the runner are identified as workflow events. Metadata records the original identifiers and sequence numbers.
+- **Timing and usage:** observations use Cursor's timestamps and mark missing timestamps as estimated. Cursor reports token usage once per attempt, so only `Cursor agent usage` contains token counts. Only the first model call of each attempt includes the original prompt, because Cursor does not report the full input to later calls.
 - **Additional context:** final diff including new files, validation output, eval gates, task expectations, existing Jev scores, GitHub links, Cursor CLI version, and hashes of the prompt and content guides. Follow-up agent runs include only changes made during that run.
 
 Local additional data is stored in the ignored `.langfuse/` directory. GitHub workflows store it outside the workspace.
@@ -58,6 +61,20 @@ Local additional data is stored in the ignored `.langfuse/` directory. GitHub wo
 Cancelled runs are not uploaded. Failed runs and timeouts are uploaded. Missing credentials or Langfuse errors produce a warning and do not change the original workflow result. Transient upload failures are retried up to twice within a time limit.
 
 Langfuse credentials are available only to post-run workflow steps. Both workflows save a copy of the exporter and its dependencies before running the agent.
+
+## Versioned instructions
+
+Before Cursor starts, both workflows save `memory-bank/content.md`, `memory-bank/voice.md`, each `.cursor/rules/content-*.mdc`, and the `.cursor/skills/add-content/` folder in the local recovery data. Git remains the source of these files.
+
+- The two guides are published as Langfuse text prompts named `content-guide` and `voice-guide`.
+- Each content rule is published as a text prompt, such as `content-rule-writing`, with its original frontmatter.
+- The skill is published to Langfuse skill management as `add-content`.
+
+`.github/workflows/langfuse-instructions.yml` publishes these files when they change on `main`. Run it manually from `main` to publish the initial versions. The post-run exporter also publishes captured files, reusing an existing version when the content is identical. Only content from `main` receives the `production` label.
+
+New traces from both workflows are named `run-cursor-agent`. The root input is the prompt sent to Cursor, and the root output is Cursor's final response. Environments and tags distinguish evals from real agent tasks. Root metadata records the instruction versions and the exact captured text. The trace also records successful reads through Cursor's read tool or shell commands. Cursor can load rules automatically without reporting it, so an available rule is not necessarily an observed read.
+
+`Additional context` contains the final diff and task expectations. `Workflow validation` contains validation results. Jev and validation scores are still uploaded, but Jev is no longer an observation in the Cursor trace. If publishing instructions fails, the exporter uploads the trace with the captured text and leaves the corresponding Langfuse version unset.
 
 ## Manual export and recovery
 
@@ -91,6 +108,8 @@ npm run langfuse -- --recovery /path/to/recovery --original /path/to/original-ar
 ```
 
 The ledger and stable trace and score IDs prevent completed parts from being uploaded again. Keep `ledger.json` with the recovery data.
+
+New recovery bundles store the ordered timeline. Older bundles, and uploads that started before the timeline was introduced, keep the previous structure so that resuming an upload does not skip or duplicate observations.
 
 ## Later outcomes
 

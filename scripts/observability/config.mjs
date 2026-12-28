@@ -97,6 +97,12 @@ export async function checkEnabled(source, { env = process.env, fetchImpl = glob
   }
 }
 
+/** Shared instruction syncing runs when at least one tracing workflow is enabled. */
+export async function checkSyncEnabled(options = {}) {
+  if (await checkEnabled('eval', options)) return true
+  return checkEnabled('agent-task', options)
+}
+
 export function credentials(env = process.env) {
   const current = localEnv(env)
   return {

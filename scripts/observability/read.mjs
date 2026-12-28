@@ -3,6 +3,42 @@ import path from 'node:path'
 import { parse as parseYaml } from 'yaml'
 import { hash, readJson, safeName, traceIdFor, workspaceRoot } from './common.mjs'
 import { evalDir } from './capture.mjs'
+import { buildTimeline, parseTimelineRecords, splitAgentTimeline } from './timeline.mjs'
+import { analyzeInstructions } from './instruction-usage.mjs'
+
+function withTimeline(attempt, records, captured = {}) {
+  return {
+    ...attempt,
+    timeline: buildTimeline(records, attempt),
+    timelineEventCount: records.length,
+    ...(captured.instructionHashes ? { instructionHashes: captured.instructionHashes } : {}),
+    ...(captured.finalInstructionHashes ? { finalInstructionHashes: captured.finalInstructionHashes } : {}),
+  }
+}
+
+function unifyTrace(trace, captured) {
+  const snapshot = captured.instructions || null
+  return {
+    ...trace,
+    timelineVersion: 2,
+    name: 'run-cursor-agent',
+    input:
+      trace.source === 'agent-task'
+        ? trace.input ?? trace.attempts[0]?.input ?? null
+        : trace.attempts[0]?.input ?? trace.input?.prompt ?? trace.input?.instruction ?? null,
+    output: trace.attempts.at(-1)?.output ?? null,
+    originalRoot: { name: trace.name, input: trace.input, output: trace.output },
+    instructions: snapshot
+      ? {
+          ...snapshot,
+          usage: analyzeInstructions(snapshot, trace.attempts, {
+            finalHashes: captured.finalInstructionHashes || null,
+            changes: trace.changes,
+          }),
+        }
+      : null,
+  }
+}
 
 export function modelSlug(model) {
   return String(model || 'default')
@@ -329,7 +365,9 @@ export function readEvalRun(runDir, { env = process.env, dataDir = null } = {}) 
       } catch {
         // The attempt may have been interrupted before its trace was written.
       }
-      attempts.push(parseAttempt(parseNdjson(readText(file)), { model: score?.model || side.model, ...cap }, n, fallback))
+      const text = readText(file)
+      const attempt = parseAttempt(parseNdjson(text), { model: score?.model || side.model, ...cap }, n, fallback)
+      attempts.push(withTimeline(attempt, parseTimelineRecords(text), cap))
     }
     if (!attempts.length) continue
 
@@ -349,7 +387,7 @@ export function readEvalRun(runDir, { env = process.env, dataDir = null } = {}) 
     }
 
     const id = `eval:${runId}:${taskId}:${score?.model || side.model || model}:${rep}`
-    output.push({
+    output.push(unifyTrace({
       schemaVersion: 1,
       id,
       traceId: traceIdFor(id),
@@ -398,7 +436,7 @@ export function readEvalRun(runDir, { env = process.env, dataDir = null } = {}) 
             }
           : null,
       },
-    })
+    }, side))
   }
   return output
 }
@@ -421,11 +459,12 @@ export function readAgentRun({ dir, trace = null, env = process.env }) {
     // Use the capture timestamp.
   }
   const groups = splitAgentEvents(parseNdjson(text))
-  const count = Math.max(groups.length, ...(captured.attempts || []).map((a) => a.number), 0)
+  const timelineGroups = splitAgentTimeline(parseTimelineRecords(text), groups)
+  const count = Math.max(timelineGroups.length, ...(captured.attempts || []).map((a) => a.number), 0)
   const attempts = []
   for (let n = 1; n <= count; n++) {
     const cap = (captured.attempts || []).find((a) => a.number === n) || {}
-    attempts.push(parseAttempt(groups[n - 1] || [], cap, n, fallback))
+    attempts.push(withTimeline(parseAttempt(groups[n - 1] || [], cap, n, fallback), timelineGroups[n - 1] || [], cap))
   }
 
   const repo = env.GITHUB_REPOSITORY || captured.context?.repository
@@ -443,7 +482,7 @@ export function readAgentRun({ dir, trace = null, env = process.env }) {
   addScore(scores, 'attempts', attempts.length, 'gates')
 
   return [
-    {
+    unifyTrace({
       schemaVersion: 1,
       id,
       traceId: traceIdFor(id),
@@ -466,7 +505,7 @@ export function readAgentRun({ dir, trace = null, env = process.env }) {
         ...(captured.result || {}),
         calibration: captured.calibration || null,
       },
-    },
+    }, captured),
   ]
 }
 

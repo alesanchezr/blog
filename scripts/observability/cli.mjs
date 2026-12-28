@@ -221,6 +221,34 @@ export async function runCli(argv, env = process.env) {
     traces = readAgentRun({ dir, trace: args.trace || null, env })
   }
 
+  const { exportTraces, ledgerPath, traceForVersion, uploadedTimelineVersion } = await import('./export.mjs')
+  const rebuilt = !args.recovery || Boolean(args.original)
+  if (rebuilt) {
+    const savedBundle = readJson(path.join(dir, 'bundle.json'))
+    const savedTraces = new Map((savedBundle?.traces || []).map((trace) => [trace.traceId, trace]))
+    const ledger = readJson(ledgerPath(dir), {}) || {}
+    traces = traces.map((trace) => {
+      const saved = savedTraces.get(trace.traceId)
+      const entry = ledger.traces?.[trace.traceId]
+      const uploaded = uploadedTimelineVersion(entry)
+      const version = uploaded ?? (saved ? saved.timelineVersion || 0 : null)
+      if (version === null) return trace
+
+      // Keep the exact saved content of a partially uploaded trace so batch boundaries stay unchanged.
+      if (
+        saved &&
+        uploaded !== null &&
+        !entry?.traceComplete &&
+        !entry?.complete &&
+        (saved.timelineVersion || 0) === version
+      ) {
+        return saved
+      }
+      if (version && trace.timelineVersion !== version && saved) return saved
+      return traceForVersion(trace, version)
+    })
+  }
+
   if (args.preview) {
     console.log(JSON.stringify({ schemaVersion: 1, source, traces }, null, 2))
     return { status: 'preview', traces }
@@ -228,13 +256,25 @@ export async function runCli(argv, env = process.env) {
 
   writeJson(path.join(dir, 'bundle.json'), { schemaVersion: 1, source, createdAt: now(), traces })
 
-  const { exportTraces, ledgerPath } = await import('./export.mjs')
   const result = await exportTraces({
     traces,
     ledgerFile: ledgerPath(dir),
     source,
     env,
   })
+
+  const exportedLedger = readJson(ledgerPath(dir), {}) || {}
+  let bundleChanged = false
+  const savedTraces = traces.map((trace) => {
+    const versions = exportedLedger.traces?.[trace.traceId]?.instructionVersions
+    if (!versions || !trace.instructions) return trace
+    bundleChanged = true
+    return { ...trace, instructions: { ...trace.instructions, versions } }
+  })
+  if (bundleChanged) {
+    const bundle = readJson(path.join(dir, 'bundle.json'))
+    if (bundle) writeJson(path.join(dir, 'bundle.json'), { ...bundle, traces: savedTraces })
+  }
 
   if (source === 'agent-task' && !args.recovery && traces[0] && result.traces.length) {
     const exported = result.traces[0]

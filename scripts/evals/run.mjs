@@ -45,7 +45,7 @@ import {
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { judgeDiff } from './judge.mjs'
-import { beginEval, beginEvalTask, finishEvalTask, updateFile } from '../observability/capture.mjs'
+import { beginEval, beginEvalTask, finishEvalTask, recordEvalInstructions, updateFile } from '../observability/capture.mjs'
 import { captureEnabled } from '../observability/config.mjs'
 import { hash } from '../observability/common.mjs'
 
@@ -333,9 +333,14 @@ async function main() {
             if (a === 1) data.context.hashes = { ...data.context.hashes, prompt: hash(prompt) }
           })
         }
+        if (captureFile) recordEvalInstructions(captureFile, workDir, a, 'start')
         const agentRes = runAgentOnce(workDir, prompt, trace, { model })
         timeSec += agentRes.timeSec
         if (attemptCapture) {
+          const recorded = recordEvalInstructions(captureFile, workDir, a, 'end')
+          const current = recorded?.attempts?.find((item) => item.number === a)
+          if (current?.instructionHashes) attemptCapture.instructionHashes = current.instructionHashes
+          if (current?.finalInstructionHashes) attemptCapture.finalInstructionHashes = current.finalInstructionHashes
           attemptCapture.endedAt = new Date().toISOString()
           attemptCapture.exitCode = agentRes.status
           updateFile(captureFile, (data) => {
