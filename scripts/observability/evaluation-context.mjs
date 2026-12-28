@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { frontmatter } from './instructions.mjs'
+import { personalContext } from './personal-context.mjs'
 
 function globRegex(pattern) {
   let out = ''
@@ -65,11 +66,14 @@ export function evaluationContext(trace) {
   const usage = instructions.usage || {}
   const finalChange = (usage.finalChanges || []).find((change) => change.path === 'facts.yml') || null
   const modifications = (usage.modifications || []).filter((change) => change.path === 'facts.yml')
+  const evaluationTask =
+    trace.source === 'eval'
+      ? trace.originalRoot?.input?.instruction || trace.input || ''
+      : agentTask(trace.input)
+  const personal = personalContext(trace, evaluationTask)
   return {
-    evaluation_task:
-      trace.source === 'eval'
-        ? trace.originalRoot?.input?.instruction || trace.input || ''
-        : agentTask(trace.input),
+    ...(personal !== undefined ? { personal_context: personal } : {}),
+    evaluation_task: evaluationTask,
     evaluation_expectations: task
       ? { type: trace.metadata?.taskType || null, ...task }
       : { type: trace.metadata?.taskType || null },

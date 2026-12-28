@@ -12,6 +12,8 @@ import { captureEnabled, checkEnabled } from './config.mjs'
 import { agentDir, beginAgent, beginEvalTask, evalDir, finishEvalTask } from './capture.mjs'
 import { captureInstructions, contentHash, instructionHashes } from './instructions.mjs'
 import { createInstructionPublisher } from './publish-instructions.mjs'
+import { evaluationContext } from './evaluation-context.mjs'
+import { personalContext } from './personal-context.mjs'
 import { syncMainInstructions } from './sync-instructions.mjs'
 import { traceForVersion } from './export.mjs'
 import { parseNdjson, readAgentRun, readEvalRun, splitAgentEvents } from './read.mjs'
@@ -1449,6 +1451,77 @@ describe('versioned instructions and unified traces', () => {
 
     const workflow = parseYaml(fs.readFileSync(path.join(ROOT, '.github/workflows/langfuse-instructions.yml'), 'utf8'))
     expect(workflow.on.push.paths).toContain('facts.yml')
+  }, 20000)
+
+  it('captures personal evidence before both workflows and excludes drafts', async () => {
+    instructionFiles()
+    write(path.join(repo, 'facts.yml'), 'events: 277\n')
+    write(path.join(repo, 'src/content/me/_meta.md'), 'Alejandro Sánchez teaches AI Engineering.\n')
+    write(path.join(repo, 'memory-bank/product.md'), '# Product\n\nLearnPack was created by Alejandro.\n')
+    write(path.join(repo, 'src/content/products/learnpack.md'), 'LearnPack original product details.\n')
+    write(path.join(repo, 'src/content/writing/fictional.md'), '---\ndraft: true\n---\nLearnPack fictional index.\n')
+    write(path.join(repo, 'public/content/posts/fictional.md'), 'LearnPack fictional detail.\n')
+    write(path.join(tmp, 'outside.md'), 'LearnPack outside content.\n')
+    fs.symlinkSync(path.join(tmp, 'outside.md'), path.join(repo, 'src/content/products/linked.md'))
+    git('add', '-A')
+    git('commit', '-qm', 'personal sources')
+
+    const captured = captureAgent([])
+    const runId = 'run-personal'
+    const run = path.join(repo, 'evals', 'runs', runId)
+    write(path.join(run, 'traces', 'personal-test-model-r1-a1.ndjson'), fs.readFileSync(captured.file, 'utf8'))
+    const task = { id: 'personal', type: 'update', instruction: 'Update LearnPack', expect_files: ['src/content/products/learnpack.md'] }
+    const captureFile = beginEvalTask({ runId, key: 'personal', task, workDir: repo, model: 'test-model', rep: 1, env })!
+
+    write(path.join(repo, 'src/content/me/_meta.md'), 'Invented biography.\n')
+    write(path.join(repo, 'src/content/products/learnpack.md'), 'LearnPack invented details.\n')
+    finishEvalTask(captureFile, repo, null)
+    const data = readJson(path.join(captured.dir, 'run.json'))
+    data.changes = captureDiff(repo, data.base)
+    writeJson(path.join(captured.dir, 'run.json'), data)
+
+    const traces = [
+      ...readAgentRun({ dir: captured.dir, env: captured.env }),
+      ...readEvalRun(run, { env }),
+    ]
+    expect(traces).toHaveLength(2)
+    const sdk = await createLangfuseTransport({ publicKey: 'test-public', secretKey: 'test-secret', baseUrl: 'http://127.0.0.1:1' })
+    try {
+      for (const trace of traces) {
+        const spans: any[] = (await sdk.prepareTrace(trace)).flat()
+        const raw = spans.find((s) => s.name === 'run-cursor-agent').attributes['langfuse.observation.metadata.personal_context']
+        const context = String(raw)
+        expect(context).toContain('Alejandro Sánchez teaches AI Engineering.')
+        expect(context).toContain('LearnPack was created by Alejandro.')
+        expect(context).toContain('LearnPack original product details.')
+        expect(context).not.toContain('Invented biography')
+        expect(context).not.toContain('invented details')
+        expect(context).not.toContain('fictional')
+        expect(context).not.toContain('outside content')
+        expect(trace.instructions.documents.some((d: any) => d.path === 'memory-bank/product.md')).toBe(false)
+
+        const old = structuredClone(trace)
+        delete old.instructions.personalSources
+        expect(evaluationContext(old)).not.toHaveProperty('personal_context')
+      }
+    } finally {
+      await sdk.close()
+    }
+
+    const many = {
+      instructions: {
+        personalSources: [
+          { path: 'src/content/me/_meta.md', content: 'Biography.' },
+          ...Array.from({ length: 40 }, (_, i) => ({
+            path: `src/content/products/p${i}.md`,
+            content: `LearnPack ${i} ${'details '.repeat(150)}`,
+          })),
+        ],
+      },
+    }
+    const limited = personalContext(many, 'LearnPack')!
+    expect(limited.length).toBeLessThan(12200)
+    expect(limited).toContain('other excerpts were omitted')
   }, 20000)
 
   it('uploads the trace and scores when publishing instructions fails', async () => {

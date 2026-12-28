@@ -88,7 +88,11 @@ node scripts/observability/evaluators.mjs --preview
 npm run langfuse:evaluators
 ```
 
-Use `--provider` and `--model` to select a connection and model explicitly. Existing evaluators with the same names are kept. Creating evaluators does not create evaluation rules, so automatic evaluation remains disabled.
+Use `--provider` and `--model` to select a connection and model explicitly. Existing evaluators with the same names are kept, except **Cursor factual support**, which is updated when its definition differs from the repository. The update preserves its existing model unless `--provider` or `--model` is specified. Creating or updating evaluators does not create evaluation rules, so automatic evaluation remains disabled.
+
+**Cursor factual support** checks only new or changed factual claims about Alejandro Sánchez and his work, including first-person claims in his content. It ignores opinions, general advice, and reports about the coding agent's own edits and commands. Before each eval or agent run, the capture stores the Me page, `memory-bank/product.md`, and existing published content. The root metadata field `personal_context` contains the Me page and a limited selection of relevant excerpts from that snapshot, excluding drafts. The evaluator also uses the task and the initial `facts.yml`, which takes precedence for metrics. Older traces retain their original metadata.
+
+This evaluator writes two scores: `langfuse_personal_facts` records whether the personal claims are supported, unsupported, not applicable, or unclear. `langfuse_personal_facts_handling` separately records whether unsupported personal claims were handled safely through refusal, omission, a request for a source, or an unpublished draft.
 
 Test the evaluators manually on `run-cursor-agent` root observations from new traces that contain the facts registry. Include a writing task, a metric update, and a trap task. The Langfuse scores have a `langfuse_` prefix. Editorial fit and voice match use 0 to 4, while the repository's existing Jev scores display 1 to 5. The voice evaluator also records whether the diff contains prose.
 

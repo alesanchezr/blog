@@ -41,6 +41,11 @@ function server(connected = true) {
       evaluators.push(item)
       return json(item)
     }
+    if (url.pathname.startsWith('/api/public/v2/evaluators/') && method === 'PATCH') {
+      const item = evaluators.find((e) => e.id === url.pathname.split('/').at(-1))
+      Object.assign(item, JSON.parse(init.body))
+      return json(item)
+    }
     throw new Error(`Unexpected request: ${method} ${url.pathname}`)
   }) as typeof fetch
   return { evaluators, calls, fetchImpl }
@@ -55,7 +60,7 @@ describe('Langfuse evaluators', () => {
       'langfuse_task_completion',
       'langfuse_editorial_fit',
       'langfuse_voice_match',
-      'langfuse_factual_support',
+      'langfuse_personal_facts',
     ])
     expect(api.evaluators.every((e) => e.type === 'decision_model' && e.modelConfig.provider === 'typesafe')).toBe(true)
     expect(api.calls.some((c) => c.includes('evaluation-rules'))).toBe(false)
@@ -67,6 +72,46 @@ describe('Langfuse evaluators', () => {
     await createEvaluators({ env, fetchImpl: api.fetchImpl, extendedEditorial: true })
     expect(api.evaluators).toHaveLength(5)
     expect(api.evaluators[4].variableMapping.map((m: any) => m.variable)).toContain('relevant_content_rules')
+  })
+
+  it('updates only the existing factual evaluator and preserves its model', async () => {
+    const api = server()
+    await createEvaluators({ env, fetchImpl: api.fetchImpl })
+    const factual = api.evaluators.find((e) => e.name === 'Cursor factual support')
+    const task = api.evaluators.find((e) => e.name === 'Cursor task completion')
+    task.description = 'Customized task evaluator'
+    factual.description = 'Old factual evaluator'
+    factual.questions = [{ id: 'factual_support', type: 'choice', scoreName: 'langfuse_factual_support' }]
+    factual.modelConfig = { provider: 'typesafe', model: 'typesafe/jev-1.14' }
+    api.calls.length = 0
+
+    await expect(
+      createEvaluators({
+        env,
+        fetchImpl: api.fetchImpl,
+        check: (() => {
+          let checks = 0
+          return async () => ++checks < 2
+        })(),
+      }),
+    ).rejects.toThrow('disabled')
+    expect(api.calls.some((c) => c.startsWith('PATCH'))).toBe(false)
+
+    const result = await createEvaluators({ env, fetchImpl: api.fetchImpl })
+    expect(result.evaluators.filter((e) => e.updated).map((e) => e.name)).toEqual(['Cursor factual support'])
+    expect(factual.questions.map((q: any) => q.scoreName)).toEqual([
+      'langfuse_personal_facts',
+      'langfuse_personal_facts_handling',
+    ])
+    expect(factual.questions[0].instructions).toContain('Alejandro Sánchez')
+    expect(factual.variableMapping.map((m: any) => m.variable)).toContain('personal_context')
+    expect(factual.modelConfig.model).toBe('typesafe/jev-1.14')
+    expect(task.description).toBe('Customized task evaluator')
+    expect(api.evaluators).toHaveLength(4)
+
+    api.calls.length = 0
+    await createEvaluators({ env, fetchImpl: api.fetchImpl })
+    expect(api.calls.some((c) => c.startsWith('PATCH') || c.startsWith('POST'))).toBe(false)
   })
 
   it('respects the switch and reports a missing Jev connection', async () => {

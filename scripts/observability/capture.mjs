@@ -15,6 +15,7 @@ import {
 } from './common.mjs'
 import { captureEnabled } from './config.mjs'
 import { captureInstructions, instructionHashes } from './instructions.mjs'
+import { capturePersonalSources } from './personal-context.mjs'
 
 /**
  * @typedef {Object} AgentTraceExport
@@ -47,6 +48,14 @@ export function agentDir(env = process.env) {
 }
 
 let cachedCursor
+
+function captureInitialContext(cwd, env) {
+  return safely(() => {
+    const instructions = captureInstructions(cwd, env)
+    const personalSources = safely(() => capturePersonalSources(cwd))
+    return personalSources ? { ...instructions, personalSources } : instructions
+  })
+}
 
 function context(cwd, env, prompt) {
   const info = contextInfo(cwd, env, prompt)
@@ -104,7 +113,7 @@ export function beginEvalTask({ runId, key, task, workDir, model, rep, env = pro
       base,
       startedAt: now(),
       context: ctx,
-      instructions: safely(() => captureInstructions(workDir, env)),
+      instructions: captureInitialContext(workDir, env),
       attempts: [],
     })
     return file
@@ -163,7 +172,7 @@ export function beginAgent({ trace, promptFile, cwd = workspaceRoot(), env = pro
       prompt,
       base: ctx.commit,
       startedAt: now(),
-      instructions: safely(() => captureInstructions(cwd, env)),
+      instructions: captureInitialContext(cwd, env),
       context: {
         ...ctx,
         issue,
