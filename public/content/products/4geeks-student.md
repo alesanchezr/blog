@@ -15,7 +15,7 @@ links:
     label: 4Geeks Academy
     url: https://4geeksacademy.com
 next:
-  title: "4geeks.com Learning Management System"
+  title: "4geeks.com Learning Platform"
   url: "/products/4geeks-lms"
 leadership: "Built the extension that brings the 4geeks.com learning experience into the AI coding agent"
 ---
@@ -26,6 +26,6 @@ It ports the 4geeks.com learning experience into the AI coding agent the student
 
 Commands: `4geeks.login`, `4geeks.addModels`, and `4geeks.logout`. On activation it decides whether to prompt for login or only add models.
 
-**Who it is for.** 4geeks.com LMS students who need coding AI without configuring keys by hand — especially across Codespaces where secrets change often.
+**Who it is for.** 4geeks.com students who need coding AI without configuring keys by hand, especially across Codespaces where secrets change often.
 
 **Impact.** Published under the 4Geeks Academy Marketplace publisher. Usage numbers are not public yet.

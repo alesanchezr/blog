@@ -1,6 +1,6 @@
 # 4Geeks
 
-[4geeks.com](https://4geeks.com) is a **SaaS learning platform** in production — programs, live classes, and an LMS that institutions and enterprises actually run on. Product write-up: [4geeks.com Learning Management System](/products/4geeks-lms).
+[4geeks.com](https://4geeks.com) is a **SaaS learning platform** in production: programs, live classes, and the software that institutions and enterprises run on. Product write-up: [4geeks.com Learning Platform](/products/4geeks-lms).
 
 **Scale (inventory):** **60,000 learners** · **2,000** monthly active enterprise seats · used by **6 universities** · official training platform for the **Bahamas government** (citizens).
 

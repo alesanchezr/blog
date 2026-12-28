@@ -76,7 +76,7 @@ Section indexes are listed under **Start here** above. In-site detail pages:
 
 ### Products
 
-- [4geeks.com Learning Management System](https://alesanchezr.com/products/4geeks-lms)
+- [4geeks.com Learning Platform](https://alesanchezr.com/products/4geeks-lms)
 - [Caxton](https://alesanchezr.com/products/caxton)
 - [LearnPack](https://alesanchezr.com/products/learnpack)
 - [Roleplay](https://alesanchezr.com/products/roleplay)
