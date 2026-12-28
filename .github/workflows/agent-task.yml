@@ -104,6 +104,21 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Save trusted Langfuse exporter
+        if: vars.LANGFUSE_ENABLED == 'true' && (vars.LANGFUSE_AGENT_ENABLED == '' || vars.LANGFUSE_AGENT_ENABLED == 'true')
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          TRUSTED="$RUNNER_TEMP/langfuse-trusted"
+          mkdir -p "$TRUSTED" "$RUNNER_TEMP/langfuse-data"
+          git archive HEAD scripts/observability package.json package-lock.json | tar -x -C "$TRUSTED"
+          {
+            echo "LANGFUSE_TRUSTED_DIR=$TRUSTED"
+            echo "LANGFUSE_DATA_DIR=$RUNNER_TEMP/langfuse-data"
+            echo "LANGFUSE_WORKSPACE=$GITHUB_WORKSPACE"
+            echo "LANGFUSE_RECOVERY_ARTIFACT=langfuse-agent-${ISSUE_NUMBER}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          } >> "$GITHUB_ENV"
+
       - name: Create or reset agent branch
         run: |
           set -euo pipefail
@@ -126,6 +141,19 @@ jobs:
 
       - name: Install deps
         run: npm ci
+
+      - name: Save trusted Langfuse dependencies
+        if: vars.LANGFUSE_ENABLED == 'true' && (vars.LANGFUSE_AGENT_ENABLED == '' || vars.LANGFUSE_AGENT_ENABLED == 'true')
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          TRUSTED="$LANGFUSE_TRUSTED_DIR"
+          if cmp -s package-lock.json "$TRUSTED/package-lock.json" && [ -d node_modules/@langfuse/tracing ]; then
+            cp -a node_modules "$TRUSTED/node_modules"
+          else
+            cd "$TRUSTED"
+            npm ci
+          fi
 
       - name: Install Cursor CLI
         run: |
@@ -164,6 +192,7 @@ jobs:
           git add -A
           # Keep traces out of the content PR by default (upload as artifact instead)
           git reset HEAD -- agent-traces 2>/dev/null || true
+          git reset HEAD -- .langfuse 2>/dev/null || true
           if git diff --cached --quiet && git diff --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No file changes from the agent."
@@ -171,6 +200,7 @@ jobs:
           fi
           git add -A
           git reset HEAD -- agent-traces 2>/dev/null || true
+          git reset HEAD -- .langfuse 2>/dev/null || true
           git commit -m "$(cat <<EOF
           agent: issue #${ISSUE_NUMBER}
 
@@ -262,6 +292,12 @@ jobs:
           gh label create calibrate --force >/dev/null 2>&1 || true
 
           if [ -n "$EXISTING_NUM" ]; then
+            # Keep links and trace markers from earlier agent runs.
+            PREVIOUS_LANGFUSE="$(gh pr view "$EXISTING_NUM" --json body --jq .body 2>/dev/null \
+              | grep -E '^(\[View Langfuse trace\]\(https?://[^)]+\)|Langfuse trace|<!-- langfuse-trace: .* -->)$' || true)"
+            if [ -n "$PREVIOUS_LANGFUSE" ]; then
+              printf '\n%s\n' "$PREVIOUS_LANGFUSE" >> /tmp/pr-body.md
+            fi
             gh pr edit "$EXISTING_NUM" --body-file /tmp/pr-body.md
             if [ "$CAL_RECOMMEND" = "true" ]; then
               gh pr edit "$EXISTING_NUM" --add-label calibrate || true
@@ -345,3 +381,51 @@ jobs:
           )"
             fi
           fi
+
+      - name: Export to Langfuse
+        if: >-
+          !cancelled() &&
+          steps.agent.outcome != 'skipped' &&
+          vars.LANGFUSE_ENABLED == 'true' &&
+          (vars.LANGFUSE_AGENT_ENABLED == '' || vars.LANGFUSE_AGENT_ENABLED == 'true')
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          LANGFUSE_ENABLED: ${{ vars.LANGFUSE_ENABLED }}
+          LANGFUSE_AGENT_ENABLED: ${{ vars.LANGFUSE_AGENT_ENABLED }}
+          LANGFUSE_BASE_URL: ${{ vars.LANGFUSE_BASE_URL }}
+          LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+          LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+          LANGFUSE_CONFIG_TOKEN: ${{ secrets.LANGFUSE_CONFIG_TOKEN }}
+          LANGFUSE_PR_URL: ${{ steps.pr.outputs.pr_url }}
+          LANGFUSE_CHANGED: ${{ steps.commit.outputs.changed }}
+          AGENT_TRACE: ${{ steps.agent.outputs.trace }}
+        run: |
+          set -euo pipefail
+          export LANGFUSE_DATA_DIR="$RUNNER_TEMP/langfuse-data"
+          export LANGFUSE_WORKSPACE="$GITHUB_WORKSPACE"
+          export LANGFUSE_RECOVERY_ARTIFACT="langfuse-agent-${ISSUE_NUMBER}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          TRUSTED="$RUNNER_TEMP/langfuse-trusted"
+          if [ ! -f "$TRUSTED/scripts/observability/cli.mjs" ]; then
+            echo "::warning::Trusted Langfuse exporter is unavailable; skipping export."
+            exit 0
+          fi
+          ARGS=(agent)
+          if [ -n "${AGENT_TRACE:-}" ]; then
+            ARGS+=(--trace "$GITHUB_WORKSPACE/$AGENT_TRACE")
+          fi
+          node "$TRUSTED/scripts/observability/cli.mjs" "${ARGS[@]}"
+
+      - name: Upload Langfuse recovery data
+        if: >-
+          !cancelled() &&
+          vars.LANGFUSE_ENABLED == 'true' &&
+          (vars.LANGFUSE_AGENT_ENABLED == '' || vars.LANGFUSE_AGENT_ENABLED == 'true')
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: langfuse-agent-${{ github.event.issue.number }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/langfuse-data/agent/${{ github.run_id }}-${{ github.run_attempt }}/
+          retention-days: 7
+          include-hidden-files: true
+          if-no-files-found: ignore

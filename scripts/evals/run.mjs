@@ -42,7 +42,14 @@ import {
   writeRunMeta,
   findMatchingIncompleteRun,
 } from './lib.mjs'
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 import { judgeDiff } from './judge.mjs'
+import { beginEval, beginEvalTask, finishEvalTask, updateFile } from '../observability/capture.mjs'
+import { captureEnabled } from '../observability/config.mjs'
+import { hash } from '../observability/common.mjs'
+
+let cancelled = false
 
 function parseArgs(argv) {
   const out = {
@@ -231,6 +238,7 @@ async function main() {
   }
 
   fs.mkdirSync(path.join(runDir, 'traces'), { recursive: true })
+  const capturing = beginEval(runId, { useAgent })
 
   if (!useAgent) {
     console.log(
@@ -293,6 +301,10 @@ async function main() {
       /* nothing to commit */
     }
 
+    const captureFile = capturing
+      ? beginEvalTask({ runId, key, task, workDir, model, rep })
+      : null
+
     let attempts = 0
     let gates = runGates(workDir)
     let timeSec = 0
@@ -312,9 +324,32 @@ async function main() {
           'traces',
           `${task.id}-${modelSlug(model)}-r${rep}-a${a}.ndjson`
         )
+        const attemptCapture = captureFile
+          ? { number: a, prompt, model, startedAt: new Date().toISOString(), validations: [] }
+          : null
+        if (captureFile) {
+          updateFile(captureFile, (data) => {
+            data.attempts.push(attemptCapture)
+            if (a === 1) data.context.hashes = { ...data.context.hashes, prompt: hash(prompt) }
+          })
+        }
         const agentRes = runAgentOnce(workDir, prompt, trace, { model })
         timeSec += agentRes.timeSec
-        gates = runGates(workDir)
+        if (attemptCapture) {
+          attemptCapture.endedAt = new Date().toISOString()
+          attemptCapture.exitCode = agentRes.status
+          updateFile(captureFile, (data) => {
+            data.attempts[data.attempts.length - 1] = attemptCapture
+          })
+        }
+        gates = runGates(workDir, { capture: Boolean(captureFile) })
+        if (attemptCapture) {
+          attemptCapture.validations = gates.checks || []
+          delete gates.checks
+          updateFile(captureFile, (data) => {
+            data.attempts[data.attempts.length - 1] = attemptCapture
+          })
+        }
         if (gates.validator && gates.build && gates.prose) break
         feedback = gates.validator_log || gates.build_log || 'gate failure'
       }
@@ -362,6 +397,8 @@ async function main() {
     console.log(
       `solved=${score.solved} gates=${score.gates_passed}/5 fab=${score.fabricated_facts} dist=${score.reference_distance}${formatJudgePart(score.judge)}`
     )
+
+    if (captureFile) finishEvalTask(captureFile, workDir, score)
 
     await withScoreLock(() => {
       appendScoreLine(runDir, score)
@@ -416,6 +453,28 @@ async function main() {
     fs.writeFileSync(baseline, JSON.stringify(report, null, 2))
   }
 
+  if (useAgent && process.env.GITHUB_ACTIONS !== 'true' && captureEnabled('eval')) {
+    // Allow pending cancellation signals to run before starting the export.
+    await new Promise((resolve) => setTimeout(resolve, 20))
+  }
+  if (useAgent && !cancelled && process.env.GITHUB_ACTIONS !== 'true' && captureEnabled('eval')) {
+    try {
+      const cli = fileURLToPath(new URL('../observability/cli.mjs', import.meta.url))
+      const res = spawnSync(process.execPath, [cli, 'eval', runDir], {
+        cwd: ROOT,
+        env: process.env,
+        stdio: 'inherit',
+        timeout: 160000,
+        killSignal: 'SIGKILL',
+      })
+      if (res.error || res.status !== 0) {
+        console.error(`Langfuse warning: local export failed: ${res.error?.message || res.status}`)
+      }
+    } catch (err) {
+      console.error(`Langfuse warning: local export failed: ${err.message}`)
+    }
+  }
+
   console.log(`\nReport: ${path.join(runDir, 'report.md')}`)
   console.log(`Headline fitness: ${report.summary.headline_fitness}`)
   if (resumedFromScores > 0) {
@@ -432,6 +491,13 @@ function meanNullable(nums) {
   const present = nums.filter((n) => typeof n === 'number')
   if (!present.length) return null
   return Number((present.reduce((a, b) => a + b, 0) / present.length).toFixed(3))
+}
+
+for (const [signal, code] of [['SIGINT', 130], ['SIGTERM', 143]]) {
+  process.once(signal, () => {
+    cancelled = true
+    process.exit(code)
+  })
 }
 
 main().catch((err) => {

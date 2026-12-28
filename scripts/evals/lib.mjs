@@ -4,6 +4,7 @@ import crypto from 'node:crypto'
 import { execSync, spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { parse as parseYaml } from 'yaml'
+import { agentEnv } from '../observability/common.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 export const ROOT = path.resolve(__dirname, '../..')
@@ -31,7 +32,14 @@ export function loadDotEnv(file = path.join(ROOT, '.env')) {
     ) {
       val = val.slice(1, -1)
     }
-    if (process.env[key] === undefined) process.env[key] = val
+    if (process.env[key] === undefined) {
+      process.env[key] = val
+      if (key.startsWith('LANGFUSE_')) {
+        const loaded = new Set(String(process.env.LANGFUSE_DOTENV_KEYS || '').split(',').filter(Boolean))
+        loaded.add(key)
+        process.env.LANGFUSE_DOTENV_KEYS = [...loaded].join(',')
+      }
+    }
   }
 }
 
@@ -53,7 +61,7 @@ export function sh(cmd, opts = {}) {
     cwd: opts.cwd || ROOT,
     encoding: 'utf8',
     stdio: opts.stdio || 'pipe',
-    env: { ...process.env, ...(opts.env || {}) },
+    env: agentEnv({ ...process.env, ...(opts.env || {}) }),
   })
 }
 
@@ -355,7 +363,15 @@ function sumNullable(nums) {
   return Number(present.reduce((a, b) => a + b, 0).toFixed(3))
 }
 
-export function runGates(workDir) {
+export function runGates(workDir, { capture = false } = {}) {
+  const checks = []
+  const timed = (name, fn) => {
+    if (!capture) return fn()
+    const startedAt = new Date().toISOString()
+    const res = fn()
+    checks.push({ name, startedAt, endedAt: new Date().toISOString(), res })
+    return res
+  }
   const result = {
     validator: false,
     build: false,
@@ -363,15 +379,16 @@ export function runGates(workDir) {
     valeErrors: 0,
   }
 
-  const v = spawnSync('npm', ['run', 'validate:content'], {
+  const v = timed('validate-content', () => spawnSync('npm', ['run', 'validate:content'], {
     cwd: workDir,
     encoding: 'utf8',
-  })
+    env: agentEnv(process.env),
+  }))
   result.validator = v.status === 0
   result.validator_log = (v.stdout || '') + (v.stderr || '')
 
   // Vale optional
-  const vale = spawnSync('vale', ['src/content'], { cwd: workDir, encoding: 'utf8' })
+  const vale = timed('vale', () => spawnSync('vale', ['src/content'], { cwd: workDir, encoding: 'utf8', env: agentEnv(process.env) }))
   if (vale.error) {
     result.prose = true
   } else {
@@ -381,13 +398,23 @@ export function runGates(workDir) {
   }
 
   // Lightweight build gate: tsc only (full vite build is slow for many tasks)
-  const tsc = spawnSync('npx', ['tsc', '-b', '--pretty', 'false'], {
+  const tsc = timed('tsc', () => spawnSync('npx', ['tsc', '-b', '--pretty', 'false'], {
     cwd: workDir,
     encoding: 'utf8',
-  })
+    env: agentEnv(process.env),
+  }))
   result.build = tsc.status === 0
   result.build_log = (tsc.stdout || '') + (tsc.stderr || '')
 
+  if (capture) {
+    result.checks = checks.map(({ name, startedAt, endedAt, res }) => ({
+      name,
+      startedAt,
+      endedAt,
+      passed: name === 'vale' && res.error ? true : res.status === 0,
+      log: (res.stdout || '') + (res.stderr || '') + (res.error ? String(res.error.message || res.error) : ''),
+    }))
+  }
   return result
 }
 
@@ -418,7 +445,7 @@ export function runAgentOnce(workDir, prompt, tracePath, { model } = {}) {
     cwd: workDir,
     encoding: 'utf8',
     env: {
-      ...process.env,
+      ...agentEnv(process.env),
       ...(resolvedModel ? { CURSOR_MODEL: resolvedModel } : {}),
     },
     timeout: 15 * 60 * 1000,

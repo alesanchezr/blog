@@ -22,6 +22,9 @@ api/mcp-data/
 # Local / CI agent traces (uploaded as Actions artifacts)
 agent-traces/
 
+# Optional Langfuse capture and recovery data
+.langfuse/
+
 # Eval worktrees and per-run traces (reports under public/evals/reports may be committed)
 evals/runs/
 

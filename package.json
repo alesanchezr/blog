@@ -19,7 +19,9 @@
     "preview": "vite preview",
     "lint": "eslint src",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "langfuse": "node scripts/observability/cli.mjs",
+    "langfuse:calibration": "node scripts/observability/outcomes.mjs calibration"
   },
   "dependencies": {
     "@vercel/functions": "^3.12.1",
@@ -30,6 +32,11 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@langfuse/client": "^6.2.0",
+    "@langfuse/otel": "^6.2.0",
+    "@langfuse/tracing": "^6.2.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.223.3",
+    "@opentelemetry/sdk-node": "^0.223.3",
     "@preact/preset-vite": "^2.10.2",
     "@testing-library/preact": "^3.2.6",
     "@types/node": "^24.10.1",

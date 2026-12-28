@@ -53,3 +53,7 @@ export CURSOR_API_KEY=…
 printf '%s\n' 'Add a draft talk stub only; do not invent attendance.' > /tmp/p.txt
 ./scripts/run-agent-task.sh /tmp/p.txt /tmp/trace.ndjson 1
 ```
+
+## Optional Langfuse tracing
+
+When `LANGFUSE_ENABLED=true`, the workflow exports the agent run to Langfuse after creating or updating the pull request. The pull request and Actions summary include a link to the trace. The integration is off by default. See [memory-bank/langfuse.md](../memory-bank/langfuse.md) for setup, recovery, and disabling it.

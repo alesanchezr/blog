@@ -129,6 +129,7 @@ Re-run: comment `/agent <extra instructions>` on the issue or PR (OWNER / MEMBER
 | `.github/workflows/ci.yml` | push `main` + every PR | Required merge gate: validate, Vale, lint, test, build |
 | `.github/workflows/agent-task.yml` | `agent` label / `/agent` comment | Issue → headless agent → PR + trace artifact |
 | `.github/workflows/evals.yml` | `workflow_dispatch` | Full or single-task eval suite (dry-run default; live Cursor optional) |
+| `.github/workflows/langfuse-outcomes.yml` | CI completion, PR review, `/agent` comment, PR closure | Optional Langfuse scores for later outcomes |
 
 Branch protection: [docs/branch-protection.md](../docs/branch-protection.md). Do **not** apply the `main` ruleset to `agent/**` — agents push only there; merges into `main` still require PR + `build`.
 
@@ -144,6 +145,10 @@ Under `evals/tasks/` (`npm run eval`):
 Gates scored per task: validator, build (tsc), prose/Vale, expect_files, forbid_numbers / no new fabricated facts, path scope. Reports land in `evals/runs/` and `public/evals/reports/`; `/evals` reads `latest.json`. Multi-model sweeps: `--models a,b,c` or `CURSOR_MODELS` in `.env` (per-model fitness in `summary.by_model`). Commands: `eval`, `eval:compare`, `eval:calibrate`, `eval:calibrate:import`. Roadmap + secrets: [docs/guardrails-roadmap.md](../docs/guardrails-roadmap.md).
 
 ---
+
+### Optional agent observability
+
+`scripts/observability/` converts eval and agent-task NDJSON into a versioned trace contract (`schemaVersion: 1`) and exports it through the Langfuse SDK and OpenTelemetry. Separate sidecar files capture diffs, timing, and validation output. A persistent export ledger and deterministic trace IDs make resumed exports idempotent. The integration is disabled by default behind `LANGFUSE_ENABLED`, checks live settings before uploads, and isolates export failures from the original workflow. Setup and rollback: [langfuse.md](langfuse.md).
 
 ## 4. System at a glance
 

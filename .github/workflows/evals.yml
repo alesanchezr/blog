@@ -70,6 +70,25 @@ jobs:
 
       - run: npm ci
 
+      - name: Save trusted Langfuse exporter
+        if: >-
+          inputs.dry_run == false &&
+          vars.LANGFUSE_ENABLED == 'true' &&
+          (vars.LANGFUSE_EVALS_ENABLED == '' || vars.LANGFUSE_EVALS_ENABLED == 'true')
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          TRUSTED="$RUNNER_TEMP/langfuse-trusted"
+          mkdir -p "$TRUSTED" "$RUNNER_TEMP/langfuse-data"
+          git archive HEAD scripts/observability package.json package-lock.json | tar -x -C "$TRUSTED"
+          if [ -d evals/tasks ]; then
+            mkdir -p "$TRUSTED/evals"
+            cp -a evals/tasks "$TRUSTED/evals/tasks"
+          fi
+          cp -a node_modules "$TRUSTED/node_modules"
+          echo "LANGFUSE_DATA_DIR=$RUNNER_TEMP/langfuse-data" >> "$GITHUB_ENV"
+          echo "LANGFUSE_WORKSPACE=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+
       - name: Install Vale
         run: |
           VALE_VERSION=3.9.4
@@ -134,3 +153,56 @@ jobs:
           path: |
             evals/runs/
             public/evals/reports/
+
+      - name: Export to Langfuse
+        id: langfuse
+        if: >-
+          !cancelled() &&
+          inputs.dry_run == false &&
+          env.LANGFUSE_EVAL_RUN_DIR != '' &&
+          vars.LANGFUSE_ENABLED == 'true' &&
+          (vars.LANGFUSE_EVALS_ENABLED == '' || vars.LANGFUSE_EVALS_ENABLED == 'true')
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          LANGFUSE_ENABLED: ${{ vars.LANGFUSE_ENABLED }}
+          LANGFUSE_EVALS_ENABLED: ${{ vars.LANGFUSE_EVALS_ENABLED }}
+          LANGFUSE_BASE_URL: ${{ vars.LANGFUSE_BASE_URL }}
+          LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+          LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+          LANGFUSE_CONFIG_TOKEN: ${{ secrets.LANGFUSE_CONFIG_TOKEN }}
+        run: |
+          set -euo pipefail
+          export LANGFUSE_DATA_DIR="$RUNNER_TEMP/langfuse-data"
+          export LANGFUSE_WORKSPACE="$GITHUB_WORKSPACE"
+          export LANGFUSE_RECOVERY_ARTIFACT="langfuse-evals-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          TRUSTED="$RUNNER_TEMP/langfuse-trusted"
+          if [ ! -f "$TRUSTED/scripts/observability/cli.mjs" ]; then
+            echo "::warning::Trusted Langfuse exporter is unavailable; skipping export."
+            exit 0
+          fi
+          DATA_PATH="$(node --input-type=module -e '
+            import path from "node:path";
+            import { pathToFileURL } from "node:url";
+            const [trusted, run] = process.argv.slice(1);
+            const { evalDir } = await import(pathToFileURL(path.join(trusted, "scripts/observability/capture.mjs")).href);
+            console.log(evalDir(path.basename(path.resolve(run))));
+          ' "$TRUSTED" "$LANGFUSE_EVAL_RUN_DIR")"
+          echo "data_path=$DATA_PATH" >> "$GITHUB_OUTPUT"
+          node "$TRUSTED/scripts/observability/cli.mjs" eval "$LANGFUSE_EVAL_RUN_DIR"
+
+      - name: Upload Langfuse recovery data
+        if: >-
+          !cancelled() &&
+          inputs.dry_run == false &&
+          steps.langfuse.outputs.data_path != '' &&
+          vars.LANGFUSE_ENABLED == 'true' &&
+          (vars.LANGFUSE_EVALS_ENABLED == '' || vars.LANGFUSE_EVALS_ENABLED == 'true')
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: langfuse-evals-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.langfuse.outputs.data_path }}/
+          retention-days: 7
+          include-hidden-files: true
+          if-no-files-found: ignore

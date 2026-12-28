@@ -1,0 +1,33 @@
+name: Langfuse review relay
+
+# Pull request reviews run the workflow from the pull request.
+# This workflow only forwards event identifiers; it receives no Langfuse secrets.
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  contents: read
+
+jobs:
+  relay:
+    if: >-
+      vars.LANGFUSE_ENABLED == 'true' &&
+      (vars.LANGFUSE_AGENT_ENABLED == '' || vars.LANGFUSE_AGENT_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Save review identifiers
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/langfuse-review"
+          jq '{pull_request: {number: .pull_request.number}, review: {id: .review.id}}' \
+            "$GITHUB_EVENT_PATH" > "$RUNNER_TEMP/langfuse-review/review.json"
+
+      - name: Upload review identifiers
+        uses: actions/upload-artifact@v4
+        with:
+          name: langfuse-review-event
+          path: ${{ runner.temp }}/langfuse-review/review.json
+          retention-days: 1
+          if-no-files-found: error

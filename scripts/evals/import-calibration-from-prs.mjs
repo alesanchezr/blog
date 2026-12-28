@@ -13,6 +13,7 @@ import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { ROOT } from './lib.mjs'
+import { parseMarkers } from '../observability/common.mjs'
 
 const CASES = path.join(ROOT, 'evals/calibration/cases')
 
@@ -73,7 +74,7 @@ function main() {
       '--limit',
       '100',
       '--json',
-      'number,title,body,state,mergedAt,headRefName,url,closedAt,labels',
+      'number,title,body,state,mergedAt,headRefName,headRefOid,url,closedAt,labels',
     ])
   } catch (err) {
     console.error('Need `gh` authenticated against this repo.')
@@ -166,6 +167,19 @@ function main() {
         editorial_fit: null,
         voice_match: null,
       },
+    }
+
+    const markers = parseMarkers(pr.body)
+    const marker =
+      [...markers].reverse().find((m) => m.sha && m.sha === pr.headRefOid) || markers.at(-1)
+    if (marker) {
+      caseObj.langfuse = {
+        traceId: marker.traceId,
+        source: 'agent-task',
+        sha: marker.sha || null,
+        reviewedCommit: pr.headRefOid || null,
+        importedAt: new Date().toISOString(),
+      }
     }
 
     fs.writeFileSync(outPath, `${JSON.stringify(caseObj, null, 2)}\n`)

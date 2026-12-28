@@ -66,3 +66,7 @@ Harness loads repo-root `.env` automatically (does not override existing shell e
 
 - Voice reference pieces (2–5 more)
 - Public “PR Evals” product branding vs this-repo suite only
+
+### Optional Langfuse tracing
+
+Eval traces, gate results, and existing advisory Jev scores can be exported to Langfuse Cloud. This is disabled by default and does not affect scoring or eval resume fingerprints. Human calibration ratings can be exported with `npm run langfuse:calibration`. See [memory-bank/langfuse.md](../memory-bank/langfuse.md).
