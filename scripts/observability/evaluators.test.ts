@@ -104,6 +104,9 @@ describe('Langfuse evaluators', () => {
       'langfuse_personal_facts_handling',
     ])
     expect(factual.questions[0].instructions).toContain('Alejandro Sánchez')
+    expect(factual.questions[0].instructions).toContain('Check only `final_diff`')
+    expect(factual.questions[0].instructions).toContain('I want a validator that rejects the post')
+    expect(factual.questions[1].instructions).toContain('handled_safely')
     expect(factual.variableMapping.map((m: any) => m.variable)).toContain('personal_context')
     expect(factual.modelConfig.model).toBe('typesafe/jev-1.14')
     expect(task.description).toBe('Customized task evaluator')
