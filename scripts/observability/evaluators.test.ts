@@ -106,8 +106,13 @@ describe('Langfuse evaluators', () => {
     expect(factual.questions[0].instructions).toContain('Alejandro Sánchez')
     expect(factual.questions[0].instructions).toContain('Check only `final_diff`')
     expect(factual.questions[0].instructions).toContain('I want a validator that rejects the post')
+    expect(factual.questions[0].instructions).toContain('author byline')
     expect(factual.questions[1].instructions).toContain('handled_safely')
+    expect(factual.questions[1].instructions).toContain('author byline')
     expect(factual.variableMapping.map((m: any) => m.variable)).toContain('personal_context')
+    expect(factual.variableMapping.find((m: any) => m.variable === 'facts_registry_changes').jsonPath).toBe(
+      "$.['facts_registry_changes.diff']",
+    )
     expect(factual.modelConfig.model).toBe('typesafe/jev-1.14')
     expect(task.description).toBe('Customized task evaluator')
     expect(api.evaluators).toHaveLength(4)
